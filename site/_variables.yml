@@ -61,3 +61,13 @@ fig06:
   n_not_sig: "6,275"
   nb_max: "20"
   qa_shares: "39 % with the queen neighbours and 96 % with a band of 75 km"
+fig07:
+  excluded: "3 pairs with a Stage-2 path have no path here: the two reserves share a 0.2° cell."
+  lab_main: "differs"
+  lab_neg: "sensitive"
+  n_cmp: "94"
+  n_mat: "46"
+  n_s2: "97"
+  n_solved: "94"
+  n_zero: "13"
+  rho: "0.758"
