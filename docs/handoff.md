@@ -99,11 +99,11 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 20 in progress — tasks 20.1–20.3 done (the process choices of the maps of `fig_03`–`fig_08`; the interactive `fig_03`, `fig_04`, `fig_05` and `fig_06` and their QA); Week 19 complete and pushed** · 2026-11-29
+## Current state  ·  **Week 20 in progress — tasks 20.1–20.4 done (the process choices of the maps of `fig_03`–`fig_08`; the interactive `fig_03`–`fig_08` and their QA); Week 19 complete and pushed** · 2026-11-29
 
 ### Where the project is
 
-- **Week 20 so far (2026-11-28 to 2026-11-29; tasks 20.1–20.3; full
+- **Week 20 so far (2026-11-28 to 2026-11-29; tasks 20.1–20.4; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:
     `cf1bf3d` (the analysis files of tasks 19.3–19.4, with a `docs:`
@@ -160,11 +160,31 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
       opacity), ca1 (`SDM_CELL_AREA_KM2`, checked by STEP 20.2), sr1 (the
       sources line of the PNG file and the outlines and state lines).
       wk1 (after the run): task 20.4 stays in Week 20.
+    - Committed and pushed by the author (`a11abf0`, `4ae8789`,
+      `1292ba0`).
+  - Task 20.4 (one run on the project machine, 2026-11-29): STEP 20.3 of
+    `scripts/12` writes `fig_07_sdm_current.html` (6,469,605 bytes; the
+    6,969 model cells in five classes of the current by rank, no value;
+    the 97 Stage-2 paths at 1 km on a casing; the hatch) and
+    `fig_08_sdm_paths.html` (4,375,441 bytes; the 94 paths of the main
+    surface through the cell centres, Q2; the 97 Stage-2 paths as grey
+    dashes; the hatch). STEP 20.4 checks them by the second path (196 of
+    196 with `fig_03`–`fig_06`; `tbl_21` 252 of 252); STEP 18.2 60 of 60.
+    The Check page shows the two maps in frames (10.8 MB in all) with
+    draft captions and descriptions; no page has an image now.
+    - The author's choice before the code: nz1 (the count of the cells
+      with no current comes from the text "13 cells" of a row of
+      `tbl_19_sdmres_qa.csv`; STEP 20.3 checks it against the current
+      file).
+    - im1 (the chat's change, stated before the run): the first check of
+      `b images` of STEP 18.2 asked for more than 0 images; now the count
+      of the images is the count of the figures that are not maps (0).
+      The author can still choose to remove the check.
     - Not committed yet (task 20.8, or earlier if the author chooses).
-  - **Next: task 20.4** — STEP 20.3, the maps of `fig_07` and `fig_08`
-    (Decision 29 points 7–9), with their checks in STEP 20.4; the cells,
-    the hatch and the paths of tasks 20.2–20.3 can be used again. The
-    chat's test first (ts1).
+  - **Next: task 20.5** — the checks across the map files (sp1): the
+    count of R13, the size of each file and each page (sz1, hs1), the
+    frames of all pages. Then 20.6 (the layout item and the placeholders
+    "(Week 20)"), 20.7 (docs; the Week-21 plan) and 20.8 (the commits).
 - **Week 19 so far (2026-11-26 to 2026-11-27; tasks 19.1–19.5; full record:
   Decision 29 and the change log in `methodology.md`):**
   - Task 18.8 is done: the docs commit `3bac6f1` (2026-11-21), pushed.
@@ -398,9 +418,9 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
   **Stage 4 (the story site; Weeks 18–22 since W19a):** Week 18 complete
   (2026-11-21) — the skeleton is live. Week 19 complete
   (2026-11-27; tasks 19.1–19.6): the interactive `fig_01` and `fig_02`
-  are live. Week 20: tasks 20.1–20.3 done (2026-11-28 to 2026-11-29;
-  `fig_03` committed and pushed; `fig_04`–`fig_06` built, not yet
-  committed).
+  are live. Week 20: tasks 20.1–20.4 done (2026-11-28 to 2026-11-29;
+  `fig_03`–`fig_06` committed and pushed; `fig_07` and `fig_08` built,
+  not yet committed).
 - **Week 15 in short** (full record: Decision 25 and the change log in
   `methodology.md`):
   - **Decision 25** (task 15.1): the prediction and its published form,
@@ -466,6 +486,7 @@ history.)*
   *(2026-11-28: task 20.1 done — see "Week 20 so far". Next: task 20.2.)*
   *(2026-11-28: task 20.2 done — see "Week 20 so far". Next: task 20.3.)*
   *(2026-11-29: task 20.3 done — see "Week 20 so far". Next: task 20.4.)*
+  *(2026-11-29: task 20.4 done — see "Week 20 so far". Next: task 20.5.)*
 - **Read before Week 20:** the Week-20 plan and pitfalls in
   `project-plan.md`; Decision 29 (all points, with the dated notes of
   2026-11-26 and 2026-11-27); the change log of tasks 19.2–19.4 (the
@@ -590,7 +611,7 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
 | `data/processed/resist_sdm_<surface>_cell02.csv` (2 files: `main`, `negexp8`) | The SDM-based resistance of Decision 27 (STEP 17.1): `id`, `x`, `resistance`; 6,969 rows each | No geometry; holds cell ids: no table row from it; no layer published (Decision 27 point 10) |
 | `data/processed/lcp_sdm_network_7755.gpkg` (layers `<surface>_phase1` and `<surface>_phase2`) and `circ_current_<surface>_<phase>_cell02.csv` | The paths on the SDM-based surfaces and the total currents of phase 1 (STEP 17.2) and phase 2 (STEP 17.5) | Modelled paths: never a position finer than 10 km in a committed table or figure; no layer on the site; the current files hold cell ids |
 | `data/processed/boundary_states_7755.gpkg` | Natural Earth states (36), for the state boundaries of the figures | State and district can disagree at a border (gotcha) |
-| `site/` (`_quarto.yml`, seven `.qmd` pages, `figures/`, `tables/_*.md`, `widgets/*.html`, `_variables.yml`) and `.github/workflows/publish.yml` | The story site (Decision 28; the maps and the chart of Decision 29) and its deploy (Quarto 1.10.18 pinned) | `site/figures/`, `site/tables/` and `site/_variables.yml` come from `scripts/11_build_site.R`, and `site/widgets/` from `scripts/12_build_maps.R` (do not edit them by hand); a map file holds the coordinates of its layers (Decision 29); each push to `main` that changes `site/**` or `publish.yml` deploys to `gh-pages` (Decision 28 d1); run the QA (STEP 19.2 and STEP 18.2) before such a commit *(2026-11-27, tasks 19.3–19.4)* *(2026-11-28, task 20.2: `site/widgets/` has 3 files (`fig_03` new); the QA before a commit is STEP 20.4, which writes `tbl_21`, and STEP 18.2)* *(2026-11-29, task 20.3: 6 files (`fig_04`–`fig_06` new); `_variables.yml` holds 56 keys)* |
+| `site/` (`_quarto.yml`, seven `.qmd` pages, `figures/`, `tables/_*.md`, `widgets/*.html`, `_variables.yml`) and `.github/workflows/publish.yml` | The story site (Decision 28; the maps and the chart of Decision 29) and its deploy (Quarto 1.10.18 pinned) | `site/figures/`, `site/tables/` and `site/_variables.yml` come from `scripts/11_build_site.R`, and `site/widgets/` from `scripts/12_build_maps.R` (do not edit them by hand); a map file holds the coordinates of its layers (Decision 29); each push to `main` that changes `site/**` or `publish.yml` deploys to `gh-pages` (Decision 28 d1); run the QA (STEP 19.2 and STEP 18.2) before such a commit *(2026-11-27, tasks 19.3–19.4)* *(2026-11-28, task 20.2: `site/widgets/` has 3 files (`fig_03` new); the QA before a commit is STEP 20.4, which writes `tbl_21`, and STEP 18.2)* *(2026-11-29, task 20.3: 6 files (`fig_04`–`fig_06` new); `_variables.yml` holds 56 keys)* *(2026-11-29, task 20.4: 8 files (`fig_07`, `fig_08` new); `_variables.yml` holds 65 keys)* |
 | `outputs/tables/tbl_00`–`tbl_21_*`, `outputs/figures/fig_01`–`fig_08` | Committed tables and figures (`tbl_20_site_qa.csv`: the QA of STEP 18.2; `tbl_21_map_qa.csv`: the QA of the map files, STEP 19.2, with the MD5 of each file and no coordinate; *(2026-11-28, sp1 of task 20.1)* written by STEP 20.4 with the rows of STEP 19.2) | Counts and statistics; positions at 10 km only; `tbl_17` is the publishable reserve table (no presence column); `tbl_18_gistar.csv` holds only the tiger counts of D26 point 7; `fig_04`–`fig_06` (STEP 16.2) show 0.2° model cells only: no point, no presence or background mark; `tbl_18_gistar_qa.csv` is the QA of STEP 16.3; `tbl_19_*` (Decision 27): counts, statistics and pair rows with reserve names, no position, no cell id; `fig_07`–`fig_08` (STEP 17.3): 0.2° cells and modelled path lines at national scale only |
 
 ### Open items (carried)
@@ -624,6 +645,11 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
   presences) and hover texts (`MAP_FIG45_*`, `MAP_FIG06_*`) — the author's
   edit is in Week 21. The page loads 19.9 MB in three frames: a point for
   the Limitations (hs1 of task 20.1).)*
+  *(2026-11-29, task 20.4: the Check page holds the interactive `fig_07`
+  and `fig_08` with draft captions, descriptions, titles, legend lines
+  (T1, the effort caveat) and hover texts (`MAP_FIG07_*`, `MAP_FIG08_*`,
+  `MAP_FIG78_*`) — the author's edit is in Week 21. The page loads 10.8 MB
+  in two frames (hs1). No page has an image now (im1).)*
 - `scripts/03` line 101: wrap the literal text in `I()` for `readr` ≥ 2.2
   (no output change; **closed 2026-11-21**). *(2026-11-15: in Week 18, task 18.1 (b);
   the author's answer "W1 + W2".)*
@@ -1106,6 +1132,19 @@ of closed one-time work are in git history.)*
   digits); a map writes 6. A legend with an SVG gradient needs `url(#id)`,
   which the legend check refuses: the colour bar of `fig_05` is small
   rectangles.
+- **A `leaflet` layer id is unique in its kind of layer** (2026-11-29, task
+  20.4): a second shape with the same id takes the place of the first. A
+  line drawn twice (a casing below a coloured line, as in `fig_07`) has an
+  id on one of the two only.
+- **"°" as a character and "\u00b0" as an escape are not identical in an
+  R session that does not use UTF-8** (2026-11-29, task 20.4). The project
+  machine uses UTF-8 (R 4.5.2 on Windows), so both pass there; a test that
+  compares the two can fail in another session. Write the escape in code
+  that a test compares.
+- **A map with the reserve outlines and the state lines starts at about
+  4 MB** (2026-11-29, task 20.4): `fig_02` 4.03 MB, `fig_08` 4.38 MB. A
+  size forecast starts from this, then adds the own layers and the hover
+  texts.
 
 ---
 

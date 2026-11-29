@@ -2,12 +2,13 @@
 
 **Project:** India's Tiger Network
 **Author:** Kiran Balasubramanian
-**Status:** **Week 20 in progress (2026-11-29): tasks 20.1–20.3 done —
+**Status:** **Week 20 in progress (2026-11-29): tasks 20.1–20.4 done —
 the process choices of the maps of `fig_03`–`fig_08`; the interactive
 `fig_03` (STEP 20.1); the interactive `fig_04`, `fig_05` and `fig_06`
-(STEP 20.2); their QA (STEP 20.4: 132 of 132; `tbl_21` 188 of 188; STEP
-18.2: 59 of 59) (the change log, 2026-11-28 and 2026-11-29). Next: task
-20.4, the maps of `fig_07` and `fig_08`.** **Week 19 complete
+(STEP 20.2); the interactive `fig_07` and `fig_08` (STEP 20.3); their QA
+(STEP 20.4: 196 of 196; `tbl_21` 252 of 252; STEP 18.2: 60 of 60) (the
+change log, 2026-11-28 and 2026-11-29). Next: task 20.5, the checks across
+the map files.** **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
 closed); the process choices of the maps and the chart; the interactive
@@ -134,8 +135,13 @@ the line of its census caveat (ec1). **Task 20.3 (2026-11-29):** STEP
 20.2 writes the interactive `fig_04` and `fig_05` (the 6,969 model cells
 with the class or the value, the hatch of the 32 cells) and `fig_06` (the
 effort Gi* class); STEP 20.4 checks them (132 of 132 with `fig_03`); the
-Habitat page shows them in frames (19.9 MB). **Next:** task 20.4 — the
-maps of `fig_07` and `fig_08`.
+Habitat page shows them in frames (19.9 MB). **Task 20.4 (2026-11-29):**
+STEP 20.3 writes the interactive `fig_07` (the current class of the 6,969
+model cells, the 97 Stage-2 paths, the hatch) and `fig_08` (the 94 paths
+of the main surface through the cell centres, the 97 Stage-2 paths, the
+hatch); STEP 20.4 checks them (196 of 196 with `fig_03`–`fig_06`); the
+Check page shows them in frames (10.8 MB). **Next:** task 20.5 — the
+checks across the map files.
 Earlier stages: **Stage 1 (Growth) complete in Week 7; Stage 2
 (Connectivity) complete in Week 12** — least-cost paths (Decisions 17–18),
 the reserve network (Decision 19) and road pinch points (Decision 20; they
@@ -5923,12 +5929,37 @@ complete):**
 7. **The current (C2; `fig_07`).** The model cells as in point 5, with the
    class of Decision 27 points 9 and 10 (five classes of equal count by
    rank; no value), and the 97 Stage-2 baseline paths of point 3.
+   *(2026-11-29, task 20.4: built — STEP 20.3 of `scripts/12`. 6,969
+   polygons with the corners of their cells, as in point 5; the class of
+   `sdm_rank_class()` on the column `current` of
+   `circ_current_main_phase1_cell02.csv` (classes 5 to 1: 1,394, 1,394,
+   1,394, 1,394, 1,393) in the colours of the PNG file at 0.9 opacity
+   (co1); no current value, no layer id and no text with a cell id (STEP
+   20.4). The 13 cells with no current are in class 1 (nz1: STEP 18.1
+   reads the count from `tbl_19_sdmres_qa.csv`; STEP 20.3 counts them in
+   the current file and stops if the two differ). The 97 paths of the
+   baseline layer at their 1 km vertices (P4a; 8,432 vertices after the
+   rounding), in the colour of the PNG file on a dark casing; the hover
+   text gives the pair, `top_current_share` of the main rows of
+   `tbl_19_sdmres_compare.csv`, and the label. A check box shows or hides
+   the paths (lc2). 6,469,605 bytes.)*
 8. **The SDM-based paths (Q2; `fig_08`).** The 94 phase-1 paths of the
    `main` surface as built: each vertex is the centre of a 0.2° cell. The
    hover text holds the names of the pair and the values of
    `tbl_19_sdmres_compare.csv` for the pair. With the 97 Stage-2 baseline
    paths of point 3. The 3 pairs that are contiguous at 0.2° have no
    SDM-based path (as in `fig_08`). No `negexp8` path and no phase-2 path.
+   *(2026-11-29, task 20.4: built — the 94 rows of the layer `main_phase1`
+   of `lcp_sdm_network_7755.gpkg` with the status "path"; STEP 20.3 stops
+   if they are not the compared pairs of the main rows of
+   `tbl_19_sdmres_compare.csv`. Each vertex is a cell centre, an odd
+   multiple of 0.1° (Q2; 451 vertices after the rounding); STEP 20.3 stops
+   if a vertex is farther from a centre than `MAP_FIG08_CENTRE_TOL_DEG`.
+   The hover text gives the pair, `route_overlap`, `material_route`,
+   `material_rank`, `material_pair` and `path_length_ratio`, and the label.
+   The 97 Stage-2 paths are grey dashes; their hover text says if the pair
+   is compared. Two check boxes, one for each set of paths (lc2). 4,375,441
+   bytes.)*
 9. **The hatch (H3; reading R11).** In the maps of `fig_04`, `fig_05`,
    `fig_07` and `fig_08`, each of the 32 cells outside the training range
    (Decision 25 point 2) gets both: a heavy outline (the cell corners) and
@@ -5941,6 +5972,11 @@ complete):**
    outlines and 96 hatch lines (3 for each cell, white below the ink), no
    hover; STEP 20.4 checks each end against the corners and the midpoints
    of the edges of the 32 cells.)*
+   *(2026-11-29, task 20.4: built for `fig_07` and `fig_08` as for
+   `fig_04` — 32 heavy outlines and 96 hatch lines. In `fig_07` the line of
+   the hatch is in the hover text of the cell. `fig_08` has no cell layer:
+   there the outline of a hatched cell has the hover text of the hatch
+   (hf1); the hatch lines have no hover.)*
 10. **Labels and caption items (T2).**
     - The caption items (Decision 20 point 7, Decision 25 point 5,
       Decision 26 point 7, Decision 27 point 10) are page text below the
@@ -6018,6 +6054,13 @@ complete):**
     cell corners in the pane of the cells; the corners and the midpoints of
     the edges of the 32 hatched cells in the pane of the hatch. `fig_04` and
     `fig_05`: 199,778 points; `fig_06`: 199,234 points; 0 not allowed.)*
+    *(2026-11-29, task 20.4: K1 (i) and K1 (ii) for `fig_07` and `fig_08`:
+    the 1 km vertices of the Stage-2 paths in the pane of the Stage-2
+    paths; the cell centres of the paths of main in their own pane
+    (`tn_paths_sdm`); the cell corners and the hatch points as in task
+    20.3. A point of a path of main in the pane of the Stage-2 paths is
+    found (a hand-made case). `fig_07`: 227,250 points; `fig_08`: 179,440
+    points; 0 not allowed.)*
 14. **Summary by figure.**
 
     | Figure | Form on the site | In the map file | Not in the map file |
@@ -6192,6 +6235,172 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 ## Change log
 
 *(Records as-built changes to data, code, or scope during execution.)*
+
+### 2026-11-29 — Week 20, task 20.4 complete: STEP 20.3 (the maps of `fig_07` and `fig_08`) and their QA in STEP 20.4
+
+- **No Decision, no rule of a Decision, no data layer and no analysis
+  table changed.** New: two map files, the code that writes them and its
+  QA, 9 new keys of the captions, and the frames of the Check page.
+  Changed: two QA tables, `site/_variables.yml`, and one check of STEP
+  18.2 (im1).
+- **Entry state:** the commits of task 20.3 are pushed (`a11abf0`,
+  `4ae8789`, `1292ba0`, by the author); the working tree was clean before
+  the code of this task.
+- **The question before the code, and the author's answer (2026-11-29;
+  the chat's recommendation):**
+  - **nz1:** the count of the cells with no current in the caption of
+    `fig_07` comes from the row "fig_07: the cells with no current are in
+    the lowest class" of `tbl_19_sdmres_qa.csv` (its value "13 cells";
+    `MAP_FIG07_NO_CURRENT_ROW`). STEP 18.1 reads the number from this
+    text, and a row with no count stops. STEP 20.3 counts the cells with
+    no current in the current file and stops if the two differ. Reason: no
+    other committed table holds the count, and `scripts/11` reads no data
+    file.
+- **The chat's readings (in the delivery message before the run; not
+  asked):**
+  - co1 and sr1 of task 20.3 hold for `fig_07` and `fig_08` too: the
+    cells at `MAP_FILL_OPACITY`; the "Sources" line of the PNG file, then
+    the reserve outlines and the state lines.
+  - The reserves are outlines only, with the hover on the line, as in the
+    PNG files (`fill = NA` in `fig_frame_paths()` of
+    `R/00_functions_fig.R`).
+  - The legend of each map holds the line of the suitability model and
+    its obscured presences (T1; `MAP_FIG78_T1`) and the effort caveat
+    (ec1; `MAP_FIG78_CAVEAT`).
+  - The hover texts (hf1): the class of a cell of `fig_07` (no value);
+    the pair and `top_current_share` of a Stage-2 path of `fig_07`; the
+    pair and the five fields of the comparison of a path of main; the pair
+    and `compared` (yes or no) of a Stage-2 path of `fig_08`; the line of
+    the hatch. Each path also has the label "modelled, not observed"
+    (tx1).
+  - The captions take each result from `site/_variables.yml`; the fixed
+    values of a Decision (0.2°, 1 A, R = 1 + 99 × (1 − x), c = 8, the 8
+    neighbours) are page text. The caption of `fig_08` gives its own items
+    and refers to the caption of `fig_07` for the items that the two maps
+    share.
+- **im1 (a change of the chat to a check of STEP 18.2; stated in the
+  delivery message; the author ran it and named no other choice):** the
+  first check of the group `b images` asked for more than 0 images. With
+  `fig_07` and `fig_08` in frames, each figure is a map and no page has an
+  image, so the check failed in the chat's render test. Now the count of
+  the images must be the count of the figures of `SITE_FIGURES` that are
+  not on `SITE_MAPS` (0 now), and each image must be a file in `_site/`.
+  The other option was to remove the check.
+- **The chat's test first (ts1):** each hand-made case; STEPs 20.1–20.4 of
+  `scripts/12` on a made-up project (12 cells, 4 pairs, 2 paths of main
+  through the cell centres); STEP 18.2 on a made-up render with Quarto
+  1.10.18 (60 of 60). No browser test in this task.
+- **The code (written by the chat to the repository folder):**
+  - `R/00_config.R`: `fig_07` and `fig_08` in `SITE_MAPS` and in
+    `MAP_QA_METHODS`; the keys `t19c`, `t19s`, `t19p` and `t19q` of
+    `SITE_VARS_TABLES`; a new block for task 20.4: `MAP_FIG07_FILES` and
+    `MAP_FIG08_FILES` (rg1); the layers and the rows
+    (`MAP_FIG78_STAGE2_LAYER`, `MAP_FIG08_SDM_LAYER`,
+    `MAP_FIG78_COMPARE_SURFACE`); `MAP_FIG07_NO_CURRENT_ROW` (nz1);
+    `MAP_FIG08_CENTRE_TOL_DEG` (Q2); the titles (drafts from the titles of
+    the PNG files); the lines of the legends (`MAP_FIG07_LINE`,
+    `MAP_FIG08_LINE`, `MAP_FIG78_T1`, `MAP_FIG78_CAVEAT`; drafts); the
+    headings, the labels and the groups of the check boxes; the hover
+    fields; the widths of the lines and the dash of the Stage-2 paths of
+    `fig_08`.
+  - `R/00_functions_map.R`: a new section for task 20.4 — `map_yes_no()`,
+    `map_fig78_compare()`, `map_fig78_stage2()`, `map_fig08_sdm()` (Q2),
+    `map_no_current_count()` (nz1), `map_hatch_of_pred()`,
+    `map_fig07_data()`, `map_fig07_colours()`, `map_fig08_data()`,
+    `map_svg_cased_line()` (the symbol of a line on a casing),
+    `map_fig78_map()`, the hand-made cases, and the second path
+    `map_qa_fig78_expect()` and `map_qa_fig78()` with its hand-made cases.
+  - `R/00_functions_site.R`: `site_vars_fig07()`; one more hand-made
+    check.
+  - `scripts/11_build_site.R`: STEP 18.1 writes the keys `fig07.*`; im1 in
+    STEP 18.2.
+  - `scripts/12_build_maps.R`: new STEP 20.3 (the two maps); STEP 20.4
+    also checks them.
+  - `site/check.qmd`: the two frames, each with a draft caption, a draft
+    description and the link to its PNG file; the stand-in images are
+    removed.
+- **The run on the project machine (2026-11-29; `scripts/11`,
+  `scripts/12`, the render, `scripts/11`):**
+  - **STEP 18.1:** `site_self_test` 22 of 22; 65 keys in
+    `_variables.yml` (9 new `fig07.*`); `site/widgets/` holds 8 of the 8
+    files of `SITE_MAPS` after `scripts/12`.
+  - **STEPs 19.1–20.2:** `MAP_* settings` 12 of 12; the files of
+    `fig_01`–`fig_06` are the same (not written); STEP 19.2 56 of 56.
+  - **STEP 20.3:** the hand-made case 9 of 9; the guards 7 of 7; `fig_07`:
+    6,969 model cells, classes 5 to 1: 1,394, 1,394, 1,394, 1,394, 1,393;
+    13 cells with no current; 32 hatched cells; 97 Stage-2 paths.
+    `fig_08`: 94 paths of main, 97 Stage-2 paths, 32 hatched cells.
+    Vertices after the rounding: Stage-2 paths 8,432, paths of main 451,
+    cells 7,403. The checks against the cells of `fig_04`, the captions
+    and the tables 9 of 9; K1 (i) 7 of 7 for each map. Written: `fig_07_sdm_current.html`
+    6,469,605 bytes (MD5 `8e23ccbc93e015140a39b68632dcdf0b`),
+    `fig_08_sdm_paths.html` 4,375,441 bytes (MD5
+    `2044f69f98b4c35746cd0ddf4756e1fe`); the maximum zoom 9 (zm1).
+  - **STEP 20.4:** 196 of 196 (54 hand-made checks: 11 of STEP 20.1, 11 of
+    STEP 20.2, 9 of STEP 20.3, 8, 8 and 7 of STEP 20.4; 28 checks of
+    `fig_03`, 1 of the sources, 22 of `fig_04`, 22 of `fig_05`, 21 of
+    `fig_06`, 25 of `fig_07`, 23 of `fig_08`). K1 (ii): 227,250 points in
+    `fig_07` and 179,440 in `fig_08`, 0 not allowed; each cell of
+    `fig_07` against its corners, the colour of its class and its hover
+    text; no cell id and no current value; the 32 outlines and the hatch
+    lines; each Stage-2 path against the baseline layer and its hover text
+    against `tbl_19_sdmres_compare.csv`; each path of main against its
+    layer, the cell centres and `tbl_19`; the check boxes; the legends.
+    `tbl_21_map_qa.csv`: 252 rows, 252 pass (81 hand-made).
+  - **STEP 18.2:** 60 of 60 (32 hand-made checks: 22 of STEP 18.1, 10 of
+    STEP 18.2; 28 checks of the render); the frames 8 of 8; the first
+    check of `b images` "0 of 0; expected 0" (im1); check l: `tbl_21` 252
+    of 252 and the MD5 of 8 of 8 map files.
+- **The size (measured):** `fig_07` 6.47 MB, `fig_08` 4.38 MB. The Check
+  page loads 10.8 MB in its two frames; a frame loads only when the reader
+  comes to it (`loading="lazy"`). hs1 of task 20.1: this size goes into
+  the Limitations in Week 21, with the 19.9 MB of the Habitat page.
+- **Facts found in this task:**
+  - In `leaflet`, a layer id must be unique in its kind of layer: a second
+    shape with the same id takes the place of the first. The casing of a
+    Stage-2 path of `fig_07` thus has no layer id; only the coloured line
+    has `s2_<pair id>`.
+  - `fig_07` is smaller than `fig_04` (6.47 against 7.10 MB) with 97 more
+    paths: the hover text of a cell of `fig_07` holds the class only, and
+    that of `fig_04` the value with its label.
+  - Each map with the reserve outlines and the state lines starts at
+    about 4 MB (`fig_02` 4.03 MB, `fig_08` 4.38 MB).
+  - The author's view of the two maps in a browser is not recorded here
+    (the tiles do not load in the chat's workspace).
+- **Errors of the chat:**
+  - **Size forecast:** `fig_07` "about 7.5–9 MB" (measured 6.47 MB) and
+    `fig_08` "about 1–2.5 MB" (measured 4.38 MB). The forecast of `fig_08`
+    did not count the reserve outlines and the state lines (about 150,000
+    vertices), which the Week-20 pitfalls name. The forecast of `fig_07`
+    took the size of a cell of `fig_04`, whose hover text is longer.
+  - **Count forecast:** "QA of STEP 20.4: 251 of 251". That line counts
+    the rows of STEP 20.4 only: 196 (252 − 56 rows of STEP 19.2), as in
+    task 20.3 (132 = 188 − 56). The forecast of `tbl_21` (252 of 252; 81
+    hand-made) was correct.
+  - **In the chat's own tests before the delivery:** a hand-made check
+    compared "°" as a character with "°" as an escape (`°`). In an R
+    session that does not use UTF-8, the two are not identical. It was
+    fixed before the delivery: `site_vars_fig07()` writes the escape. The
+    project machine (R 4.5.2 on Windows) uses UTF-8; the output does not
+    change.
+- **Dated notes:** Decision 29 points 7, 8, 9 and 13.
+- **`project-plan.md`:** task 20.4 ticked; a dated note; the progress row.
+  **`handoff.md`:** the Week-20 state; the site row of "Files that later
+  weeks read"; the open items of the site; three gotchas (the layer id
+  of `leaflet`, the escape "\u00b0", the start size of a map).
+  **`data-dictionary.md`:** `tbl_21_map_qa.csv`, `tbl_20_site_qa.csv`,
+  `site/widgets/` and `site/_variables.yml`. **`naming-conventions.md`:**
+  the `tbl_21` row; STEP 20.3 of `scripts/12`; the keys `fig07.*`.
+- **Not committed at the time of this entry:** the code, the site files,
+  the two QA tables and these docs.
+- **AI-word check:** the new text of task 20.4 (the code comments, the
+  page text, this entry, the dated notes and the lines of the other docs)
+  has no hit of the fallback pattern of 59 common AI words and phrases of
+  task 20.1.
+- **Next:** task 20.5 — the checks across the map files (sp1 of task
+  20.1): the count of R13 (the pinch-point marks off the line of their
+  path; no mark moves), the size of each file and of each page (sz1;
+  hs1), and the frames of all pages.
 
 ### 2026-11-29 — Week 20, task 20.3 complete: STEP 20.2 (the maps of `fig_04`, `fig_05` and `fig_06`) and their QA in STEP 20.4
 
