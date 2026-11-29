@@ -3351,3 +3351,945 @@ map_qa_self_test_cells <- function() {
              pass = vapply(chk, function(v) isTRUE(v), logical(1)),
              stringsAsFactors = FALSE, row.names = NULL)
 }
+
+# =============================================================================
+# Task 20.4 (2026-11-29): STEP 20.3 — the maps of fig_07 and fig_08
+# (Decision 29 points 3, 7, 8, 9 and 10: P4 with P4a, C2, Q2, H3, T2; the
+# process choices of tasks 19.2, 20.1 and 20.3; nz1 of task 20.4), and the
+# second path of their QA (STEP 20.4).
+#   map_yes_no()            TRUE/FALSE as "yes"/"no" in a hover text
+#   map_fig78_compare()     the main rows of tbl_19_sdmres_compare.csv
+#   map_fig78_stage2()      the 97 Stage-2 baseline paths with their hover
+#   map_fig08_sdm()         the 94 phase-1 paths of main (the guard of Q2)
+#   map_no_current_count()  nz1: the count in the row of tbl_19_sdmres_qa
+#   map_fig07_data(), map_fig08_data()   the layers of the maps
+#   map_svg_cased_line()    the symbol of a line on a casing (lg2)
+#   map_fig78_map()         the leaflet widget of fig_07 or fig_08
+#   map_fig78_test_inputs(), map_self_test_fig78()   the hand-made case
+#   map_qa_fig78_expect(), map_qa_fig78()   the checks of the saved files
+#   map_qa_self_test_fig78()                the hand-made case of STEP 20.4
+# SENSITIVE DATA: fig_07 holds the 0.2 degree model cells (tier T1) with
+# the class of the current by rank (no value); both maps hold the Stage-2
+# paths as built (each vertex a centre of a 1 km cell; P4a) and fig_08 the
+# paths of main through the centres of the 0.2 degree cells (Q2). Each path
+# is labelled "modelled, not observed". No cell id, current value or
+# record count is in a file.
+# =============================================================================
+
+map_yes_no <- function(x) ifelse(map_bool(x), "yes", "no")
+
+# The rows of tbl_19_sdmres_compare.csv (text) for the main surface against
+# the Stage-2 baseline, in the order of pair_id, with the shown values (d1
+# of task 18.4; TRUE/FALSE as yes/no) and the pair as "from – to".
+map_fig78_compare <- function(t19c, surface = MAP_FIG78_COMPARE_SURFACE) {
+  cm <- t19c[t19c$surface == surface, , drop = FALSE]
+  cm <- cm[order(as.integer(cm$pair_id)), ]
+  if (nrow(cm) == 0 || anyDuplicated(cm$pair_id)) {
+    stop("map_fig78_compare(): tbl_19_sdmres_compare.csv needs one row for ",
+         "each pair of the surface ", surface, ".", call. = FALSE)
+  }
+  fmt <- site_fmt_values
+  data.frame(
+    pair_id = as.integer(cm$pair_id),
+    pair = paste(cm$from_name, "–", cm$to_name),
+    compared_flag = map_bool(cm$compared),
+    compared = map_yes_no(cm$compared),
+    top_current_share = fmt(cm$top_current_share),
+    route_overlap = fmt(cm$route_overlap),
+    material_route = map_yes_no(cm$material_route),
+    material_rank = map_yes_no(cm$material_rank),
+    material_pair = map_yes_no(cm$material_pair),
+    path_length_ratio = fmt(cm$path_length_ratio),
+    note = MAP_LABEL_MODELLED, stringsAsFactors = FALSE)
+}
+
+# The Stage-2 baseline paths (path_status "path"), each with its row of
+# the comparison: the lines as built in lng/lat and rounded (P4a, rd1), and
+# the hover texts of fig_07 and fig_08 (hf1). Returns an sf: pair_id,
+# tip07, tip08, geometry.
+map_fig78_stage2 <- function(s2, cm, digits = MAP_DIGITS) {
+  s2 <- s2[s2$path_status == "path", ]
+  s2 <- s2[order(as.integer(s2$pair_id)), ]
+  k <- match(as.integer(s2$pair_id), cm$pair_id)
+  if (nrow(s2) == 0 || anyNA(k) || nrow(s2) != nrow(cm) ||
+      any(sf::st_is_empty(s2))) {
+    stop("map_fig78_stage2(): each Stage-2 path needs its row of ",
+         "tbl_19_sdmres_compare.csv, and each row its path.", call. = FALSE)
+  }
+  g <- map_round_sfc(sf::st_transform(sf::st_geometry(s2), CRS_WGS84), digits)
+  sf::st_sf(pair_id = cm$pair_id[k],
+            tip07 = map_hover_html(cm[k, ], "pair", MAP_FIG07_HOVER_S2),
+            tip08 = map_hover_html(cm[k, ], "pair", MAP_FIG08_HOVER_S2),
+            geometry = g)
+}
+
+# The phase-1 paths of main (status "path"): the pairs that are compared
+# in tbl_19_sdmres_compare.csv. Q2: each vertex back in lng/lat must be a
+# cell centre ((i + 0.5) x deg) to MAP_FIG08_CENTRE_TOL_DEG, or the
+# function stops. Returns an sf: pair_id, tip, geometry (rounded).
+map_fig08_sdm <- function(sdm, cm, deg = SDM_GRAIN_DEG, digits = MAP_DIGITS,
+                          tol = MAP_FIG08_CENTRE_TOL_DEG) {
+  sdm <- sdm[sdm$status == "path", ]
+  sdm <- sdm[order(as.integer(sdm$pair_id)), ]
+  want <- cm$pair_id[cm$compared_flag]
+  if (!identical(as.integer(sdm$pair_id), as.integer(want)) ||
+      any(sf::st_is_empty(sdm))) {
+    stop("map_fig08_sdm(): the paths of main must be the compared pairs of ",
+         "tbl_19_sdmres_compare.csv, none empty (R3).", call. = FALSE)
+  }
+  g <- sf::st_transform(sf::st_geometry(sdm), CRS_WGS84)
+  xy <- sf::st_coordinates(g)[, 1:2, drop = FALSE]
+  off <- max(abs(xy / deg - 0.5 - round(xy / deg - 0.5)) * deg)
+  if (!is.finite(off) || off > tol) {
+    stop("map_fig08_sdm(): a vertex of a path of main is ",
+         signif(off, 3), " degrees from a cell centre (Q2).", call. = FALSE)
+  }
+  k <- match(as.integer(sdm$pair_id), cm$pair_id)
+  sf::st_sf(pair_id = cm$pair_id[k],
+            tip = map_hover_html(cm[k, ], "pair", MAP_FIG08_HOVER_SDM),
+            geometry = map_round_sfc(g, digits))
+}
+
+# nz1 of task 20.4: the count of the cells with no current, from the text
+# "<n> cells" of the row MAP_FIG07_NO_CURRENT_ROW of tbl_19_sdmres_qa.csv.
+map_no_current_count <- function(t19q, check = MAP_FIG07_NO_CURRENT_ROW) {
+  v <- t19q$value[t19q$check == check]
+  m <- regmatches(v, regexpr("^[0-9,]+(?= cells?\\b)", v, perl = TRUE))
+  if (length(v) != 1L || length(m) != 1L) {
+    stop("map_no_current_count(): tbl_19_sdmres_qa.csv has no row \"", check,
+         "\" with a count of cells.", call. = FALSE)
+  }
+  as.integer(gsub(",", "", m))
+}
+
+# The hatch of the cells outside the training range (H3, ht1): the cells
+# (sfc), the lines (sfc) and their keys, from the prediction layer (text).
+map_hatch_of_pred <- function(pred, digits = MAP_DIGITS) {
+  id <- as.integer(pred$id)
+  oor <- map_bool(pred$out_of_range)
+  ix <- map_cell_index(sort(id[oor]))
+  hc <- map_cell_polys(ix$ix, ix$iy, digits = digits)
+  hl <- map_hatch_lines(ix$ix, ix$iy, digits = digits)
+  list(ids = sort(id[oor]), cells = hc, lines = hl,
+       keys = unique(c(if (length(hc)) map_sfc_keys(hc, digits),
+                       if (length(hl)) map_sfc_keys(hl, digits))))
+}
+
+# fig_07 (C2): the model cells with the class of the phase-1 current of
+# main by rank (FC1: sdm_rank_class(); no value), the hatch, the Stage-2
+# paths. cur: the current file (id, current; text); pred: the prediction
+# layer (the flag); s2: the Stage-2 layer; cm: map_fig78_compare().
+map_fig07_data <- function(cur, pred, s2, cm, res, states, digits = MAP_DIGITS) {
+  id <- suppressWarnings(as.integer(cur$id))
+  val <- suppressWarnings(as.numeric(cur$current))
+  if (anyNA(id) || anyDuplicated(id) || anyNA(val) || any(val < 0) ||
+      !setequal(id, as.integer(pred$id))) {
+    stop("map_fig07_data(): the current file needs one value of 0 or more ",
+         "for each model cell of the prediction layer.", call. = FALSE)
+  }
+  o <- order(id); id <- id[o]; val <- val[o]
+  cls <- sdm_rank_class(val, id, SDMRES_FIG_N_CLASSES)$class
+  oor <- map_bool(pred$out_of_range)[match(id, as.integer(pred$id))]
+  ix <- map_cell_index(id)
+  esc <- htmltools::htmlEscape
+  lab <- fig_class_labels(SDMRES_FIG_N_CLASSES)
+  tip <- paste0("<b>", esc(MAP_CELL_TITLE), "</b><br>", MAP_FIG07_HOVER_CELL,
+                ": ", esc(unname(lab[as.character(cls)])),
+                ifelse(oor, paste0("<br>", MAP_FIG45_HOVER[["hatch"]], ": ",
+                                   esc(MAP_HATCH_LABEL)), ""))
+  pal <- map_fig07_colours()
+  cells <- sf::st_sf(id = id, cls = cls, oor = oor, zero = val == 0, tip = tip,
+                     fill = unname(pal[as.character(cls)]),
+                     geometry = map_cell_polys(ix$ix, ix$iy, digits = digits))
+  h <- map_hatch_of_pred(pred, digits)
+  p2 <- map_fig78_stage2(s2, cm, digits)
+  base <- map_base_layers(res, states, digits)
+  keys <- list(tn_states = map_sfc_keys(base$states, digits),
+               tn_reserves = map_sfc_keys(base$res, digits),
+               tn_cells = map_sfc_keys(cells, digits), tn_hatch = h$keys,
+               tn_paths = map_sfc_keys(p2, digits))
+  list(cells = cells, hatch_cells = h$cells, hatch_lines = h$lines,
+       stage2 = p2, res = base$res, states = base$states, keys = keys,
+       n = list(cells = nrow(cells), oor = length(h$ids),
+                classes = table(factor(cls, levels = SDMRES_FIG_N_CLASSES:1)),
+                zero = sum(val == 0), stage2 = nrow(p2)))
+}
+# The colours of the classes of fig_07 (PL1 of task 17.5).
+map_fig07_colours <- function() {
+  stats::setNames(map_hex6(viridisLite::viridis(
+    SDMRES_FIG_N_CLASSES, option = SDMRES_FIG07_PALETTE$option,
+    begin = SDMRES_FIG07_PALETTE$begin, end = SDMRES_FIG07_PALETTE$end)),
+    as.character(seq_len(SDMRES_FIG_N_CLASSES)))
+}
+
+# fig_08 (Q2): the paths of main, the Stage-2 paths and the hatch (no cell
+# layer: the hatch outline has the hover of the hatch).
+map_fig08_data <- function(sdm, pred, s2, cm, res, states, digits = MAP_DIGITS) {
+  h <- map_hatch_of_pred(pred, digits)
+  esc <- htmltools::htmlEscape
+  p8 <- map_fig08_sdm(sdm, cm, digits = digits)
+  p2 <- map_fig78_stage2(s2, cm, digits)
+  base <- map_base_layers(res, states, digits)
+  keys <- list(tn_states = map_sfc_keys(base$states, digits),
+               tn_reserves = map_sfc_keys(base$res, digits),
+               tn_hatch = h$keys, tn_paths_sdm = map_sfc_keys(p8, digits),
+               tn_paths = map_sfc_keys(p2, digits))
+  list(hatch_cells = h$cells, hatch_lines = h$lines,
+       hatch_tip = paste0("<b>", esc(MAP_CELL_TITLE), "</b><br>",
+                          MAP_FIG45_HOVER[["hatch"]], ": ",
+                          esc(MAP_HATCH_LABEL)),
+       sdm = p8, stage2 = p2, res = base$res, states = base$states,
+       keys = keys,
+       n = list(oor = length(h$ids), sdm = nrow(p8), stage2 = nrow(p2)))
+}
+
+# A line on a casing (the Stage-2 paths of fig_07).
+map_svg_cased_line <- function(colour, casing, weight, casing_weight,
+                               sz = MAP_LEGEND_SYMBOL_PX) {
+  stopifnot(map_hex_ok(c(colour, casing)))
+  y <- sz[["height"]] / 2
+  ln <- function(col, w) {
+    sprintf("<line x1='2' y1='%g' x2='%g' y2='%g' stroke='%s' stroke-width='%g'/>",
+            y, sz[["width"]] - 2, y, col, w)
+  }
+  paste0(map_svg_open(sz), ln(casing, casing_weight), ln(colour, weight),
+         "</svg>")
+}
+
+# The leaflet widget of fig_07 or fig_08: the panes (pn1), the cells of
+# fig_07 (co1), the state lines (the sources in the attribution: tx1, sr1),
+# the reserve outlines (oh1), the hatch (H3; in fig_08 the outline has the
+# hover of the hatch), the paths in their groups with the check boxes
+# (lc2), the legend (lg2), the fit (mt1).
+#   k5      : the constants of scripts/05 (STATE_LINE, INK; cc1)
+#   sources : the sources line (MAP_FIG45_SOURCES with the two DOIs)
+# Returns a list: widget, bounds, texts, keys, methods, legend.
+map_fig78_map <- function(d, k5, element_id, sources,
+                          max_zoom = MAP_MAX_ZOOM[[element_id]]) {
+  f07 <- substr(element_id, 1, 6) == "fig_07"
+  if (!substr(element_id, 1, 6) %in% c("fig_07", "fig_08")) {
+    stop("map_fig78_map(): the element id must be the stem of fig_07 or ",
+         "fig_08.", call. = FALSE)
+  }
+  html <- function(x) lapply(x, htmltools::HTML)
+  lo <- leaflet::labelOptions(textsize = "12px", direction = "auto")
+  w <- MAP_FIG78_PATH_WEIGHT
+  col_s2 <- if (f07) map_hex6(SDMRES_FIG07_PATH_COL[["line"]]) else
+    map_hex6(SDMRES_FIG08_COLOURS[["stage2"]])
+  col_sdm <- map_hex6(SDMRES_FIG08_COLOURS[["sdm"]])
+  casing <- map_hex6(SDMRES_FIG07_PATH_COL[["casing"]])
+  geoms <- list(sf::st_geometry(d$stage2), sf::st_geometry(d$res), d$states,
+                d$hatch_cells)
+  if (f07) geoms <- c(geoms, list(sf::st_geometry(d$cells))) else
+    geoms <- c(geoms, list(sf::st_geometry(d$sdm)))
+  bounds <- map_bounds(geoms)
+  panes <- if (f07) c("tn_cells", "tn_states", "tn_reserves", "tn_hatch",
+                      "tn_paths") else
+    c("tn_states", "tn_reserves", "tn_hatch", "tn_paths_sdm", "tn_paths")
+  m <- leaflet::leaflet(
+    options = leaflet::leafletOptions(minZoom = MAP_MIN_ZOOM, maxZoom = max_zoom,
+                                      zoomSnap = MAP_ZOOM_SNAP,
+                                      zoomDelta = MAP_ZOOM_DELTA),
+    elementId = element_id) |>
+    leaflet::addProviderTiles(MAP_BASEMAP)
+  for (p in panes) m <- leaflet::addMapPane(m, p, zIndex = MAP_PANES[[p]])
+  if (f07) {
+    m <- m |>
+      leaflet::addPolygons(data = sf::st_geometry(d$cells), fillColor = d$cells$fill,
+                           fillOpacity = MAP_FILL_OPACITY, color = d$cells$fill,
+                           weight = MAP_CELL_WEIGHT[["line"]],
+                           opacity = MAP_FILL_OPACITY,
+                           label = html(d$cells$tip), popup = d$cells$tip,
+                           labelOptions = lo,
+                           highlightOptions = leaflet::highlightOptions(
+                             weight = MAP_CELL_WEIGHT[["hover"]], color = k5$INK,
+                             opacity = 1, bringToFront = TRUE),
+                           options = leaflet::pathOptions(pane = "tn_cells"))
+  }
+  m <- m |>
+    leaflet::addPolygons(data = d$states, fill = FALSE, color = k5$STATE_LINE,
+                         weight = MAP_LINE_WEIGHT[["state"]], opacity = 1,
+                         options = leaflet::pathOptions(
+                           pane = "tn_states", interactive = FALSE,
+                           attribution = sources)) |>
+    leaflet::addPolygons(data = d$res, fill = FALSE, color = k5$INK,
+                         weight = MAP_LINE_WEIGHT[["reserve"]], opacity = 1,
+                         label = html(d$res$tip), popup = d$res$tip,
+                         labelOptions = lo,
+                         highlightOptions = leaflet::highlightOptions(
+                           weight = MAP_LINE_WEIGHT[["reserve_hover"]],
+                           bringToFront = TRUE),
+                         options = leaflet::pathOptions(pane = "tn_reserves"))
+  if (length(d$hatch_cells) > 0) {
+    no_hover <- leaflet::pathOptions(pane = "tn_hatch", interactive = FALSE)
+    m <- if (f07) {
+      leaflet::addPolygons(m, data = d$hatch_cells, fill = FALSE,
+                           color = k5$INK, weight = MAP_HATCH_WEIGHT[["outline"]],
+                           opacity = 1, options = no_hover)
+    } else {
+      ht <- rep(d$hatch_tip, length(d$hatch_cells))
+      leaflet::addPolygons(m, data = d$hatch_cells, fill = FALSE,
+                           color = k5$INK, weight = MAP_HATCH_WEIGHT[["outline"]],
+                           opacity = 1, label = html(ht), popup = ht,
+                           labelOptions = lo,
+                           options = leaflet::pathOptions(pane = "tn_hatch"))
+    }
+    m <- m |>
+      leaflet::addPolylines(data = d$hatch_lines, color = MAP_HATCH_HALO,
+                            weight = MAP_HATCH_WEIGHT[["halo"]], opacity = 1,
+                            options = no_hover) |>
+      leaflet::addPolylines(data = d$hatch_lines, color = k5$INK,
+                            weight = MAP_HATCH_WEIGHT[["line"]], opacity = 1,
+                            options = no_hover)
+  }
+  g2 <- MAP_FIG78_GROUPS[["stage2"]]
+  if (f07) {
+    m <- m |>
+      leaflet::addPolylines(data = sf::st_geometry(d$stage2), color = casing,
+                            weight = w[["casing"]], opacity = 1, group = g2,
+                            options = leaflet::pathOptions(pane = "tn_paths",
+                                                           interactive = FALSE)) |>
+      leaflet::addPolylines(data = sf::st_geometry(d$stage2), color = col_s2,
+                            weight = w[["line"]], opacity = 1, group = g2,
+                            layerId = paste0("s2_", d$stage2$pair_id),
+                            label = html(d$stage2$tip07), popup = d$stage2$tip07,
+                            labelOptions = lo,
+                            highlightOptions = leaflet::highlightOptions(
+                              weight = w[["hover"]], bringToFront = TRUE),
+                            options = leaflet::pathOptions(pane = "tn_paths"))
+  } else {
+    gs <- MAP_FIG78_GROUPS[["sdm"]]
+    m <- m |>
+      leaflet::addPolylines(data = sf::st_geometry(d$sdm), color = col_sdm,
+                            weight = w[["sdm"]], opacity = 1, group = gs,
+                            layerId = paste0("sdm_", d$sdm$pair_id),
+                            label = html(d$sdm$tip), popup = d$sdm$tip,
+                            labelOptions = lo,
+                            highlightOptions = leaflet::highlightOptions(
+                              weight = w[["hover"]], bringToFront = TRUE),
+                            options = leaflet::pathOptions(pane = "tn_paths_sdm")) |>
+      leaflet::addPolylines(data = sf::st_geometry(d$stage2), color = col_s2,
+                            weight = w[["stage2"]], opacity = 1,
+                            dashArray = MAP_FIG08_DASH, group = g2,
+                            layerId = paste0("s2_", d$stage2$pair_id),
+                            label = html(d$stage2$tip08), popup = d$stage2$tip08,
+                            labelOptions = lo,
+                            highlightOptions = leaflet::highlightOptions(
+                              weight = w[["hover"]], bringToFront = TRUE),
+                            options = leaflet::pathOptions(pane = "tn_paths"))
+  }
+  # The legend (lg2; tx1, T1, ec1).
+  hatch_sec <- list(heading = MAP_FIG07_HEADINGS[["hatch"]],
+                    symbols = map_svg_hatch(k5$INK, MAP_HATCH_HALO),
+                    labels = map_hatch_legend_label(d$n$oor))
+  if (f07) {
+    pal <- map_fig07_colours()
+    lv <- as.character(SDMRES_FIG_N_CLASSES:1)
+    secs <- list(
+      list(heading = MAP_FIG07_HEADINGS[["cells"]],
+           symbols = vapply(pal[lv], map_svg_square, character(1)),
+           labels = unname(fig_class_labels(SDMRES_FIG_N_CLASSES)[lv])),
+      list(heading = MAP_FIG07_HEADINGS[["paths"]],
+           symbols = map_svg_cased_line(col_s2, casing, w[["line"]],
+                                        w[["casing"]]),
+           labels = MAP_FIG78_PATH_LABELS[["stage2"]]),
+      hatch_sec)
+    legend <- map_legend_html(MAP_FIG07_TITLE, secs,
+                              c(MAP_FIG07_LINE, MAP_FIG78_T1, MAP_FIG78_CAVEAT))
+    groups <- g2
+  } else {
+    secs <- list(
+      list(heading = MAP_FIG08_HEADING,
+           symbols = c(map_svg_line(col_sdm, w[["sdm"]]),
+                       map_svg_line(col_s2, w[["stage2"]], MAP_FIG08_DASH)),
+           labels = unname(MAP_FIG78_PATH_LABELS[c("sdm", "stage2")])),
+      hatch_sec)
+    legend <- map_legend_html(MAP_FIG08_TITLE, secs,
+                              c(MAP_FIG08_LINE, MAP_FIG78_T1, MAP_FIG78_CAVEAT))
+    groups <- unname(MAP_FIG78_GROUPS[c("sdm", "stage2")])
+  }
+  m <- m |>
+    leaflet::addLayersControl(
+      overlayGroups = groups,
+      options = leaflet::layersControlOptions(collapsed = FALSE),
+      position = "topright") |>
+    leaflet::addControl(html = legend, position = "bottomright",
+                        className = "info legend") |>
+    leaflet::fitBounds(bounds[1], bounds[2], bounds[3], bounds[4]) |>
+    htmlwidgets::onRender(map_fit_js(), data = list(b = bounds,
+                                                    pad = MAP_FIT_PAD_PX))
+  texts <- c(sources, d$res$tip, legend,
+             if (f07) c(d$cells$tip, d$stage2$tip07) else
+               c(d$hatch_tip, d$sdm$tip, d$stage2$tip08))
+  list(widget = m, bounds = bounds, texts = texts, keys = d$keys,
+       methods = MAP_QA_METHODS[[element_id]], legend = legend)
+}
+
+# ---- fig_07 and fig_08: made-up inputs for the hand-made cases --------------------------
+# The 12 cells of map_cells_test_inputs() (2 hatched) with a made-up
+# current (one cell with no current), 4 pairs: 3 with a Stage-2 path
+# (vertices at made-up points) and 1 contiguous; of the 3, 2 have a path of
+# main through cell centres (compared) and 1 shares a 0.2 degree cell
+# (contiguous_02). Made-up values only.
+map_fig78_test_inputs <- function() {
+  x <- map_cells_test_inputs()
+  cur <- data.frame(id = x$pred$id,
+                    current = as.character(c(0, 2, 5, 1, 9, 3, 4, 8, 6, 7,
+                                             12, 10)),
+                    stringsAsFactors = FALSE)
+  ln <- function(m) sf::st_linestring(m)
+  s2g <- sf::st_sfc(
+    ln(rbind(c(77.03, 21.05), c(77.21, 21.27), c(77.44, 21.31))),
+    ln(rbind(c(77.12, 21.42), c(77.33, 21.48), c(77.66, 21.52))),
+    ln(rbind(c(77.25, 21.02), c(77.58, 21.18))),
+    sf::st_linestring(), crs = CRS_WGS84)
+  s2 <- sf::st_sf(pair_id = c(1, 2, 3, 4),
+                  path_status = c("path", "path", "path", "contiguous"),
+                  geometry = sf::st_transform(s2g, CRS_ANALYSIS))
+  sdg <- sf::st_sfc(
+    ln(rbind(c(77.1, 21.1), c(77.3, 21.3), c(77.5, 21.3))),
+    ln(rbind(c(77.1, 21.5), c(77.3, 21.5), c(77.5, 21.5), c(77.7, 21.5))),
+    sf::st_linestring(), sf::st_linestring(), crs = CRS_WGS84)
+  sdm <- sf::st_sf(pair_id = c(1, 2, 3, 4),
+                   status = c("path", "path", "contiguous_02", "contiguous_02"),
+                   geometry = sf::st_transform(sdg, CRS_ANALYSIS))
+  t19c <- data.frame(
+    pair_id = c("1", "2", "3", "1", "2", "3"),
+    surface = c("main", "main", "main", "negexp8", "negexp8", "negexp8"),
+    compared = c("TRUE", "TRUE", "FALSE", "TRUE", "TRUE", "FALSE"),
+    from_name = c("A", "A", "B", "A", "A", "B"),
+    to_name = c("B", "C", "C", "B", "C", "C"),
+    route_overlap = c("0.71234", "0.2", NA, "0.9", "0.8", NA),
+    material_route = c("FALSE", "TRUE", NA, "FALSE", "FALSE", NA),
+    material_rank = c("FALSE", "FALSE", NA, "FALSE", "FALSE", NA),
+    material_pair = c("FALSE", "TRUE", NA, "FALSE", "FALSE", NA),
+    path_length_ratio = c("1.05", "1.4", NA, "1", "1", NA),
+    top_current_share = c("0.93686", "0.5", "0.25", "0.9", "0.8", "0.2"),
+    stringsAsFactors = FALSE)
+  t19q <- data.frame(group = c("figures", "figures"),
+                     check = c("fig_07: other", MAP_FIG07_NO_CURRENT_ROW),
+                     value = c("5 rows", "1 cells"), pass = "TRUE",
+                     stringsAsFactors = FALSE)
+  c(x, list(cur = cur, s2 = s2, sdm = sdm, t19c = t19c, t19q = t19q))
+}
+
+# The two maps of the made-up inputs.
+map_fig78_test_maps <- function(x) {
+  cm <- map_fig78_compare(x$t19c)
+  d07 <- map_fig07_data(x$cur, x$pred, x$s2, cm, x$res, x$states)
+  d08 <- map_fig08_data(x$sdm, x$pred, x$s2, cm, x$res, x$states)
+  src <- sprintf(MAP_FIG45_SOURCES, map_doi(x$doi_tiger), map_doi(x$doi_mammals))
+  stems <- c("fig_07_sdm_current", "fig_08_sdm_paths")
+  mp <- list(map_fig78_map(d07, x$k5, stems[1], src, max_zoom = 9L),
+             map_fig78_map(d08, x$k5, stems[2], src, max_zoom = 9L))
+  names(mp) <- stems
+  list(cm = cm, d07 = d07, d08 = d08, mp = mp, stems = stems, sources = src)
+}
+
+# ---- The hand-made case of STEP 20.3 ---------------------------------------------------
+map_self_test_fig78 <- function() {
+  tmp <- tempfile("map78test_"); dir.create(tmp)
+  on.exit(unlink(tmp, recursive = TRUE))
+  x <- map_fig78_test_inputs()
+  tm <- map_fig78_test_maps(x)
+  d07 <- tm$d07; d08 <- tm$d08; mp <- tm$mp
+  # Q2: a vertex 0.01 degrees off a cell centre stops.
+  bad <- x$sdm
+  bg <- sf::st_sfc(sf::st_linestring(rbind(c(77.11, 21.1), c(77.3, 21.3))),
+                   crs = CRS_WGS84)
+  sf::st_geometry(bad)[1] <- sf::st_transform(bg, CRS_ANALYSIS)
+  q2_stops <- tryCatch({ map_fig08_sdm(bad, tm$cm); FALSE },
+                       error = function(e) TRUE)
+  sx <- sf::st_coordinates(d08$sdm)[, 1:2]
+  k1 <- lapply(mp, function(z) map_check_leaflet(z$widget, z$keys, z$bounds,
+                                                 z$methods, z$texts))
+  # kp1: a point of a path of main that is allowed only in the pane of the
+  # Stage-2 paths.
+  kb <- mp[[2]]$keys
+  kb$tn_paths <- c(kb$tn_paths, kb$tn_paths_sdm[1])
+  kb$tn_paths_sdm <- kb$tn_paths_sdm[-1]
+  k1_bad <- map_check_leaflet(mp[[2]]$widget, kb, mp[[2]]$bounds,
+                              mp[[2]]$methods, mp[[2]]$texts)
+  esc <- htmltools::htmlEscape
+  has <- function(s, z) grepl(esc(z), s, fixed = TRUE)
+  leg <- vapply(mp, function(z) z$legend, character(1))
+  saved <- vapply(names(mp), function(s) {
+    map_save_widget(mp[[s]]$widget, file.path(tmp, paste0(s, ".html")), "t")$status
+  }, character(1))
+  t19q_bad <- x$t19q; t19q_bad$value[2] <- "none"
+  chk <- list(
+    "fig_07: the classes of the current by rank (sdm_rank_class()); the cell with no current is in the lowest class" =
+      d07$n$cells == 12L && all(d07$cells$cls[d07$cells$zero] == 1L) &&
+      d07$cells$cls[which.max(as.numeric(x$cur$current))] == SDMRES_FIG_N_CLASSES &&
+      d07$n$zero == 1L,
+    "nz1: the count of the cells with no current from tbl_19_sdmres_qa; a row with no count stops" =
+      identical(map_no_current_count(x$t19q), 1L) &&
+      tryCatch({ map_no_current_count(t19q_bad); FALSE }, error = function(e) TRUE),
+    "Q2: each vertex of a path of main is a cell centre; a vertex 0.01 degrees off stops" =
+      all(abs(sx / 0.1 - round(sx / 0.1)) < 1e-6) &&
+      all(round(sx / 0.1) %% 2 == 1) && q2_stops,
+    "layers: 3 Stage-2 paths (the contiguous pair has none), 2 paths of main (compared), 2 hatched cells" =
+      d07$n$stage2 == 3L && d08$n$stage2 == 3L && d08$n$sdm == 2L &&
+      d07$n$oor == 2L && d08$n$oor == 2L && length(d08$hatch_lines) == 6L,
+    "hover: the pair, the fields of tbl_19 (d1; yes/no) and the label of each path; the hatch line of fig_08 (hf1, tx1)" =
+      all(grepl(paste0("note: ", MAP_LABEL_MODELLED), c(d07$stage2$tip07,
+                                                       d08$stage2$tip08, d08$sdm$tip))) &&
+      grepl("top_current_share: 0.937", d07$stage2$tip07[1], fixed = TRUE) &&
+      grepl("compared: no", d08$stage2$tip08[3], fixed = TRUE) &&
+      grepl("material_pair: yes", d08$sdm$tip[2], fixed = TRUE) &&
+      grepl("A – B", d08$sdm$tip[1], fixed = TRUE) &&
+      grepl(esc(MAP_HATCH_LABEL), d08$hatch_tip, fixed = TRUE),
+    "K1 (i): both maps of made-up layers pass (each check)" =
+      all(vapply(k1, function(z) all(vapply(z, isTRUE, logical(1))), logical(1))),
+    "K1 (i), kp1: a point of a path of main that is allowed only in the pane of the Stage-2 paths is found" =
+      !isTRUE(k1_bad[[2]]),
+    "legend: the title, the lines (label, T1, caveat), the classes, the path symbols, the hatch with its count; no address (lg2, tx1, ec1)" =
+      has(leg[1], MAP_FIG07_TITLE) && has(leg[2], MAP_FIG08_TITLE) &&
+      all(vapply(leg, function(l) has(l, MAP_LABEL_MODELLED) &&
+                   has(l, MAP_FIG78_T1) && has(l, MAP_FIG78_CAVEAT) &&
+                   has(l, map_hatch_legend_label(2L)), logical(1))) &&
+      all(vapply(fig_class_labels(SDMRES_FIG_N_CLASSES), function(z) has(leg[1], z),
+                 logical(1))) &&
+      has(leg[1], MAP_FIG78_PATH_LABELS[["stage2"]]) &&
+      has(leg[2], MAP_FIG78_PATH_LABELS[["sdm"]]) &&
+      grepl(paste0("stroke-dasharray='", MAP_FIG08_DASH, "'"), leg[2], fixed = TRUE) &&
+      !any(grepl("(src|href)\\s*=|url\\(", leg)),
+    "save: both maps of made-up layers are written" = all(saved == "written")
+  )
+  data.frame(check = names(chk),
+             pass = vapply(chk, function(v) isTRUE(v), logical(1)),
+             stringsAsFactors = FALSE, row.names = NULL)
+}
+
+# ---- STEP 20.4: the second path for fig_07 and fig_08 ----------------------------------
+# The expected cells and classes (own rank code, not sdm_rank_class()), the
+# colours (viridisLite), the hatch, the lines of the paths by pair (the
+# layers read again, own transform and keys), the hover values (tbl_19
+# read again) and the allowed points by pane.
+#   fig : "fig_07" or "fig_08"
+#   src : list(cur (fig_07), pred, s2, sdm (fig_08), t19c, res, states,
+#         sources)
+map_qa_fig78_expect <- function(fig, src, digits = MAP_DIGITS) {
+  deg <- SDM_GRAIN_DEG
+  key <- function(x, y) sprintf("%.*f,%.*f", digits, round(x, digits), digits,
+                                round(y, digits))
+  line_keys <- function(g) {
+    lapply(sf::st_geometry(sf::st_transform(g, CRS_WGS84)), function(l) {
+      m <- unclass(l)
+      key(m[, 1], m[, 2])
+    })
+  }
+  pid <- as.integer(src$pred$id)
+  oor_ids <- sort(pid[toupper(trimws(src$pred$out_of_range)) == "TRUE"])
+  hy <- floor(oor_ids / SDM_ID_BASE); hx <- oor_ids - hy * SDM_ID_BASE
+  x0 <- hx * deg; y0 <- hy * deg; s <- deg / 2
+  seg <- function(ax, ay, bx, by) {
+    a <- key(ax, ay); b <- key(bx, by)
+    ifelse(a < b, paste(a, b, sep = "|"), paste(b, a, sep = "|"))
+  }
+  hatch_ll <- key(x0, y0)
+  segs <- c(seg(x0, y0, x0 + deg, y0 + deg), seg(x0, y0 + s, x0 + s, y0 + deg),
+            seg(x0 + s, y0, x0 + deg, y0 + s))
+  hatch_keys <- unique(c(key(x0, y0), key(x0 + deg, y0), key(x0 + deg, y0 + deg),
+                         key(x0, y0 + deg), key(x0 + s, y0), key(x0 + deg, y0 + s),
+                         key(x0 + s, y0 + deg), key(x0, y0 + s)))
+  cm <- src$t19c[src$t19c$surface == MAP_FIG78_COMPARE_SURFACE, ]
+  cm <- cm[order(as.integer(cm$pair_id)), ]
+  s2 <- src$s2[src$s2$path_status == "path", ]
+  s2 <- s2[order(as.integer(s2$pair_id)), ]
+  s2k <- stats::setNames(line_keys(s2), paste0("s2_", as.integer(s2$pair_id)))
+  has <- toupper(as.character(src$res$geometry_present)) == "TRUE" &
+    !sf::st_is_empty(src$res)
+  ro <- order(as.integer(src$res$unit_id[has]))
+  out <- list(fig = fig, cm = cm, s2k = s2k, hatch_ll = hatch_ll, segs = segs,
+              sources = src$sources, n_res = sum(has),
+              res_names = src$res$unit_name[has][ro],
+              res_states = src$res$state[has][ro],
+              n_states = nrow(src$states))
+  allowed <- list(tn_states = map_qa_keys(src$states, digits),
+                  tn_reserves = map_qa_keys(src$res[has, ], digits),
+                  tn_hatch = hatch_keys, tn_paths = unique(unlist(s2k)))
+  if (fig == "fig_07") {
+    id <- as.integer(src$cur$id); v <- as.numeric(src$cur$current)
+    o <- order(id); id <- id[o]; v <- v[o]
+    n <- length(id); k <- SDMRES_FIG_N_CLASSES
+    r <- integer(n); r[order(-v, id)] <- seq_len(n)
+    cls <- k - (k * (r - 1L)) %/% n
+    iy <- floor(id / SDM_ID_BASE); ix <- id - iy * SDM_ID_BASE
+    pal <- toupper(substr(viridisLite::viridis(
+      k, option = SDMRES_FIG07_PALETTE$option,
+      begin = SDMRES_FIG07_PALETTE$begin, end = SDMRES_FIG07_PALETTE$end), 1, 7))
+    out <- c(out, list(id = id, ll = key(ix * deg, iy * deg), cls = cls,
+                       colour = pal[cls], oor = id %in% oor_ids,
+                       zero = sum(v == 0),
+                       corners = function(i) c(key(ix[i] * deg, iy[i] * deg),
+                                               key((ix[i] + 1) * deg, iy[i] * deg),
+                                               key((ix[i] + 1) * deg, (iy[i] + 1) * deg),
+                                               key(ix[i] * deg, (iy[i] + 1) * deg))))
+    allowed$tn_cells <- unique(c(key(ix * deg, iy * deg),
+                                 key((ix + 1) * deg, iy * deg),
+                                 key((ix + 1) * deg, (iy + 1) * deg),
+                                 key(ix * deg, (iy + 1) * deg)))
+  } else {
+    sd <- src$sdm[src$sdm$status == "path", ]
+    sd <- sd[order(as.integer(sd$pair_id)), ]
+    sdk <- stats::setNames(line_keys(sd), paste0("sdm_", as.integer(sd$pair_id)))
+    out$sdk <- sdk
+    allowed$tn_paths_sdm <- unique(unlist(sdk))
+  }
+  out$allowed <- allowed
+  out
+}
+
+# The checks of a saved file of fig_07 or fig_08 that are its own. Returns
+# a data frame: group, check, value, pass.
+map_qa_fig78 <- function(rd, ex, k5) {
+  out <- list()
+  add <- function(group, check, value, pass) {
+    out[[length(out) + 1L]] <<- data.frame(
+      group = group, check = check, value = as.character(value),
+      pass = isTRUE(pass), stringsAsFactors = FALSE)
+  }
+  f07 <- ex$fig == "fig_07"
+  j <- rd$json[[1]]
+  calls <- j$x$calls
+  meth <- vapply(calls, function(cl) as.character(cl$method), character(1))
+  pane_of <- function(cl) {
+    for (a in cl$args) if (is.list(a) && !is.null(a[["pane"]])) return(as.character(a[["pane"]])[1])
+    NA_character_
+  }
+  pn <- vapply(calls, pane_of, character(1))
+  get <- function(m, p) calls[which(meth == m & pn %in% p)]
+  chr <- function(x) as.character(unlist(x))
+  num <- function(x) as.numeric(unlist(x))
+  hexu <- function(x) toupper(chr(x))
+  key <- function(p) sprintf("%.*f,%.*f", MAP_DIGITS, p[, 1], MAP_DIGITS, p[, 2])
+  # The panes (pn1).
+  cp <- calls[meth == "createMapPane"]
+  pane_tab <- stats::setNames(vapply(cp, function(cl) num(cl$args[[2]])[1], numeric(1)),
+                              vapply(cp, function(cl) chr(cl$args[[1]])[1], character(1)))
+  want_p <- if (f07) c("tn_cells", "tn_states", "tn_reserves", "tn_hatch", "tn_paths") else
+    c("tn_states", "tn_reserves", "tn_hatch", "tn_paths_sdm", "tn_paths")
+  add("layers", "the panes of the map, each with its zIndex of MAP_PANES (pn1)",
+      paste(length(pane_tab), "panes"),
+      setequal(names(pane_tab), want_p) && !anyDuplicated(names(pane_tab)) &&
+        all(pane_tab[want_p] == MAP_PANES[want_p]))
+  n_np <- sum(is.na(pn) & meth %in% c("addPolygons", "addPolylines"))
+  add("layers", "each call with a point is in a pane (kp1)",
+      paste(n_np, "calls with no pane"), n_np == 0)
+  # The state lines and the reserve outlines.
+  st <- get("addPolygons", "tn_states")
+  add("layers", "the state lines: one layer, no fill, no hover, one feature for each state, the sources in the attribution (tx1, sr1)",
+      paste(length(st), "layer(s)"),
+      length(st) == 1L && length(st[[1]]$args[[1]]) == ex$n_states &&
+        isFALSE(st[[1]]$args[[4]]$fill) &&
+        isFALSE(st[[1]]$args[[4]]$interactive) &&
+        identical(chr(st[[1]]$args[[4]]$attribution), ex$sources))
+  rs <- get("addPolygons", "tn_reserves")
+  rtip <- if (length(rs) == 1L) chr(rs[[1]]$args[[7]]) else character(0)
+  r_ok <- length(rs) == 1L && length(rtip) == ex$n_res &&
+    isFALSE(rs[[1]]$args[[4]]$fill) &&
+    identical(unique(hexu(rs[[1]]$args[[4]]$color)), toupper(k5$INK)) &&
+    all(vapply(seq_along(rtip), function(i) {
+      v <- map_qa_tip_fields(rtip[i])
+      identical(unname(v[".name"]), ex$res_names[i]) &&
+        identical(unname(v["state"]), ex$res_states[i])
+    }, logical(1)))
+  add("layers", "the reserve outlines: one layer, no fill (the hover on the line only), the INK line, one feature for each reserve with a polygon, with its name and state (oh1)",
+      paste(length(rtip), "of", ex$n_res, "reserves"), r_ok)
+  # The cells of fig_07 (C2 with Sf1; FC1; co1).
+  if (f07) {
+    cc <- get("addPolygons", "tn_cells")
+    one <- length(cc) == 1L
+    feats <- if (one) cc[[1]]$args[[1]] else list()
+    n_f <- length(feats)
+    cell_key <- character(n_f); corner_ok <- logical(n_f)
+    for (i in seq_len(n_f)) {
+      p <- map_qa_points(feats[[i]])$pts
+      if (nrow(p) == 0) next
+      lo <- key(cbind(min(p[, 1]), min(p[, 2])))
+      cell_key[i] <- lo
+      k <- match(lo, ex$ll)
+      corner_ok[i] <- nrow(p) == 5L && !is.na(k) &&
+        setequal(key(p), ex$corners(k)) && all(p[1, ] == p[5, ])
+    }
+    kc <- match(cell_key, ex$ll)
+    set_ok <- one && n_f == length(ex$id) && !anyNA(kc) && !anyDuplicated(kc)
+    add("cells", "one polygon for each model cell, with the 4 corners of its cell (multiples of 0.2 degrees) and no other point (Sf1)",
+        paste(n_f, "polygons;", length(ex$id), "model cells;", sum(!corner_ok),
+              "not the corners"), set_ok && all(corner_ok))
+    lid <- if (one) cc[[1]]$args[[2]] else NULL
+    txt <- map_qa_strings(j)
+    tok <- unlist(regmatches(txt, gregexpr("[0-9]{6,}", txt)))
+    n_id_txt <- sum(suppressWarnings(as.numeric(tok)) %in% ex$id)
+    add("cells", "no cell id and no current value in the file: no layer id of a cell, and no text with a cell id (Decision 29 points 5 and 7)",
+        paste(length(unlist(lid)), "layer ids;", n_id_txt, "texts"),
+        length(unlist(lid)) == 0 && n_id_txt == 0)
+    opt <- if (one) cc[[1]]$args[[4]] else list()
+    fc <- hexu(opt$fillColor)
+    col_bad <- if (!set_ok || length(fc) != n_f) NA else sum(fc != ex$colour[kc])
+    add("cells", "the colour of each cell is the colour of its class of the current by rank in the PNG file (FC1, PL1); the fill opacity is MAP_FILL_OPACITY (cc1, co1)",
+        paste(col_bad, "not the colour"),
+        identical(col_bad, 0L) &&
+          isTRUE(all.equal(unique(num(opt$fillOpacity)), MAP_FILL_OPACITY)))
+    ctip <- if (one) chr(cc[[1]]$args[[7]]) else character(0)
+    cpop <- if (one) chr(cc[[1]]$args[[5]]) else character(0)
+    lab <- fig_class_labels(SDMRES_FIG_N_CLASSES)
+    tip_bad <- if (!set_ok || length(ctip) != n_f || !identical(ctip, cpop)) NA else
+      sum(!vapply(seq_len(n_f), function(i) {
+        v <- map_qa_tip_fields(ctip[i]); k <- kc[i]
+        want_n <- c(".name", MAP_FIG07_HOVER_CELL,
+                    if (ex$oor[k]) MAP_FIG45_HOVER[["hatch"]])
+        identical(names(v), want_n) &&
+          identical(unname(v[".name"]), MAP_CELL_TITLE) &&
+          identical(unname(v[MAP_FIG07_HOVER_CELL]), unname(lab[as.character(ex$cls[k])])) &&
+          (!ex$oor[k] || identical(unname(v[MAP_FIG45_HOVER[["hatch"]]]), MAP_HATCH_LABEL))
+      }, logical(1)))
+    add("cells", "the hover text of each cell: its class of the current (no value), and the line of the hatch for a hatched cell only (hf1)",
+        paste(tip_bad, "not as the source"), identical(tip_bad, 0L))
+  }
+  # The hatch (H3, ht1); in fig_08 the outline has the hover of the hatch.
+  ho <- get("addPolygons", "tn_hatch")
+  hk <- if (length(ho) == 1L) vapply(ho[[1]]$args[[1]], function(fe) {
+    p <- map_qa_points(fe)$pts
+    if (nrow(p) == 5L) key(cbind(min(p[, 1]), min(p[, 2]))) else NA_character_
+  }, character(1)) else character(0)
+  htip <- if (length(ho) == 1L) chr(ho[[1]]$args[[7]]) else character(0)
+  hover_ok <- if (f07) isFALSE(ho[[1]]$args[[4]]$interactive) else
+    length(htip) == length(hk) && all(vapply(htip, function(t) {
+      v <- map_qa_tip_fields(t)
+      identical(unname(v[".name"]), MAP_CELL_TITLE) &&
+        identical(unname(v[MAP_FIG45_HOVER[["hatch"]]]), MAP_HATCH_LABEL)
+    }, logical(1)))
+  ho_ok <- length(ho) == 1L && length(hk) == length(ex$hatch_ll) &&
+    setequal(hk, ex$hatch_ll) && isFALSE(ho[[1]]$args[[4]]$fill) && hover_ok
+  hl <- get("addPolylines", "tn_hatch")
+  seg_of <- function(cl) vapply(cl$args[[1]], function(fe) {
+    p <- map_qa_points(fe)$pts
+    if (nrow(p) != 2L) return(NA_character_)
+    a <- key(p[1, , drop = FALSE]); b <- key(p[2, , drop = FALSE])
+    if (a < b) paste(a, b, sep = "|") else paste(b, a, sep = "|")
+  }, character(1))
+  hl_ok <- length(hl) == 2L && all(vapply(hl, function(cl) {
+    s <- seg_of(cl)
+    !anyNA(s) && length(s) == length(ex$segs) && setequal(s, ex$segs) &&
+      isFALSE(cl$args[[4]]$interactive)
+  }, logical(1))) &&
+    identical(vapply(hl, function(cl) toupper(chr(cl$args[[4]]$color))[1], ""),
+              toupper(c(MAP_HATCH_HALO, k5$INK)))
+  add("hatch", if (f07) "the hatched cells: one heavy outline for each cell outside the training range and 3 hatch lines in each (ends on the corners and the midpoints of the edges); no hover (H3, ht1)"
+      else "the hatched cells: one heavy outline for each cell outside the training range with the hover of the hatch (no cell layer), and 3 hatch lines in each; the lines have no hover (H3, ht1, hf1)",
+      paste(length(hk), "outlines;", length(ex$hatch_ll), "cells outside the range"),
+      ho_ok && hl_ok)
+  # The paths (P4, Q2): one line for each path, by its pair, with the
+  # points of its line in the layer; the colours, the widths, the dash; the
+  # hover values of tbl_19 (main rows) and the label.
+  fmt <- site_fmt_values
+  yn <- function(x) ifelse(toupper(trimws(x)) == "TRUE", "yes", "no")
+  path_check <- function(cl, want_keys, prefix) {
+    ids <- chr(cl$args[[2]])
+    feats <- cl$args[[1]]
+    if (length(ids) != length(feats) || !setequal(ids, names(want_keys)) ||
+        length(ids) != length(want_keys)) return(NA)
+    sum(!vapply(seq_along(ids), function(i) {
+      p <- map_qa_points(feats[[i]])$pts
+      identical(key(p), want_keys[[ids[i]]])
+    }, logical(1)))
+  }
+  tip_check <- function(cl, fields) {
+    ids <- as.integer(sub("^[a-z0-9]+_", "", chr(cl$args[[2]])))
+    tp <- chr(cl$args[[7]]); pp <- chr(cl$args[[5]])
+    if (length(tp) != length(ids) || !identical(tp, pp)) return(NA)
+    sum(!vapply(seq_along(ids), function(i) {
+      r <- ex$cm[as.integer(ex$cm$pair_id) == ids[i], ]
+      if (nrow(r) != 1L) return(FALSE)
+      v <- map_qa_tip_fields(tp[i])
+      want <- vapply(fields, function(f) {
+        if (f == "note") MAP_LABEL_MODELLED else
+          if (f %in% c("compared", "material_route", "material_rank",
+                       "material_pair")) yn(r[[f]]) else fmt(r[[f]])
+      }, character(1))
+      identical(names(v), c(".name", fields)) &&
+        identical(unname(v[".name"]), paste(r$from_name, "–", r$to_name)) &&
+        identical(unname(v[fields]), unname(want))
+    }, logical(1)))
+  }
+  s2c <- get("addPolylines", "tn_paths")
+  g2 <- MAP_FIG78_GROUPS[["stage2"]]
+  if (f07) {
+    cas <- Filter(function(cl) isFALSE(cl$args[[4]]$interactive), s2c)
+    lin <- Filter(function(cl) !isFALSE(cl$args[[4]]$interactive), s2c)
+    cas_ok <- length(cas) == 1L && length(cas[[1]]$args[[1]]) == length(ex$s2k) &&
+      identical(toupper(chr(cas[[1]]$args[[4]]$color))[1],
+                map_hex6(SDMRES_FIG07_PATH_COL[["casing"]])) &&
+      setequal(unlist(lapply(cas[[1]]$args[[1]], function(fe) key(map_qa_points(fe)$pts))),
+               unlist(ex$s2k))
+    col_want <- map_hex6(SDMRES_FIG07_PATH_COL[["line"]]); dash_want <- NULL
+  } else {
+    lin <- s2c; cas_ok <- TRUE
+    col_want <- map_hex6(SDMRES_FIG08_COLOURS[["stage2"]]); dash_want <- MAP_FIG08_DASH
+  }
+  s2_bad <- if (length(lin) == 1L) path_check(lin[[1]], ex$s2k, "s2_") else NA
+  s2_sty <- length(lin) == 1L &&
+    identical(toupper(chr(lin[[1]]$args[[4]]$color))[1], col_want) &&
+    identical(chr(lin[[1]]$args[[4]]$dashArray), as.character(dash_want))
+  add("paths", paste0("the Stage-2 paths: one line for each of the paths of the baseline layer, by its pair, with the points of its line as built (P4a); the colour",
+                      if (f07) " on the casing (L7a)" else " and the dash (L8a)"),
+      paste(length(ex$s2k), "paths;", s2_bad, "not as the layer"),
+      identical(s2_bad, 0L) && s2_sty && cas_ok)
+  s2_tip <- if (length(lin) == 1L) tip_check(lin[[1]], if (f07) MAP_FIG07_HOVER_S2
+                                            else MAP_FIG08_HOVER_S2) else NA
+  add("paths", paste0("the hover text of each Stage-2 path: the pair, ",
+                      if (f07) "top_current_share" else "compared (yes or no)",
+                      " of the main rows of tbl_19_sdmres_compare.csv, and the label (hf1, tx1)"),
+      paste(s2_tip, "not as tbl_19"), identical(s2_tip, 0L))
+  if (!f07) {
+    sc <- get("addPolylines", "tn_paths_sdm")
+    sd_bad <- if (length(sc) == 1L) path_check(sc[[1]], ex$sdk, "sdm_") else NA
+    pts <- if (length(sc) == 1L) do.call(rbind, lapply(sc[[1]]$args[[1]], function(fe)
+      map_qa_points(fe)$pts)) else matrix(numeric(0), 0, 2)
+    lat_ok <- nrow(pts) > 0 && all(abs(pts * 10 - round(pts * 10)) < 1e-6) &&
+      all(round(pts * 10) %% 2 == 1)
+    add("paths", "the paths of main: one line for each compared pair, with the points of its line in the layer, each a cell centre (an odd multiple of 0.1 degrees; Q2); the colour (L8a)",
+        paste(length(ex$sdk), "paths;", sd_bad, "not as the layer"),
+        identical(sd_bad, 0L) && lat_ok &&
+          identical(toupper(chr(sc[[1]]$args[[4]]$color))[1],
+                    map_hex6(SDMRES_FIG08_COLOURS[["sdm"]])))
+    sd_tip <- if (length(sc) == 1L) tip_check(sc[[1]], MAP_FIG08_HOVER_SDM) else NA
+    add("paths", "the hover text of each path of main: the pair, route_overlap, material_route, material_rank, material_pair and path_length_ratio of tbl_19 (main), and the label (hf1, tx1)",
+        paste(sd_tip, "not as tbl_19"), identical(sd_tip, 0L))
+  }
+  # The check boxes (lc2).
+  lc <- calls[meth == "addLayersControl"]
+  want_g <- if (f07) unname(g2) else unname(MAP_FIG78_GROUPS[c("sdm", "stage2")])
+  grp_ok <- all(vapply(s2c, function(cl) identical(unique(chr(cl$args[[3]])), unname(g2)),
+                       logical(1))) &&
+    (f07 || identical(unique(chr(get("addPolylines", "tn_paths_sdm")[[1]]$args[[3]])),
+                      unname(MAP_FIG78_GROUPS[["sdm"]])))
+  add("layers", "the check boxes: each set of paths in its group; the cells, the hatch and the outlines always show (lc2)",
+      paste(chr(if (length(lc) == 1L) lc[[1]]$args[[2]] else NULL), collapse = ", "),
+      length(lc) == 1L && identical(chr(lc[[1]]$args[[2]]), want_g) && grp_ok)
+  # The legend (lg2; tx1, T1, ec1).
+  lg <- calls[meth == "addControl"]
+  lh <- if (length(lg) == 1L) chr(lg[[1]]$args[[1]]) else ""
+  e <- function(z) grepl(htmltools::htmlEscape(z), lh, fixed = TRUE)
+  want <- c(if (f07) c(MAP_FIG07_TITLE, MAP_FIG07_LINE, MAP_FIG07_HEADINGS,
+                       fig_class_labels(SDMRES_FIG_N_CLASSES),
+                       MAP_FIG78_PATH_LABELS[["stage2"]])
+            else c(MAP_FIG08_TITLE, MAP_FIG08_LINE, MAP_FIG08_HEADING,
+                   MAP_FIG78_PATH_LABELS),
+            MAP_FIG78_T1, MAP_FIG78_CAVEAT,
+            map_hatch_legend_label(length(ex$hatch_ll)))
+  add("layers", "the legend: one control with the title, the label, the line of the suitability model (T1), the effort caveat, the classes, the path symbols and the hatch with its count; no address (lg2, tx1, ec1)",
+      paste(length(want), "texts"),
+      length(lg) == 1L && all(vapply(want, e, logical(1))) &&
+        !grepl("(src|href)\\s*=|url\\(", lh))
+  do.call(rbind, out)
+}
+
+# The hand-made case of STEP 20.4 for fig_07 and fig_08: both maps of the
+# made-up inputs, saved, then planted errors in their JSON.
+map_qa_self_test_fig78 <- function() {
+  tmp <- tempfile("map78qa_"); dir.create(tmp)
+  on.exit(unlink(tmp, recursive = TRUE))
+  x <- map_fig78_test_inputs()
+  tm <- map_fig78_test_maps(x)
+  figs <- c("fig_07", "fig_08")
+  f <- file.path(tmp, paste0(tm$stems, ".html"))
+  for (i in 1:2) map_save_widget(tm$mp[[i]]$widget, f[i], "t")
+  src <- list(cur = x$cur, pred = x$pred, s2 = x$s2, sdm = x$sdm, t19c = x$t19c,
+              res = x$res, states = x$states, sources = tm$sources)
+  ex <- lapply(figs, function(fg) map_qa_fig78_expect(fg, src))
+  run <- function(path, i) {
+    rd <- map_qa_read(path)
+    q <- rbind(map_qa_leaflet(rd, tm$stems[i], ex[[i]]$allowed,
+                              MAP_QA_METHODS[[tm$stems[i]]], max_zoom = 9L),
+               map_qa_fig78(rd, ex[[i]], x$k5))
+    stats::setNames(q$pass, paste(q$group, q$check))
+  }
+  re <- '(?s)(<script type="application/json" data-for="[^"]*">)(.*?)(</script>)'
+  plant <- function(i, fun, name) {
+    html <- readChar(f[i], file.size(f[i]), useBytes = TRUE)
+    js <- sub(re, "\\2", regmatches(html, regexpr(re, html, perl = TRUE)), perl = TRUE)
+    o <- fun(jsonlite::fromJSON(js, simplifyVector = FALSE))
+    new <- jsonlite::toJSON(o, auto_unbox = TRUE, digits = NA, null = "null")
+    p <- file.path(tmp, name)
+    writeChar(sub(re, paste0("\\1", gsub("\\\\", "\\\\\\\\", new), "\\3"), html,
+                  perl = TRUE), p, eos = NULL, useBytes = TRUE)
+    p
+  }
+  ci <- function(o, m, pane, k = 1L) {
+    which(vapply(o$x$calls, function(cl) {
+      identical(cl$method, m) && any(vapply(cl$args, function(a)
+        is.list(a) && identical(a[["pane"]], pane), logical(1)))
+    }, logical(1)))[k]
+  }
+  g <- function(r, pat) r[grepl(pat, names(r), fixed = TRUE)]
+  others_ok <- function(r, pat) all(r[!grepl(pat, names(r), fixed = TRUE)])
+  ok <- lapply(1:2, function(i) run(f[i], i))
+  # 1. fig_07: a cell with the colour of another class.
+  r_col <- run(plant(1, function(o) {
+    i <- ci(o, "addPolygons", "tn_cells")
+    fc <- o$x$calls[[i]]$args[[4]]$fillColor
+    fc[[1]] <- fc[[11]]
+    o$x$calls[[i]]$args[[4]]$fillColor <- fc
+    o }, "p1.html"), 1)
+  # 2. fig_08: a vertex of a path of main moved by 0.05 degrees.
+  r_mv <- run(plant(2, function(o) {
+    i <- ci(o, "addPolylines", "tn_paths_sdm")
+    l <- o$x$calls[[i]]$args[[1]][[1]][[1]][[1]]
+    l$lng[[2]] <- l$lng[[2]] + 0.05
+    o$x$calls[[i]]$args[[1]][[1]][[1]][[1]] <- l
+    o }, "p2.html"), 2)
+  # 3. fig_07: a Stage-2 path not in the file (line and casing).
+  r_miss <- run(plant(1, function(o) {
+    for (k in 1:2) {
+      i <- ci(o, "addPolylines", "tn_paths", k)
+      o$x$calls[[i]]$args[[1]] <- o$x$calls[[i]]$args[[1]][-1]
+      if (k == 2) {
+        for (a in c(2, 5, 7)) o$x$calls[[i]]$args[[a]] <- o$x$calls[[i]]$args[[a]][-1]
+      }
+    }
+    o }, "p3.html"), 1)
+  # 4. fig_07: a value of top_current_share that is not the value.
+  r_tip <- run(plant(1, function(o) {
+    i <- ci(o, "addPolylines", "tn_paths", 2L)
+    for (a in c(5, 7)) {
+      o$x$calls[[i]]$args[[a]][[1]] <- sub("top_current_share: 0.937",
+                                           "top_current_share: 0.5",
+                                           o$x$calls[[i]]$args[[a]][[1]], fixed = TRUE)
+    }
+    o }, "p4.html"), 1)
+  # 5. fig_08: the Stage-2 paths in the group of the paths of main.
+  r_grp <- run(plant(2, function(o) {
+    i <- ci(o, "addPolylines", "tn_paths")
+    o$x$calls[[i]]$args[[3]] <- MAP_FIG78_GROUPS[["sdm"]]
+    o }, "p5.html"), 2)
+  # 6. fig_08: the hatch outline with no hover text.
+  r_hat <- run(plant(2, function(o) {
+    i <- ci(o, "addPolygons", "tn_hatch")
+    o$x$calls[[i]]$args[[5]] <- NULL
+    o$x$calls[[i]]$args[7] <- list(NULL)
+    o }, "p6.html"), 2)
+  chk <- list(
+    "read and check: both maps of made-up layers pass each check" =
+      all(vapply(ok, function(r) length(r) >= 15 && all(r), logical(1))),
+    "fig_07: a cell with the colour of another class is found" =
+      !all(g(r_col, "the colour of each cell")) &&
+      others_ok(r_col, "the colour of each cell"),
+    "fig_08: a vertex of a path of main that is not a cell centre is found (Q2 and K1 (ii))" =
+      !all(g(r_mv, "the paths of main: one line")) && !all(g(r_mv, "allowed kind")),
+    "fig_07: a Stage-2 path that is not in the file is found" =
+      !all(g(r_miss, "the Stage-2 paths: one line")),
+    "fig_07: a value in the hover text of a Stage-2 path that is not the value of tbl_19 is found" =
+      !all(g(r_tip, "the hover text of each Stage-2 path")) &&
+      others_ok(r_tip, "the hover text of each Stage-2 path"),
+    "fig_08: paths in the group of the other set are found (lc2)" =
+      !all(g(r_grp, "the check boxes")),
+    "fig_08: a hatch outline with no hover text is found" =
+      !all(g(r_hat, "the hatched cells"))
+  )
+  data.frame(check = names(chk),
+             pass = vapply(chk, function(v) isTRUE(v), logical(1)),
+             stringsAsFactors = FALSE, row.names = NULL)
+}

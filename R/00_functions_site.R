@@ -43,6 +43,10 @@
 #                           (tbl_16_sdm_*, tbl_00; SDM_CELL_AREA_KM2)
 #   site_vars_fig06()       the numbers of the caption of fig_06 (tbl_18,
 #                           tbl_00)
+# Task 20.4 (2026-11-29; vy1; nz1 of task 20.4):
+#   site_vars_fig07()       the numbers of the captions of fig_07 and fig_08
+#                           (tbl_19_sdmres_compare, _compare_summary, _pairs,
+#                           _qa)
 #
 # SENSITIVE DATA (docs/sensitive-data-policy.md; Decision 28 point 8): the
 # functions read committed outputs only (outputs/figures, outputs/tables).
@@ -498,6 +502,51 @@ site_vars_fig06 <- function(t00, t18, gistar = GISTAR_PUB_FIG_GISTAR) {
     "fig06.doi_mammals" = site_doi(t00, "gbif_effort"))
 }
 
+# The keys and the values of the captions of fig_07 and fig_08 (task 20.4,
+# 2026-11-29; Decision 27 point 10; vy1; nz1 of task 20.4), from the
+# committed tables (text). The shared values (the model cells, the area,
+# the hatch, the DOIs) are the keys fig04.*.
+#   t19c, t19s, t19p, t19q : tbl_19_sdmres_compare, _compare_summary,
+#                            _pairs and _qa
+# Returns a named character vector ("fig07.n_s2", ...).
+site_vars_fig07 <- function(t19c, t19s, t19p, t19q,
+                            surface = "main", variant = "negexp8",
+                            no_current_row = MAP_FIG07_NO_CURRENT_ROW) {
+  n <- function(x) format(as.numeric(x), big.mark = ",", scientific = FALSE,
+                          trim = TRUE)
+  sm <- t19s[t19s$surface == surface, , drop = FALSE]
+  sv <- t19s[t19s$surface == variant, , drop = FALSE]
+  cm <- t19c[t19c$surface == surface, , drop = FALSE]
+  if (nrow(sm) != 1L || nrow(sv) != 1L || nrow(cm) == 0) {
+    stop("site_vars_fig07(): tbl_19_sdmres_compare_summary needs one row ",
+         "for ", surface, " and for ", variant, ".", call. = FALSE)
+  }
+  v <- t19q$value[t19q$check == no_current_row]
+  zero <- regmatches(v, regexpr("^[0-9,]+(?= cells?\\b)", v, perl = TRUE))
+  if (length(v) != 1L || length(zero) != 1L) {
+    stop("site_vars_fig07(): no count in the row \"", no_current_row,
+         "\" of tbl_19_sdmres_qa.csv (nz1).", call. = FALSE)
+  }
+  n_c02 <- as.numeric(sm$contiguous_02_excluded)
+  n_np <- as.numeric(sm$no_path_excluded)
+  excluded <- paste0(
+    if (n_c02 == 1) "1 pair with a Stage-2 path has" else
+      paste(n(n_c02), "pairs with a Stage-2 path have"),
+    " no path here: the two reserves share a 0.2\u00b0 cell.",
+    if (n_np > 0) paste0(" ", n(n_np), if (n_np == 1) " pair has" else
+      " pairs have", " no route through model cells.") else "")
+  c("fig07.n_solved" = n(sum(t19p$surface == surface & t19p$status == "path")),
+    "fig07.n_zero" = n(gsub(",", "", zero)),
+    "fig07.n_s2" = n(sm$stage2_paths),
+    "fig07.n_cmp" = n(sm$pairs_compared),
+    "fig07.excluded" = excluded,
+    "fig07.lab_main" = sm$label,
+    "fig07.n_mat" = n(sum(toupper(trimws(cm$material_pair)) == "TRUE",
+                          na.rm = TRUE)),
+    "fig07.rho" = site_fmt_values(sm$spearman_rho),
+    "fig07.lab_neg" = sv$label)
+}
+
 # The lines of site/_variables.yml: one block for each first part of the
 # keys, the keys in byte order, each value as a quoted text.
 site_variables_lines <- function(vars) {
@@ -723,6 +772,27 @@ site_self_test <- function() {
     stringsAsFactors = FALSE)
   v6 <- site_vars_fig06(t00, t18, gistar = "e")
   doi_bad <- tryCatch({ site_doi(t00, "none"); FALSE }, error = function(e) TRUE)
+  # (2026-11-29, task 20.4) The captions of fig_07 and fig_08 from made-up
+  # tables.
+  t19s <- data.frame(surface = c("main", "negexp8"), stage2_paths = "97",
+                     pairs_compared = "94", contiguous_02_excluded = "3",
+                     no_path_excluded = c("1", "0"),
+                     spearman_rho = c("0.758314", "0.88"),
+                     label = c("differs", "sensitive"), stringsAsFactors = FALSE)
+  t19c7 <- data.frame(surface = c("main", "main", "main", "negexp8"),
+                      material_pair = c("TRUE", "FALSE", NA, "TRUE"),
+                      stringsAsFactors = FALSE)
+  t19p <- data.frame(surface = c("main", "main", "main", "negexp8"),
+                     status = c("path", "path", "contiguous_02", "path"),
+                     stringsAsFactors = FALSE)
+  t19q <- data.frame(check = c("x", "fig_07: the cells with no current are in the lowest class"),
+                     value = c("9 rows", "13 cells"), stringsAsFactors = FALSE)
+  v7 <- site_vars_fig07(t19c7, t19s, t19p, t19q,
+                        no_current_row = "fig_07: the cells with no current are in the lowest class")
+  v7_bad <- tryCatch({
+    site_vars_fig07(t19c7, t19s, t19p, transform(t19q, value = "none"),
+                    no_current_row = "fig_07: the cells with no current are in the lowest class")
+    FALSE }, error = function(e) TRUE)
   links <- site_links_block(data.frame(name = "tbl_99_b", rows = 3080),
                             "https://example.org/r")
   la <- site_links_all(c("b.csv", "a.md"), "https://example.org/r")
@@ -801,6 +871,13 @@ site_self_test <- function() {
                   "No cell is cold at 50 km; with a band of 75 km (QA), 1,408 cells are cold.",
                   "39 % with the queen neighbours and 96 % with a band of 75 km")) &&
       doi_bad,
+    "vy1 (task 20.4): the values of fig_07 and fig_08 (the count of nz1 from tbl_19_sdmres_qa; the excluded pairs; the labels); a QA row with no count stops" =
+      identical(unname(v7[c("fig07.n_solved", "fig07.n_zero", "fig07.n_s2",
+                            "fig07.n_cmp", "fig07.excluded", "fig07.lab_main",
+                            "fig07.n_mat", "fig07.rho", "fig07.lab_neg")]),
+                c("2", "13", "97", "94",
+                  "3 pairs with a Stage-2 path have no path here: the two reserves share a 0.2\u00b0 cell. 1 pair has no route through model cells.",
+                  "differs", "1", "0.758", "sensitive")) && v7_bad,
     "vy1: the YAML lines: the groups and the keys in byte order, quoted values" =
       identical(yl[-(1:2)], c("a:", "  y: \"q\\\"r\"", "b:", "  x: \"1\"")),
     "link lists: the rows with a thousands mark; the files sorted" =

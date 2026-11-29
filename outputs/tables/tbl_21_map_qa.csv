@@ -77,6 +77,15 @@
 "test case","test case","STEP 20.2: legend: the title, the lines, each class with its count, the hatch with its count, the ticks of the bar; no address (lg2, tx1, ec1)","pass",TRUE
 "test case","test case","STEP 20.2: area: the range of the cells (km2, WGS 84) as the PNG code (ca1)","pass",TRUE
 "test case","test case","STEP 20.2: save: each map of made-up layers is written","pass",TRUE
+"test case","test case","STEP 20.3: fig_07: the classes of the current by rank (sdm_rank_class()); the cell with no current is in the lowest class","pass",TRUE
+"test case","test case","STEP 20.3: nz1: the count of the cells with no current from tbl_19_sdmres_qa; a row with no count stops","pass",TRUE
+"test case","test case","STEP 20.3: Q2: each vertex of a path of main is a cell centre; a vertex 0.01 degrees off stops","pass",TRUE
+"test case","test case","STEP 20.3: layers: 3 Stage-2 paths (the contiguous pair has none), 2 paths of main (compared), 2 hatched cells","pass",TRUE
+"test case","test case","STEP 20.3: hover: the pair, the fields of tbl_19 (d1; yes/no) and the label of each path; the hatch line of fig_08 (hf1, tx1)","pass",TRUE
+"test case","test case","STEP 20.3: K1 (i): both maps of made-up layers pass (each check)","pass",TRUE
+"test case","test case","STEP 20.3: K1 (i), kp1: a point of a path of main that is allowed only in the pane of the Stage-2 paths is found","pass",TRUE
+"test case","test case","STEP 20.3: legend: the title, the lines (label, T1, caveat), the classes, the path symbols, the hatch with its count; no address (lg2, tx1, ec1)","pass",TRUE
+"test case","test case","STEP 20.3: save: both maps of made-up layers are written","pass",TRUE
 "test case","test case","STEP 20.4: read and check: the map of made-up layers passes each check","pass",TRUE
 "test case","test case","STEP 20.4: a node mark that is moved is found (K1 (ii) and the centroid)","pass",TRUE
 "test case","test case","STEP 20.4: a pinch-point mark with the colour of another class is found","pass",TRUE
@@ -93,6 +102,13 @@
 "test case","test case","STEP 20.4: fig_04: a hatch line that is not in the file is found","pass",TRUE
 "test case","test case","STEP 20.4: fig_06: a cell id in a text, and a layer id of each cell, are found","pass",TRUE
 "test case","test case","STEP 20.4: fig_06: a count of a class in the legend that is not the count is found","pass",TRUE
+"test case","test case","STEP 20.4: read and check: both maps of made-up layers pass each check","pass",TRUE
+"test case","test case","STEP 20.4: fig_07: a cell with the colour of another class is found","pass",TRUE
+"test case","test case","STEP 20.4: fig_08: a vertex of a path of main that is not a cell centre is found (Q2 and K1 (ii))","pass",TRUE
+"test case","test case","STEP 20.4: fig_07: a Stage-2 path that is not in the file is found","pass",TRUE
+"test case","test case","STEP 20.4: fig_07: a value in the hover text of a Stage-2 path that is not the value of tbl_19 is found","pass",TRUE
+"test case","test case","STEP 20.4: fig_08: paths in the group of the other set are found (lc2)","pass",TRUE
+"test case","test case","STEP 20.4: fig_08: a hatch outline with no hover text is found","pass",TRUE
 "fig_03_reserve_network.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_03_reserve_network.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
 "fig_03_reserve_network.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,565,569 bytes",TRUE
@@ -187,3 +203,51 @@
 "fig_06_effort_gistar.html","cells","the colour of each cell is the colour of its class in the PNG file; the fill opacity is MAP_FILL_OPACITY (cc1, co1)","0 not the colour",TRUE
 "fig_06_effort_gistar.html","cells","the hover text of each cell: its Gi* class (hf1; no value, no p-value, no count)","0 not as the source",TRUE
 "fig_06_effort_gistar.html","layers","the legend: one control with the title, the line that no tiger record is used, the effort caveat, and each class with its count; no address (lg2, tx1, ec1)","8 texts",TRUE
+"fig_07_sdm_current.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
+"fig_07_sdm_current.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
+"fig_07_sdm_current.html","file","the size is at most MAP_MAX_BYTES (sz1)","6,469,605 bytes",TRUE
+"fig_07_sdm_current.html","file","the MD5 of the file (read by check l of STEP 18.2)","8e23ccbc93e015140a39b68632dcdf0b",TRUE
+"fig_07_sdm_current.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addPolylines, addLayersControl, addControl",TRUE
+"fig_07_sdm_current.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
+"fig_07_sdm_current.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","227,250 points; 0 not allowed; 0 objects that are not pairs",TRUE
+"fig_07_sdm_current.html","coordinates","no point has more decimals than MAP_DIGITS (rd1)","0 points",TRUE
+"fig_07_sdm_current.html","bounds","fitBounds and the fit of onRender hold one box: it holds each point and is no wider than needed","the same box",TRUE
+"fig_07_sdm_current.html","bounds","the data limits of the file are the range of the points","the range",TRUE
+"fig_07_sdm_current.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","4 and 9",TRUE
+"fig_07_sdm_current.html","texts","no text of the file holds a decimal degree (as check h)","0 of 28373 texts",TRUE
+"fig_07_sdm_current.html","layers","the panes of the map, each with its zIndex of MAP_PANES (pn1)","5 panes",TRUE
+"fig_07_sdm_current.html","layers","each call with a point is in a pane (kp1)","0 calls with no pane",TRUE
+"fig_07_sdm_current.html","layers","the state lines: one layer, no fill, no hover, one feature for each state, the sources in the attribution (tx1, sr1)","1 layer(s)",TRUE
+"fig_07_sdm_current.html","layers","the reserve outlines: one layer, no fill (the hover on the line only), the INK line, one feature for each reserve with a polygon, with its name and state (oh1)","56 of 56 reserves",TRUE
+"fig_07_sdm_current.html","cells","one polygon for each model cell, with the 4 corners of its cell (multiples of 0.2 degrees) and no other point (Sf1)","6969 polygons; 6969 model cells; 0 not the corners",TRUE
+"fig_07_sdm_current.html","cells","no cell id and no current value in the file: no layer id of a cell, and no text with a cell id (Decision 29 points 5 and 7)","0 layer ids; 0 texts",TRUE
+"fig_07_sdm_current.html","cells","the colour of each cell is the colour of its class of the current by rank in the PNG file (FC1, PL1); the fill opacity is MAP_FILL_OPACITY (cc1, co1)","0 not the colour",TRUE
+"fig_07_sdm_current.html","cells","the hover text of each cell: its class of the current (no value), and the line of the hatch for a hatched cell only (hf1)","0 not as the source",TRUE
+"fig_07_sdm_current.html","hatch","the hatched cells: one heavy outline for each cell outside the training range and 3 hatch lines in each (ends on the corners and the midpoints of the edges); no hover (H3, ht1)","32 outlines; 32 cells outside the range",TRUE
+"fig_07_sdm_current.html","paths","the Stage-2 paths: one line for each of the paths of the baseline layer, by its pair, with the points of its line as built (P4a); the colour on the casing (L7a)","97 paths; 0 not as the layer",TRUE
+"fig_07_sdm_current.html","paths","the hover text of each Stage-2 path: the pair, top_current_share of the main rows of tbl_19_sdmres_compare.csv, and the label (hf1, tx1)","0 not as tbl_19",TRUE
+"fig_07_sdm_current.html","layers","the check boxes: each set of paths in its group; the cells, the hatch and the outlines always show (lc2)","Stage-2 paths",TRUE
+"fig_07_sdm_current.html","layers","the legend: one control with the title, the label, the line of the suitability model (T1), the effort caveat, the classes, the path symbols and the hatch with its count; no address (lg2, tx1, ec1)","14 texts",TRUE
+"fig_08_sdm_paths.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
+"fig_08_sdm_paths.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
+"fig_08_sdm_paths.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,375,441 bytes",TRUE
+"fig_08_sdm_paths.html","file","the MD5 of the file (read by check l of STEP 18.2)","2044f69f98b4c35746cd0ddf4756e1fe",TRUE
+"fig_08_sdm_paths.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addPolylines, addLayersControl, addControl",TRUE
+"fig_08_sdm_paths.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
+"fig_08_sdm_paths.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","179,440 points; 0 not allowed; 0 objects that are not pairs",TRUE
+"fig_08_sdm_paths.html","coordinates","no point has more decimals than MAP_DIGITS (rd1)","0 points",TRUE
+"fig_08_sdm_paths.html","bounds","fitBounds and the fit of onRender hold one box: it holds each point and is no wider than needed","the same box",TRUE
+"fig_08_sdm_paths.html","bounds","the data limits of the file are the range of the points","the range",TRUE
+"fig_08_sdm_paths.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","4 and 9",TRUE
+"fig_08_sdm_paths.html","texts","no text of the file holds a decimal degree (as check h)","0 of 838 texts",TRUE
+"fig_08_sdm_paths.html","layers","the panes of the map, each with its zIndex of MAP_PANES (pn1)","5 panes",TRUE
+"fig_08_sdm_paths.html","layers","each call with a point is in a pane (kp1)","0 calls with no pane",TRUE
+"fig_08_sdm_paths.html","layers","the state lines: one layer, no fill, no hover, one feature for each state, the sources in the attribution (tx1, sr1)","1 layer(s)",TRUE
+"fig_08_sdm_paths.html","layers","the reserve outlines: one layer, no fill (the hover on the line only), the INK line, one feature for each reserve with a polygon, with its name and state (oh1)","56 of 56 reserves",TRUE
+"fig_08_sdm_paths.html","hatch","the hatched cells: one heavy outline for each cell outside the training range with the hover of the hatch (no cell layer), and 3 hatch lines in each; the lines have no hover (H3, ht1, hf1)","32 outlines; 32 cells outside the range",TRUE
+"fig_08_sdm_paths.html","paths","the Stage-2 paths: one line for each of the paths of the baseline layer, by its pair, with the points of its line as built (P4a); the colour and the dash (L8a)","97 paths; 0 not as the layer",TRUE
+"fig_08_sdm_paths.html","paths","the hover text of each Stage-2 path: the pair, compared (yes or no) of the main rows of tbl_19_sdmres_compare.csv, and the label (hf1, tx1)","0 not as tbl_19",TRUE
+"fig_08_sdm_paths.html","paths","the paths of main: one line for each compared pair, with the points of its line in the layer, each a cell centre (an odd multiple of 0.1 degrees; Q2); the colour (L8a)","94 paths; 0 not as the layer",TRUE
+"fig_08_sdm_paths.html","paths","the hover text of each path of main: the pair, route_overlap, material_route, material_rank, material_pair and path_length_ratio of tbl_19 (main), and the label (hf1, tx1)","0 not as tbl_19",TRUE
+"fig_08_sdm_paths.html","layers","the check boxes: each set of paths in its group; the cells, the hatch and the outlines always show (lc2)","Paths on the suitability-based surface, Stage-2 paths",TRUE
+"fig_08_sdm_paths.html","layers","the legend: one control with the title, the label, the line of the suitability model (T1), the effort caveat, the classes, the path symbols and the hatch with its count; no address (lg2, tx1, ec1)","8 texts",TRUE

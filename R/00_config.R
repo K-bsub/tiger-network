@@ -1415,14 +1415,17 @@ SITE_WIDGET_DIR <- "widgets"
 SITE_MAPS <- data.frame(
   figure = c("fig_01_growth_ranking.png", "fig_02_growth_animation.gif",
              "fig_03_reserve_network.png", "fig_04_suitability_classes.png",
-             "fig_05_suitability_value.png", "fig_06_effort_gistar.png"),
+             "fig_05_suitability_value.png", "fig_06_effort_gistar.png",
+             "fig_07_sdm_current.png", "fig_08_sdm_paths.png"),
   file   = c("fig_01_growth_ranking.html", "fig_02_growth_animation.html",
              "fig_03_reserve_network.html", "fig_04_suitability_classes.html",
-             "fig_05_suitability_value.html", "fig_06_effort_gistar.html"),
-  kind   = c("chart", "map", "map", "map", "map", "map"),
+             "fig_05_suitability_value.html", "fig_06_effort_gistar.html",
+             "fig_07_sdm_current.html", "fig_08_sdm_paths.html"),
+  kind   = c("chart", "map", "map", "map", "map", "map", "map", "map"),
   stringsAsFactors = FALSE)
 # (2026-11-28, task 20.2: fig_03, the map of STEP 20.1 of scripts/12.)
 # (2026-11-28, task 20.3: fig_04-fig_06, the maps of STEP 20.2.)
+# (2026-11-29, task 20.4: fig_07 and fig_08, the maps of STEP 20.3.)
 # vy1: the numbers of the captions (Decision 28 point 5), written by STEP
 # 18.1 from the committed tables only; a page reads them with {{< var >}}.
 SITE_VARIABLES_FILE <- "_variables.yml"
@@ -1447,7 +1450,13 @@ SITE_VARS_TABLES    <- c(t01 = "tbl_01_reserve_growth",
                          t16s = "tbl_16_sdm_sensitivity",
                          t16p = "tbl_16_sdm_prediction",
                          t16r = "tbl_16_sdm_reserve_check",
-                         t18  = "tbl_18_gistar")
+                         t18  = "tbl_18_gistar",
+                         # (2026-11-29, task 20.4) the captions of fig_07
+                         # and fig_08 (Decision 27 point 10; nz1)
+                         t19c = "tbl_19_sdmres_compare",
+                         t19s = "tbl_19_sdmres_compare_summary",
+                         t19p = "tbl_19_sdmres_pairs",
+                         t19q = "tbl_19_sdmres_qa")
 SITE_SKIP_DIRS     <- c("_site", ".quarto", "site_libs")  # render folders
 
 # ---- Stage 4: the QA of the site (task 18.6, 2026-11-21) ---------------------
@@ -1570,7 +1579,13 @@ MAP_QA_METHODS <- list(
   fig_05_suitability_value   = c("addProviderTiles", "createMapPane",
                                  "addPolygons", "addPolylines", "addControl"),
   fig_06_effort_gistar       = c("addProviderTiles", "createMapPane",
-                                 "addPolygons", "addControl"))
+                                 "addPolygons", "addControl"),
+  fig_07_sdm_current         = c("addProviderTiles", "createMapPane",
+                                 "addPolygons", "addPolylines",
+                                 "addLayersControl", "addControl"),
+  fig_08_sdm_paths           = c("addProviderTiles", "createMapPane",
+                                 "addPolygons", "addPolylines",
+                                 "addLayersControl", "addControl"))
 
 # ---- Stage 4: the maps of fig_03-fig_08 (task 20.1, 2026-11-28) --------------
 # Process choices of task 20.1: wk1, sp1, ro1, oh1, hf1, tx1, ec1, lg2, mk1,
@@ -1797,6 +1812,88 @@ MAP_HATCH_HALO   <- "#ffffff"
 # fig_05: the colour bar of the legend (the breaks of the PNG legend).
 MAP_FIG05_TICKS  <- seq(0, 1, 0.25)
 MAP_LEGEND_BAR_PX <- c(width = 150L, height = 12L)
+
+# ---- Stage 4: the maps of fig_07 and fig_08 (task 20.4, 2026-11-29) ----------
+# Decision 29 points 3, 7, 8, 9 and 10 (P4 with P4a, C2, Q2, H3, T2); the
+# process choices of tasks 19.2 (rd1, ht1, zm1), 20.1 (cc1, hf1, tx1, ec1,
+# lg2, lc2, pn1, rg1, kp1, fh1) and 20.3 (co1 and sr1, read here for fig_07
+# and fig_08 too), and nz1 of task 20.4 (the count of the cells with no
+# current comes from the text of a row of tbl_19_sdmres_qa.csv; STEP 20.3
+# checks it against the current file). Each text is a draft (T2).
+# rg1: the files that each map reads. The model cells of fig_07 are built
+# again from their cell index (Sf1); the hatch is the flag of the
+# prediction layer (as scripts/10 STEP 17.3).
+MAP_FIG07_FILES <- c(
+  current     = file.path(DIR_PROCESSED, sprintf(SDMRES_LAYER_CURRENT, "main",
+                                                 SDMRES_FIG07_PHASE)),
+  pred        = file.path(DIR_PROCESSED, "sdm_prediction_cell02.csv"),
+  stage2      = file.path(DIR_PROCESSED, "lcp_reserve_network_7755.gpkg"),
+  reserves    = file.path(DIR_PROCESSED, "boundary_reserves_all_7755.gpkg"),
+  states      = file.path(DIR_PROCESSED, "boundary_states_7755.gpkg"),
+  doi_tiger   = file.path(DIR_RAW, "gbif", "gbif_tiger_download_doi.txt"),
+  doi_mammals = file.path(DIR_RAW, "gbif_background",
+                          "background_download_doi.txt"),
+  t19c        = file.path(DIR_TABLES, "tbl_19_sdmres_compare.csv"),
+  t19q        = file.path(DIR_TABLES, "tbl_19_sdmres_qa.csv"))
+MAP_FIG08_FILES <- c(
+  sdm         = file.path(DIR_PROCESSED, SDMRES_LAYER_PATHS),
+  pred        = file.path(DIR_PROCESSED, "sdm_prediction_cell02.csv"),
+  stage2      = file.path(DIR_PROCESSED, "lcp_reserve_network_7755.gpkg"),
+  reserves    = file.path(DIR_PROCESSED, "boundary_reserves_all_7755.gpkg"),
+  states      = file.path(DIR_PROCESSED, "boundary_states_7755.gpkg"),
+  doi_tiger   = file.path(DIR_RAW, "gbif", "gbif_tiger_download_doi.txt"),
+  doi_mammals = file.path(DIR_RAW, "gbif_background",
+                          "background_download_doi.txt"),
+  t19c        = file.path(DIR_TABLES, "tbl_19_sdmres_compare.csv"))
+# The layers and the rows: the Stage-2 baseline paths (path_status "path";
+# Decision 29 point 3), the phase-1 paths of the main surface (status
+# "path"; point 8), and the rows of tbl_19_sdmres_compare.csv for main
+# (hf1). nz1: the row of tbl_19_sdmres_qa.csv that gives the count.
+MAP_FIG78_STAGE2_LAYER <- SDMRES_COMPARE_SURFACE            # "baseline"
+MAP_FIG08_SDM_LAYER    <- paste0("main_", SDMRES_FIG07_PHASE) # "main_phase1"
+MAP_FIG78_COMPARE_SURFACE <- "main"
+MAP_FIG07_NO_CURRENT_ROW <- "fig_07: the cells with no current are in the lowest class"
+# The guard of Q2: a vertex of a path at 0.2 degrees, back in lng/lat, is
+# at most this far from a cell centre ((i + 0.5) x SDM_GRAIN_DEG).
+MAP_FIG08_CENTRE_TOL_DEG <- 1e-6
+# The titles (drafts from the PNG titles; tx1), the lines of the legends
+# (the label of policy section 3; T1: the surface comes from the
+# suitability model; ec1: the effort caveat of the PNG captions), the
+# headings and the labels (the PNG legends) and the groups of the check
+# boxes (lc2).
+MAP_FIG07_TITLE <- paste("Modelled current between the tiger reserves on a",
+                         "suitability-based surface")
+MAP_FIG08_TITLE <- paste("Least-cost paths between the tiger reserves:",
+                         "suitability-based surface and Stage-2 surface")
+MAP_FIG07_LINE <- paste0("Paths and current: ", MAP_LABEL_MODELLED, ".")
+MAP_FIG08_LINE <- paste0("Paths: ", MAP_LABEL_MODELLED, ".")
+MAP_FIG78_T1 <- paste("The resistance comes from the suitability model; its",
+                      "presences are iNaturalist tiger records, obscured by",
+                      "the source to their cell of 0.2°.")
+MAP_FIG78_CAVEAT <- paste("Caveat: most presence records are in the reserves,",
+                          "so a low resistance in a reserve partly shows",
+                          "where people record tigers.")
+MAP_FIG07_HEADINGS <- c(cells = "Total current, phase 1 (class by rank)",
+                        paths = "Modelled route", hatch = "Hatch")
+MAP_FIG08_HEADING  <- "Modelled least-cost path"
+MAP_FIG78_PATH_LABELS <- c(
+  sdm    = "Least-cost path on the suitability-based surface (main)",
+  stage2 = "Stage-2 least-cost path (baseline surface, 1 km)")
+MAP_FIG78_GROUPS <- c(sdm = "Paths on the suitability-based surface",
+                      stage2 = "Stage-2 paths")
+# hf1: the hover fields (the columns of tbl_19_sdmres_compare.csv, then the
+# label), and the field of a cell of fig_07.
+MAP_FIG07_HOVER_CELL <- "current class (by rank)"
+MAP_FIG07_HOVER_S2   <- c("top_current_share", "note")
+MAP_FIG08_HOVER_SDM  <- c("route_overlap", "material_route", "material_rank",
+                          "material_pair", "path_length_ratio", "note")
+MAP_FIG08_HOVER_S2   <- c("compared", "note")
+# The widths of the lines (pixels; start values from the ratios of the PNG
+# files: fig_07 the cyan line on the ink casing; fig_08 the purple line and
+# the grey dashes) and the dash of the Stage-2 paths of fig_08.
+MAP_FIG78_PATH_WEIGHT <- c(casing = 3, line = 1.5, sdm = 2.5, stage2 = 1.5,
+                           hover = 4)
+MAP_FIG08_DASH <- "6 4"
 
 # ---- Convenience -----------------------------------------------------------
 `%||%` <- function(a, b) if (is.null(a) || length(a) == 0) b else a

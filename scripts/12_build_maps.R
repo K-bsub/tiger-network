@@ -59,7 +59,18 @@
 #              legends (lg2); the guards against the captions (vy1; ca1 of
 #              task 20.3: the area range of the cells); K1 (i) by pane (kp1);
 #              the saves
-#   STEP 20.4 (tasks 20.2-20.3)  the QA of the new map files by a second path
+#   STEP 20.3 (task 20.4)  the maps of fig_07 and fig_08 (Decision 29 points
+#              3, 7, 8 and 9): the hand-made case (map_self_test_fig78());
+#              the guards; the read lists of rg1; fig_07: the model cells
+#              with the class of the phase-1 current of main by rank (FC1;
+#              no value), the hatch and the 97 Stage-2 paths (cyan on a
+#              casing); fig_08: the 94 paths of main through the cell
+#              centres (the guard of Q2), the 97 Stage-2 paths (grey dashes)
+#              and the hatch (its outline with the hover of the hatch); the
+#              check boxes of the paths (lc2); the legends; the guards
+#              against the captions (vy1; nz1 of task 20.4); K1 (i) by pane;
+#              the saves
+#   STEP 20.4 (tasks 20.2-20.4)  the QA of the new map files by a second path
 #              (sp1; the hand-made case map_qa_self_test_fig03() first): for
 #              fig_03 K1 (ii) by pane, the panes, the layers, each path, node
 #              mark, 10 km cell and pinch-point mark against the inputs read
@@ -69,7 +80,11 @@
 #              for fig_04-fig_06 K1 (ii) by pane, the panes, the layers, each
 #              cell against its corners, its colour and its hover text (own
 #              code: map_qa_cells_expect(); the colours of fig_05 by ggplot2
-#              itself), no cell id in a file, the hatch and the legend ->
+#              itself), no cell id in a file, the hatch and the legend;
+#              (task 20.4; map_qa_self_test_fig78() first) for fig_07 and
+#              fig_08 the cells and their classes (own rank code), each path
+#              by its pair against the layer, the cell centres of the paths
+#              of main, the hover values against tbl_19, the check boxes ->
 #              outputs/tables/tbl_21_map_qa.csv (the rows of STEPs 19.2 and
 #              20.4), then a stop if a check fails
 #
@@ -103,6 +118,12 @@
 # effort_inat Gi*; no cell id, rank, covariate, presence or background
 # field, Gi* value or p-value (Decision 29 points 5 and 6). The script reads
 # no tiger Gi* layer, no tiger record and no model file.
+# (2026-11-29, task 20.4) fig_07 and fig_08: the files of MAP_FIG07_FILES
+# and MAP_FIG08_FILES only (rg1). fig_07 holds the model cells with the
+# class of the current by rank (no value); both maps hold the 97 Stage-2
+# paths as built (each vertex a centre of a 1 km cell; P4a) and fig_08 the
+# 94 paths of main through the centres of the 0.2 degree cells (Q2). Each
+# path is labelled "modelled, not observed".
 #
 # INPUTS:  outputs/tables/tbl_01_reserve_growth.csv; tbl_02_regional_rollup.csv
 #          and tbl_07_census_join_check.csv (the values of the captions, to
@@ -127,12 +148,21 @@
 #          tbl_18_gistar.csv; for the captions also tbl_00_data_audit.csv,
 #          tbl_16_sdm_cv.csv, tbl_16_sdm_sensitivity.csv and
 #          tbl_16_sdm_reserve_check.csv.
+#          (task 20.4) MAP_FIG07_FILES and MAP_FIG08_FILES: data/processed/
+#          circ_current_main_phase1_cell02.csv, sdm_prediction_cell02.csv
+#          (the flag of the hatch), lcp_reserve_network_7755.gpkg (layer
+#          baseline), lcp_sdm_network_7755.gpkg (layer main_phase1), the
+#          reserve and state layers, the two DOI files;
+#          outputs/tables/tbl_19_sdmres_compare.csv, tbl_19_sdmres_qa.csv;
+#          for the captions also tbl_19_sdmres_compare_summary.csv and
+#          tbl_19_sdmres_pairs.csv.
 # OUTPUTS: site/widgets/fig_01_growth_ranking.html,
 #          site/widgets/fig_02_growth_animation.html and (task 20.2)
 #          site/widgets/fig_03_reserve_network.html and (task 20.3)
 #          fig_04_suitability_classes.html, fig_05_suitability_value.html,
-#          fig_06_effort_gistar.html (committed with the site, after the
-#          QA); outputs/tables/tbl_21_map_qa.csv.
+#          fig_06_effort_gistar.html and (task 20.4) fig_07_sdm_current.html,
+#          fig_08_sdm_paths.html (committed with the site, after the QA);
+#          outputs/tables/tbl_21_map_qa.csv.
 # =============================================================================
 
 suppressPackageStartupMessages({
@@ -656,10 +686,141 @@ for (z in f456) {
 rule("STEP 20.2 done.")
 
 # ==============================================================================
-# STEP 20.4 — the QA of the new map files, by a second path (tasks 20.2-20.3)
+# STEP 20.3 — the maps of fig_07 and fig_08 (task 20.4)
+# ==============================================================================
+# Decision 29 points 3, 7, 8, 9 and 10 (P4 with P4a, C2, Q2, H3, T2); the
+# process choices of tasks 19.2, 20.1 (cc1, hf1, tx1, ec1, lg2, lc2, pn1,
+# rg1, kp1), 20.3 (co1, sr1) and 20.4 (nz1). The maps read only the files of
+# MAP_FIG07_FILES and MAP_FIG08_FILES (rg1): the phase-1 current of main
+# (id, current), the prediction layer (the flag of the hatch only), the
+# Stage-2 baseline paths, the phase-1 paths of main, the reserve layer, the
+# state layer, the GBIF DOI files and tbl_19 (the hover values; nz1). The
+# classes of the current are made again by sdm_rank_class() (FC1).
+rule("STEP 20.3 — the maps of fig_07 and fig_08 (task 20.4)")
+st23 <- map_self_test_fig78()
+print(st23, right = FALSE, row.names = FALSE)
+if (!all(st23$pass)) {
+  stop("The hand-made case of STEP 20.3 failed; no file was written.",
+       call. = FALSE)
+}
+f07_name <- "fig_07_sdm_current"
+f08_name <- "fig_08_sdm_paths"
+f78 <- c(f07_name, f08_name)
+run_guards(list(
+  "SITE_MAPS holds the files of this STEP" =
+    all(paste0(f78, ".html") %in% SITE_MAPS$file),
+  "the inputs of fig_07 and fig_08 exist (MAP_FIG07_FILES, MAP_FIG08_FILES)" =
+    all(file.exists(c(MAP_FIG07_FILES, MAP_FIG08_FILES))),
+  "MAP_QA_METHODS and MAP_MAX_ZOOM hold the two maps" =
+    all(f78 %in% names(MAP_QA_METHODS)) && all(f78 %in% names(MAP_MAX_ZOOM)),
+  "no input is a tiger record, a tiger surface, a tiger Gi* or the model file (rg1)" =
+    !any(grepl(MAP_READ_REFUSED, basename(c(MAP_FIG07_FILES, MAP_FIG08_FILES)))),
+  "fig_07 reads the phase-1 current of main (Decision 27 point 9, P3a)" =
+    identical(SDMRES_FIG07_PHASE, "phase1") &&
+    grepl("^circ_current_main_phase1_", basename(MAP_FIG07_FILES[["current"]])),
+  "the colours of fig_07 and fig_08 are hex colours; 5 classes (fig_class_labels())" =
+    map_hex_ok(map_hex6(c(SDMRES_FIG07_PATH_COL, SDMRES_FIG08_COLOURS))) &&
+    identical(as.integer(SDMRES_FIG_N_CLASSES), 5L),
+  "each pane of the two maps is in MAP_PANES (pn1)" =
+    all(c("tn_cells", "tn_states", "tn_reserves", "tn_hatch", "tn_paths_sdm",
+          "tn_paths") %in% names(MAP_PANES))
+), "STEP 20.3 guards")
+rd23 <- map_reader(list(fig_07 = unname(MAP_FIG07_FILES),
+                        fig_08 = unname(MAP_FIG08_FILES)))
+cur07  <- rd23$read(MAP_FIG07_FILES[["current"]], "fig_07")
+pred07 <- rd23$read(MAP_FIG07_FILES[["pred"]], "fig_07")
+s207   <- rd23$read(MAP_FIG07_FILES[["stage2"]], "fig_07",
+                    layer = MAP_FIG78_STAGE2_LAYER)
+res07  <- rd23$read(MAP_FIG07_FILES[["reserves"]], "fig_07")
+st07   <- rd23$read(MAP_FIG07_FILES[["states"]], "fig_07")
+doi_t7 <- map_doi(rd23$read(MAP_FIG07_FILES[["doi_tiger"]], "fig_07"))
+doi_m7 <- map_doi(rd23$read(MAP_FIG07_FILES[["doi_mammals"]], "fig_07"))
+t19c7  <- rd23$read(MAP_FIG07_FILES[["t19c"]], "fig_07")
+t19q7  <- rd23$read(MAP_FIG07_FILES[["t19q"]], "fig_07")
+sdm08  <- rd23$read(MAP_FIG08_FILES[["sdm"]], "fig_08", layer = MAP_FIG08_SDM_LAYER)
+pred08 <- rd23$read(MAP_FIG08_FILES[["pred"]], "fig_08")
+s208   <- rd23$read(MAP_FIG08_FILES[["stage2"]], "fig_08",
+                    layer = MAP_FIG78_STAGE2_LAYER)
+res08  <- rd23$read(MAP_FIG08_FILES[["reserves"]], "fig_08")
+st08   <- rd23$read(MAP_FIG08_FILES[["states"]], "fig_08")
+doi_t8 <- map_doi(rd23$read(MAP_FIG08_FILES[["doi_tiger"]], "fig_08"))
+doi_m8 <- map_doi(rd23$read(MAP_FIG08_FILES[["doi_mammals"]], "fig_08"))
+t19c8  <- rd23$read(MAP_FIG08_FILES[["t19c"]], "fig_08")
+src07 <- sprintf(MAP_FIG45_SOURCES, doi_t7, doi_m7)
+src08 <- sprintf(MAP_FIG45_SOURCES, doi_t8, doi_m8)
+cm7 <- map_fig78_compare(t19c7)
+cm8 <- map_fig78_compare(t19c8)
+d07 <- map_fig07_data(cur07, pred07, s207, cm7, res07, st07)
+d08 <- map_fig08_data(sdm08, pred08, s208, cm8, res08, st08)
+mp07 <- map_fig78_map(d07, k, f07_name, src07)
+mp08 <- map_fig78_map(d08, k, f08_name, src08)
+cat("fig_07: model cells:", fmt_n(d07$n$cells), "| classes 5 to 1:",
+    paste(fmt_n(as.integer(d07$n$classes)), collapse = ", "),
+    "| cells with no current:", d07$n$zero, "| hatched cells:", d07$n$oor,
+    "| Stage-2 paths:", d07$n$stage2, "\n")
+cat("fig_08: paths of main:", d08$n$sdm, "| Stage-2 paths:", d08$n$stage2,
+    "| hatched cells:", d08$n$oor, "\n")
+cat("vertices (rounded, unique): Stage-2 paths", fmt_n(length(d07$keys$tn_paths)),
+    "| paths of main", fmt_n(length(d08$keys$tn_paths_sdm)), "| cells",
+    fmt_n(length(d07$keys$tn_cells)), "\n")
+# The values of the captions (vy1), as STEP 18.1 of scripts/11 writes them.
+v78 <- site_vars_fig07(t19c7, site_read_table(src_cap[["t19s"]]),
+                       site_read_table(src_cap[["t19p"]]), t19q7)
+n_k <- SDMRES_FIG_N_CLASSES; n_c <- d07$n$cells
+run_guards(list(
+  "the model cells of fig_07 are the cells of fig_04 (the prediction layer)" =
+    setequal(d07$cells$id, d45$cells$id),
+  "FC1: the class sizes are ceiling(j n / k) - ceiling((j - 1) n / k) (classes 5 to 1)" =
+    identical(as.numeric(d07$n$classes), vapply(seq_len(n_k), function(j) {
+      ceiling(j * n_c / n_k) - ceiling((j - 1) * n_c / n_k)
+    }, numeric(1))),
+  "nz1: the cells with no current are the count of tbl_19_sdmres_qa.csv and of the caption, all in the lowest class" =
+    identical(map_no_current_count(t19q7), as.integer(d07$n$zero)) &&
+    identical(v78[["fig07.n_zero"]], fmt_n(d07$n$zero)) &&
+    all(d07$cells$cls[d07$cells$zero] == 1L),
+  "the Stage-2 paths are the paths of the caption and of tbl_19 (main rows)" =
+    identical(v78[["fig07.n_s2"]], fmt_n(d07$n$stage2)) &&
+    d08$n$stage2 == d07$n$stage2,
+  "the paths of main are the compared pairs of the caption (R3)" =
+    identical(v78[["fig07.n_cmp"]], fmt_n(d08$n$sdm)),
+  "the hatched cells are those of fig_04 and fig_05 (H3)" =
+    d07$n$oor == d45$n$oor && d08$n$oor == d45$n$oor,
+  "the DOIs are those of the maps of fig_04 and fig_05" =
+    identical(c(doi_t7, doi_m7, doi_t8, doi_m8), c(doi_t, doi_m, doi_t, doi_m)),
+  "each path holds the label \"modelled, not observed\" in its hover text (tx1)" =
+    all(grepl(MAP_LABEL_MODELLED, c(d07$stage2$tip07, d08$stage2$tip08,
+                                    d08$sdm$tip), fixed = TRUE)),
+  "the legends hold the title, the label, T1 and the caveat (T2, tx1, ec1)" =
+    all(vapply(list(mp07, mp08), function(z) {
+      grepl(MAP_LABEL_MODELLED, z$legend, fixed = TRUE) &&
+        grepl(htmltools::htmlEscape(MAP_FIG78_T1), z$legend, fixed = TRUE) &&
+        grepl(htmltools::htmlEscape(MAP_FIG78_CAVEAT), z$legend, fixed = TRUE)
+    }, logical(1)))
+), "fig_07 and fig_08 checks")
+mp78 <- stats::setNames(list(mp07, mp08), f78)
+for (z in f78) {
+  run_guards(map_check_leaflet(mp78[[z]]$widget, mp78[[z]]$keys,
+                               mp78[[z]]$bounds, mp78[[z]]$methods,
+                               mp78[[z]]$texts),
+             paste(z, "K1 (i) (Decision 29 point 13; kp1)"))
+}
+cat("files read by the maps (rg1):\n")
+print(rd23$log(), row.names = FALSE, right = FALSE)
+f78_path <- stats::setNames(file.path(MAP_OUT_DIR, paste0(f78, ".html")), f78)
+for (z in f78) {
+  title <- if (z == f07_name) MAP_FIG07_TITLE else MAP_FIG08_TITLE
+  s78 <- map_save_widget(mp78[[z]]$widget, f78_path[[z]], title)
+  cat(basename(f78_path[[z]]), ":", s78$status, ",", fmt_n(s78$bytes),
+      "bytes | the maximum zoom:", MAP_MAX_ZOOM[[z]], "\n")
+}
+rule("STEP 20.3 done.")
+
+# ==============================================================================
+# STEP 20.4 — the QA of the new map files, by a second path (tasks 20.2-20.4)
 # ==============================================================================
 # sp1 of task 20.1: this STEP gets the checks of each map in the task that
-# writes the map (task 20.2: fig_03; task 20.3: fig_04-fig_06). It reads
+# writes the map (task 20.2: fig_03; task 20.3: fig_04-fig_06; task 20.4:
+# fig_07 and fig_08). It reads
 # each file again (map_qa_read()) and the inputs again (map_reader(); own
 # code for the node marks, the 10 km cells and the edges:
 # map_qa_fig03_expect(); for the model cells: map_qa_cells_expect()). Only
@@ -667,19 +828,23 @@ rule("STEP 20.2 done.")
 # files come from the STEPs above. It
 # writes tbl_21_map_qa.csv with the rows of STEP 19.2 and its own, then
 # stops if a check fails.
-rule("STEP 20.4 — the QA of the new map files, by a second path (K1 (ii); tasks 20.2-20.3)")
+rule("STEP 20.4 — the QA of the new map files, by a second path (K1 (ii); tasks 20.2-20.4)")
 mq20 <- map_qa_self_test_fig03()
 print(mq20, right = FALSE, row.names = FALSE)
 # (2026-11-28, task 20.3) the hand-made case of the maps of fig_04-fig_06.
 mq22 <- map_qa_self_test_cells()
 print(mq22, right = FALSE, row.names = FALSE)
-if (!all(mq20$pass) || !all(mq22$pass)) {
+# (2026-11-29, task 20.4) the hand-made case of the maps of fig_07, fig_08.
+mq23 <- map_qa_self_test_fig78()
+print(mq23, right = FALSE, row.names = FALSE)
+if (!all(mq20$pass) || !all(mq22$pass) || !all(mq23$pass)) {
   stop("The hand-made case of STEP 20.4 failed; no QA table was written.",
        call. = FALSE)
 }
 tc <- c(paste("STEP 20.1:", st20$check), paste("STEP 20.2:", st22$check),
-        paste("STEP 20.4:", mq20$check), paste("STEP 20.4:", mq22$check))
-tp <- c(st20$pass, st22$pass, mq20$pass, mq22$pass)
+        paste("STEP 20.3:", st23$check), paste("STEP 20.4:", mq20$check),
+        paste("STEP 20.4:", mq22$check), paste("STEP 20.4:", mq23$check))
+tp <- c(st20$pass, st22$pass, st23$pass, mq20$pass, mq22$pass, mq23$pass)
 qa <- rbind(qa, data.frame(
   file = "test case", group = "test case", check = tc,
   value = ifelse(tp, "pass", "fail"), pass = tp, stringsAsFactors = FALSE))
@@ -740,11 +905,35 @@ for (z in f456) {
   qa <- add_file(rbind(map_qa_leaflet(rdz, z, exz$allowed, MAP_QA_METHODS[[z]]),
                        map_qa_cells(rdz, exz, k)), basename(f456_path[[z]]))
 }
+# (2026-11-29, task 20.4) fig_07 and fig_08: the inputs read again (own
+# read list), the expected cells, classes (own rank code), hatch, paths by
+# pair and hover values (map_qa_fig78_expect()), then the checks of each
+# saved file.
+rq3 <- map_reader(list(qa07 = unname(MAP_FIG07_FILES),
+                       qa08 = unname(MAP_FIG08_FILES)))
+q78 <- list(
+  cur = rq3$read(MAP_FIG07_FILES[["current"]], "qa07"),
+  pred = rq3$read(MAP_FIG07_FILES[["pred"]], "qa07"),
+  s2 = rq3$read(MAP_FIG07_FILES[["stage2"]], "qa07", layer = MAP_FIG78_STAGE2_LAYER),
+  sdm = rq3$read(MAP_FIG08_FILES[["sdm"]], "qa08", layer = MAP_FIG08_SDM_LAYER),
+  t19c = rq3$read(MAP_FIG07_FILES[["t19c"]], "qa07"),
+  res = rq3$read(MAP_FIG07_FILES[["reserves"]], "qa07"),
+  states = rq3$read(MAP_FIG07_FILES[["states"]], "qa07"),
+  sources = sprintf(MAP_FIG45_SOURCES,
+                    map_doi(rq3$read(MAP_FIG07_FILES[["doi_tiger"]], "qa07")),
+                    map_doi(rq3$read(MAP_FIG07_FILES[["doi_mammals"]], "qa07"))))
+for (z in f78) {
+  exz <- map_qa_fig78_expect(substr(z, 1, 6), q78)
+  rdz <- map_qa_read(f78_path[[z]])
+  qa <- add_file(rbind(map_qa_leaflet(rdz, z, exz$allowed, MAP_QA_METHODS[[z]]),
+                       map_qa_fig78(rdz, exz, k)), basename(f78_path[[z]]))
+}
 qa_file <- file.path(DIR_TABLES, sprintf("tbl_%02d_%s.csv", MAP_QA_TABLE_NN,
                                          MAP_QA_TABLE_SLUG))
 qa_new <- !file.exists(qa_file)
 write_table(qa, MAP_QA_TABLE_NN, MAP_QA_TABLE_SLUG)
-print_qa_files(qa, c(basename(f03), "sources", basename(f456_path)))
+print_qa_files(qa, c(basename(f03), "sources", basename(f456_path),
+                    basename(f78_path)))
 cat("\nQA of STEP 20.4: ", sum(qa$pass[-seq_len(n_192)]), " of ",
     nrow(qa) - n_192, " pass | tbl_21 (STEPs 19.2 and 20.4): ", sum(qa$pass),
     " of ", nrow(qa), " pass (", sum(qa$group == "test case"),

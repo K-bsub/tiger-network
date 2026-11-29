@@ -55,6 +55,13 @@
 #              STEP 20.2 of scripts/12 checks it against the model cells);
 #              SITE_MAPS holds fig_04-fig_06, so the Habitat page shows them
 #              in frames.)
+#   (2026-11-29, task 20.4; vy1: also the numbers of the captions of fig_07
+#              and fig_08, from tbl_19_sdmres_compare, _compare_summary,
+#              _pairs and _qa (nz1 of task 20.4: the count of the cells with
+#              no current is the text of a row of tbl_19_sdmres_qa; STEP 20.3
+#              of scripts/12 checks it against the current file); SITE_MAPS
+#              holds fig_07 and fig_08, so the Check page shows them in
+#              frames.)
 #   STEP 18.2 (task 18.6)  the QA of the rendered site/_site/, by a second
 #              path (the site_qa_* functions; x1: xml2): it runs only if
 #              site/_site/index.html is newer than each file of site/;
@@ -73,6 +80,9 @@
 #              of STEP 19.2 passes and holds the MD5 of each map file.)
 #   (2026-11-28, task 20.2; sp1 of task 20.1: tbl_21_map_qa.csv is written
 #              by STEP 20.4 of scripts/12, with the rows of STEP 19.2.)
+#   (2026-11-29, task 20.4; im1: the first check of b: the count of the
+#              images is the count of the figures that are not on
+#              SITE_MAPS. With fig_07 and fig_08 in frames, this count is 0.)
 #
 # RUN (r1 of task 18.4): in a NEW R session with tiger-network.Rproj open:
 #   source("scripts/11_build_site.R")
@@ -305,7 +315,9 @@ vars <- c(site_vars_growth(vt$t01, vt$t02, vt$t07),
           site_vars_fig03(vt$t01, vt$t03, vt$t03b, vt$t13, vt$t14p),
           # (2026-11-28, task 20.3) the captions of fig_04-fig_06
           site_vars_fig04(vt$t00, vt$t16c, vt$t16v, vt$t16s, vt$t16p, vt$t16r),
-          site_vars_fig06(vt$t00, vt$t18))
+          site_vars_fig06(vt$t00, vt$t18),
+          # (2026-11-29, task 20.4) the captions of fig_07 and fig_08
+          site_vars_fig07(vt$t19c, vt$t19s, vt$t19p, vt$t19q))
 var_keys_used <- unique(unlist(lapply(have_refs, function(r) r$vars)))
 run_guards(list(
   "each {{< var >}} key of each page is a key of the file" =
@@ -453,10 +465,16 @@ if (!fr$fresh) {
                           alt = character(0), caption = character(0))
   }
   img_found <- file.exists(file.path(out_dir, img_all$src))
-  add("b images", "each image of each page is a file in _site/",
-      paste(sum(img_found), "of", nrow(img_all)),
-      nrow(img_all) > 0 && all(img_found))
   img_figs <- SITE_FIGURES[!SITE_FIGURES$file %in% SITE_MAPS$figure, ]
+  # (2026-11-29, task 20.4) With fig_07 and fig_08 on SITE_MAPS, each figure
+  # is a map and no page has an image. The count of the images must be the
+  # count of the figures that are not on SITE_MAPS (0 now), not "more than
+  # 0" (im1 of task 20.4).
+  add("b images",
+      "each image of each page is a file in _site/; the count of the images is the count of the figures of SITE_FIGURES that are not on SITE_MAPS",
+      paste(sum(img_found), "of", nrow(img_all), "; expected",
+            nrow(img_figs)),
+      nrow(img_all) == nrow(img_figs) && all(img_found))
   pages_figs <- vapply(names(SITE_PAGES), function(k) {
     setequal(basename(img_all$src[img_all$page == k]),
              img_figs$file[img_figs$page == k]) &&
