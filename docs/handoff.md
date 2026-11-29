@@ -99,12 +99,12 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 20 in progress — task 20.1 done (the process choices of the maps of `fig_03`–`fig_08`); Week 19 complete and pushed** · 2026-11-28
+## Current state  ·  **Week 20 in progress — tasks 20.1–20.2 done (the process choices of the maps of `fig_03`–`fig_08`; the interactive `fig_03` and its QA); Week 19 complete and pushed** · 2026-11-28
 
 ### Where the project is
 
-- **Week 20 so far (2026-11-28; task 20.1; full record: the change log in
-  `methodology.md`):**
+- **Week 20 so far (2026-11-28; tasks 20.1–20.2; full record: the change
+  log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:
     `cf1bf3d` (the analysis files of tasks 19.3–19.4, with a `docs:`
     message) and `2717e71` ("Week 19": the docs and the site files);
@@ -130,11 +130,26 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
   - Found in task 20.1: the K1 functions of Week 19 do not read the
     points of a marker layer (see "Known gotchas"). `fig_02` has no
     marker, so its result stands.
-  - **Next: task 20.2** — STEP 20.1 (the map of `fig_03`) and its checks
-    in STEP 20.4; the path of the markers in K1 (i) and K1 (ii); the line
-    of the census caveat in the map of `fig_02`; the frame of the
-    Connectivity page; the CSS rule in `_quarto.yml`; the values of the
-    caption; the chat's test first (ts1).
+  - Task 20.2 (two runs on the project machine): STEP 20.1 of
+    `scripts/12` writes `fig_03_reserve_network.html` (4,565,569 bytes;
+    56 reserves, 47 node marks with 12 rings, 73 edge paths with 13
+    bridge links, 200 pinch points in 194 cells of 10 km); STEP 20.4 checks
+    it by the second path (48 of 48) and writes `tbl_21` (104 of 104);
+    STEP 18.2 58 of 58. K1 reads the marker points by pane (kp1). The map
+    of `fig_02` has the line of its census caveat (ec1; written again).
+    The Connectivity page has the frame of `fig_03` with a draft caption
+    and description; the CSS rule of the frames is in `_quarto.yml`.
+    - The author's choices after the first run: so1, cf2 with fo1, oh2,
+      cv1, rd1. The reserves of `fig_03` have the fill of the PNG file
+      (`FIG_RESERVE_FILL`, 0.9 opacity) and the hover on their whole area
+      (this changes cc1 and oh1 for `fig_03`); the sources line stays that
+      of the PNG file; the caveat text of `fig_02` stays; rg1 is
+      `map_reader()`.
+    - Not committed yet (task 20.8, or earlier if the author chooses).
+  - **Next: task 20.3** — STEP 20.2, the maps of `fig_04`–`fig_06`, with
+    their checks in STEP 20.4; the size of each file and of the Habitat
+    page. cf2 named `fig_03` only: in `fig_04`–`fig_06` the outlines lie
+    over the cells (cc1). The chat's test first (ts1).
 - **Week 19 so far (2026-11-26 to 2026-11-27; tasks 19.1–19.5; full record:
   Decision 29 and the change log in `methodology.md`):**
   - Task 18.8 is done: the docs commit `3bac6f1` (2026-11-21), pushed.
@@ -368,7 +383,8 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
   **Stage 4 (the story site; Weeks 18–22 since W19a):** Week 18 complete
   (2026-11-21) — the skeleton is live. Week 19 complete
   (2026-11-27; tasks 19.1–19.6): the interactive `fig_01` and `fig_02`
-  are live. Week 20: task 20.1 done (2026-11-28).
+  are live. Week 20: tasks 20.1–20.2 done (2026-11-28; `fig_03` built,
+  not yet committed).
 - **Week 15 in short** (full record: Decision 25 and the change log in
   `methodology.md`):
   - **Decision 25** (task 15.1): the prediction and its published form,
@@ -432,6 +448,7 @@ history.)*
   (`fig_07`, `fig_08`), 20.5 (the QA), 20.6 (the layout item), 20.7 (docs;
   the Week-21 plan), 20.8 (commit).
   *(2026-11-28: task 20.1 done — see "Week 20 so far". Next: task 20.2.)*
+  *(2026-11-28: task 20.2 done — see "Week 20 so far". Next: task 20.3.)*
 - **Read before Week 20:** the Week-20 plan and pitfalls in
   `project-plan.md`; Decision 29 (all points, with the dated notes of
   2026-11-26 and 2026-11-27); the change log of tasks 19.2–19.4 (the
@@ -556,8 +573,8 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
 | `data/processed/resist_sdm_<surface>_cell02.csv` (2 files: `main`, `negexp8`) | The SDM-based resistance of Decision 27 (STEP 17.1): `id`, `x`, `resistance`; 6,969 rows each | No geometry; holds cell ids: no table row from it; no layer published (Decision 27 point 10) |
 | `data/processed/lcp_sdm_network_7755.gpkg` (layers `<surface>_phase1` and `<surface>_phase2`) and `circ_current_<surface>_<phase>_cell02.csv` | The paths on the SDM-based surfaces and the total currents of phase 1 (STEP 17.2) and phase 2 (STEP 17.5) | Modelled paths: never a position finer than 10 km in a committed table or figure; no layer on the site; the current files hold cell ids |
 | `data/processed/boundary_states_7755.gpkg` | Natural Earth states (36), for the state boundaries of the figures | State and district can disagree at a border (gotcha) |
-| `site/` (`_quarto.yml`, seven `.qmd` pages, `figures/`, `tables/_*.md`, `widgets/*.html`, `_variables.yml`) and `.github/workflows/publish.yml` | The story site (Decision 28; the maps and the chart of Decision 29) and its deploy (Quarto 1.10.18 pinned) | `site/figures/`, `site/tables/` and `site/_variables.yml` come from `scripts/11_build_site.R`, and `site/widgets/` from `scripts/12_build_maps.R` (do not edit them by hand); a map file holds the coordinates of its layers (Decision 29); each push to `main` that changes `site/**` or `publish.yml` deploys to `gh-pages` (Decision 28 d1); run the QA (STEP 19.2 and STEP 18.2) before such a commit *(2026-11-27, tasks 19.3–19.4)* |
-| `outputs/tables/tbl_00`–`tbl_21_*`, `outputs/figures/fig_01`–`fig_08` | Committed tables and figures (`tbl_20_site_qa.csv`: the QA of STEP 18.2; `tbl_21_map_qa.csv`: the QA of the map files, STEP 19.2, with the MD5 of each file and no coordinate) | Counts and statistics; positions at 10 km only; `tbl_17` is the publishable reserve table (no presence column); `tbl_18_gistar.csv` holds only the tiger counts of D26 point 7; `fig_04`–`fig_06` (STEP 16.2) show 0.2° model cells only: no point, no presence or background mark; `tbl_18_gistar_qa.csv` is the QA of STEP 16.3; `tbl_19_*` (Decision 27): counts, statistics and pair rows with reserve names, no position, no cell id; `fig_07`–`fig_08` (STEP 17.3): 0.2° cells and modelled path lines at national scale only |
+| `site/` (`_quarto.yml`, seven `.qmd` pages, `figures/`, `tables/_*.md`, `widgets/*.html`, `_variables.yml`) and `.github/workflows/publish.yml` | The story site (Decision 28; the maps and the chart of Decision 29) and its deploy (Quarto 1.10.18 pinned) | `site/figures/`, `site/tables/` and `site/_variables.yml` come from `scripts/11_build_site.R`, and `site/widgets/` from `scripts/12_build_maps.R` (do not edit them by hand); a map file holds the coordinates of its layers (Decision 29); each push to `main` that changes `site/**` or `publish.yml` deploys to `gh-pages` (Decision 28 d1); run the QA (STEP 19.2 and STEP 18.2) before such a commit *(2026-11-27, tasks 19.3–19.4)* *(2026-11-28, task 20.2: `site/widgets/` has 3 files (`fig_03` new); the QA before a commit is STEP 20.4, which writes `tbl_21`, and STEP 18.2)* |
+| `outputs/tables/tbl_00`–`tbl_21_*`, `outputs/figures/fig_01`–`fig_08` | Committed tables and figures (`tbl_20_site_qa.csv`: the QA of STEP 18.2; `tbl_21_map_qa.csv`: the QA of the map files, STEP 19.2, with the MD5 of each file and no coordinate; *(2026-11-28, sp1 of task 20.1)* written by STEP 20.4 with the rows of STEP 19.2) | Counts and statistics; positions at 10 km only; `tbl_17` is the publishable reserve table (no presence column); `tbl_18_gistar.csv` holds only the tiger counts of D26 point 7; `fig_04`–`fig_06` (STEP 16.2) show 0.2° model cells only: no point, no presence or background mark; `tbl_18_gistar_qa.csv` is the QA of STEP 16.3; `tbl_19_*` (Decision 27): counts, statistics and pair rows with reserve names, no position, no cell id; `fig_07`–`fig_08` (STEP 17.3): 0.2° cells and modelled path lines at national scale only |
 
 ### Open items (carried)
 
@@ -578,6 +595,12 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
   of the map frames is in `growth.qmd` only — Week 20, task 20.6. On a
   screen of 320 px, India at the minimum zoom is wider than the frame of
   `fig_02` (zm1).)*
+  *(2026-11-28, task 20.2: the Connectivity page holds the interactive
+  `fig_03` with a draft caption, a draft description and a draft map
+  title, labels and hover texts (`MAP_FIG03_*` in `R/00_config.R`) — the
+  author's edit is in Week 21. The CSS rule of the frames is now in
+  `_quarto.yml` (fh1). The chat cannot see the basemap: the author checks
+  the map of `fig_03` on the project machine.)*
 - `scripts/03` line 101: wrap the literal text in `I()` for `readr` ≥ 2.2
   (no output change; **closed 2026-11-21**). *(2026-11-15: in Week 18, task 18.1 (b);
   the author's answer "W1 + W2".)*
@@ -1041,6 +1064,19 @@ of closed one-time work are in git history.)*
   colour is the CSS `background`). It cannot show a dashed line, a ring
   or a size. The maps of `fig_03`–`fig_08` have a legend of own HTML
   (lg2 of task 20.1).
+- **The PNG file of `fig_03` fills the reserves and draws no outline**
+  (2026-11-28, task 20.2): `geom_sf(data = res_net, fill =
+  FIG_RESERVE_FILL, colour = NA)` in `scripts/07` STEP 12.7. Read the
+  drawing code of a PNG file before a map layer takes its style (cc1);
+  the chat once said the opposite in a question.
+- **A fill makes the whole polygon take the pointer** (2026-11-28, task
+  20.2). With `fill = TRUE`, the hover and the popup of a reserve work
+  on its whole area (oh2). The `svg` element of each map pane has
+  `pointer-events: none` (the CSS of Leaflet), so a feature in a lower
+  pane still gets the pointer where a higher pane has no feature.
+- **`leaflet` writes a fill colour and an opacity also with `fill =
+  FALSE`** (2026-11-28, task 20.2): the line colour and 0.2. A check of
+  "no fill" reads `fill`, not `fillOpacity`.
 
 ---
 

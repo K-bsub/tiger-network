@@ -1863,7 +1863,7 @@ decides at the start of the week.
 | # | Task | Done when | Est. |
 |---|---|---|---|
 | 20.1 ✅ | Process choices before code (not numbered), for `fig_03`–`fig_08`: the STEPs (new STEPs in `scripts/12` or STEPs 19.1–19.2 made wider); the source file of the reserve outlines (`fig_02` reads `stats_reserve_census_7755.gpkg`, the join onto `boundary_reserves_all_7755.gpkg`); the hover fields of each layer (from `tbl_03`, `tbl_03b`, `tbl_19_sdmres_compare.csv`, the labels of Decision 25 point 6); the title, the legend and the labels of each map file (T2); the calls of each map (`MAP_QA_METHODS`); the allowed kinds of points of each layer for K1 (a 1 km cell centre, a corner or a centre of a 0.2° cell, a centre or a corner of a 10 km cell, a node mark, a hatch point); the order of the layers and the buttons; the frames on the pages and their heights | Choices recorded in the change log *(2026-11-28: done — wk1, sp1, ro1, oh1, hf1, tx1, ec1, lg2, mk1, pm1, lc2, pn1, rn1, cc1, rg1, kp1, fh1, hs1, each as the chat recommended)* | 30–45 min |
-| 20.2 | The interactive `fig_03` (Decision 29 points 3 and 4): the 73 Stage-2 edge paths as built (1 km; P4a), the node marks, the pinch points at the centre of their 10 km cell with the cell outline (N1), "modelled, not observed" with each path and pinch point; the maximum zoom 10 | The map renders on the project machine | 60–90 min |
+| 20.2 ✅ | The interactive `fig_03` (Decision 29 points 3 and 4): the 73 Stage-2 edge paths as built (1 km; P4a), the node marks, the pinch points at the centre of their 10 km cell with the cell outline (N1), "modelled, not observed" with each path and pinch point; the maximum zoom 10 | The map renders on the project machine *(2026-11-28: done — STEP 20.1 and STEP 20.4 of `scripts/12`; 4,565,569 bytes; STEP 20.4 48 of 48, `tbl_21` 104 of 104, STEP 18.2 58 of 58; the path of the markers in K1 (kp1); the caveat line of `fig_02` (ec1); the CSS rule in `_quarto.yml` (fh1). The author's choices after the first run: so1, cf2 with fo1, oh2, cv1, rd1 — the reserves of `fig_03` have the fill of the PNG file and the hover on their whole area; cf2 is not the chat's recommendation)* | 60–90 min |
 | 20.3 | The interactive `fig_04` and `fig_05` (two maps, lv1; the 6,969 model cells from their corners, Sf1; the class, and the value with its label, S3; the hatch of the 32 cells, H3 and ht1) and `fig_06` (the effort Gi\* class, G2) | The three maps render on the project machine | 60–90 min |
 | 20.4 | The interactive `fig_07` (the current class, C2, the 97 Stage-2 baseline paths, the hatch) and `fig_08` (the 94 phase-1 SDM-based paths at 0.2°, Q2, the 97 Stage-2 baseline paths, the hatch) | The two maps render on the project machine | 45–60 min |
 | 20.5 | The QA of the new map files: K1 (ii) for each kind of point; the features of each layer against its source; the hover texts; the count of R13 (pinch-point marks off their path line; no mark moves); the size of each file (sz1); STEP 18.2 for the new frames | QA passes | 45–60 min |
@@ -1878,6 +1878,11 @@ the sizes, the frames). fh1 — task 20.2 moves the CSS rule of the frames
 into `site/_quarto.yml` (a part of task 20.6). ec1 — task 20.2 also adds
 the line of the census caveat to the map of `fig_02`. wk1 — the author
 decides again after task 20.3 if task 20.4 moves to Week 21.)*
+*(2026-11-28, task 20.2: done. For task 20.3 — the reserve outlines of
+`fig_04`–`fig_06` lie over the cells; cf2 (the fill) named `fig_03` only,
+so cc1 holds there unless the author decides otherwise. The measured
+`fig_03` (4.57 MB) is a little above its estimate; the estimates of
+`fig_04`–`fig_06` can be low too. The count of R13 stays in task 20.5.)*
 
 **Week 20 pitfalls:**
 - **The size of a map file.** Each map holds the reserve outlines and the
@@ -1928,6 +1933,11 @@ decides again after task 20.3 if task 20.4 moves to Week 21.)*
 - **The highlight brings a feature to the front** and does not put it
   back on mouse-out *(2026-11-28, task 20.1)*: a map pane for each layer
   keeps the order (pn1).
+- **Read the drawing code of the PNG file before a map layer is styled**
+  *(2026-11-28, task 20.2)*: the PNG file of `fig_03` fills the reserves
+  and has no outline; the chat said otherwise in a question (an error of
+  the chat). A fill makes the whole area of a polygon take the pointer
+  (oh2).
 
 **Decisions due this week:** none planned (Decision 29 fixes the layers).
 A figure whose map fails a check of Decision 29, or the size limit, stays
@@ -1990,4 +2000,4 @@ deliverable exists.
 | 13–16 | Suitability track | ✅ Complete (2026-11-07) — Week 13 complete (Decisions 21–22; outcome `no_1km_model`; committed 2026-10-18). **Week 14 complete (2026-10-25)** — Decision 23, a model at the 0.2° grain on the obscured set; `scripts/09`; the count: `planned_model` (104 presence cells, 1,486 background cells); Decision 24 (the model settings); the fit: `lq`, multiplier 1, mean test Boyce 0.668 over 5 spatial folds; QA 133 of 133; the commit by the author (task 14.8). **Week 15:** tasks 15.1–15.2 done (2026-10-31) — Decision 25 (the prediction and its published form; point 9 added in task 15.2) and the process choices; task 15.3 done (2026-11-01) — the prediction; the gate open; task 15.4 done (2026-11-01) — the reserve check: r1 "agrees"; task 15.5 done (2026-11-01) — QA 84 of 84. **Week 15 complete (2026-11-01)**; the commit (task 15.7) by the author. **Week 15 committed** (`7ae300a`). **Week 16:** task 16.1 done (2026-11-07) — Decision 26 (the Gi* settings). Task 16.2 done (2026-11-07) — the process choices and Amendment 1 of Decision 26. Task 16.3 done (2026-11-07) — STEP 16.1, the four Gi\*. Task 16.4 done (2026-11-07) — STEP 16.2, the figures `fig_04`, `fig_05` and `fig_06`. Task 16.5 done (2026-11-07) — STEP 16.3, QA 113 of 113. Task 16.6 done (2026-11-07) — the docs of the Stage-3 close. **Week 16 complete** |
 | 17 | SDM-based resistance + circuit-theory check (Decision 27; added 2026-11-07) | ✅ Complete (2026-11-15) — Decision 27, the process choices, STEPs 17.1–17.5 (point 7: "differs"; the variant "sensitive"; point 8: "differs"; QA 196 of 196 and 62 of 62), the docs close and the Week-18 plan (task 17.7); the author committed each task; the commit of task 17.7 is task 17.8 *(done 2026-11-15: `0ee2243`, pushed)* |
 | 18 | Open items + site skeleton (Decision 28) | ✅ Complete (2026-11-21) — the four open items closed (a1, b1, c3, d1); Decision 28; `scripts/11_build_site.R`; the seven pages; QA 45 of 45; deployed (`c908447`); the docs commit is task 18.8 *(done 2026-11-21: `3bac6f1`)* |
-| 19–22 | Interactive figures, narrative, publish *(W19a, 2026-11-21; was Weeks 19–21)* | In progress — tasks 19.1–19.5 done (2026-11-26 to 2026-11-27): Decision 29 (the published layers); the process choices of the maps and the chart; the interactive `fig_01` and `fig_02` (STEP 19.1); their QA (STEP 19.2, 52 of 52; STEP 18.2, 57 of 57); the docs and the Week-20 plan. Task 19.6 done (2026-11-27; `cf1bf3d`, `2717e71`; the deploy). Week 20: task 20.1 done (2026-11-28) — the process choices of the maps of `fig_03`–`fig_08` |
+| 19–22 | Interactive figures, narrative, publish *(W19a, 2026-11-21; was Weeks 19–21)* | In progress — tasks 19.1–19.5 done (2026-11-26 to 2026-11-27): Decision 29 (the published layers); the process choices of the maps and the chart; the interactive `fig_01` and `fig_02` (STEP 19.1); their QA (STEP 19.2, 52 of 52; STEP 18.2, 57 of 57); the docs and the Week-20 plan. Task 19.6 done (2026-11-27; `cf1bf3d`, `2717e71`; the deploy). Week 20: task 20.1 done (2026-11-28) — the process choices of the maps of `fig_03`–`fig_08`; task 20.2 done (2026-11-28) — the interactive `fig_03` and its QA (STEP 20.4, 48 of 48; STEP 18.2, 58 of 58) |

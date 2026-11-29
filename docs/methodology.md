@@ -2,9 +2,11 @@
 
 **Project:** India's Tiger Network
 **Author:** Kiran Balasubramanian
-**Status:** **Week 20 in progress (2026-11-28): task 20.1 done — the
-process choices of the maps of `fig_03`–`fig_08` (the change log,
-2026-11-28). Next: task 20.2, the map of `fig_03`.** **Week 19 complete
+**Status:** **Week 20 in progress (2026-11-28): tasks 20.1–20.2 done —
+the process choices of the maps of `fig_03`–`fig_08`; the interactive
+`fig_03` (STEP 20.1) and its QA (STEP 20.4: 48 of 48; `tbl_21` 104 of
+104; STEP 18.2: 58 of 58) (the change log, 2026-11-28). Next: task 20.3,
+the maps of `fig_04`–`fig_06`.** **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
 closed); the process choices of the maps and the chart; the interactive
@@ -122,8 +124,13 @@ a second path (52 of 52; `tbl_21_map_qa.csv`), and STEP 18.2 checks the
 frames and the map files (57 of 57). **Task 19.5:** the docs and the
 Week-20 plan. **Task 19.6:** the commits and the push (2026-11-27;
 `cf1bf3d`, `2717e71`; the deploy). **Week 20, task 20.1 (2026-11-28):**
-the process choices of the maps of `fig_03`–`fig_08`. **Next:** task
-20.2 — the map of `fig_03`.
+the process choices of the maps of `fig_03`–`fig_08`. **Task 20.2
+(2026-11-28):** STEP 20.1 writes the interactive `fig_03` (the 73 edge
+paths at 1 km, the 47 node marks, the 200 pinch points in 194 cells of
+10 km; 4,565,569 bytes); STEP 20.4 checks it by the second path (48 of
+48); K1 reads the points of the markers (kp1); the map of `fig_02` has
+the line of its census caveat (ec1). **Next:** task 20.3 — the maps of
+`fig_04`–`fig_06`.
 Earlier stages: **Stage 1 (Growth) complete in Week 7; Stage 2
 (Connectivity) complete in Week 12** — least-cost paths (Decisions 17–18),
 the reserve network (Decision 19) and road pinch points (Decision 20; they
@@ -5826,6 +5833,13 @@ complete):**
      this file. `fig_02` reads `stats_reserve_census_7755.gpkg`, the left
      join of the census onto this file; the QA of task 20.2 compares the
      vertices of the two files.)*
+     *(2026-11-28, task 20.2: the QA compared them — the same vertices for
+     56 of 56 reserves (ro1). cf2 and fo1 of task 20.2: in the map of
+     `fig_03` the reserves have the fill of the PNG file
+     (`FIG_RESERVE_FILL` of `scripts/07`) at 0.9 opacity, with the INK
+     outline of `fig_02`; the vertices are the same (B1). oh2: the hover of
+     a reserve of `fig_03` is on its whole area. The map of `fig_03` is
+     4,565,569 bytes.)*
 3. **The Stage-2 paths (P4 with P4a).** The 73 baseline edge paths of
    `fig_03` and the 97 baseline paths of `fig_07` and `fig_08`.
    - The lines as built: each vertex is a centre of a 1 km cell of the
@@ -5931,6 +5945,12 @@ complete):**
     `fig_04`–`fig_08` holds a short line of the effort caveat (proposal
     §7), and the map of `fig_02` gets the line of its census caveat (task
     20.2).)*
+    *(2026-11-28, task 20.2: built — the legend heading of `fig_02` holds
+    the line of the census caveat (`MAP_FIG02_CAVEAT`; cv1: the chat's
+    draft stays), checked in STEP 19.2. The map of `fig_03` has the title,
+    the label "modelled, not observed" and the sources line of the PNG
+    file in the attribution (so1: WorldCover and the gHM are not named, as
+    in the PNG file); STEPs 20.1 and 20.4 check them.)*
 11. **Zoom (Z2).** Each map has a maximum zoom; the value is a process
     choice (task 19.2). It is a limit of the display, not a protection:
     the file holds the coordinates (point 3).
@@ -5967,6 +5987,12 @@ complete):**
     `addCircleMarkers()` as two plain arrays (`lat`, `lng`), which the
     functions of Week 19 do not read; task 20.2 adds this path to K1 (i)
     and K1 (ii). `fig_02` has no marker, so its result stands.)*
+    *(2026-11-28, task 20.2: built — `map_call_points()` reads the
+    lng/lat objects and the marker arrays of each call with its pane; K1
+    (i) in STEP 20.1 and K1 (ii) in STEP 20.4 check each point against the
+    list of its pane. `fig_03`: 175,666 points, 0 not allowed. A planted
+    marker point that is allowed only in another pane is found (the
+    hand-made cases).)*
 14. **Summary by figure.**
 
     | Figure | Form on the site | In the map file | Not in the map file |
@@ -6141,6 +6167,168 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 ## Change log
 
 *(Records as-built changes to data, code, or scope during execution.)*
+
+### 2026-11-28 — Week 20, task 20.2 complete: STEP 20.1 (the map of `fig_03`), its QA in STEP 20.4, and the path of the markers in K1
+
+- **No Decision, no rule of a Decision, no data layer and no analysis
+  table changed.** New: the map file of `fig_03`, the code that writes it
+  and its QA, and the path of the markers in K1 (i) and K1 (ii) (kp1 of
+  task 20.1). Changed: the map file of `fig_02` (the line of the census
+  caveat, ec1), `site/_variables.yml`, two QA tables and three site files.
+- **Entry state:** the docs of task 20.1 are committed (`2c1e752`, by the
+  author); the working tree was clean before the code of this task.
+- **The chat's test first (ts1):** the code was tested on made-up layers
+  in the chat's workspace (R, and a render with Quarto 1.10.18): each
+  hand-made case; STEPs 20.1 and 20.4 of `scripts/12` on a made-up
+  project; STEP 18.2 on the made-up render. The CSS rule of the frames
+  (fh1) is in the head of each rendered page. A browser test of the
+  made-up map: the `svg` element of each map pane has
+  `pointer-events: none`, so a feature in a lower pane gets the pointer
+  where no feature of a higher pane is (12 of 12 points on the lines of
+  the reserves).
+- **The code (written by the chat to the repository folder):**
+  - `R/00_config.R`: the row of `fig_03` in `SITE_MAPS`; the keys `t03`,
+    `t03b`, `t13` and `t14p` of `SITE_VARS_TABLES`; the calls of `fig_03`
+    in `MAP_QA_METHODS`; new constants `MAP_MARKER_METHODS`,
+    `MAP_FIG02_CAVEAT`, `MAP_LABEL_MODELLED`, `MAP_PANES` (pn1),
+    `MAP_READ_REFUSED` (rg1), `MAP_LINE_WEIGHT`, `MAP_FILL_OPACITY` (fo1),
+    `MAP_LEGEND_WIDTH_PX`, `MAP_LEGEND_SYMBOL_PX` (lg2),
+    `MAP_CONNECT_SCRIPT` and `MAP_CONNECT_NAMES` (cc1; 9 names of
+    `scripts/07` STEP 12.7), and the block `MAP_FIG03_*` (the files, the
+    path layer, the title, the sources line, the groups, the styles of the
+    paths and the marks, the labels, the headings, the hover fields, the
+    reserve fill).
+  - `R/00_functions_map.R`: `map_call_points()` reads the points of each
+    call, the lng/lat objects and the two arrays of a marker (`lat`, then
+    `lng`), with the pane of the call; `map_check_leaflet()` (K1 (i)) and
+    `map_qa_leaflet()` (K1 (ii)) take a list of allowed points for each
+    pane (kp1); the legend heading of `fig_02` holds the line of the
+    census caveat (ec1) and `map_qa_fig02()` checks it; a new section for
+    task 20.2: `map_reader()` (rg1), the legend helpers (lg2),
+    `map_fig03_data()`, `map_fig03_map()`, `map_qa_fig03_expect()`,
+    `map_qa_fig03()` and their hand-made cases.
+  - `R/00_functions_site.R`: `site_vars_fig03()`, the values of the
+    caption of `fig_03` (vy1).
+  - `scripts/11_build_site.R`: STEP 18.1 writes the keys `fig03.*`.
+  - `scripts/12_build_maps.R`: STEP 19.2 prints its rows and does not
+    write `tbl_21` (sp1); new STEP 20.1 (the map of `fig_03`) and STEP
+    20.4 (the QA of the new map files; it writes `tbl_21_map_qa.csv` with
+    the rows of STEP 19.2, then stops if a check fails).
+  - `site/connectivity.qmd`: the frame of `fig_03` (class `tn-map`), a
+    draft caption with the values of `_variables.yml`, a draft
+    description (`desc-fig_03_reserve_network`) and the link to the PNG
+    file. `site/growth.qmd`: the CSS rule is removed. `site/_quarto.yml`:
+    the CSS rule of the frames in `include-in-header` (fh1; a part of task
+    20.6).
+- **The questions after the first run, and the author's answers
+  (2026-11-28):**
+  - **so1** (the chat's recommendation): the sources line of the map is
+    the "Sources" line of the PNG file (tx1). It does not name ESA
+    WorldCover or the gHM, which the resistance surface uses.
+  - **cf2** (not the chat's recommendation, cf1): the reserves of `fig_03`
+    have a fill. Then **fo1** (the chat's recommendation): the fill is
+    `FIG_RESERVE_FILL` of `scripts/07` (the fill of the PNG file) at the
+    opacity of the fills of `fig_02`, 0.9 (`MAP_FILL_OPACITY`; `fig_02`
+    reads the same constant, and its file does not change), with the INK
+    outline of `fig_02`. This changes cc1 for the reserves of `fig_03`.
+    The question named `fig_03` only.
+  - **oh2** (the chat's recommendation): the hover and the popup of a
+    reserve are on its whole area, as in `fig_02`. This changes oh1 for
+    `fig_03` (oh1: the line only). The paths, the cells and the marks are
+    in higher panes and keep their own hover. The browser test after the
+    change: 205 of 243 test points inside the made-up reserves get the
+    reserve (0 before; the other points are outside the outline or under
+    a mark).
+  - **cv1** (no recommendation): the line of the census caveat of the
+    map of `fig_02` stays as the chat drafted it (`MAP_FIG02_CAVEAT`).
+  - **rd1** (the chat's recommendation): rg1 is built as `map_reader()`
+    in `R/00_functions_map.R`, in the form of `fig_reader()` (k1 of task
+    16.2). `fig_reader()` cannot name a layer of a GeoPackage or read a
+    CSV file as text; it does not change, so `scripts/05`, `07` and `09`
+    need no new run.
+- **The run on the project machine (2026-11-28; two runs).** The first
+  run (`scripts/11`, `scripts/12`, the render, `scripts/11`) passed with
+  the reserves as outlines (`fig_03` 4,565,570 bytes; `tbl_21` 103 of 103;
+  STEP 18.2 58 of 58). After cf2, fo1 and oh2, the second run
+  (`scripts/12`, the render, `scripts/11`) gave the results below.
+  - **STEP 19.1:** `MAP_* settings` 11 of 11. `fig_01` the same. The map
+    of `fig_02` was written again in the first run (the caveat line;
+    4,026,351 bytes, MD5 `b5ea1bc6aba0fb502c855d256b03c555`) and was the
+    same in the second run.
+  - **STEP 19.2:** 56 of 56 (27 hand-made checks: 17 of STEP 19.1, 10 of
+    STEP 19.2; 8 checks of `fig_01`; 21 of `fig_02`, with the new check
+    of the caveat line).
+  - **STEP 20.1:** the hand-made case 11 of 11; the guards 7 of 7; 9 of 9
+    constants read from `scripts/07`. 56 reserves; 47 nodes, 12 of them
+    cut nodes; 73 edge paths (13 bridge links); 200 pinch points in 194
+    cells of 10 km (6 cells with two); tiers 1, 2 and 3: 3, 98 and 99. The
+    node marks by class: 33 other, 6 pendant, 6 stable linchpin, 1 stable
+    linchpin that is `cross_group_dependent` (dashed), 1 linchpin that is
+    not stable. The vertices after the rounding: paths 7,727, reserves
+    129,894, states 20,216. The counts are those of the caption (the
+    guards of vy1). K1 (i) 7 of 7. `fig_03_reserve_network.html`:
+    4,565,569 bytes, MD5 `558fc8c9451d9a48ecd76ca3179a5a19`.
+  - **STEP 20.4:** 48 of 48 (19 hand-made checks: 11 of STEP 20.1, 8 of
+    STEP 20.4; 28 checks of `fig_03`; 1 check of the sources). K1 (ii):
+    175,666 points, 0 not allowed, each in its pane; 0 of 2,859 texts with
+    a decimal degree; 7 panes; each path, node mark, ring, 10 km cell and
+    pinch-point mark against the inputs read again; 12 labels in the
+    legend. ro1: the reserve outlines of `boundary_reserves_all_7755.gpkg`
+    and of `stats_reserve_census_7755.gpkg` have the same vertices (56 of
+    56 reserves). This closes the item of task 19.3 "no run compared the
+    two files". `tbl_21_map_qa.csv`: 104 rows, 104 pass (46 hand-made).
+  - **STEP 18.1:** 26 keys in `_variables.yml` (14 new keys `fig03.*`);
+    `site/widgets/` holds 3 of the 3 files of `SITE_MAPS`.
+  - **STEP 18.2:** 58 of 58 (30 hand-made checks: 20 of STEP 18.1, 10 of
+    STEP 18.2; 28 checks of the render); check l: `tbl_21` 104 of 104 and
+    the MD5 of 3 of 3 map files.
+  - The chat cannot see the basemap (the tiles do not load in its
+    workspace). The author's view of the map is not recorded here.
+- **The size (measured):** `fig_03` is 4,565,569 bytes, a little above
+  the estimate of task 20.1 (about 4–4.5 MB). Task 20.3 measures the maps
+  of `fig_04`–`fig_06` and the Habitat page.
+- **Facts found in this task:**
+  - The PNG file of `fig_03` fills the reserves with `FIG_RESERVE_FILL`
+    (`fig_mix(PAPER, PAL_GROW, 0.35)`, `#ACBCA6`) and draws no outline
+    (`scripts/07` STEP 12.7).
+  - With `fill = FALSE`, `leaflet` still writes `fillColor` (the line
+    colour) and `fillOpacity` (0.2) into the file.
+  - The `svg` element of each map pane has `pointer-events: none` (the
+    CSS of Leaflet), so a lower pane gets the pointer where a higher pane
+    has no feature.
+  - Not done in this task: the count of R13 (pinch-point marks off their
+    path line) is task 20.5.
+- **Errors of the chat:** (1) the question cf said "outlines only, no
+  fill, the same as the PNG". This was wrong: the PNG file fills the
+  reserves and has no outline. The chat had not read the drawing code of
+  the reserves in `scripts/07` before the first build. Found when the
+  chat read that code after the answer cf2; the fill of the map is now
+  the fill of the PNG file. (2) Before the second run the chat said that
+  `fig_03` would be "a few bytes larger"; it was 1 byte smaller
+  (`"fill":true` is 1 byte shorter than `"fill":false`; the colour and
+  the opacity have the same length as the defaults).
+- **Dated notes:** Decision 29 points 2, 10 and 13.
+- **`project-plan.md`:** task 20.2 ticked; a dated note on task 20.3; the
+  progress row; one pitfall. **`handoff.md`:** the Week-20 state; the
+  site row and the table row of "Files that later weeks read"; the open
+  items of the site; three new gotchas. **`data-dictionary.md`:**
+  `tbl_21_map_qa.csv`, `tbl_20_site_qa.csv`, `site/widgets/` and
+  `site/_variables.yml`. **`naming-conventions.md`:** the `tbl_21` row;
+  STEPs 20.1 and 20.4 of `scripts/12`; the keys `fig03.*`; the pane
+  names `tn_*`.
+- **Not committed at the time of this entry:** the code, the site files,
+  the two QA tables and these docs (task 20.8, or earlier if the author
+  chooses; a push that changes `site/**` deploys the map).
+- **AI-word check:** the new text of task 20.2 (the code comments, the
+  page text, this entry, the dated notes and the lines of the other docs)
+  has no hit of the fallback pattern of 59 common AI words and phrases of
+  task 20.1 (built again by this chat; the patterns can differ).
+- **Next:** task 20.3 — STEP 20.2, the maps of `fig_04`, `fig_05` and
+  `fig_06`, with their checks in STEP 20.4; the size of each file and of
+  the Habitat page. In these maps the reserve outlines lie over the
+  cells: cf2 named `fig_03` only, so cc1 (outlines, no fill) holds there
+  unless the author decides otherwise. wk1: the author decides after task
+  20.3 if task 20.4 moves to Week 21.
 
 ### 2026-11-28 — Week 20, task 20.1: process choices of the maps of `fig_03`–`fig_08` (no code, no run)
 
