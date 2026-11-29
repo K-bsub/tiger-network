@@ -73,6 +73,10 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>
+.tn-map { border: 0; width: 100%; height: 620px; }
+@media (max-width: 767.98px) { .tn-map { height: 780px; } }
+</style>
 
 
 </head>
@@ -170,12 +174,15 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<!-- Skeleton of Week 18 (Decision 28). The headings, the labels and the alt
-texts are drafts of the chat; the narrative is the author's (Week 20). The
-figure is its PNG file as a static stand-in (S1); an interactive map follows
-in Week 19 only where the rule of "Published layers" allows its layer (R7).
-The tables come from scripts/11_build_site.R: do not edit the files in
-tables/ by hand. -->
+<!-- Skeleton of Week 18 (Decision 28), with the interactive map of fig_03
+of Week 20 (Decision 29 points 3 and 4; task 20.2). The headings, the
+labels, the caption and the description are drafts of the chat; the
+narrative is the author's (Week 21). The map is a frame of its file in
+widgets/ (fr1 of task 19.2; fh1 of task 20.1), with a link to its PNG file;
+its description is the div that its aria-describedby names (check c of STEP
+18.2). The numbers of the caption come from _variables.yml (vy1): do not
+write a number by hand. The tables come from scripts/11_build_site.R: do not
+edit the files in tables/ by hand. -->
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -188,13 +195,22 @@ tables/ by hand. -->
 </div>
 <section id="fig_03_reserve_network" class="level2">
 <h2 class="anchored" data-anchor-id="fig_03_reserve_network"><code>fig_03_reserve_network</code></h2>
-<!-- DRAFT (chat; Decision 28 f2): the alt text. The author's edit is in Week 20. -->
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="figures/fig_03_reserve_network.png" class="img-fluid figure-img" alt="A map of India with the network of the tiger reserves. Marks at the reserves are the nodes of the network. Lines are the modelled least-cost paths between the nodes; the bridge links are thick and dark. Triangles are the road pinch points, each at the centre of a 10 km grid cell."></p>
-<figcaption>Static stand-in; interactive map in Week 19.</figcaption>
-</figure>
+<iframe class="tn-map" src="widgets/fig_03_reserve_network.html" aria-describedby="desc-fig_03_reserve_network" title="Interactive map: the network of the tiger reserves of India, with the modelled least-cost paths, the nodes and the road pinch points" loading="lazy"></iframe>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
+<div class="callout-body-container">
+<p><strong>Draft (chat)</strong> — the caption and the description of this map. The author’s edit is in Week 21.</p>
+</div>
+</div>
+</div>
+<p><strong>Caption.</strong> The network of the tiger reserves on the Stage-2 baseline resistance surface (Decisions 17 to 20): 47 nodes (56 reserves; contiguous reserves, with a shared 1 km cell, are one node) and 73 modelled least-cost paths between the nodes, of which 13 are bridge links (without a bridge link, its set of joined nodes divides). The paths are modelled. They are not observed tiger movement. The surface is India-only: a path cannot go through a neighbour country. A road pinch point (Decision 20) is a place where a barrier road (OpenStreetMap motorway, trunk, primary or secondary) meets a modelled path that is a bridge link, or that 2 or more links share. It is not the pinch point of circuit-theory mapping. Each pinch point is shown as the 10 km grid cell that holds it: 200 pinch points (tier 1: 3, tier 2: 98, tier 3: 99) in 194 cells. 6 cells hold two pinch points; their mark has the colour of the higher tier, and the label lists both. The tier-1 pinch points are in: Assam (2), Karnataka (1). A linchpin node has a betweenness rank from 1 to 3 in its set of joined nodes (8 nodes); 3 is a judgement value, and in a small set 3 nodes are a large part of the set. Variant result for the pinch points: gHM multiplier (Decision 14) sensitive; road value (Decision 15) robust. Not in the network (no boundary polygon): Dholpur-Karauli, Pilibhit. The check boxes of the map hide the paths, the nodes or the pinch points. The maximum zoom is a limit of the display only: the map file holds each 1 km point of the paths, so a reader with a road map can find a modelled road crossing to about 1 km (Decision 29 P4a). Sources: roads © OpenStreetMap contributors (ODbL); state lines: Natural Earth (approximate); reserve outlines: NTCA DSS (2022); basemap © Esri.</p>
+<div id="desc-fig_03_reserve_network">
+<p><strong>Description.</strong> An interactive map of India with the network of the tiger reserves on a grey basemap. Pale green areas with a dark outline are the tiger reserves. Thin grey lines are the modelled least-cost paths between the nodes; the bridge links are thick and dark. Circles are the nodes of the network: a filled green circle is a linchpin node, and a ring marks a cut node. Small red circles, each inside the square outline of its 10 km grid cell, are the road pinch points, in three tiers. Check boxes hide the paths, the nodes or the pinch points. A label with the values shows when the pointer is on a reserve, a line, a circle or a cell, or after a tap.</p>
+</div>
+<p><a href="figures/fig_03_reserve_network.png">Static version (PNG)</a></p>
 </section>
 <section id="tbl_03_reserve_network" class="level2">
 <h2 class="anchored" data-anchor-id="tbl_03_reserve_network"><code>tbl_03_reserve_network</code></h2>

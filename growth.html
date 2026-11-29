@@ -73,6 +73,10 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>
+.tn-map { border: 0; width: 100%; height: 620px; }
+@media (max-width: 767.98px) { .tn-map { height: 780px; } }
+</style>
 
 
 </head>
@@ -172,7 +176,8 @@ Week 19 (Decision 29; task 19.3). The headings, the labels, the captions
 and the alt texts are drafts of the chat; the narrative is the author's
 (Week 21). Each figure is a frame of its file in widgets/ (fr1 of task
 19.2), with a link to its PNG file; its description is the div that its
-aria-describedby names (check c of STEP 18.2, task 19.4). The numbers of the captions come from
+aria-describedby names (check c of STEP 18.2, task 19.4). The CSS rule of the
+frames (the class tn-map) is in _quarto.yml (fh1 of task 20.1). The numbers of the captions come from
 _variables.yml (vy1): do not write a number by hand. The tables come from
 scripts/11_build_site.R: do not edit the files in tables/ by hand. -->
 <div class="callout callout-style-simple callout-note">
@@ -206,12 +211,6 @@ scripts/11_build_site.R: do not edit the files in tables/ by hand. -->
 </section>
 <section id="fig_02_growth_animation" class="level2">
 <h2 class="anchored" data-anchor-id="fig_02_growth_animation"><code>fig_02_growth_animation</code></h2>
-<style>
-/* mp1 (task 19.3): a map frame is taller on a narrow screen, so that the
-   map at its minimum zoom and its controls fit one above the other. */
-.tn-map { border: 0; width: 100%; height: 620px; }
-@media (max-width: 767.98px) { .tn-map { height: 780px; } }
-</style>
 <iframe class="tn-map" src="widgets/fig_02_growth_animation.html" aria-describedby="desc-fig_02_growth_animation" title="Interactive map: the within-reserve tiger estimate of each tiger reserve of India in 2014, 2018 and 2022" loading="lazy"></iframe>
 <p><strong>Caption.</strong> The within-reserve tiger estimate of each tiger reserve in each census round (2014, 2018 and 2022). The buttons of the map select the round; 2022 shows first. The colour classes are the same in each round. Grey: no estimate in that round (Decision 7). The lightest class is a real estimate of 0 (Decision 9). The totals of the reserves with an estimate: 1,586 tigers in 45 reserves (2014), 1,958 in 50 reserves (2018) and 2,257 in 52 reserves (2022); the set of reserves is not the same in each round. The outlines are the core protected-area polygons of the NTCA DSS (Decision 4), not the notified reserve area. Reserves with no polygon, not drawn (2): Dholpur-Karauli, Pilibhit. Caveat: as for <code>fig_01_growth_ranking</code>. Sources: NTCA and WII, All India Tiger Estimation 2014, 2018 and 2022; NTCA DSS (2022); Natural Earth; basemap © Esri.</p>
 <div id="desc-fig_02_growth_animation">
