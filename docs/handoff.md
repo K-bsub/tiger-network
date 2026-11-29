@@ -99,12 +99,12 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 20 in progress — tasks 20.1–20.2 done (the process choices of the maps of `fig_03`–`fig_08`; the interactive `fig_03` and its QA); Week 19 complete and pushed** · 2026-11-28
+## Current state  ·  **Week 20 in progress — tasks 20.1–20.3 done (the process choices of the maps of `fig_03`–`fig_08`; the interactive `fig_03`, `fig_04`, `fig_05` and `fig_06` and their QA); Week 19 complete and pushed** · 2026-11-29
 
 ### Where the project is
 
-- **Week 20 so far (2026-11-28; tasks 20.1–20.2; full record: the change
-  log in `methodology.md`):**
+- **Week 20 so far (2026-11-28 to 2026-11-29; tasks 20.1–20.3; full
+  record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:
     `cf1bf3d` (the analysis files of tasks 19.3–19.4, with a `docs:`
     message) and `2717e71` ("Week 19": the docs and the site files);
@@ -145,11 +145,26 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
       (this changes cc1 and oh1 for `fig_03`); the sources line stays that
       of the PNG file; the caveat text of `fig_02` stays; rg1 is
       `map_reader()`.
+    - Committed and pushed by the author (`ddef281`, `cf30d99`,
+      `32c0697`).
+  - Task 20.3 (one run on the project machine, 2026-11-29): STEP 20.2 of
+    `scripts/12` writes `fig_04_suitability_classes.html` (7,097,501
+    bytes), `fig_05_suitability_value.html` (7,100,701 bytes) and
+    `fig_06_effort_gistar.html` (5,731,813 bytes): the 6,969 model cells
+    from their corners (Sf1) with the class, the value or the Gi* class;
+    the 32 hatched cells (96 hatch lines); the reserve outlines (cc1). STEP
+    20.4 checks them by the second path (132 of 132 with `fig_03`; `tbl_21`
+    188 of 188); STEP 18.2 59 of 59. The Habitat page shows the three maps
+    in frames (19.9 MB in all) with draft captions and descriptions.
+    - The author's choices before the code: co1 (the cells at 0.9
+      opacity), ca1 (`SDM_CELL_AREA_KM2`, checked by STEP 20.2), sr1 (the
+      sources line of the PNG file and the outlines and state lines).
+      wk1 (after the run): task 20.4 stays in Week 20.
     - Not committed yet (task 20.8, or earlier if the author chooses).
-  - **Next: task 20.3** — STEP 20.2, the maps of `fig_04`–`fig_06`, with
-    their checks in STEP 20.4; the size of each file and of the Habitat
-    page. cf2 named `fig_03` only: in `fig_04`–`fig_06` the outlines lie
-    over the cells (cc1). The chat's test first (ts1).
+  - **Next: task 20.4** — STEP 20.3, the maps of `fig_07` and `fig_08`
+    (Decision 29 points 7–9), with their checks in STEP 20.4; the cells,
+    the hatch and the paths of tasks 20.2–20.3 can be used again. The
+    chat's test first (ts1).
 - **Week 19 so far (2026-11-26 to 2026-11-27; tasks 19.1–19.5; full record:
   Decision 29 and the change log in `methodology.md`):**
   - Task 18.8 is done: the docs commit `3bac6f1` (2026-11-21), pushed.
@@ -383,8 +398,9 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
   **Stage 4 (the story site; Weeks 18–22 since W19a):** Week 18 complete
   (2026-11-21) — the skeleton is live. Week 19 complete
   (2026-11-27; tasks 19.1–19.6): the interactive `fig_01` and `fig_02`
-  are live. Week 20: tasks 20.1–20.2 done (2026-11-28; `fig_03` built,
-  not yet committed).
+  are live. Week 20: tasks 20.1–20.3 done (2026-11-28 to 2026-11-29;
+  `fig_03` committed and pushed; `fig_04`–`fig_06` built, not yet
+  committed).
 - **Week 15 in short** (full record: Decision 25 and the change log in
   `methodology.md`):
   - **Decision 25** (task 15.1): the prediction and its published form,
@@ -449,6 +465,7 @@ history.)*
   the Week-21 plan), 20.8 (commit).
   *(2026-11-28: task 20.1 done — see "Week 20 so far". Next: task 20.2.)*
   *(2026-11-28: task 20.2 done — see "Week 20 so far". Next: task 20.3.)*
+  *(2026-11-29: task 20.3 done — see "Week 20 so far". Next: task 20.4.)*
 - **Read before Week 20:** the Week-20 plan and pitfalls in
   `project-plan.md`; Decision 29 (all points, with the dated notes of
   2026-11-26 and 2026-11-27); the change log of tasks 19.2–19.4 (the
@@ -573,7 +590,7 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
 | `data/processed/resist_sdm_<surface>_cell02.csv` (2 files: `main`, `negexp8`) | The SDM-based resistance of Decision 27 (STEP 17.1): `id`, `x`, `resistance`; 6,969 rows each | No geometry; holds cell ids: no table row from it; no layer published (Decision 27 point 10) |
 | `data/processed/lcp_sdm_network_7755.gpkg` (layers `<surface>_phase1` and `<surface>_phase2`) and `circ_current_<surface>_<phase>_cell02.csv` | The paths on the SDM-based surfaces and the total currents of phase 1 (STEP 17.2) and phase 2 (STEP 17.5) | Modelled paths: never a position finer than 10 km in a committed table or figure; no layer on the site; the current files hold cell ids |
 | `data/processed/boundary_states_7755.gpkg` | Natural Earth states (36), for the state boundaries of the figures | State and district can disagree at a border (gotcha) |
-| `site/` (`_quarto.yml`, seven `.qmd` pages, `figures/`, `tables/_*.md`, `widgets/*.html`, `_variables.yml`) and `.github/workflows/publish.yml` | The story site (Decision 28; the maps and the chart of Decision 29) and its deploy (Quarto 1.10.18 pinned) | `site/figures/`, `site/tables/` and `site/_variables.yml` come from `scripts/11_build_site.R`, and `site/widgets/` from `scripts/12_build_maps.R` (do not edit them by hand); a map file holds the coordinates of its layers (Decision 29); each push to `main` that changes `site/**` or `publish.yml` deploys to `gh-pages` (Decision 28 d1); run the QA (STEP 19.2 and STEP 18.2) before such a commit *(2026-11-27, tasks 19.3–19.4)* *(2026-11-28, task 20.2: `site/widgets/` has 3 files (`fig_03` new); the QA before a commit is STEP 20.4, which writes `tbl_21`, and STEP 18.2)* |
+| `site/` (`_quarto.yml`, seven `.qmd` pages, `figures/`, `tables/_*.md`, `widgets/*.html`, `_variables.yml`) and `.github/workflows/publish.yml` | The story site (Decision 28; the maps and the chart of Decision 29) and its deploy (Quarto 1.10.18 pinned) | `site/figures/`, `site/tables/` and `site/_variables.yml` come from `scripts/11_build_site.R`, and `site/widgets/` from `scripts/12_build_maps.R` (do not edit them by hand); a map file holds the coordinates of its layers (Decision 29); each push to `main` that changes `site/**` or `publish.yml` deploys to `gh-pages` (Decision 28 d1); run the QA (STEP 19.2 and STEP 18.2) before such a commit *(2026-11-27, tasks 19.3–19.4)* *(2026-11-28, task 20.2: `site/widgets/` has 3 files (`fig_03` new); the QA before a commit is STEP 20.4, which writes `tbl_21`, and STEP 18.2)* *(2026-11-29, task 20.3: 6 files (`fig_04`–`fig_06` new); `_variables.yml` holds 56 keys)* |
 | `outputs/tables/tbl_00`–`tbl_21_*`, `outputs/figures/fig_01`–`fig_08` | Committed tables and figures (`tbl_20_site_qa.csv`: the QA of STEP 18.2; `tbl_21_map_qa.csv`: the QA of the map files, STEP 19.2, with the MD5 of each file and no coordinate; *(2026-11-28, sp1 of task 20.1)* written by STEP 20.4 with the rows of STEP 19.2) | Counts and statistics; positions at 10 km only; `tbl_17` is the publishable reserve table (no presence column); `tbl_18_gistar.csv` holds only the tiger counts of D26 point 7; `fig_04`–`fig_06` (STEP 16.2) show 0.2° model cells only: no point, no presence or background mark; `tbl_18_gistar_qa.csv` is the QA of STEP 16.3; `tbl_19_*` (Decision 27): counts, statistics and pair rows with reserve names, no position, no cell id; `fig_07`–`fig_08` (STEP 17.3): 0.2° cells and modelled path lines at national scale only |
 
 ### Open items (carried)
@@ -601,6 +618,12 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
   author's edit is in Week 21. The CSS rule of the frames is now in
   `_quarto.yml` (fh1). The chat cannot see the basemap: the author checks
   the map of `fig_03` on the project machine.)*
+  *(2026-11-29, task 20.3: the Habitat page holds the interactive
+  `fig_04`, `fig_05` and `fig_06` with draft captions, descriptions,
+  titles, legend lines (the two effort caveats, the line of the obscured
+  presences) and hover texts (`MAP_FIG45_*`, `MAP_FIG06_*`) — the author's
+  edit is in Week 21. The page loads 19.9 MB in three frames: a point for
+  the Limitations (hs1 of task 20.1).)*
 - `scripts/03` line 101: wrap the literal text in `I()` for `readr` ≥ 2.2
   (no output change; **closed 2026-11-21**). *(2026-11-15: in Week 18, task 18.1 (b);
   the author's answer "W1 + W2".)*
@@ -1077,6 +1100,12 @@ of closed one-time work are in git history.)*
 - **`leaflet` writes a fill colour and an opacity also with `fill =
   FALSE`** (2026-11-28, task 20.2): the line colour and 0.2. A check of
   "no fill" reads `fill`, not `fillOpacity`.
+- **`SDM_ID_BASE` is in `R/00_functions_sdm.R`, not in `R/00_config.R`**
+  (2026-11-29, task 20.3): a script that rebuilds a 0.2° cell from its id
+  sources that file. `viridisLite` gives colours with an alpha (8 hex
+  digits); a map writes 6. A legend with an SVG gradient needs `url(#id)`,
+  which the legend check refuses: the colour bar of `fig_05` is small
+  rectangles.
 
 ---
 

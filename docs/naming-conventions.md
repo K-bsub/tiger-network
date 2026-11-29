@@ -86,6 +86,10 @@ and STEP 19.2 (their QA, the second path: the functions `map_qa_*`).)*
 are `map_fig<NN>_*`; their QA, `map_qa_fig<NN>*`. The constants of a map
 are `MAP_FIG<NN>_*`. Run order of a map task: `scripts/12`, the render,
 `scripts/11`; `scripts/11` first when a caption key is new.)*
+*(2026-11-29, task 20.3: STEP 20.2 (the maps of `fig_04`–`fig_06`). The
+functions and constants of two maps that share their data carry both
+numbers: `map_fig45_*`, `MAP_FIG45_*`; the functions of the 0.2° cells of
+all such maps are `map_cell_*` and `map_cells_*`.)*
 
 ---
 
@@ -181,7 +185,7 @@ suffix marks a companion table to a numbered one (`tbl_05b_…`). As built:
 | `tbl_18` | `gistar` — the publishable statistics of the Gi\* (Decision 26 point 7; `scripts/09` STEP 16.1, task 16.3); `gistar_qa` — the QA of STEP 16.3 (task 16.5). Reserved by t1 of task 16.2 (2026-11-07). A landscape-complex name only in the `tiger_5km` rows of `gistar` *(built 2026-11-07: `gistar`, 92 rows; `gistar_qa`, 113 rows)* |
 | `tbl_19` | `sdmres_surface`, `sdmres_pairs`, `sdmres_compare`, `sdmres_compare_summary`, `sdmres_phase2`, `sdmres_phase2_summary`, `sdmres_qa`, `sdmres_phase2_qa` — the SDM-based resistance and the circuit-theory check (Decision 27; `scripts/10`). Reserved by n1 of task 17.2 (2026-11-14); `sdmres_compare_summary` added by TB1 of task 17.5; `sdmres_phase2_summary` and `sdmres_phase2_qa` added by T2a and Q2a of task 17.6b. Counts, statistics and pair rows with reserve names; no position and no cell id (Decision 27 point 10) *(built 2026-11-14: `sdmres_surface`, 52 rows; `sdmres_pairs`, 212 rows; `sdmres_compare`, 194 rows; `sdmres_compare_summary`, 2 rows; `sdmres_qa`, 196 rows; built 2026-11-15: `sdmres_phase2`, 3,080 rows; `sdmres_phase2_summary`, 48 rows; `sdmres_phase2_qa`, 62 rows)* |
 | `tbl_20` | `site_qa` — the QA of the render of the story site (`scripts/11` STEP 18.2, task 18.6; Decision 28). Check names, counts and file names; no position *(built 2026-11-21: 45 rows)* |
-| `tbl_21` | `map_qa` — the QA of the map and chart files (`scripts/12` STEP 19.2, task 19.4; Decision 29 point 13). Reserved by nm1 of task 19.2 (2026-11-26). Check names, counts and file names; no position *(built 2026-11-27: 52 rows; the columns of `tbl_20` and `file`; one row of each file holds its MD5)* *(2026-11-28, task 20.2: written by STEP 20.4; 104 rows)* |
+| `tbl_21` | `map_qa` — the QA of the map and chart files (`scripts/12` STEP 19.2, task 19.4; Decision 29 point 13). Reserved by nm1 of task 19.2 (2026-11-26). Check names, counts and file names; no position *(built 2026-11-27: 52 rows; the columns of `tbl_20` and `file`; one row of each file holds its MD5)* *(2026-11-28, task 20.2: written by STEP 20.4; 104 rows)* *(2026-11-29, task 20.3: 188 rows)* |
 
 Before a new table is written, check that its full filename is not already in
 use. A new, unrelated table takes the next free number.
@@ -272,6 +276,9 @@ description of a frame is a div with the id `desc-<PNG stem>`, which the
 `<kind>_<id>` (`pair_<pair id>`, `node_<node id>`, `cut_<node id>`,
 `cell10_<grid10 id>`, `pinch_<grid10 id>`). The CSS rule of the class
 `tn-map` is in `site/_quarto.yml`.)*
+*(2026-11-29, task 20.3: the keys `fig04.<name>` serve the captions of
+`fig_04` and `fig_05`; `fig06.<name>` the caption of `fig_06`. A model cell
+of a map file has no feature id (Decision 29 point 5).)*
 
 ---
 

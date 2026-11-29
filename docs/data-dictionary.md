@@ -2092,6 +2092,8 @@ STEP 18.1, 10 of STEP 18.2) and 28 checks of the render; the new groups
 *(2026-11-28, task 20.2: 58 rows, 58 pass — 30 hand-made checks (20 of
 STEP 18.1, 10 of STEP 18.2) and 28 checks of the render; the rows of `b
 frames` and `l map QA` count 3 map files.)*
+*(2026-11-29, task 20.3: 59 rows, 59 pass — 31 hand-made checks (21 of
+STEP 18.1, 10 of STEP 18.2) and 28 checks of the render; 6 map files.)*
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -2119,11 +2121,17 @@ STEP 19.1, 10 of STEP 19.2, 11 of STEP 20.1, 8 of STEP 20.4), 8 checks of
 `fig_01`, 21 of `fig_02` (the new check of the caveat line), 28 of
 `fig_03_reserve_network.html` and 1 row with `file` = `sources` (the
 vertices of the two reserve layers, ro1).)*
+*(2026-11-29, task 20.3: 188 rows, 188 pass — 65 hand-made checks (17 of
+STEP 19.1, 10 of STEP 19.2, 11 of STEP 20.1, 11 of STEP 20.2, 16 of STEP
+20.4), 8 of `fig_01`, 21 of `fig_02`, 28 of `fig_03`, 1 of the sources, 22
+of `fig_04_suitability_classes.html`, 22 of `fig_05_suitability_value.html`
+and 21 of `fig_06_effort_gistar.html`; the new groups `cells` and
+`hatch`.)*
 
 | Field | Type | Meaning |
 |---|---|---|
 | `file` | character | The map or chart file (`test case` for a hand-made check; `sources` for a check of the inputs, since 2026-11-28) |
-| `group` | character | `test case`, `file`, `layers`, `coordinates`, `bounds`, `zoom`, `texts`, `rounds`, `bars`; *(2026-11-28, task 20.2)* `paths`, `nodes`, `pinch points`, `sources` |
+| `group` | character | `test case`, `file`, `layers`, `coordinates`, `bounds`, `zoom`, `texts`, `rounds`, `bars`; *(2026-11-28, task 20.2)* `paths`, `nodes`, `pinch points`, `sources`; *(2026-11-29, task 20.3)* `cells`, `hatch` |
 | `check` | character | What the row checks |
 | `value` | character | A count (for example `56 of 56 reserves`), the calls or the zoom limits, or the MD5 of the file (the row "the MD5 of the file", read by check l of STEP 18.2) |
 | `pass` | logical | TRUE if the check passes |
@@ -2144,7 +2152,7 @@ files are public on the site.
 | `site/tables/_links_<page>.md` | The links of a page to its longer tables (`SITE_TABLES_LINK`), each with its row count |
 | `site/tables/_links_tables.md` | The links to all files of `outputs/tables/`, for the Data page (sorted in byte order) |
 | `site/tables/_tbl_03_notes.md` | `outputs/tables/tbl_03_notes.md`, with its headings 2 levels down |
-| `site/widgets/<PNG stem>.html` | *(2026-11-27, Week 19)* The map and chart files of Decision 29, written by `scripts/12` STEP 19.1 (a self-contained HTML file each; written only when its bytes change). Built: `fig_01_growth_ranking.html` (a `ggiraph` chart: the values of `tbl_01`; no geometry) and `fig_02_growth_animation.html` (a `leaflet` map: the reserve outlines and the state lines, rounded to 5 decimals of a degree; the census value and class of each reserve in each round). A map file holds the coordinates of its layers *(2026-11-28, task 20.2: `fig_02` has the line of its census caveat in the legend (4,026,351 bytes). New: `fig_03_reserve_network.html`, written by STEP 20.1 (4,565,569 bytes) — the state lines; the 56 reserves (the fill of the PNG file, the outline, the name and the state); the 73 baseline edge paths at 1 km (P4a) with the fields of `tbl_13`; 47 node marks and 12 rings at the points of `pinch_node_points()` with the fields of `tbl_03`; for each of the 194 cells of 10 km that hold the 200 pinch points, the outline of the cell and one mark at its centre, with the fields of `tbl_03b` (no 1 km crossing, no unit id))* |
-| `site/_variables.yml` | *(2026-11-27, Week 19)* The values of the captions (Decision 28 point 5; vy1), written by `scripts/11` STEP 18.1 from `tbl_01`, `tbl_02` and `tbl_07_census_join_check.csv`: `fig01.n_reserves`, `fig01.n_ranked`, `fig01.n_not_ranked`, `fig01.no_panel` (names), `fig02.n_<year>`, `fig02.total_<year>`, `fig02.n_not_drawn`, `fig02.not_drawn` (names); text, with a thousands mark; a list of names in byte order, or "none" *(2026-11-28, task 20.2: 14 keys `fig03.*` from `tbl_01`, `tbl_03`, `tbl_03b`, `tbl_13` and `tbl_14_pinch_variant_comparison.csv` — `n_nodes`, `n_reserves`, `n_links`, `n_bridges`, `n_linchpin_nodes`, `n_pinch`, `n_tier1`–`n_tier3`, `n_cells10`, `n_cells10_two`, `tier1_states` (states with their counts), `variants` (the result of each variant), `not_in_network` (names); 26 keys in all)* |
+| `site/widgets/<PNG stem>.html` | *(2026-11-27, Week 19)* The map and chart files of Decision 29, written by `scripts/12` STEP 19.1 (a self-contained HTML file each; written only when its bytes change). Built: `fig_01_growth_ranking.html` (a `ggiraph` chart: the values of `tbl_01`; no geometry) and `fig_02_growth_animation.html` (a `leaflet` map: the reserve outlines and the state lines, rounded to 5 decimals of a degree; the census value and class of each reserve in each round). A map file holds the coordinates of its layers *(2026-11-28, task 20.2: `fig_02` has the line of its census caveat in the legend (4,026,351 bytes). New: `fig_03_reserve_network.html`, written by STEP 20.1 (4,565,569 bytes) — the state lines; the 56 reserves (the fill of the PNG file, the outline, the name and the state); the 73 baseline edge paths at 1 km (P4a) with the fields of `tbl_13`; 47 node marks and 12 rings at the points of `pinch_node_points()` with the fields of `tbl_03`; for each of the 194 cells of 10 km that hold the 200 pinch points, the outline of the cell and one mark at its centre, with the fields of `tbl_03b` (no 1 km crossing, no unit id))* *(2026-11-29, task 20.3: new, written by STEP 20.2 — `fig_04_suitability_classes.html` (7,097,501 bytes) and `fig_05_suitability_value.html` (7,100,701 bytes): the state lines, the 56 reserve outlines, the 6,969 model cells of 0.2° (4 corners each; tier T1) with the class by rank and the cloglog value to 2 decimals in the hover text with its label, and the 32 hatched cells (a heavy outline and 3 hatch lines each); `fig_06_effort_gistar.html` (5,731,813 bytes): the same cells with the class of the effort_inat Gi* only. No cell id, rank, covariate, presence or background field, Gi* value or p-value)* |
+| `site/_variables.yml` | *(2026-11-27, Week 19)* The values of the captions (Decision 28 point 5; vy1), written by `scripts/11` STEP 18.1 from `tbl_01`, `tbl_02` and `tbl_07_census_join_check.csv`: `fig01.n_reserves`, `fig01.n_ranked`, `fig01.n_not_ranked`, `fig01.no_panel` (names), `fig02.n_<year>`, `fig02.total_<year>`, `fig02.n_not_drawn`, `fig02.not_drawn` (names); text, with a thousands mark; a list of names in byte order, or "none" *(2026-11-28, task 20.2: 14 keys `fig03.*` from `tbl_01`, `tbl_03`, `tbl_03b`, `tbl_13` and `tbl_14_pinch_variant_comparison.csv` — `n_nodes`, `n_reserves`, `n_links`, `n_bridges`, `n_linchpin_nodes`, `n_pinch`, `n_tier1`–`n_tier3`, `n_cells10`, `n_cells10_two`, `tier1_states` (states with their counts), `variants` (the result of each variant), `not_in_network` (names); 26 keys in all)* *(2026-11-29, task 20.3: 17 keys `fig04.*` (the captions of `fig_04` and `fig_05`) from `tbl_16_sdm_counts`, `_cv`, `_sensitivity`, `_prediction` and `_reserve_check`, the GBIF DOIs from the notes of `tbl_00_data_audit.csv`, and `area_min`, `area_max` from `SDM_CELL_AREA_KM2` (ca1; checked by STEP 20.2); 13 keys `fig06.*` from `tbl_18_gistar.csv` and `tbl_00`, with `cold_note` and `qa_shares` (text); 56 keys in all)* |
 
 *(Further layers — sdm — documented as they are built.)*

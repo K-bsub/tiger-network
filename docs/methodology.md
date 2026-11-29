@@ -2,11 +2,12 @@
 
 **Project:** India's Tiger Network
 **Author:** Kiran Balasubramanian
-**Status:** **Week 20 in progress (2026-11-28): tasks 20.1–20.2 done —
+**Status:** **Week 20 in progress (2026-11-29): tasks 20.1–20.3 done —
 the process choices of the maps of `fig_03`–`fig_08`; the interactive
-`fig_03` (STEP 20.1) and its QA (STEP 20.4: 48 of 48; `tbl_21` 104 of
-104; STEP 18.2: 58 of 58) (the change log, 2026-11-28). Next: task 20.3,
-the maps of `fig_04`–`fig_06`.** **Week 19 complete
+`fig_03` (STEP 20.1); the interactive `fig_04`, `fig_05` and `fig_06`
+(STEP 20.2); their QA (STEP 20.4: 132 of 132; `tbl_21` 188 of 188; STEP
+18.2: 59 of 59) (the change log, 2026-11-28 and 2026-11-29). Next: task
+20.4, the maps of `fig_07` and `fig_08`.** **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
 closed); the process choices of the maps and the chart; the interactive
@@ -129,8 +130,12 @@ the process choices of the maps of `fig_03`–`fig_08`. **Task 20.2
 paths at 1 km, the 47 node marks, the 200 pinch points in 194 cells of
 10 km; 4,565,569 bytes); STEP 20.4 checks it by the second path (48 of
 48); K1 reads the points of the markers (kp1); the map of `fig_02` has
-the line of its census caveat (ec1). **Next:** task 20.3 — the maps of
-`fig_04`–`fig_06`.
+the line of its census caveat (ec1). **Task 20.3 (2026-11-29):** STEP
+20.2 writes the interactive `fig_04` and `fig_05` (the 6,969 model cells
+with the class or the value, the hatch of the 32 cells) and `fig_06` (the
+effort Gi* class); STEP 20.4 checks them (132 of 132 with `fig_03`); the
+Habitat page shows them in frames (19.9 MB). **Next:** task 20.4 — the
+maps of `fig_07` and `fig_08`.
 Earlier stages: **Stage 1 (Growth) complete in Week 7; Stage 2
 (Connectivity) complete in Week 12** — least-cost paths (Decisions 17–18),
 the reserve network (Decision 19) and road pinch points (Decision 20; they
@@ -5899,10 +5904,22 @@ complete):**
      a model cell is not drawn (blank, as in the figures).
    - Tier T1: the labels of point 10 say that the presences are obscured
      records.
+   *(2026-11-29, task 20.3: built — STEP 20.2 of `scripts/12`; two maps
+   (lv1). 6,969 polygons, each with the 4 corners of its cell and no other
+   point (7,403 corner points in all); the class colours and the
+   continuous colours of the PNG files at 0.9 opacity (cc1; co1 of task
+   20.3); no layer id and no text with a cell id (STEP 20.4). The value is
+   in the hover text to 2 decimals with `SDM_PUB_VALUE_LABEL`; the line of
+   the obscured presences is in the legend. `fig_04` 7,097,501 bytes,
+   `fig_05` 7,100,701 bytes.)*
 6. **The effort Gi\* (G2; `fig_06`).** The model cells as in point 5, with
    the class of Decision 26 point 6 (`hot`, `cold`, `not_significant`,
    `few_neighbours`). No Gi\* value, no p-value and no neighbour count in
    the file. No tiger layer.
+   *(2026-11-29, task 20.3: built — the map reads the columns `id` and
+   `class` of `hot_effort_inat_cell02.csv` only; 654 hot, 0 cold, 6,275 not
+   significant, 40 with too few neighbours, as `tbl_18_gistar.csv`; the
+   legend gives each count. 5,731,813 bytes.)*
 7. **The current (C2; `fig_07`).** The model cells as in point 5, with the
    class of Decision 27 points 9 and 10 (five classes of equal count by
    rank; no value), and the 97 Stage-2 baseline paths of point 3.
@@ -5920,6 +5937,10 @@ complete):**
    training range of one or more covariates"; the legend gives the count.
    **R11:** in a map, the "hatch" of Decision 25 point 2 and of Decision
    27 point 10 is this form.
+   *(2026-11-29, task 20.3: built for `fig_04` and `fig_05` — 32 heavy
+   outlines and 96 hatch lines (3 for each cell, white below the ink), no
+   hover; STEP 20.4 checks each end against the corners and the midpoints
+   of the edges of the 32 cells.)*
 10. **Labels and caption items (T2).**
     - The caption items (Decision 20 point 7, Decision 25 point 5,
       Decision 26 point 7, Decision 27 point 10) are page text below the
@@ -5993,6 +6014,10 @@ complete):**
     list of its pane. `fig_03`: 175,666 points, 0 not allowed. A planted
     marker point that is allowed only in another pane is found (the
     hand-made cases).)*
+    *(2026-11-29, task 20.3: K1 (i) and K1 (ii) for `fig_04`–`fig_06`: the
+    cell corners in the pane of the cells; the corners and the midpoints of
+    the edges of the 32 hatched cells in the pane of the hatch. `fig_04` and
+    `fig_05`: 199,778 points; `fig_06`: 199,234 points; 0 not allowed.)*
 14. **Summary by figure.**
 
     | Figure | Form on the site | In the map file | Not in the map file |
@@ -6167,6 +6192,148 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 ## Change log
 
 *(Records as-built changes to data, code, or scope during execution.)*
+
+### 2026-11-29 — Week 20, task 20.3 complete: STEP 20.2 (the maps of `fig_04`, `fig_05` and `fig_06`) and their QA in STEP 20.4
+
+- **No Decision, no rule of a Decision, no data layer and no analysis
+  table changed.** New: three map files, the code that writes them and its
+  QA, 30 new keys of the captions, and the frames of the Habitat page.
+  Changed: two QA tables and `site/_variables.yml`.
+- **Entry state:** the commits of task 20.2 are pushed (`ddef281`,
+  `cf30d99`, `32c0697`, by the author); the working tree was clean before
+  the code of this task.
+- **The questions before the code, and the author's answers
+  (2026-11-28; each the chat's recommendation):**
+  - **co1:** the fill opacity of the model cells is `MAP_FILL_OPACITY`
+    (0.9), the same as the fills of `fig_02` and `fig_03`. The line of a
+    cell has the colour of its fill, as the PNG files.
+  - **ca1:** the area range of the model cells (item 1 of Decision 25
+    point 5) is a constant, `SDM_CELL_AREA_KM2 = c(404, 489)`. STEP 20.2
+    computes it from the model cells in each run (`fig_quad_area_km2()`,
+    as the PNG code) and stops if it differs; STEP 18.1 writes it into
+    `site/_variables.yml`. Reason: no committed table holds it, and
+    `scripts/11` reads no data file.
+  - **sr1:** the attribution of each map is the "Sources" line of its PNG
+    file, then "reserve outlines: NTCA DSS (2022); state lines: Natural
+    Earth (approximate)", as in `fig_02` and `fig_03`.
+- **The chat's readings (in the delivery message before the run; not
+  asked):**
+  - The reserves of `fig_04`–`fig_06` are outlines only, with the hover on
+    the line (cc1, oh1): the PNG files draw no reserve fill (`fill = NA` in
+    `scripts/09` STEP 16.2). cf2 of task 20.2 named `fig_03` only.
+  - The hover text of a cell holds the label of Decision 25 point 6
+    (hf1); the line of the obscured presences (T1) is in the legend only.
+  - The captions take each result from `site/_variables.yml`; the fixed
+    values of a Decision (0.2°, 50 %, the 2° blocks, 20 %, 2006–2022) are
+    page text, as in the caption of `fig_03`.
+  - The caption of `fig_05` gives its own items (the colour, the label)
+    and refers to the caption of `fig_04` for the items that the two maps
+    share. The PNG files repeat them.
+- **The chat's test first (ts1):** each hand-made case; STEPs 20.1–20.4 of
+  `scripts/12` on a made-up project; STEP 18.2 on a made-up render with
+  Quarto 1.10.18 (59 of 59; the frames are 620 px high). A browser test
+  with 6,969 made-up cells: the cells are drawn in about 0.75 s at 1280 px
+  and at 412 px; the files with the cells and no real outlines are 3.6,
+  3.6 and 2.2 MB.
+- **The code (written by the chat to the repository folder):**
+  - `R/00_config.R`: `fig_04`–`fig_06` in `SITE_MAPS` and in
+    `MAP_QA_METHODS`; the keys `t00`, `t16c`, `t16v`, `t16s`, `t16p`,
+    `t16r` and `t18` of `SITE_VARS_TABLES`; a new block for task 20.3:
+    `MAP_FIG45_FILES` and `MAP_FIG06_FILES` (rg1), `SDM_CELL_AREA_KM2`
+    (ca1), the titles (drafts from the titles of the PNG files), the lines
+    of the legends (`MAP_FIG45_CAVEAT`, `MAP_FIG06_CAVEAT`, `MAP_FIG45_T1`,
+    `MAP_LABEL_SUITABILITY`, `MAP_FIG06_NO_TIGER`; drafts), the sources
+    lines (sr1), the headings and labels of the legends, the hover fields,
+    the widths of the cells and of the hatch, the colour of the halo, and
+    the ticks of the colour bar of `fig_05`.
+  - `R/00_functions_map.R`: a new section for task 20.3 —
+    `map_cell_index()` and `map_cell_polys()` (Sf1), `map_hatch_lines()`
+    (ht1), `map_cell_area_range()` (ca1), `map_value_text()` (rd1),
+    `map_class_colours()` and `map_value_colours()` (cc1),
+    `map_doi()`, the symbols of the legends (a square, a hatched cell, a
+    colour bar of 60 rectangles), `map_fig45_data()`, `map_fig06_data()`,
+    `map_cells_map()`, `map_fig45_map()`, `map_fig06_map()`, the
+    hand-made cases, and the second path `map_qa_cells_expect()` and
+    `map_qa_cells()`; one more row of `map_check_config()`.
+  - `R/00_functions_site.R`: `site_doi()` (a GBIF DOI from the notes of
+    `tbl_00_data_audit.csv`), `site_vars_fig04()` and `site_vars_fig06()`;
+    one more hand-made check.
+  - `scripts/11_build_site.R`: STEP 18.1 writes the keys `fig04.*` and
+    `fig06.*`.
+  - `scripts/12_build_maps.R`: new STEP 20.2 (the three maps); STEP 20.4
+    also checks them. The script now also sources `00_functions_fig.R`
+    (`fig_class_labels()`, `fig_quad_area_km2()`) and `00_functions_sdm.R`
+    (`SDM_ID_BASE`).
+  - `site/suitability.qmd`: the three frames, each with a draft caption, a
+    draft description and the link to its PNG file; the stand-in images
+    are removed.
+- **The run on the project machine (2026-11-29; `scripts/11`,
+  `scripts/12`, the render, `scripts/11`):**
+  - **STEP 18.1:** `site_self_test` 21 of 21; 56 keys in
+    `_variables.yml` (30 new: 17 `fig04.*`, 13 `fig06.*`); `site/widgets/`
+    holds 6 of the 6 files of `SITE_MAPS` after `scripts/12`.
+  - **STEPs 19.1–20.1:** `MAP_* settings` 12 of 12; the files of `fig_01`,
+    `fig_02` and `fig_03` are the same (not written); STEP 19.2 56 of 56.
+  - **STEP 20.2:** the hand-made case 11 of 11; the guards 7 of 7; 6,969
+    model cells; classes 5 to 1: 1,394, 1,394, 1,394, 1,394, 1,393; 32
+    hatched cells, 96 hatch lines; the area of a cell 404–489 km² (the ca1
+    guard passes); `fig_06`: 654 hot, 0 cold, 6,275 not significant, 40
+    with too few neighbours; 7,403 corner points; the checks against the
+    captions and the tables 8 of 8; K1 (i) 7 of 7 for each map. Written:
+    `fig_04_suitability_classes.html` 7,097,501 bytes (MD5
+    `e697125d8770c65e0a49323039f57792`), `fig_05_suitability_value.html`
+    7,100,701 bytes (MD5 `dba30d080ea0bf3e49dc8bd9f8f5e55c`),
+    `fig_06_effort_gistar.html` 5,731,813 bytes (MD5
+    `cf2c3bd34aea25f6cc9453bb1cd627a7`); the maximum zoom 9 (zm1).
+  - **STEP 20.4:** 132 of 132 (38 hand-made checks: 11 of STEP 20.1, 11 of
+    STEP 20.2, 8 and 8 of STEP 20.4; 28 checks of `fig_03`, 1 of the
+    sources, 22 of `fig_04`, 22 of `fig_05`, 21 of `fig_06`). K1 (ii):
+    199,778 points in `fig_04` and in `fig_05`, 199,234 in `fig_06`, 0 not
+    allowed; each cell against its corners, its colour (for `fig_05`, the
+    colour of `ggplot2` itself) and its hover text; no cell id; the 32
+    outlines and 96 lines of the hatch; the legends. `tbl_21_map_qa.csv`:
+    188 rows, 188 pass (65 hand-made).
+  - **STEP 18.2:** 59 of 59 (31 hand-made checks: 21 of STEP 18.1, 10 of
+    STEP 18.2; 28 checks of the render); the frames 6 of 6; check l:
+    `tbl_21` 188 of 188 and the MD5 of 6 of 6 map files.
+- **The size (measured):** `fig_04` and `fig_05` 7.10 MB each, `fig_06`
+  5.73 MB, as estimated in task 20.3 (about 7 MB and 5.5–6 MB). The
+  Habitat page loads 19.9 MB in its three frames; a frame loads only when
+  the reader comes to it (`loading="lazy"`). hs1 of task 20.1: this size
+  goes into the Limitations in Week 21.
+- **Facts found in this task:**
+  - `SDM_ID_BASE` (the cell id = iy × `SDM_ID_BASE` + ix) is in
+    `R/00_functions_sdm.R`, not in `R/00_config.R`; a first test of the
+    chat stopped on it, and `scripts/12` now sources that file.
+  - `viridisLite::viridis()` gives colours of 8 hex digits (with the
+    alpha); the maps write 6 digits.
+  - A colour bar with an SVG gradient needs `url(#id)`, which the check of
+    the legends refuses (no address); the bar is 60 small rectangles.
+  - The author's view of the three maps on the basemap is not recorded
+    here (the tiles do not load in the chat's workspace).
+- **wk1 of task 20.1 (the author, 2026-11-29, after the run; the chat's
+  recommendation):** task 20.4 (`fig_07`, `fig_08`) stays in Week 20.
+- **Errors of the chat:** none found in the delivered code or in the
+  forecasts of the run. In the chat's own tests before the delivery: the
+  constant `SDM_ID_BASE` (see above) and a made-up table with a wrong row
+  count; both were fixed before the delivery.
+- **Dated notes:** Decision 29 points 5, 6, 9 and 13.
+- **`project-plan.md`:** task 20.3 ticked; a dated note (wk1); the
+  progress row. **`handoff.md`:** the Week-20 state; the site row of
+  "Files that later weeks read"; the open items of the site; one gotcha.
+  **`data-dictionary.md`:** `tbl_21_map_qa.csv`, `tbl_20_site_qa.csv`,
+  `site/widgets/` and `site/_variables.yml`. **`naming-conventions.md`:**
+  the `tbl_21` row; STEP 20.2 of `scripts/12`; the keys `fig04.*` and
+  `fig06.*`.
+- **Not committed at the time of this entry:** the code, the site files,
+  the two QA tables and these docs.
+- **AI-word check:** the new text of task 20.3 (the code comments, the
+  page text, this entry, the dated notes and the lines of the other docs)
+  has no hit of the fallback pattern of 59 common AI words and phrases of
+  task 20.1.
+- **Next:** task 20.4 — STEP 20.3, the maps of `fig_07` and `fig_08`
+  (Decision 29 points 7–9), with their checks in STEP 20.4; it can reuse
+  the cells, the hatch and the paths of tasks 20.2–20.3.
 
 ### 2026-11-28 — Week 20, task 20.2 complete: STEP 20.1 (the map of `fig_03`), its QA in STEP 20.4, and the path of the markers in K1
 
