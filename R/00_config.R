@@ -1414,12 +1414,15 @@ SITE_WIDGET_EXT    <- c("html", "htm", "js", "json")
 SITE_WIDGET_DIR <- "widgets"
 SITE_MAPS <- data.frame(
   figure = c("fig_01_growth_ranking.png", "fig_02_growth_animation.gif",
-             "fig_03_reserve_network.png"),
+             "fig_03_reserve_network.png", "fig_04_suitability_classes.png",
+             "fig_05_suitability_value.png", "fig_06_effort_gistar.png"),
   file   = c("fig_01_growth_ranking.html", "fig_02_growth_animation.html",
-             "fig_03_reserve_network.html"),
-  kind   = c("chart", "map", "map"),
+             "fig_03_reserve_network.html", "fig_04_suitability_classes.html",
+             "fig_05_suitability_value.html", "fig_06_effort_gistar.html"),
+  kind   = c("chart", "map", "map", "map", "map", "map"),
   stringsAsFactors = FALSE)
 # (2026-11-28, task 20.2: fig_03, the map of STEP 20.1 of scripts/12.)
+# (2026-11-28, task 20.3: fig_04-fig_06, the maps of STEP 20.2.)
 # vy1: the numbers of the captions (Decision 28 point 5), written by STEP
 # 18.1 from the committed tables only; a page reads them with {{< var >}}.
 SITE_VARIABLES_FILE <- "_variables.yml"
@@ -1434,7 +1437,17 @@ SITE_VARS_TABLES    <- c(t01 = "tbl_01_reserve_growth",
                          t03  = "tbl_03_reserve_network",
                          t03b = "tbl_03b_pinch_points",
                          t13  = "tbl_13_network_links",
-                         t14p = "tbl_14_pinch_variant_comparison")
+                         t14p = "tbl_14_pinch_variant_comparison",
+                         # (2026-11-28, task 20.3) the captions of
+                         # fig_04-fig_06 (Decision 25 point 5; Decision 26
+                         # point 7); t00: the GBIF DOIs (the notes column)
+                         t00  = "tbl_00_data_audit",
+                         t16c = "tbl_16_sdm_counts",
+                         t16v = "tbl_16_sdm_cv",
+                         t16s = "tbl_16_sdm_sensitivity",
+                         t16p = "tbl_16_sdm_prediction",
+                         t16r = "tbl_16_sdm_reserve_check",
+                         t18  = "tbl_18_gistar")
 SITE_SKIP_DIRS     <- c("_site", ".quarto", "site_libs")  # render folders
 
 # ---- Stage 4: the QA of the site (task 18.6, 2026-11-21) ---------------------
@@ -1551,7 +1564,13 @@ MAP_QA_METHODS <- list(
   fig_03_reserve_network  = c("addProviderTiles", "createMapPane",
                               "addPolygons", "addPolylines",
                               "addCircleMarkers", "addLayersControl",
-                              "addControl"))
+                              "addControl"),
+  fig_04_suitability_classes = c("addProviderTiles", "createMapPane",
+                                 "addPolygons", "addPolylines", "addControl"),
+  fig_05_suitability_value   = c("addProviderTiles", "createMapPane",
+                                 "addPolygons", "addPolylines", "addControl"),
+  fig_06_effort_gistar       = c("addProviderTiles", "createMapPane",
+                                 "addPolygons", "addControl"))
 
 # ---- Stage 4: the maps of fig_03-fig_08 (task 20.1, 2026-11-28) --------------
 # Process choices of task 20.1: wk1, sp1, ro1, oh1, hf1, tx1, ec1, lg2, mk1,
@@ -1587,7 +1606,8 @@ MAP_READ_REFUSED <- "^(occ_tiger|kde_tiger|hot_tiger|tiger_sdm)"
 # colours STATE_LINE and INK of scripts/05); the widths in pixels.
 MAP_LINE_WEIGHT <- c(state = 0.8, reserve = 0.6, reserve_hover = 2)
 # fo1 of task 20.2: the fill opacity of the reserve polygons of fig_02 and
-# fig_03 (one value for the two maps).
+# fig_03 (one value for the two maps). co1 of task 20.3: also the model
+# cells of fig_04-fig_06.
 MAP_FILL_OPACITY <- 0.9
 MAP_LEGEND_WIDTH_PX <- 230L     # lg2: the legend of fig_03-fig_08
 MAP_LEGEND_SYMBOL_PX <- c(width = 28L, height = 18L, max_radius = 7)
@@ -1684,6 +1704,99 @@ MAP_FIG03_HOVER_PINCH <- c("pinch_tier", "links", "road_class_top",
 MAP_FIG03_CELL_TITLE  <- "Road pinch point (10 km cell)"
 MAP_FIG03_CELL_NOTE   <- paste0(MAP_LABEL_MODELLED,
                                 "; the position is the 10 km cell")
+
+# ---- Stage 4: the maps of fig_04-fig_06 (task 20.3, 2026-11-28) --------------
+# Decision 29 points 5, 6, 9 and 10 (S3 with Sf1, G2, H3, T2); the process
+# choices of tasks 19.2 (lv1, rd1, ht1, zm1) and 20.1 (cc1, hf1, tx1, ec1,
+# lg2, pn1, rg1, kp1, fh1), and of task 20.3: co1 (the fill opacity of the
+# cells is MAP_FILL_OPACITY), ca1 (SDM_CELL_AREA_KM2 below), sr1 (the
+# sources line of the PNG file, then the outlines and the state lines).
+# Each text is a draft (T2; the author's edit is in Week 21).
+# rg1: the files that each map reads. The model cells are built again from
+# their cell index (Sf1; sdm_cell_id(): id = iy x SDM_ID_BASE + ix); the
+# grid file is not read. The two committed tables are for the guards (the
+# class sizes, the hatched cells, the Gi* counts).
+MAP_FIG45_FILES <- c(
+  pred        = file.path(DIR_PROCESSED, "sdm_prediction_cell02.csv"),
+  reserves    = file.path(DIR_PROCESSED, "boundary_reserves_all_7755.gpkg"),
+  states      = file.path(DIR_PROCESSED, "boundary_states_7755.gpkg"),
+  doi_tiger   = file.path(DIR_RAW, "gbif", "gbif_tiger_download_doi.txt"),
+  doi_mammals = file.path(DIR_RAW, "gbif_background",
+                          "background_download_doi.txt"),
+  t16c        = file.path(DIR_TABLES, "tbl_16_sdm_counts.csv"),
+  t16p        = file.path(DIR_TABLES, "tbl_16_sdm_prediction.csv"))
+MAP_FIG06_FILES <- c(
+  hot         = file.path(DIR_PROCESSED,
+                          GISTAR_LAYER_FILES[[GISTAR_PUB_FIG_GISTAR]]),
+  reserves    = file.path(DIR_PROCESSED, "boundary_reserves_all_7755.gpkg"),
+  states      = file.path(DIR_PROCESSED, "boundary_states_7755.gpkg"),
+  doi_mammals = file.path(DIR_RAW, "gbif_background",
+                          "background_download_doi.txt"),
+  t18         = file.path(DIR_TABLES, sprintf("tbl_%02d_%s.csv",
+                                              GISTAR_TABLE_NN,
+                                              GISTAR_TABLE_SLUG)))
+# ca1 of task 20.3: the area range (km2, WGS 84) of the model cells, the
+# item 1 of the caption of Decision 25 point 5 (the dated note of task 16.4:
+# 404-489 km2). STEP 20.2 of scripts/12 computes the range from the model
+# cells (fig_quad_area_km2(), as the PNG code) and stops if it is not this
+# value; STEP 18.1 of scripts/11 writes it into site/_variables.yml.
+SDM_CELL_AREA_KM2 <- c(min = 404, max = 489)
+# The titles (drafts from the titles of the PNG files; tx1), the lines of
+# the legend (ec1: the effort caveat; T1: the presences are obscured
+# records; Decision 29 point 10: the label of the suitability), and the
+# sources line of the attribution (sr1; %s: the GBIF DOIs of the DOI files).
+MAP_FIG45_TITLE <- "Modelled relative habitat suitability for tigers in India"
+MAP_FIG06_TITLE <- paste0("Clusters of iNaturalist mammal records (Getis",
+                          "–Ord Gi*, ", GISTAR_BAND_KM, " km)")
+MAP_FIG45_CAVEAT <- paste("Caveat: the records show where people photograph",
+                          "and upload animals; the background corrects this",
+                          "effort bias in part, not fully.")
+MAP_FIG06_CAVEAT <- paste("Caveat: a cluster mixes where people record",
+                          "mammals with where mammals are.")
+MAP_FIG45_T1 <- paste("Presences: iNaturalist tiger records, obscured by the",
+                      "source to their cell of 0.2°.")
+MAP_LABEL_SUITABILITY <- "relative suitability; not a probability of presence"
+MAP_FIG06_NO_TIGER <- "No tiger record is used."
+MAP_FIG45_SOURCES <- paste(
+  "Data: GBIF occurrence downloads %s (tiger) and %s (mammals), iNaturalist",
+  "research-grade observations; ESA WorldCover 2021; Global Human",
+  "Modification 2022; terrain AWS Terrain Tiles; OpenStreetMap data",
+  "© OpenStreetMap contributors (ODbL); reserve outlines: NTCA DSS",
+  "(2022); state lines: Natural Earth (approximate)")
+MAP_FIG06_SOURCES <- paste(
+  "Data: GBIF occurrence download %s (mammals), iNaturalist research-grade",
+  "observations; reserve outlines: NTCA DSS (2022); state lines: Natural",
+  "Earth (approximate)")
+# The legend headings (the names of the PNG legends) and the labels of the
+# Gi* classes (as the PNG legend; the legend adds the count of each class).
+MAP_FIG45_HEADINGS <- c(fig_04 = "Relative suitability (class by rank)",
+                        fig_05 = SDM_PUB_VALUE_LABEL, hatch = "Hatch")
+MAP_FIG06_HEADING  <- paste0("Gi* class (", GISTAR_BAND_KM,
+                             " km; cells of 0.2°)")
+MAP_FIG06_LABELS <- c(hot = "Hot", cold = "Cold",
+                      not_significant = "Not significant",
+                      few_neighbours = paste0("Fewer than ",
+                                              GISTAR_MIN_NEIGHBOURS,
+                                              " neighbours"))
+# hf1: the hover text of a model cell: the title, then the fields (fig_04
+# and fig_05: the class, the value to MAP_VALUE_DECIMALS decimals with
+# "< 0.01" below 0.005 (rd1), the label of Decision 25 point 6, and for a
+# hatched cell the line of Decision 29 point 9; fig_06: the Gi* class).
+MAP_CELL_TITLE    <- "Model cell of 0.2°"
+MAP_HATCH_LABEL   <- "outside the training range of one or more covariates"
+MAP_FIG45_HOVER   <- c(class = "class (by rank)", value = "model output",
+                       note = "note", hatch = "hatch")
+MAP_FIG06_HOVER   <- paste0("Gi* class (", GISTAR_BAND_KM, " km)")
+# The widths (pixels; start values): the line of a cell (in the colour of
+# its fill, as the PNG files) and on hover; the hatch (H3): the heavy
+# outline of a hatched cell, and the hatch lines in white below the ink
+# (the PNG files).
+MAP_CELL_WEIGHT  <- c(line = 0.5, hover = 2)
+MAP_HATCH_WEIGHT <- c(outline = 2, halo = 3, line = 1)
+MAP_HATCH_HALO   <- "#ffffff"
+# fig_05: the colour bar of the legend (the breaks of the PNG legend).
+MAP_FIG05_TICKS  <- seq(0, 1, 0.25)
+MAP_LEGEND_BAR_PX <- c(width = 150L, height = 12L)
 
 # ---- Convenience -----------------------------------------------------------
 `%||%` <- function(a, b) if (is.null(a) || length(a) == 0) b else a

@@ -48,6 +48,13 @@
 #              tbl_03, tbl_03b, tbl_13 and tbl_14_pinch_variant_comparison;
 #              SITE_MAPS holds fig_03, so the Connectivity page shows it in a
 #              frame.)
+#   (2026-11-28, task 20.3; vy1: also the numbers of the captions of
+#              fig_04-fig_06, from tbl_16_sdm_* and tbl_18_gistar, the GBIF
+#              DOIs from the notes of tbl_00_data_audit, and the area range
+#              of the model cells from SDM_CELL_AREA_KM2 (ca1 of task 20.3;
+#              STEP 20.2 of scripts/12 checks it against the model cells);
+#              SITE_MAPS holds fig_04-fig_06, so the Habitat page shows them
+#              in frames.)
 #   STEP 18.2 (task 18.6)  the QA of the rendered site/_site/, by a second
 #              path (the site_qa_* functions; x1: xml2): it runs only if
 #              site/_site/index.html is newer than each file of site/;
@@ -295,7 +302,10 @@ vt <- lapply(SITE_VARS_TABLES, function(nm) {
 })
 vars <- c(site_vars_growth(vt$t01, vt$t02, vt$t07),
           # (2026-11-28, task 20.2) the caption of fig_03
-          site_vars_fig03(vt$t01, vt$t03, vt$t03b, vt$t13, vt$t14p))
+          site_vars_fig03(vt$t01, vt$t03, vt$t03b, vt$t13, vt$t14p),
+          # (2026-11-28, task 20.3) the captions of fig_04-fig_06
+          site_vars_fig04(vt$t00, vt$t16c, vt$t16v, vt$t16s, vt$t16p, vt$t16r),
+          site_vars_fig06(vt$t00, vt$t18))
 var_keys_used <- unique(unlist(lapply(have_refs, function(r) r$vars)))
 run_guards(list(
   "each {{< var >}} key of each page is a key of the file" =

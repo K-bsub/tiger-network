@@ -66,6 +66,17 @@
 "test case","test case","STEP 20.1: K1 (i), kp1: a node point that is allowed only in the pane of the paths is found","pass",TRUE
 "test case","test case","STEP 20.1: legend: the title, the label of the paths, one symbol for each label; no address","pass",TRUE
 "test case","test case","STEP 20.1: save: the map of made-up layers is written","pass",TRUE
+"test case","test case","STEP 20.2: cells: the 4 corners of a cell from its id (multiples of 0.2 degrees) and the first point again (Sf1)","pass",TRUE
+"test case","test case","STEP 20.2: hatch: 3 lines in a cell at 45 degrees, each end a corner or the midpoint of an edge (ht1)","pass",TRUE
+"test case","test case","STEP 20.2: value text: 2 decimals; < 0.01 below 0.005; NA (rd1)","pass",TRUE
+"test case","test case","STEP 20.2: colours: the class colours and the ends of the value scale are the palette of the PNG files (cc1)","pass",TRUE
+"test case","test case","STEP 20.2: layers: 12 cells, 2 hatched with 6 hatch lines; the Gi* classes; 2 reserves (one has no polygon)","pass",TRUE
+"test case","test case","STEP 20.2: hover: the class, the value, the label and the hatch line of a hatched cell; no cell id (hf1)","pass",TRUE
+"test case","test case","STEP 20.2: K1 (i): each of the three maps of made-up layers passes (each check)","pass",TRUE
+"test case","test case","STEP 20.2: K1 (i), kp1: a hatch point that is allowed only in the pane of the cells is found","pass",TRUE
+"test case","test case","STEP 20.2: legend: the title, the lines, each class with its count, the hatch with its count, the ticks of the bar; no address (lg2, tx1, ec1)","pass",TRUE
+"test case","test case","STEP 20.2: area: the range of the cells (km2, WGS 84) as the PNG code (ca1)","pass",TRUE
+"test case","test case","STEP 20.2: save: each map of made-up layers is written","pass",TRUE
 "test case","test case","STEP 20.4: read and check: the map of made-up layers passes each check","pass",TRUE
 "test case","test case","STEP 20.4: a node mark that is moved is found (K1 (ii) and the centroid)","pass",TRUE
 "test case","test case","STEP 20.4: a pinch-point mark with the colour of another class is found","pass",TRUE
@@ -74,6 +85,14 @@
 "test case","test case","STEP 20.4: a cell outline with a point that is not a corner is found","pass",TRUE
 "test case","test case","STEP 20.4: a cell whose hover text lists fewer pinch points is found","pass",TRUE
 "test case","test case","STEP 20.4: a reserve fill that is not the fill of the PNG file is found (cf2)","pass",TRUE
+"test case","test case","STEP 20.4: read and check: each of the three maps of made-up layers passes each check","pass",TRUE
+"test case","test case","STEP 20.4: a cell moved to the place of another cell is found (only by the check of the cells)","pass",TRUE
+"test case","test case","STEP 20.4: fig_04: a cell with the colour of another class is found","pass",TRUE
+"test case","test case","STEP 20.4: fig_05: a colour that is not the colour of the value is found","pass",TRUE
+"test case","test case","STEP 20.4: fig_05: a value in a hover text that is not the value is found","pass",TRUE
+"test case","test case","STEP 20.4: fig_04: a hatch line that is not in the file is found","pass",TRUE
+"test case","test case","STEP 20.4: fig_06: a cell id in a text, and a layer id of each cell, are found","pass",TRUE
+"test case","test case","STEP 20.4: fig_06: a count of a class in the legend that is not the count is found","pass",TRUE
 "fig_03_reserve_network.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_03_reserve_network.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
 "fig_03_reserve_network.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,565,569 bytes",TRUE
@@ -103,3 +122,68 @@
 "fig_03_reserve_network.html","layers","the check boxes: the paths, the nodes and the pinch points, each layer in its group (lc2)","Modelled paths, Nodes, Road pinch points",TRUE
 "fig_03_reserve_network.html","layers","the legend: one control with the title, the label of the paths and of the pinch points, each class that has a mark; no address (lg2, tx1)","12 labels",TRUE
 "sources","sources","the reserve outlines of boundary_reserves_all_7755.gpkg and of stats_reserve_census_7755.gpkg have the same vertices (ro1)","56 of 56 reserves; 56 in the stats layer",TRUE
+"fig_04_suitability_classes.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
+"fig_04_suitability_classes.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
+"fig_04_suitability_classes.html","file","the size is at most MAP_MAX_BYTES (sz1)","7,097,501 bytes",TRUE
+"fig_04_suitability_classes.html","file","the MD5 of the file (read by check l of STEP 18.2)","e697125d8770c65e0a49323039f57792",TRUE
+"fig_04_suitability_classes.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addPolylines, addControl",TRUE
+"fig_04_suitability_classes.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
+"fig_04_suitability_classes.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","199,778 points; 0 not allowed; 0 objects that are not pairs",TRUE
+"fig_04_suitability_classes.html","coordinates","no point has more decimals than MAP_DIGITS (rd1)","0 points",TRUE
+"fig_04_suitability_classes.html","bounds","fitBounds and the fit of onRender hold one box: it holds each point and is no wider than needed","the same box",TRUE
+"fig_04_suitability_classes.html","bounds","the data limits of the file are the range of the points","the range",TRUE
+"fig_04_suitability_classes.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","4 and 9",TRUE
+"fig_04_suitability_classes.html","texts","no text of the file holds a decimal degree (as check h)","0 of 28058 texts",TRUE
+"fig_04_suitability_classes.html","layers","the panes of the map, each with its zIndex of MAP_PANES (pn1)","4 panes",TRUE
+"fig_04_suitability_classes.html","layers","each call with a point is in a pane (kp1)","0 calls with no pane",TRUE
+"fig_04_suitability_classes.html","layers","the state lines: one layer, no fill, no hover, one feature for each state, the sources in the attribution (tx1, sr1)","1 layer(s)",TRUE
+"fig_04_suitability_classes.html","layers","the reserve outlines: one layer, no fill (the hover on the line only), the INK line, one feature for each reserve with a polygon, with its name and state (oh1)","56 of 56 reserves",TRUE
+"fig_04_suitability_classes.html","cells","one polygon for each model cell, with the 4 corners of its cell (multiples of 0.2 degrees) and no other point (Sf1)","6969 polygons; 6969 model cells; 0 not the corners",TRUE
+"fig_04_suitability_classes.html","cells","no cell id in the file: no layer id of a cell, and no text with a cell id (Decision 29 point 5)","0 layer ids; 0 texts",TRUE
+"fig_04_suitability_classes.html","cells","the colour of each cell is the colour of its class in the PNG file; the fill opacity is MAP_FILL_OPACITY (cc1, co1)","0 not the colour",TRUE
+"fig_04_suitability_classes.html","cells","the hover text of each cell: the class, the value to 2 decimals, the label of Decision 25 point 6, and the line of the hatch for a hatched cell only (hf1, rd1, tx1)","0 not as the source",TRUE
+"fig_04_suitability_classes.html","hatch","the hatched cells: one heavy outline for each cell outside the training range, and 3 hatch lines (white below the ink) in each, with their ends on the corners and the midpoints of the edges; no hover (H3, ht1)","32 outlines; 32 cells outside the range",TRUE
+"fig_04_suitability_classes.html","layers","the legend: one control with the title, the label, the line of the obscured presences, the effort caveat, the classes or the colour bar, and the hatch with its count; no address (lg2, tx1, T1, ec1)","12 texts",TRUE
+"fig_05_suitability_value.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
+"fig_05_suitability_value.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
+"fig_05_suitability_value.html","file","the size is at most MAP_MAX_BYTES (sz1)","7,100,701 bytes",TRUE
+"fig_05_suitability_value.html","file","the MD5 of the file (read by check l of STEP 18.2)","dba30d080ea0bf3e49dc8bd9f8f5e55c",TRUE
+"fig_05_suitability_value.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addPolylines, addControl",TRUE
+"fig_05_suitability_value.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
+"fig_05_suitability_value.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","199,778 points; 0 not allowed; 0 objects that are not pairs",TRUE
+"fig_05_suitability_value.html","coordinates","no point has more decimals than MAP_DIGITS (rd1)","0 points",TRUE
+"fig_05_suitability_value.html","bounds","fitBounds and the fit of onRender hold one box: it holds each point and is no wider than needed","the same box",TRUE
+"fig_05_suitability_value.html","bounds","the data limits of the file are the range of the points","the range",TRUE
+"fig_05_suitability_value.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","4 and 9",TRUE
+"fig_05_suitability_value.html","texts","no text of the file holds a decimal degree (as check h)","0 of 28058 texts",TRUE
+"fig_05_suitability_value.html","layers","the panes of the map, each with its zIndex of MAP_PANES (pn1)","4 panes",TRUE
+"fig_05_suitability_value.html","layers","each call with a point is in a pane (kp1)","0 calls with no pane",TRUE
+"fig_05_suitability_value.html","layers","the state lines: one layer, no fill, no hover, one feature for each state, the sources in the attribution (tx1, sr1)","1 layer(s)",TRUE
+"fig_05_suitability_value.html","layers","the reserve outlines: one layer, no fill (the hover on the line only), the INK line, one feature for each reserve with a polygon, with its name and state (oh1)","56 of 56 reserves",TRUE
+"fig_05_suitability_value.html","cells","one polygon for each model cell, with the 4 corners of its cell (multiples of 0.2 degrees) and no other point (Sf1)","6969 polygons; 6969 model cells; 0 not the corners",TRUE
+"fig_05_suitability_value.html","cells","no cell id in the file: no layer id of a cell, and no text with a cell id (Decision 29 point 5)","0 layer ids; 0 texts",TRUE
+"fig_05_suitability_value.html","cells","the colour of each cell is the colour of its value on the continuous scale of the PNG file (ggplot2); the fill opacity is MAP_FILL_OPACITY (cc1, co1)","0 not the colour",TRUE
+"fig_05_suitability_value.html","cells","the hover text of each cell: the class, the value to 2 decimals, the label of Decision 25 point 6, and the line of the hatch for a hatched cell only (hf1, rd1, tx1)","0 not as the source",TRUE
+"fig_05_suitability_value.html","hatch","the hatched cells: one heavy outline for each cell outside the training range, and 3 hatch lines (white below the ink) in each, with their ends on the corners and the midpoints of the edges; no hover (H3, ht1)","32 outlines; 32 cells outside the range",TRUE
+"fig_05_suitability_value.html","layers","the legend: one control with the title, the label, the line of the obscured presences, the effort caveat, the classes or the colour bar, and the hatch with its count; no address (lg2, tx1, T1, ec1)","7 texts",TRUE
+"fig_06_effort_gistar.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
+"fig_06_effort_gistar.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
+"fig_06_effort_gistar.html","file","the size is at most MAP_MAX_BYTES (sz1)","5,731,813 bytes",TRUE
+"fig_06_effort_gistar.html","file","the MD5 of the file (read by check l of STEP 18.2)","cf2c3bd34aea25f6cc9453bb1cd627a7",TRUE
+"fig_06_effort_gistar.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addControl",TRUE
+"fig_06_effort_gistar.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
+"fig_06_effort_gistar.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","199,234 points; 0 not allowed; 0 objects that are not pairs",TRUE
+"fig_06_effort_gistar.html","coordinates","no point has more decimals than MAP_DIGITS (rd1)","0 points",TRUE
+"fig_06_effort_gistar.html","bounds","fitBounds and the fit of onRender hold one box: it holds each point and is no wider than needed","the same box",TRUE
+"fig_06_effort_gistar.html","bounds","the data limits of the file are the range of the points","the range",TRUE
+"fig_06_effort_gistar.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","4 and 9",TRUE
+"fig_06_effort_gistar.html","texts","no text of the file holds a decimal degree (as check h)","0 of 28031 texts",TRUE
+"fig_06_effort_gistar.html","layers","the panes of the map, each with its zIndex of MAP_PANES (pn1)","3 panes",TRUE
+"fig_06_effort_gistar.html","layers","each call with a point is in a pane (kp1)","0 calls with no pane",TRUE
+"fig_06_effort_gistar.html","layers","the state lines: one layer, no fill, no hover, one feature for each state, the sources in the attribution (tx1, sr1)","1 layer(s)",TRUE
+"fig_06_effort_gistar.html","layers","the reserve outlines: one layer, no fill (the hover on the line only), the INK line, one feature for each reserve with a polygon, with its name and state (oh1)","56 of 56 reserves",TRUE
+"fig_06_effort_gistar.html","cells","one polygon for each model cell, with the 4 corners of its cell (multiples of 0.2 degrees) and no other point (Sf1)","6969 polygons; 6969 model cells; 0 not the corners",TRUE
+"fig_06_effort_gistar.html","cells","no cell id in the file: no layer id of a cell, and no text with a cell id (Decision 29 point 5)","0 layer ids; 0 texts",TRUE
+"fig_06_effort_gistar.html","cells","the colour of each cell is the colour of its class in the PNG file; the fill opacity is MAP_FILL_OPACITY (cc1, co1)","0 not the colour",TRUE
+"fig_06_effort_gistar.html","cells","the hover text of each cell: its Gi* class (hf1; no value, no p-value, no count)","0 not as the source",TRUE
+"fig_06_effort_gistar.html","layers","the legend: one control with the title, the line that no tiger record is used, the effort caveat, and each class with its count; no address (lg2, tx1, ec1)","8 texts",TRUE

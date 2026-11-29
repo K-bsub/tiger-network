@@ -37,6 +37,12 @@
 #   site_vars_fig03()       the numbers and the lists of names of the caption
 #                           of fig_03, from tbl_01, tbl_03, tbl_03b, tbl_13
 #                           and tbl_14_pinch_variant_comparison (text)
+# Task 20.3 (2026-11-28; vy1; ca1 of task 20.3):
+#   site_doi()              a GBIF DOI from the notes of tbl_00
+#   site_vars_fig04()       the numbers of the captions of fig_04 and fig_05
+#                           (tbl_16_sdm_*, tbl_00; SDM_CELL_AREA_KM2)
+#   site_vars_fig06()       the numbers of the caption of fig_06 (tbl_18,
+#                           tbl_00)
 #
 # SENSITIVE DATA (docs/sensitive-data-policy.md; Decision 28 point 8): the
 # functions read committed outputs only (outputs/figures, outputs/tables).
@@ -378,6 +384,120 @@ site_vars_fig03 <- function(t01, t03, t03b, t13, t14p,
       t01$unit_name[!t01$unit_id %in% t03$unit_id]))
 }
 
+# The GBIF DOI of a row of tbl_00_data_audit.csv (the text "DOI <doi>." in
+# the column notes; task 20.3). It stops if the row or the DOI is not found.
+site_doi <- function(t00, dataset_id) {
+  nt <- t00$notes[t00$dataset_id == dataset_id]
+  m <- regmatches(nt, regexpr("DOI 10\\.[0-9]+/[A-Za-z0-9._-]*[A-Za-z0-9]", nt))
+  if (length(nt) != 1L || length(m) != 1L) {
+    stop("site_doi(): no DOI for ", dataset_id, " in tbl_00.", call. = FALSE)
+  }
+  sub("^DOI ", "", m)
+}
+
+# The keys and the values of the captions of fig_04 and fig_05 (task 20.3,
+# 2026-11-28; Decision 25 point 5; vy1), from the committed tables (text),
+# and SDM_CELL_AREA_KM2 (ca1 of task 20.3: scripts/12 checks it against the
+# model cells). A number that is not a whole number gets SITE_SIGNIF
+# significant digits (d1 of task 18.4).
+#   t00  : tbl_00_data_audit.csv (the GBIF DOIs)
+#   t16c, t16v, t16s, t16p, t16r : tbl_16_sdm_counts, _cv, _sensitivity,
+#          _prediction and _reserve_check
+# Returns a named character vector ("fig04.n_model_cells", ...). It stops if
+# a value is not in its table.
+site_vars_fig04 <- function(t00, t16c, t16v, t16s, t16p, t16r,
+                            area = SDM_CELL_AREA_KM2) {
+  n <- function(x) format(as.numeric(x), big.mark = ",", scientific = FALSE,
+                          trim = TRUE)
+  one <- function(t, g, i, col = "value") {
+    v <- t[[col]][t$group == g & t$item == i]
+    if (length(v) != 1L || is.na(v)) {
+      stop("site_vars_fig04(): no value ", g, " / ", i, call. = FALSE)
+    }
+    v
+  }
+  folds <- t16v$fold[grepl("^[0-9]+$", t16v$fold)]
+  mean_row <- t16v[t16v$fold == "mean", , drop = FALSE]
+  if (nrow(mean_row) != 1L || nrow(t16s) < 2L) {
+    stop("site_vars_fig04(): tbl_16_sdm_cv needs one row mean; ",
+         "tbl_16_sdm_sensitivity two runs.", call. = FALSE)
+  }
+  c("fig04.n_model_cells" = n(one(t16c, "grid", "model_cells")),
+    "fig04.area_min" = n(area[["min"]]),
+    "fig04.area_max" = n(area[["max"]]),
+    "fig04.n_pres_cells" = n(one(t16c, "presence", "cells_model")),
+    "fig04.n_bg_cells" = n(one(t16c, "background", "cells_model")),
+    "fig04.overlap_1" = site_fmt_values(t16s$top_overlap[1]),
+    "fig04.overlap_2" = site_fmt_values(t16s$top_overlap[2]),
+    "fig04.n_folds" = n(length(folds)),
+    "fig04.boyce" = site_fmt_values(mean_row$boyce),
+    "fig04.auc" = site_fmt_values(mean_row$auc_test),
+    "fig04.n_hatch" = n(one(t16p, "range", "cells_outside")),
+    "fig04.r1_reading" = one(t16r, "r1", "result", "reading"),
+    "fig04.r1_rho" = site_fmt_values(one(t16r, "r1", "rho")),
+    "fig04.r1_n" = n(one(t16r, "r1", "n")),
+    "fig04.r1_p" = site_fmt_values(one(t16r, "r1", "p_value")),
+    "fig04.doi_tiger" = site_doi(t00, "gbif_occ"),
+    "fig04.doi_mammals" = site_doi(t00, "gbif_effort"))
+}
+
+# The keys and the values of the caption of fig_06 (task 20.3; Decision 26
+# point 7; vy1), from tbl_18_gistar.csv and tbl_00 (text).
+#   gistar : the Gi* of the figure (GISTAR_PUB_FIG_GISTAR)
+# The cold note (the PNG caption of scripts/09 STEP 16.2): if no cell is
+# cold at the main band, the count of the cold cells at each QA band of a
+# distance. Returns a named character vector ("fig06.n_hot", ...).
+site_vars_fig06 <- function(t00, t18, gistar = GISTAR_PUB_FIG_GISTAR) {
+  n <- function(x) format(as.numeric(x), big.mark = ",", scientific = FALSE,
+                          trim = TRUE)
+  one <- function(g, b, grp, i) {
+    v <- t18$value[t18$gistar == g & t18$band == b & t18$group == grp &
+                     t18$item == i]
+    if (length(v) != 1L || is.na(v)) {
+      stop("site_vars_fig06(): no value ", g, " / ", b, " / ", grp, " / ", i,
+           call. = FALSE)
+    }
+    v
+  }
+  band_km <- one("all", "-", "settings", "band_km")
+  main <- paste0("band", band_km, "_km")
+  cls <- vapply(c("hot", "cold", "not_significant", "few_neighbours"),
+                function(k) one(gistar, main, "class", k), character(1))
+  qa <- setdiff(unique(t18$band[t18$gistar == gistar &
+                                  t18$group == "qa_band"]), "-")
+  share <- vapply(qa, function(b) {
+    as.character(round(100 * as.numeric(one(gistar, b, "qa_band",
+                                            "hot_same_class_share"))))
+  }, character(1))
+  band_txt <- function(b) {
+    if (identical(b, "queen")) "the queen neighbours" else
+      paste0("a band of ", sub("^band([0-9.]+)_km$", "\\1", b), " km")
+  }
+  qa_km <- qa[grepl("^band[0-9.]+_km$", qa)]
+  cold_note <- if (as.numeric(cls[["cold"]]) == 0) {
+    paste0("No cell is cold at ", band_km, " km; with ",
+           paste(vapply(qa_km, function(b) {
+             paste0(band_txt(b), " (QA), ", n(one(gistar, b, "class", "cold")),
+                    " cells are cold")
+           }, character(1)), collapse = "; with "), ".")
+  } else ""
+  c("fig06.n_model_cells" = n(one("all", "-", "settings", "model_cells")),
+    "fig06.n_input_cells" = n(one(gistar, "-", "input", "cells_model")),
+    "fig06.band_km" = n(band_km),
+    "fig06.min_nb" = n(one("all", "-", "settings", "min_neighbours")),
+    "fig06.nb_max" = n(one("all", main, "neighbours", "max")),
+    "fig06.fdr_q" = site_fmt_values(one("all", "-", "settings", "fdr_q")),
+    "fig06.n_hot" = n(cls[["hot"]]),
+    "fig06.n_cold" = n(cls[["cold"]]),
+    "fig06.n_not_sig" = n(cls[["not_significant"]]),
+    "fig06.n_few" = n(cls[["few_neighbours"]]),
+    "fig06.cold_note" = cold_note,
+    "fig06.qa_shares" = paste(paste0(share, " % with ", vapply(qa, band_txt,
+                                                               character(1))),
+                              collapse = " and "),
+    "fig06.doi_mammals" = site_doi(t00, "gbif_effort"))
+}
+
 # The lines of site/_variables.yml: one block for each first part of the
 # keys, the keys in byte order, each value as a quoted text.
 site_variables_lines <- function(vars) {
@@ -564,6 +684,45 @@ site_self_test <- function() {
                     data.frame(tests = c("r", "r"), choice_label = c("robust", "sensitive")),
                     edge_roles = "edge")
     FALSE }, error = function(e) TRUE)
+  # (2026-11-28, task 20.3) The captions of fig_04-fig_06 from made-up
+  # tables.
+  t00 <- data.frame(dataset_id = c("gbif_occ", "gbif_effort"),
+                    notes = c("Via 01. DOI 10.1/dl.ab1. 5 records.",
+                              "Mammals. DOI 10.1/dl.cd2. 7 points."),
+                    stringsAsFactors = FALSE)
+  g3 <- function(g, i, v) data.frame(group = g, item = i, value = v,
+                                     stringsAsFactors = FALSE)
+  v4 <- site_vars_fig04(
+    t00,
+    t16c = g3(c("grid", "presence", "background"),
+              c("model_cells", "cells_model", "cells_model"),
+              c("6969", "104", "1486")),
+    t16v = data.frame(fold = c("1", "2", "mean", "sd"),
+                      boyce = c("0.7", "0.6", "0.668258", "0.1"),
+                      auc_test = c("0.8", "0.7", "0.74925", "0.1"),
+                      stringsAsFactors = FALSE),
+    t16s = data.frame(top_overlap = c("0.93113", "0.89598"),
+                      stringsAsFactors = FALSE),
+    t16p = g3("range", "cells_outside", "32"),
+    t16r = data.frame(group = "r1", item = c("rho", "n", "p_value", "result"),
+                      value = c("0.3787", "51", "0.0061378", NA),
+                      reading = c("", "", "", "agrees"),
+                      stringsAsFactors = FALSE),
+    area = c(min = 404, max = 489))
+  t18 <- data.frame(
+    gistar = c("all", "all", "all", "all", "all", rep("e", 8)),
+    band = c("-", "-", "-", "-", "band50_km", "-", rep("band50_km", 4),
+             "queen", "band75_km", "band75_km"),
+    group = c(rep("settings", 4), "neighbours", "input", rep("class", 4),
+              "qa_band", "qa_band", "class"),
+    item = c("model_cells", "band_km", "min_neighbours", "fdr_q", "max",
+             "cells_model", "hot", "cold", "not_significant", "few_neighbours",
+             "hot_same_class_share", "hot_same_class_share", "cold"),
+    value = c("6969", "50", "8", "0.05", "20", "1486", "654", "0", "6275",
+              "40", "0.3899", "0.9617", "1408"),
+    stringsAsFactors = FALSE)
+  v6 <- site_vars_fig06(t00, t18, gistar = "e")
+  doi_bad <- tryCatch({ site_doi(t00, "none"); FALSE }, error = function(e) TRUE)
   links <- site_links_block(data.frame(name = "tbl_99_b", rows = 3080),
                             "https://example.org/r")
   la <- site_links_all(c("b.csv", "a.md"), "https://example.org/r")
@@ -625,6 +784,23 @@ site_self_test <- function() {
                             "fig03.variants", "fig03.not_in_network")]),
                 c("2", "3", "2", "1", "1", "3", "1", "2", "1", "S2 (1)",
                   "g sensitive; r robust", "Z")) && v3_bad,
+    "vy1 (task 20.3): the values of fig_04 and fig_05 (d1; the area of ca1; the DOIs of tbl_00) and of fig_06 (the cold note, the QA shares); no DOI stops" =
+      identical(unname(v4[c("fig04.n_model_cells", "fig04.area_min",
+                            "fig04.n_bg_cells", "fig04.overlap_1",
+                            "fig04.n_folds", "fig04.boyce", "fig04.auc",
+                            "fig04.n_hatch", "fig04.r1_reading",
+                            "fig04.r1_rho", "fig04.r1_p", "fig04.doi_tiger",
+                            "fig04.doi_mammals")]),
+                c("6,969", "404", "1,486", "0.931", "2", "0.668", "0.749",
+                  "32", "agrees", "0.379", "0.00614", "10.1/dl.ab1",
+                  "10.1/dl.cd2")) &&
+      identical(unname(v6[c("fig06.n_hot", "fig06.n_not_sig", "fig06.nb_max",
+                            "fig06.fdr_q", "fig06.cold_note",
+                            "fig06.qa_shares")]),
+                c("654", "6,275", "20", "0.05",
+                  "No cell is cold at 50 km; with a band of 75 km (QA), 1,408 cells are cold.",
+                  "39 % with the queen neighbours and 96 % with a band of 75 km")) &&
+      doi_bad,
     "vy1: the YAML lines: the groups and the keys in byte order, quoted values" =
       identical(yl[-(1:2)], c("a:", "  y: \"q\\\"r\"", "b:", "  x: \"1\"")),
     "link lists: the rows with a thousands mark; the files sorted" =

@@ -100,7 +100,13 @@ map_check_config <- function() {
     "MAP_FILL_OPACITY above 0 and at most 1; MAP_FIG03_RESERVE_FILL is a name of MAP_CONNECT_NAMES (fo1, cf2)" =
       is.numeric(MAP_FILL_OPACITY) && length(MAP_FILL_OPACITY) == 1L &&
       MAP_FILL_OPACITY > 0 && MAP_FILL_OPACITY <= 1 &&
-      MAP_FIG03_RESERVE_FILL %in% MAP_CONNECT_NAMES
+      MAP_FIG03_RESERVE_FILL %in% MAP_CONNECT_NAMES,
+    "task 20.3: SDM_CELL_AREA_KM2 holds min <= max; the widths of the cells and the hatch above 0; the halo a hex colour; the ticks of fig_05 from 0 to 1 (ca1, co1, ht1)" =
+      is.numeric(SDM_CELL_AREA_KM2) &&
+      identical(names(SDM_CELL_AREA_KM2), c("min", "max")) &&
+      SDM_CELL_AREA_KM2[["min"]] <= SDM_CELL_AREA_KM2[["max"]] &&
+      all(MAP_CELL_WEIGHT > 0) && all(MAP_HATCH_WEIGHT > 0) &&
+      map_hex_ok(MAP_HATCH_HALO) && all(MAP_FIG05_TICKS >= 0 & MAP_FIG05_TICKS <= 1)
   )
 }
 
@@ -2418,6 +2424,928 @@ map_qa_self_test_fig03 <- function() {
     "a reserve fill that is not the fill of the PNG file is found (cf2)" =
       !all(g(r_fill, "the fill of the PNG file")) &&
       all(r_fill[!grepl("the fill of the PNG file", names(r_fill), fixed = TRUE)])
+  )
+  data.frame(check = names(chk),
+             pass = vapply(chk, function(v) isTRUE(v), logical(1)),
+             stringsAsFactors = FALSE, row.names = NULL)
+}
+
+# =============================================================================
+# Task 20.3 (2026-11-28): STEP 20.2 — the maps of fig_04, fig_05 and fig_06
+# (Decision 29 points 5, 6, 9 and 10: S3 with Sf1, G2, H3, T2; the process
+# choices of task 19.2: lv1, rd1, ht1, zm1; of task 20.1: cc1, hf1, tx1,
+# ec1, lg2, pn1, rg1, kp1; of task 20.3: co1, ca1, sr1), and the second
+# path of their QA (STEP 20.4).
+#   map_cell_index()        the cell index (ix, iy) of a model cell id
+#   map_cell_polys()        the polygon of a cell: its 4 corners (Sf1)
+#   map_hatch_lines()       the hatch lines of a cell (H3, ht1)
+#   map_cell_area_range()   the area range of the model cells (ca1)
+#   map_value_text()        the value of a cell as text (rd1)
+#   map_class_colours(), map_value_colours()   the colours of the PNG files
+#   map_doi()               the DOI of a GBIF DOI file
+#   map_svg_square(), map_svg_hatch(), map_svg_bar()   the symbols (lg2)
+#   map_fig45_data(), map_fig06_data()   the layers of the maps
+#   map_fig45_map(), map_fig06_map()     the leaflet widgets
+#   map_self_test_cells()   the hand-made case of STEP 20.2
+#   map_qa_cells_expect(), map_qa_cells()   the checks of the saved files
+#   map_qa_self_test_cells() the hand-made case of STEP 20.4
+# Needs R/00_functions_fig.R (fig_class_labels(), fig_quad_area_km2()).
+# SENSITIVE DATA: the maps hold the 0.2 degree model cells (tier T1) with
+# the class and the value (fig_04, fig_05) or the Gi* class of the
+# effort_inat Gi* (fig_06). No cell id, rank, covariate, presence or
+# background field, record count, Gi* value or p-value is in a file; no
+# tiger Gi* and no tiger record is read (Decision 29 points 5 and 6).
+# =============================================================================
+
+# ---- The model cells (Sf1) -------------------------------------------------------------
+# The cell index of each model cell id (sdm_cell_id(): id = iy x
+# SDM_ID_BASE + ix). Returns a data frame: ix, iy.
+map_cell_index <- function(id, base = SDM_ID_BASE) {
+  id <- suppressWarnings(as.integer(id))
+  if (anyNA(id) || any(id < 0L)) {
+    stop("map_cell_index(): a cell id is NA or below 0.", call. = FALSE)
+  }
+  data.frame(ix = id %% base, iy = id %/% base)
+}
+
+# The polygon of each cell (ix, iy): its 4 corners, whole multiples of deg
+# (Sf1; no point between the corners), and the first point again, in
+# lng/lat and rounded (rd1). Returns an sfc of POLYGON (EPSG:4326).
+map_cell_polys <- function(ix, iy, deg = SDM_GRAIN_DEG, digits = MAP_DIGITS) {
+  x0 <- round(ix * deg, digits); x1 <- round((ix + 1L) * deg, digits)
+  y0 <- round(iy * deg, digits); y1 <- round((iy + 1L) * deg, digits)
+  sf::st_sfc(lapply(seq_along(ix), function(i) {
+    sf::st_polygon(list(rbind(c(x0[i], y0[i]), c(x1[i], y0[i]),
+                              c(x1[i], y1[i]), c(x0[i], y1[i]),
+                              c(x0[i], y0[i]))))
+  }), crs = CRS_WGS84)
+}
+
+# The hatch lines of each cell (ht1 of task 19.2): lines at 45 degrees,
+# y = x + c with c in steps of `step`, cut to the cell: with deg = 0.2 and
+# step = 0.1, the diagonal of the corners and two lines through the
+# midpoints of the edges. Each end is a corner or the midpoint of an edge.
+# Returns an sfc of LINESTRING (EPSG:4326; 3 lines for each cell).
+map_hatch_lines <- function(ix, iy, deg = SDM_GRAIN_DEG,
+                            step = MAP_HATCH_STEP_DEG, digits = MAP_DIGITS) {
+  n <- round(deg / step)
+  if (n < 1 || abs(n * step - deg) > 1e-9) {
+    stop("map_hatch_lines(): the step must divide the side of a cell.",
+         call. = FALSE)
+  }
+  ks <- seq(-(n - 1L), n - 1L)
+  out <- vector("list", length(ix) * length(ks))
+  j <- 0L
+  for (i in seq_along(ix)) {
+    x0 <- ix[i] * deg; y0 <- iy[i] * deg
+    for (k in ks) {
+      r <- k * step
+      a <- if (r >= 0) c(x0, y0 + r) else c(x0 - r, y0)
+      b <- if (r >= 0) c(x0 + deg - r, y0 + deg) else c(x0 + deg, y0 + deg + r)
+      j <- j + 1L
+      out[[j]] <- sf::st_linestring(round(rbind(a, b), digits))
+    }
+  }
+  sf::st_sfc(out, crs = CRS_WGS84)
+}
+
+# ca1 of task 20.3: the area range (km2 on the WGS 84 ellipsoid, rounded to
+# whole km2) of the cells of the rows iy, as the PNG code
+# (fig_quad_area_km2(), caption item 1 of Decision 25 point 5).
+map_cell_area_range <- function(iy, deg = SDM_GRAIN_DEG) {
+  a <- fig_quad_area_km2(iy * deg, (iy + 1L) * deg, deg)
+  round(range(a))
+}
+
+# rd1 of task 19.2: a value to `decimals` decimals; "< 0.01" below 0.005.
+map_value_text <- function(v, decimals = MAP_VALUE_DECIMALS) {
+  lim <- 0.5 * 10^-decimals
+  ifelse(is.na(v), "NA",
+         ifelse(v < lim,
+                paste0("< ", formatC(10^-decimals, format = "f",
+                                     digits = decimals)),
+                formatC(v, format = "f", digits = decimals)))
+}
+
+# The colours of the PNG files (cc1): a hex colour of 6 digits (no alpha).
+map_hex6 <- function(x) toupper(substr(x, 1, 7))
+# fig_04: the colour of each class (scripts/09 STEP 16.2: viridis of
+# FIG_STAGE3_PALETTE, class k = colour k). Returns a named vector ("1".."k").
+map_class_colours <- function(k = SDM_PUB_N_CLASSES,
+                              option = FIG_STAGE3_PALETTE) {
+  stats::setNames(map_hex6(viridisLite::viridis(k, option = option)),
+                  as.character(seq_len(k)))
+}
+# fig_05: the colour of each value on the continuous scale of the PNG file
+# (scale_fill_viridis_c(limits = c(0, 1)) of ggplot2: 6 colours of the
+# palette and a ramp in the Lab space).
+map_value_colours <- function(v, option = FIG_STAGE3_PALETTE) {
+  pal <- scales::gradient_n_pal(scales::viridis_pal(option = option)(6),
+                                values = NULL, space = "Lab")
+  map_hex6(pal(scales::rescale(v, from = c(0, 1))))
+}
+
+# The DOI of a GBIF DOI file (the line "DOI: ...", as fig_doi() of
+# scripts/09 STEP 16.2).
+map_doi <- function(lines) {
+  d <- sub("^DOI:\\s*", "", grep("^DOI:", lines, value = TRUE))
+  if (length(d) != 1L || !nzchar(d)) {
+    stop("map_doi(): a GBIF DOI file must hold one line \"DOI: ...\".",
+         call. = FALSE)
+  }
+  d
+}
+
+# ---- The symbols of the legend (lg2) ---------------------------------------------------
+map_svg_square <- function(fill, sz = MAP_LEGEND_SYMBOL_PX) {
+  stopifnot(map_hex_ok(fill))
+  h <- sz[["height"]] - 4
+  paste0(map_svg_open(sz),
+         sprintf("<rect x='%g' y='2' width='%g' height='%g' fill='%s'/>",
+                 (sz[["width"]] - h) / 2, h, h, fill), "</svg>")
+}
+# A hatched cell: the heavy outline and 3 lines at 45 degrees (H3).
+map_svg_hatch <- function(colour, halo, sz = MAP_LEGEND_SYMBOL_PX) {
+  stopifnot(map_hex_ok(c(colour, halo)))
+  h <- sz[["height"]] - 4
+  x0 <- (sz[["width"]] - h) / 2; y0 <- 2
+  seg <- function(ax, ay, bx, by, col, w) {
+    sprintf("<line x1='%g' y1='%g' x2='%g' y2='%g' stroke='%s' stroke-width='%g'/>",
+            ax, ay, bx, by, col, w)
+  }
+  s <- h / 2
+  ln <- function(col, w) paste0(
+    seg(x0, y0 + h, x0 + h, y0, col, w),
+    seg(x0, y0 + s, x0 + s, y0, col, w),
+    seg(x0 + s, y0 + h, x0 + h, y0 + s, col, w))
+  paste0(map_svg_open(sz), ln(halo, 2.5), ln(colour, 1),
+         sprintf("<rect x='%g' y='%g' width='%g' height='%g' fill='none' stroke='%s' stroke-width='1.5'/>",
+                 x0, y0, h, h, colour), "</svg>")
+}
+# fig_05: a colour bar of n_steps small rectangles (no gradient element:
+# no address in the legend) and the ticks below it.
+map_svg_bar <- function(ticks, colour_fun, ink, n_steps = 60L,
+                        sz = MAP_LEGEND_BAR_PX) {
+  w <- sz[["width"]]; h <- sz[["height"]]
+  x0 <- 4; bw <- w - 8
+  v <- (seq_len(n_steps) - 0.5) / n_steps
+  cols <- colour_fun(v)
+  stopifnot(map_hex_ok(c(cols, ink)))
+  rects <- paste0(sprintf("<rect x='%.2f' y='0' width='%.2f' height='%d' fill='%s'/>",
+                          x0 + (seq_len(n_steps) - 1) * bw / n_steps,
+                          bw / n_steps + 0.3, as.integer(h), cols),
+                  collapse = "")
+  tx <- paste0(sprintf(paste0("<text x='%.2f' y='%d' font-size='10' ",
+                              "text-anchor='middle' fill='%s'>%s</text>"),
+                       x0 + ticks * bw, as.integer(h + 11), ink,
+                       as.character(ticks)), collapse = "")
+  paste0(sprintf("<svg width='%d' height='%d' viewBox='0 0 %d %d' aria-hidden='true' style='flex:none;'>",
+                 as.integer(w), as.integer(h + 14), as.integer(w),
+                 as.integer(h + 14)), rects, tx, "</svg>")
+}
+
+# ---- The layers -------------------------------------------------------------------------
+# The reserve outlines (each reserve with a polygon; ro1; B1) and the state
+# lines, in lng/lat and rounded (rd1), with the hover text of a reserve
+# (oh1: the name and the state).
+map_base_layers <- function(res, states, digits = MAP_DIGITS) {
+  has <- map_bool(res$geometry_present) & !sf::st_is_empty(res)
+  rp <- res[has, ]
+  rp <- rp[order(as.integer(rp$unit_id)), ]
+  rv <- data.frame(unit_name = rp$unit_name, state = rp$state,
+                   stringsAsFactors = FALSE)
+  res_ll <- sf::st_sf(unit_id = as.integer(rp$unit_id),
+                      tip = map_hover_html(rv, "unit_name", "state"),
+                      geometry = map_round_sfc(sf::st_transform(
+                        sf::st_geometry(rp), CRS_WGS84), digits))
+  st_ll <- map_round_sfc(sf::st_geometry(sf::st_transform(states, CRS_WGS84)),
+                         digits)
+  list(res = res_ll, states = st_ll)
+}
+
+# The model cells of fig_04 and fig_05 from the prediction layer (as text:
+# id, value, rank, class, out_of_range; S3 with Sf1, H3, hf1). The rank is
+# not read. Returns a list: cells (sf: id, ix, iy, cls, value, oor, tip,
+# fill_04, fill_05), hatch_cells (sfc), hatch_lines (sfc), res, states, keys
+# (by pane; kp1), n (cells, oor, classes, area).
+map_fig45_data <- function(pred, res, states, digits = MAP_DIGITS) {
+  id <- suppressWarnings(as.integer(pred$id))
+  cls <- suppressWarnings(as.integer(pred$class))
+  val <- suppressWarnings(as.numeric(pred$value))
+  oor <- map_bool(pred$out_of_range)
+  if (anyNA(id) || anyDuplicated(id) || anyNA(cls) || anyNA(val) ||
+      !all(cls %in% seq_len(SDM_PUB_N_CLASSES)) || any(val < 0 | val > 1) ||
+      !all(toupper(trimws(pred$out_of_range)) %in% c("TRUE", "FALSE"))) {
+    stop("map_fig45_data(): the prediction layer needs a unique id, a class ",
+         "of 1 to ", SDM_PUB_N_CLASSES, ", a value of 0 to 1 and a flag ",
+         "TRUE or FALSE in each row.", call. = FALSE)
+  }
+  o <- order(id)
+  id <- id[o]; cls <- cls[o]; val <- val[o]; oor <- oor[o]
+  ix <- map_cell_index(id)
+  esc <- htmltools::htmlEscape
+  f <- MAP_FIG45_HOVER
+  lab <- fig_class_labels(SDM_PUB_N_CLASSES)
+  tip <- paste0("<b>", esc(MAP_CELL_TITLE), "</b><br>",
+                f[["class"]], ": ", esc(unname(lab[as.character(cls)])), "<br>",
+                f[["value"]], ": ", esc(map_value_text(val)), "<br>",
+                f[["note"]], ": ", esc(SDM_PUB_VALUE_LABEL),
+                ifelse(oor, paste0("<br>", f[["hatch"]], ": ",
+                                   esc(MAP_HATCH_LABEL)), ""))
+  cells <- sf::st_sf(id = id, ix = ix$ix, iy = ix$iy, cls = cls, value = val,
+                     oor = oor, tip = tip,
+                     fill_04 = unname(map_class_colours()[as.character(cls)]),
+                     fill_05 = map_value_colours(val),
+                     geometry = map_cell_polys(ix$ix, ix$iy, digits = digits))
+  hc <- sf::st_geometry(cells)[oor]
+  hl <- map_hatch_lines(ix$ix[oor], ix$iy[oor], digits = digits)
+  base <- map_base_layers(res, states, digits)
+  keys <- list(
+    tn_states   = map_sfc_keys(base$states, digits),
+    tn_reserves = map_sfc_keys(base$res, digits),
+    tn_cells    = map_sfc_keys(cells, digits),
+    tn_hatch    = unique(c(if (length(hc)) map_sfc_keys(hc, digits),
+                           if (length(hl)) map_sfc_keys(hl, digits))))
+  list(cells = cells, hatch_cells = hc, hatch_lines = hl, res = base$res,
+       states = base$states, keys = keys,
+       n = list(cells = nrow(cells), oor = sum(oor),
+                classes = table(factor(cls, levels = SDM_PUB_N_CLASSES:1)),
+                area = map_cell_area_range(ix$iy)))
+}
+
+# The model cells of fig_06 from the effort_inat Gi* layer (as text; only
+# the columns id and class are read: G2). Returns a list as
+# map_fig45_data() (cells: id, ix, iy, cls, tip, fill_06; no hatch).
+map_fig06_data <- function(hot, res, states, digits = MAP_DIGITS) {
+  id <- suppressWarnings(as.integer(hot$id))
+  cls <- as.character(hot$class)
+  if (anyNA(id) || anyDuplicated(id) || !all(cls %in% GISTAR_CLASSES)) {
+    stop("map_fig06_data(): the Gi* layer needs a unique id and a class of ",
+         "GISTAR_CLASSES in each row.", call. = FALSE)
+  }
+  o <- order(id)
+  id <- id[o]; cls <- cls[o]
+  ix <- map_cell_index(id)
+  esc <- htmltools::htmlEscape
+  tip <- paste0("<b>", esc(MAP_CELL_TITLE), "</b><br>", MAP_FIG06_HOVER, ": ",
+                esc(unname(MAP_FIG06_LABELS[cls])))
+  cells <- sf::st_sf(id = id, ix = ix$ix, iy = ix$iy, cls = cls, tip = tip,
+                     fill_06 = map_hex6(unname(FIG_GISTAR_COLOURS[cls])),
+                     geometry = map_cell_polys(ix$ix, ix$iy, digits = digits))
+  base <- map_base_layers(res, states, digits)
+  keys <- list(tn_states   = map_sfc_keys(base$states, digits),
+               tn_reserves = map_sfc_keys(base$res, digits),
+               tn_cells    = map_sfc_keys(cells, digits))
+  list(cells = cells, res = base$res, states = base$states, keys = keys,
+       n = list(cells = nrow(cells),
+                classes = table(factor(cls, levels = GISTAR_CLASSES))))
+}
+
+# ---- The maps ---------------------------------------------------------------------------
+# The leaflet widget of a map of model cells (fig_04, fig_05, fig_06): the
+# panes (pn1), the cells (the fill and the line in the colour of the cell,
+# co1; the hover text, hv1), the state lines (no hover; the sources in the
+# attribution, tx1 and sr1), the reserve outlines (oh1: the line only), the
+# hatch (H3: the heavy outline and the lines, no hover), the legend (lg2),
+# the fit (mt1).
+#   fill    : the colour of each cell (the order of d$cells)
+#   legend  : the HTML of the legend
+#   sources : the sources line
+# Returns a list: widget, bounds, texts, keys, methods, legend.
+map_cells_map <- function(d, k5, fill, legend, sources, element_id,
+                          hatch = FALSE, max_zoom = MAP_MAX_ZOOM[[element_id]]) {
+  stopifnot(length(fill) == nrow(d$cells), map_hex_ok(fill))
+  html <- function(x) lapply(x, htmltools::HTML)
+  lo <- leaflet::labelOptions(textsize = "12px", direction = "auto")
+  bounds <- map_bounds(list(sf::st_geometry(d$cells), sf::st_geometry(d$res),
+                            d$states))
+  panes <- c("tn_cells", "tn_states", "tn_reserves", if (hatch) "tn_hatch")
+  m <- leaflet::leaflet(
+    options = leaflet::leafletOptions(minZoom = MAP_MIN_ZOOM, maxZoom = max_zoom,
+                                      zoomSnap = MAP_ZOOM_SNAP,
+                                      zoomDelta = MAP_ZOOM_DELTA),
+    elementId = element_id) |>
+    leaflet::addProviderTiles(MAP_BASEMAP)
+  for (p in panes) m <- leaflet::addMapPane(m, p, zIndex = MAP_PANES[[p]])
+  m <- m |>
+    leaflet::addPolygons(data = sf::st_geometry(d$cells), fillColor = fill,
+                         fillOpacity = MAP_FILL_OPACITY, color = fill,
+                         weight = MAP_CELL_WEIGHT[["line"]],
+                         opacity = MAP_FILL_OPACITY,
+                         label = html(d$cells$tip), popup = d$cells$tip,
+                         labelOptions = lo,
+                         highlightOptions = leaflet::highlightOptions(
+                           weight = MAP_CELL_WEIGHT[["hover"]], color = k5$INK,
+                           opacity = 1, bringToFront = TRUE),
+                         options = leaflet::pathOptions(pane = "tn_cells")) |>
+    leaflet::addPolygons(data = d$states, fill = FALSE, color = k5$STATE_LINE,
+                         weight = MAP_LINE_WEIGHT[["state"]], opacity = 1,
+                         options = leaflet::pathOptions(
+                           pane = "tn_states", interactive = FALSE,
+                           attribution = sources)) |>
+    leaflet::addPolygons(data = d$res, fill = FALSE, color = k5$INK,
+                         weight = MAP_LINE_WEIGHT[["reserve"]], opacity = 1,
+                         label = html(d$res$tip), popup = d$res$tip,
+                         labelOptions = lo,
+                         highlightOptions = leaflet::highlightOptions(
+                           weight = MAP_LINE_WEIGHT[["reserve_hover"]],
+                           bringToFront = TRUE),
+                         options = leaflet::pathOptions(pane = "tn_reserves"))
+  if (hatch && length(d$hatch_cells) > 0) {
+    no_hover <- leaflet::pathOptions(pane = "tn_hatch", interactive = FALSE)
+    m <- m |>
+      leaflet::addPolygons(data = d$hatch_cells, fill = FALSE, color = k5$INK,
+                           weight = MAP_HATCH_WEIGHT[["outline"]], opacity = 1,
+                           options = no_hover) |>
+      leaflet::addPolylines(data = d$hatch_lines, color = MAP_HATCH_HALO,
+                            weight = MAP_HATCH_WEIGHT[["halo"]], opacity = 1,
+                            options = no_hover) |>
+      leaflet::addPolylines(data = d$hatch_lines, color = k5$INK,
+                            weight = MAP_HATCH_WEIGHT[["line"]], opacity = 1,
+                            options = no_hover)
+  }
+  m <- m |>
+    leaflet::addControl(html = legend, position = "bottomright",
+                        className = "info legend") |>
+    leaflet::fitBounds(bounds[1], bounds[2], bounds[3], bounds[4]) |>
+    htmlwidgets::onRender(map_fit_js(), data = list(b = bounds,
+                                                    pad = MAP_FIT_PAD_PX))
+  list(widget = m, bounds = bounds,
+       texts = c(sources, d$res$tip, d$cells$tip, legend), keys = d$keys,
+       methods = MAP_QA_METHODS[[element_id]], legend = legend)
+}
+
+# The label of the hatch in the legend, with the count (Decision 29 point 9).
+map_hatch_legend_label <- function(n) {
+  paste0(toupper(substr(MAP_HATCH_LABEL, 1, 1)), substring(MAP_HATCH_LABEL, 2),
+         " (", format(n, big.mark = ","), " cells)")
+}
+
+# fig_04 (the classes) or fig_05 (the value) from map_fig45_data().
+#   k5      : the constants of scripts/05 (STATE_LINE, INK; cc1)
+#   sources : the sources line (MAP_FIG45_SOURCES with the two DOIs; sr1)
+map_fig45_map <- function(d, k5, element_id, sources,
+                          max_zoom = MAP_MAX_ZOOM[[element_id]]) {
+  kind <- substr(element_id, 1, 6)
+  if (!kind %in% c("fig_04", "fig_05")) {
+    stop("map_fig45_map(): the element id must be the stem of fig_04 or ",
+         "fig_05.", call. = FALSE)
+  }
+  lines <- c(paste0("Model output: ", MAP_LABEL_SUITABILITY, "."),
+             MAP_FIG45_T1, MAP_FIG45_CAVEAT)
+  hatch_sec <- list(heading = MAP_FIG45_HEADINGS[["hatch"]],
+                    symbols = map_svg_hatch(k5$INK, MAP_HATCH_HALO),
+                    labels = map_hatch_legend_label(d$n$oor))
+  if (kind == "fig_04") {
+    cols <- map_class_colours()
+    lv <- as.character(SDM_PUB_N_CLASSES:1)
+    main <- list(heading = MAP_FIG45_HEADINGS[["fig_04"]],
+                 symbols = vapply(cols[lv], map_svg_square, character(1)),
+                 labels = unname(fig_class_labels(SDM_PUB_N_CLASSES)[lv]))
+    fill <- d$cells$fill_04
+  } else {
+    main <- list(heading = MAP_FIG45_HEADINGS[["fig_05"]],
+                 symbols = map_svg_bar(MAP_FIG05_TICKS, map_value_colours,
+                                       k5$INK),
+                 labels = "")
+    fill <- d$cells$fill_05
+  }
+  legend <- map_legend_html(MAP_FIG45_TITLE, list(main, hatch_sec), lines)
+  map_cells_map(d, k5, fill, legend, sources, element_id, hatch = TRUE,
+                max_zoom = max_zoom)
+}
+
+# fig_06 from map_fig06_data(); the legend gives the count of each class.
+map_fig06_map <- function(d, k5, element_id, sources,
+                          max_zoom = MAP_MAX_ZOOM[[element_id]]) {
+  n <- as.integer(d$n$classes[GISTAR_CLASSES])
+  main <- list(heading = MAP_FIG06_HEADING,
+               symbols = vapply(map_hex6(FIG_GISTAR_COLOURS[GISTAR_CLASSES]),
+                                map_svg_square, character(1)),
+               labels = paste0(unname(MAP_FIG06_LABELS[GISTAR_CLASSES]), " (",
+                               format(n, big.mark = ",", trim = TRUE), ")"))
+  legend <- map_legend_html(MAP_FIG06_TITLE, list(main),
+                            c(MAP_FIG06_NO_TIGER, MAP_FIG06_CAVEAT))
+  map_cells_map(d, k5, d$cells$fill_06, legend, sources, element_id,
+                hatch = FALSE, max_zoom = max_zoom)
+}
+
+# ---- fig_04-fig_06: made-up inputs for the hand-made cases ------------------------------
+# 12 model cells (ix 385-388, iy 105-107: 77.0-77.8 E, 21.0-21.6 N) with
+# made-up classes, values and flags (2 hatched) and made-up Gi* classes,
+# two square reserves and one with no polygon, one state, two DOI files.
+# Made-up values only. Returns a list: pred, hot, res, states, k5,
+# doi_tiger, doi_mammals.
+map_cells_test_inputs <- function() {
+  g <- expand.grid(ix = 385:388, iy = 105:107)
+  id <- g$iy * SDM_ID_BASE + g$ix
+  cls <- c(1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 5, 1)
+  val <- c(0.004, 0.15, 0.3, 0.5, 0.95, 0.001, 0.2, 0.35, 0.6, 1, 0.75, 0.0499)
+  oor <- c(FALSE, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE,
+           FALSE, TRUE, FALSE)
+  pred <- data.frame(id = as.character(id), value = as.character(val),
+                     rank = as.character(seq_along(id)),
+                     class = as.character(cls),
+                     out_of_range = ifelse(oor, "TRUE", "FALSE"),
+                     stringsAsFactors = FALSE)
+  hot <- data.frame(id = as.character(id), value = "1.5",
+                    class = rep(GISTAR_CLASSES, 3), stringsAsFactors = FALSE)
+  sq <- function(x0, y0, s) {
+    sf::st_polygon(list(rbind(c(x0, y0), c(x0 + s, y0), c(x0 + s, y0 + s),
+                              c(x0, y0 + s), c(x0, y0))))
+  }
+  res <- sf::st_sf(unit_id = c(1, 2, 3), unit_name = c("A", "B", "C"),
+                   state = c("S1", "S1", "S2"),
+                   geometry_present = c(TRUE, TRUE, FALSE),
+                   geometry = sf::st_sfc(sq(77.05, 21.05, 0.2),
+                                         sq(77.45, 21.3, 0.2),
+                                         sf::st_polygon(), crs = CRS_WGS84))
+  states <- sf::st_sf(name = "S", geometry = sf::st_sfc(sq(76.9, 20.9, 1.1),
+                                                        crs = CRS_WGS84))
+  list(pred = pred, hot = hot,
+       res = sf::st_transform(res, CRS_ANALYSIS),
+       states = sf::st_transform(states, CRS_ANALYSIS),
+       k5 = list(STATE_LINE = "#d4cfc4", INK = "#1e1e1e"),
+       doi_tiger = c("DOI: 10.0000/test.tiger", "Key: 1"),
+       doi_mammals = c("DOI: 10.0000/test.mammals", "Key: 2"))
+}
+
+# The three maps of the made-up inputs. Returns a list: d45, d06, mp
+# (named by the stems), stems.
+map_cells_test_maps <- function(x) {
+  d45 <- map_fig45_data(x$pred, x$res, x$states)
+  d06 <- map_fig06_data(x$hot, x$res, x$states)
+  s45 <- sprintf(MAP_FIG45_SOURCES, map_doi(x$doi_tiger), map_doi(x$doi_mammals))
+  s06 <- sprintf(MAP_FIG06_SOURCES, map_doi(x$doi_mammals))
+  stems <- c("fig_04_suitability_classes", "fig_05_suitability_value",
+             "fig_06_effort_gistar")
+  mp <- list(map_fig45_map(d45, x$k5, stems[1], s45, max_zoom = 9L),
+             map_fig45_map(d45, x$k5, stems[2], s45, max_zoom = 9L),
+             map_fig06_map(d06, x$k5, stems[3], s06, max_zoom = 9L))
+  names(mp) <- stems
+  list(d45 = d45, d06 = d06, mp = mp, stems = stems,
+       sources = c(s45, s45, s06))
+}
+
+# ---- The hand-made case of STEP 20.2 ---------------------------------------------------
+# Made-up values and layers only, in a temporary folder. Returns a data
+# frame: check, pass.
+map_self_test_cells <- function() {
+  tmp <- tempfile("map456test_"); dir.create(tmp)
+  on.exit(unlink(tmp, recursive = TRUE))
+  x <- map_cells_test_inputs()
+  idx <- map_cell_index(105L * SDM_ID_BASE + 385L)
+  co <- sf::st_coordinates(map_cell_polys(idx$ix, idx$iy))
+  hl <- map_hatch_lines(idx$ix, idx$iy)
+  hc <- sf::st_coordinates(hl)
+  vt <- map_value_text(c(0.004, 0.006, 0.734, 1, NA))
+  pal <- map_hex6(viridisLite::viridis(SDM_PUB_N_CLASSES,
+                                       option = FIG_STAGE3_PALETTE))
+  tm <- map_cells_test_maps(x)
+  d45 <- tm$d45; d06 <- tm$d06; mp <- tm$mp
+  k1 <- lapply(mp, function(z) map_check_leaflet(z$widget, z$keys, z$bounds,
+                                                 z$methods, z$texts))
+  # A midpoint of a hatched cell that is allowed only in the pane of the
+  # cells (kp1).
+  kb <- mp[[1]]$keys
+  mid <- setdiff(kb$tn_hatch, kb$tn_cells)
+  kb$tn_cells <- c(kb$tn_cells, mid)
+  kb$tn_hatch <- setdiff(kb$tn_hatch, mid)
+  k1_bad <- map_check_leaflet(mp[[1]]$widget, kb, mp[[1]]$bounds,
+                              mp[[1]]$methods, mp[[1]]$texts)
+  leg <- vapply(mp, function(z) z$legend, character(1))
+  esc <- htmltools::htmlEscape
+  has <- function(s, z) grepl(esc(z), s, fixed = TRUE)
+  saved <- vapply(names(mp), function(s) {
+    map_save_widget(mp[[s]]$widget, file.path(tmp, paste0(s, ".html")), "t")$status
+  }, character(1))
+  ar <- map_cell_area_range(c(105L, 107L))
+  ar_want <- round(range(fig_quad_area_km2(c(105, 107) * SDM_GRAIN_DEG,
+                                           c(106, 108) * SDM_GRAIN_DEG,
+                                           SDM_GRAIN_DEG)))
+  chk <- list(
+    "cells: the 4 corners of a cell from its id (multiples of 0.2 degrees) and the first point again (Sf1)" =
+      nrow(co) == 5L && setequal(round(co[, "X"], 9), c(77, 77.2)) &&
+      setequal(round(co[, "Y"], 9), c(21, 21.2)) && all(co[1, 1:2] == co[5, 1:2]),
+    "hatch: 3 lines in a cell at 45 degrees, each end a corner or the midpoint of an edge (ht1)" =
+      length(hl) == 3L &&
+      all(abs(hc[, 1:2] * 10 - round(hc[, 1:2] * 10)) < 1e-6) &&
+      all(vapply(hl, function(l) {
+        m <- unclass(l); abs((m[2, 2] - m[1, 2]) - (m[2, 1] - m[1, 1])) < 1e-9
+      }, logical(1))),
+    "value text: 2 decimals; < 0.01 below 0.005; NA (rd1)" =
+      identical(vt, c("< 0.01", "0.01", "0.73", "1.00", "NA")),
+    "colours: the class colours and the ends of the value scale are the palette of the PNG files (cc1)" =
+      identical(unname(map_class_colours()), pal) &&
+      identical(map_value_colours(c(0, 1)), pal[c(1, SDM_PUB_N_CLASSES)]),
+    "layers: 12 cells, 2 hatched with 6 hatch lines; the Gi* classes; 2 reserves (one has no polygon)" =
+      d45$n$cells == 12L && d45$n$oor == 2L && length(d45$hatch_lines) == 6L &&
+      all(as.integer(d06$n$classes) == 3L) && nrow(d45$res) == 2L,
+    "hover: the class, the value, the label and the hatch line of a hatched cell; no cell id (hf1)" =
+      all(grepl(paste0(MAP_FIG45_HOVER[["hatch"]], ": "), d45$cells$tip) == d45$cells$oor) &&
+      all(grepl(esc(SDM_PUB_VALUE_LABEL), d45$cells$tip, fixed = TRUE)) &&
+      grepl("&lt; 0.01", d45$cells$tip[d45$cells$value == 0.004], fixed = TRUE) &&
+      !any(vapply(as.character(d45$cells$id), function(i) {
+        any(grepl(i, c(d45$cells$tip, d06$cells$tip), fixed = TRUE))
+      }, logical(1))),
+    "K1 (i): each of the three maps of made-up layers passes (each check)" =
+      all(vapply(k1, function(z) all(vapply(z, isTRUE, logical(1))), logical(1))),
+    "K1 (i), kp1: a hatch point that is allowed only in the pane of the cells is found" =
+      !isTRUE(k1_bad[[2]]),
+    "legend: the title, the lines, each class with its count, the hatch with its count, the ticks of the bar; no address (lg2, tx1, ec1)" =
+      has(leg[1], MAP_FIG45_TITLE) && has(leg[1], MAP_LABEL_SUITABILITY) &&
+      has(leg[1], MAP_FIG45_T1) && has(leg[1], MAP_FIG45_CAVEAT) &&
+      all(vapply(fig_class_labels(SDM_PUB_N_CLASSES), function(z) has(leg[1], z),
+                 logical(1))) &&
+      has(leg[1], map_hatch_legend_label(2L)) && has(leg[2], map_hatch_legend_label(2L)) &&
+      has(leg[2], SDM_PUB_VALUE_LABEL) && grepl(">0.25</text>", leg[2], fixed = TRUE) &&
+      has(leg[3], MAP_FIG06_TITLE) && has(leg[3], MAP_FIG06_NO_TIGER) &&
+      has(leg[3], MAP_FIG06_CAVEAT) &&
+      all(vapply(paste0(MAP_FIG06_LABELS, " (3)"), function(z) has(leg[3], z),
+                 logical(1))) &&
+      !any(grepl("(src|href)\\s*=|url\\(", leg)),
+    "area: the range of the cells (km2, WGS 84) as the PNG code (ca1)" =
+      identical(ar, ar_want) && ar[1] > 400 && ar[2] < 500,
+    "save: each map of made-up layers is written" = all(saved == "written")
+  )
+  data.frame(check = names(chk),
+             pass = vapply(chk, function(v) isTRUE(v), logical(1)),
+             stringsAsFactors = FALSE, row.names = NULL)
+}
+
+# ---- STEP 20.4: the second path for fig_04-fig_06 ---------------------------------------
+# The expected cells, colours, hover fields, hatch and allowed points, from
+# the inputs read again (own code: not map_cell_polys(), map_hatch_lines()
+# or map_value_colours(); the colours of fig_05 by ggplot2 itself).
+#   fig     : "fig_04", "fig_05" or "fig_06"
+#   tab     : the prediction layer (fig_04, fig_05) or the Gi* layer, as text
+#   res, states : the reserve layer and the state layer, as read
+#   sources : the sources line, from the DOI files read again
+map_qa_cells_expect <- function(fig, tab, res, states, sources,
+                                digits = MAP_DIGITS) {
+  deg <- SDM_GRAIN_DEG
+  key <- function(x, y) sprintf("%.*f,%.*f", digits, round(x, digits), digits,
+                                round(y, digits))
+  id <- as.integer(tab$id)
+  iy <- floor(id / SDM_ID_BASE); ix <- id - iy * SDM_ID_BASE
+  ll <- key(ix * deg, iy * deg)
+  corners <- function(i) c(key(ix[i] * deg, iy[i] * deg),
+                           key((ix[i] + 1) * deg, iy[i] * deg),
+                           key((ix[i] + 1) * deg, (iy[i] + 1) * deg),
+                           key(ix[i] * deg, (iy[i] + 1) * deg))
+  all_c <- unique(c(key(ix * deg, iy * deg), key((ix + 1) * deg, iy * deg),
+                    key((ix + 1) * deg, (iy + 1) * deg),
+                    key(ix * deg, (iy + 1) * deg)))
+  has <- toupper(as.character(res$geometry_present)) == "TRUE" &
+    !sf::st_is_empty(res)
+  ro <- order(as.integer(res$unit_id[has]))
+  out <- list(fig = fig, id = id, ll = ll, corners = corners,
+              sources = sources, n_res = sum(has),
+              res_names = res$unit_name[has][ro],
+              res_states = res$state[has][ro], n_states = nrow(states))
+  allowed <- list(tn_states = map_qa_keys(states, digits),
+                  tn_reserves = map_qa_keys(res[has, ], digits),
+                  tn_cells = all_c)
+  if (fig %in% c("fig_04", "fig_05")) {
+    cls <- as.integer(tab$class)
+    val <- as.numeric(tab$value)
+    oor <- toupper(trimws(tab$out_of_range)) == "TRUE"
+    if (fig == "fig_04") {
+      pal <- toupper(substr(viridisLite::viridis(SDM_PUB_N_CLASSES,
+                                                 option = FIG_STAGE3_PALETTE), 1, 7))
+      colour <- pal[cls]
+    } else {
+      df <- data.frame(x = seq_along(val), y = 0, v = val)
+      p <- ggplot2::ggplot(df, ggplot2::aes(x = x, y = y, fill = v)) +
+        ggplot2::geom_tile() +
+        ggplot2::scale_fill_viridis_c(option = FIG_STAGE3_PALETTE,
+                                      limits = c(0, 1))
+      b <- ggplot2::ggplot_build(p)$data[[1]]
+      colour <- toupper(substr(b$fill[order(b$x)], 1, 7))
+    }
+    h <- which(oor); s <- deg / 2
+    seg <- function(ax, ay, bx, by) {
+      a <- key(ax, ay); b <- key(bx, by)
+      ifelse(a < b, paste(a, b, sep = "|"), paste(b, a, sep = "|"))
+    }
+    x0 <- ix[h] * deg; y0 <- iy[h] * deg
+    segs <- c(seg(x0, y0, x0 + deg, y0 + deg), seg(x0, y0 + s, x0 + s, y0 + deg),
+              seg(x0 + s, y0, x0 + deg, y0 + s))
+    mids <- c(key(x0 + s, y0), key(x0 + deg, y0 + s), key(x0 + s, y0 + deg),
+              key(x0, y0 + s))
+    allowed$tn_hatch <- unique(c(unlist(lapply(h, corners)), mids))
+    out <- c(out, list(cls = cls, value = val, oor = oor, colour = colour,
+                       hatch_ll = ll[h], segs = segs))
+  } else {
+    cls <- as.character(tab$class)
+    out <- c(out, list(cls = cls,
+                       colour = toupper(unname(FIG_GISTAR_COLOURS[cls])),
+                       counts = vapply(GISTAR_CLASSES, function(k) sum(cls == k),
+                                       integer(1))))
+  }
+  out$allowed <- allowed
+  out
+}
+
+# The checks of a saved file of fig_04, fig_05 or fig_06 that are its own.
+#   rd : map_qa_read() of the file
+#   ex : map_qa_cells_expect()
+#   k5 : the constants of scripts/05 (INK, STATE_LINE)
+# Returns a data frame: group, check, value, pass.
+map_qa_cells <- function(rd, ex, k5) {
+  out <- list()
+  add <- function(group, check, value, pass) {
+    out[[length(out) + 1L]] <<- data.frame(
+      group = group, check = check, value = as.character(value),
+      pass = isTRUE(pass), stringsAsFactors = FALSE)
+  }
+  fig <- ex$fig
+  sdm <- fig %in% c("fig_04", "fig_05")
+  j <- rd$json[[1]]
+  calls <- j$x$calls
+  meth <- vapply(calls, function(cl) as.character(cl$method), character(1))
+  pane_of <- function(cl) {
+    for (a in cl$args) if (is.list(a) && !is.null(a[["pane"]])) return(as.character(a[["pane"]])[1])
+    NA_character_
+  }
+  pn <- vapply(calls, pane_of, character(1))
+  get <- function(m, p) calls[which(meth == m & pn %in% p)]
+  chr <- function(x) as.character(unlist(x))
+  num <- function(x) as.numeric(unlist(x))
+  hexu <- function(x) toupper(chr(x))
+  key <- function(p) sprintf("%.*f,%.*f", MAP_DIGITS, p[, 1], MAP_DIGITS, p[, 2])
+  # The panes (pn1).
+  cp <- calls[meth == "createMapPane"]
+  pane_tab <- stats::setNames(vapply(cp, function(cl) num(cl$args[[2]])[1], numeric(1)),
+                              vapply(cp, function(cl) chr(cl$args[[1]])[1], character(1)))
+  want_p <- c("tn_cells", "tn_states", "tn_reserves", if (sdm) "tn_hatch")
+  add("layers", "the panes of the map, each with its zIndex of MAP_PANES (pn1)",
+      paste(length(pane_tab), "panes"),
+      setequal(names(pane_tab), want_p) && !anyDuplicated(names(pane_tab)) &&
+        all(pane_tab[want_p] == MAP_PANES[want_p]))
+  n_np <- sum(is.na(pn) & meth %in% c("addPolygons", "addPolylines"))
+  add("layers", "each call with a point is in a pane (kp1)",
+      paste(n_np, "calls with no pane"), n_np == 0)
+  # The state lines and the reserve outlines (B1; oh1; tx1 and sr1).
+  st <- get("addPolygons", "tn_states")
+  add("layers", "the state lines: one layer, no fill, no hover, one feature for each state, the sources in the attribution (tx1, sr1)",
+      paste(length(st), "layer(s)"),
+      length(st) == 1L && length(st[[1]]$args[[1]]) == ex$n_states &&
+        isFALSE(st[[1]]$args[[4]]$fill) &&
+        isFALSE(st[[1]]$args[[4]]$interactive) &&
+        identical(chr(st[[1]]$args[[4]]$attribution), ex$sources))
+  rs <- get("addPolygons", "tn_reserves")
+  rtip <- if (length(rs) == 1L) chr(rs[[1]]$args[[7]]) else character(0)
+  r_ok <- length(rs) == 1L && length(rtip) == ex$n_res &&
+    isFALSE(rs[[1]]$args[[4]]$fill) &&
+    identical(unique(hexu(rs[[1]]$args[[4]]$color)), toupper(k5$INK)) &&
+    all(vapply(seq_along(rtip), function(i) {
+      v <- map_qa_tip_fields(rtip[i])
+      identical(unname(v[".name"]), ex$res_names[i]) &&
+        identical(unname(v["state"]), ex$res_states[i])
+    }, logical(1)))
+  add("layers", "the reserve outlines: one layer, no fill (the hover on the line only), the INK line, one feature for each reserve with a polygon, with its name and state (oh1)",
+      paste(length(rtip), "of", ex$n_res, "reserves"), r_ok)
+  # The model cells (S3 with Sf1, G2; co1).
+  cc <- get("addPolygons", "tn_cells")
+  one <- length(cc) == 1L
+  feats <- if (one) cc[[1]]$args[[1]] else list()
+  n_f <- length(feats)
+  cell_key <- character(n_f); corner_ok <- logical(n_f)
+  for (i in seq_len(n_f)) {
+    p <- map_qa_points(feats[[i]])$pts
+    if (nrow(p) == 0) next
+    lo <- key(cbind(min(p[, 1]), min(p[, 2])))
+    cell_key[i] <- lo
+    k <- match(lo, ex$ll)
+    corner_ok[i] <- nrow(p) == 5L && !is.na(k) &&
+      setequal(key(p), ex$corners(k)) && all(p[1, ] == p[5, ])
+  }
+  kc <- match(cell_key, ex$ll)
+  set_ok <- one && n_f == length(ex$id) && !anyNA(kc) && !anyDuplicated(kc)
+  add("cells", "one polygon for each model cell, with the 4 corners of its cell (multiples of 0.2 degrees) and no other point (Sf1)",
+      paste(n_f, "polygons;", length(ex$id), "model cells;", sum(!corner_ok),
+            "not the corners"),
+      set_ok && all(corner_ok))
+  lid <- if (one) cc[[1]]$args[[2]] else NULL
+  txt <- map_qa_strings(j)
+  tok <- unlist(regmatches(txt, gregexpr("[0-9]{6,}", txt)))
+  n_id_txt <- sum(suppressWarnings(as.numeric(tok)) %in% ex$id)
+  add("cells", "no cell id in the file: no layer id of a cell, and no text with a cell id (Decision 29 point 5)",
+      paste(length(unlist(lid)), "layer ids;", n_id_txt, "texts"),
+      length(unlist(lid)) == 0 && n_id_txt == 0)
+  opt <- if (one) cc[[1]]$args[[4]] else list()
+  fc <- hexu(opt$fillColor); lc <- hexu(opt$color)
+  col_bad <- if (!set_ok || length(fc) != n_f) NA else
+    sum(fc != ex$colour[kc] | (length(lc) == n_f & lc != ex$colour[kc]))
+  add("cells", paste0("the colour of each cell is the colour of its ",
+                      if (fig == "fig_05") "value on the continuous scale of the PNG file (ggplot2)"
+                      else "class in the PNG file", "; the fill opacity is MAP_FILL_OPACITY (cc1, co1)"),
+      paste(col_bad, "not the colour"),
+      identical(col_bad, 0L) &&
+        isTRUE(all.equal(unique(num(opt$fillOpacity)), MAP_FILL_OPACITY)))
+  ctip <- if (one) chr(cc[[1]]$args[[7]]) else character(0)
+  cpop <- if (one) chr(cc[[1]]$args[[5]]) else character(0)
+  f <- MAP_FIG45_HOVER
+  tip_bad <- if (!set_ok || length(ctip) != n_f || !identical(ctip, cpop)) NA else {
+    lab <- fig_class_labels(SDM_PUB_N_CLASSES)
+    sum(!vapply(seq_len(n_f), function(i) {
+      v <- map_qa_tip_fields(ctip[i])
+      k <- kc[i]
+      if (!identical(unname(v[".name"]), MAP_CELL_TITLE)) return(FALSE)
+      if (!sdm) {
+        return(identical(names(v), c(".name", MAP_FIG06_HOVER)) &&
+                 identical(unname(v[MAP_FIG06_HOVER]),
+                           unname(MAP_FIG06_LABELS[ex$cls[k]])))
+      }
+      want_n <- c(".name", f[["class"]], f[["value"]], f[["note"]],
+                  if (ex$oor[k]) f[["hatch"]])
+      vt <- unname(v[f[["value"]]])
+      val_ok <- if (ex$value[k] < 0.005) identical(vt, "< 0.01") else
+        grepl("^[0-9]+\\.[0-9]{2}$", vt) &&
+        abs(as.numeric(vt) - ex$value[k]) <= 0.005 + 1e-9
+      identical(names(v), want_n) &&
+        identical(unname(v[f[["class"]]]), unname(lab[as.character(ex$cls[k])])) &&
+        val_ok && identical(unname(v[f[["note"]]]), SDM_PUB_VALUE_LABEL) &&
+        (!ex$oor[k] || identical(unname(v[f[["hatch"]]]), MAP_HATCH_LABEL))
+    }, logical(1)))
+  }
+  add("cells", if (sdm) "the hover text of each cell: the class, the value to 2 decimals, the label of Decision 25 point 6, and the line of the hatch for a hatched cell only (hf1, rd1, tx1)"
+      else "the hover text of each cell: its Gi* class (hf1; no value, no p-value, no count)",
+      paste(tip_bad, "not as the source"), identical(tip_bad, 0L))
+  # The hatch (H3, ht1): the heavy outline and the lines, no hover.
+  if (sdm) {
+    ho <- get("addPolygons", "tn_hatch")
+    hk <- if (length(ho) == 1L) vapply(ho[[1]]$args[[1]], function(fe) {
+      p <- map_qa_points(fe)$pts
+      if (nrow(p) == 5L) key(cbind(min(p[, 1]), min(p[, 2]))) else NA_character_
+    }, character(1)) else character(0)
+    ho_ok <- length(ho) == 1L && setequal(hk, ex$hatch_ll) &&
+      length(hk) == length(ex$hatch_ll) &&
+      isFALSE(ho[[1]]$args[[4]]$fill) && isFALSE(ho[[1]]$args[[4]]$interactive)
+    hl <- get("addPolylines", "tn_hatch")
+    lines_of <- function(cl) vapply(cl$args[[1]], function(fe) {
+      p <- map_qa_points(fe)$pts
+      if (nrow(p) != 2L) return(NA_character_)
+      a <- key(p[1, , drop = FALSE]); b <- key(p[2, , drop = FALSE])
+      if (a < b) paste(a, b, sep = "|") else paste(b, a, sep = "|")
+    }, character(1))
+    hl_ok <- length(hl) == 2L && all(vapply(hl, function(cl) {
+      s <- lines_of(cl)
+      !anyNA(s) && length(s) == length(ex$segs) && setequal(s, ex$segs) &&
+        isFALSE(cl$args[[4]]$interactive)
+    }, logical(1))) &&
+      identical(vapply(hl, function(cl) toupper(chr(cl$args[[4]]$color))[1], ""),
+                toupper(c(MAP_HATCH_HALO, k5$INK)))
+    add("hatch", "the hatched cells: one heavy outline for each cell outside the training range, and 3 hatch lines (white below the ink) in each, with their ends on the corners and the midpoints of the edges; no hover (H3, ht1)",
+        paste(length(hk), "outlines;", length(ex$hatch_ll), "cells outside the range"),
+        ho_ok && hl_ok)
+  }
+  # The legend (lg2; tx1, T1, ec1).
+  lg <- calls[meth == "addControl"]
+  lh <- if (length(lg) == 1L) chr(lg[[1]]$args[[1]]) else ""
+  e <- function(z) grepl(htmltools::htmlEscape(z), lh, fixed = TRUE)
+  if (sdm) {
+    want <- c(MAP_FIG45_TITLE, MAP_LABEL_SUITABILITY, MAP_FIG45_T1,
+              MAP_FIG45_CAVEAT, MAP_FIG45_HEADINGS[["hatch"]],
+              map_hatch_legend_label(length(ex$hatch_ll)),
+              if (fig == "fig_04") c(MAP_FIG45_HEADINGS[["fig_04"]],
+                                     fig_class_labels(SDM_PUB_N_CLASSES))
+              else SDM_PUB_VALUE_LABEL)
+    extra <- if (fig == "fig_05") all(vapply(MAP_FIG05_TICKS, function(t) {
+      grepl(paste0(">", as.character(t), "</text>"), lh, fixed = TRUE)
+    }, logical(1))) else TRUE
+  } else {
+    want <- c(MAP_FIG06_TITLE, MAP_FIG06_HEADING, MAP_FIG06_NO_TIGER,
+              MAP_FIG06_CAVEAT,
+              paste0(MAP_FIG06_LABELS[GISTAR_CLASSES], " (",
+                     format(ex$counts[GISTAR_CLASSES], big.mark = ",", trim = TRUE),
+                     ")"))
+    extra <- TRUE
+  }
+  add("layers", if (sdm) "the legend: one control with the title, the label, the line of the obscured presences, the effort caveat, the classes or the colour bar, and the hatch with its count; no address (lg2, tx1, T1, ec1)"
+      else "the legend: one control with the title, the line that no tiger record is used, the effort caveat, and each class with its count; no address (lg2, tx1, ec1)",
+      paste(length(want), "texts"),
+      length(lg) == 1L && all(vapply(want, e, logical(1))) && extra &&
+        !grepl("(src|href)\\s*=|url\\(", lh))
+  do.call(rbind, out)
+}
+
+# The hand-made case of STEP 20.4: the three maps of the made-up inputs,
+# saved, then planted errors in their JSON. Returns a data frame: check,
+# pass.
+map_qa_self_test_cells <- function() {
+  tmp <- tempfile("map456qa_"); dir.create(tmp)
+  on.exit(unlink(tmp, recursive = TRUE))
+  x <- map_cells_test_inputs()
+  tm <- map_cells_test_maps(x)
+  figs <- c("fig_04", "fig_05", "fig_06")
+  f <- file.path(tmp, paste0(tm$stems, ".html"))
+  for (i in 1:3) map_save_widget(tm$mp[[i]]$widget, f[i], "t")
+  ex <- lapply(1:3, function(i) {
+    map_qa_cells_expect(figs[i], if (i < 3) x$pred else x$hot, x$res,
+                        x$states, tm$sources[i])
+  })
+  run <- function(path, i) {
+    rd <- map_qa_read(path)
+    q <- rbind(map_qa_leaflet(rd, tm$stems[i], ex[[i]]$allowed,
+                              MAP_QA_METHODS[[tm$stems[i]]], max_zoom = 9L),
+               map_qa_cells(rd, ex[[i]], x$k5))
+    stats::setNames(q$pass, paste(q$group, q$check))
+  }
+  re <- '(?s)(<script type="application/json" data-for="[^"]*">)(.*?)(</script>)'
+  plant <- function(i, fun, name) {
+    html <- readChar(f[i], file.size(f[i]), useBytes = TRUE)
+    js <- sub(re, "\\2", regmatches(html, regexpr(re, html, perl = TRUE)), perl = TRUE)
+    o <- jsonlite::fromJSON(js, simplifyVector = FALSE)
+    o <- fun(o)
+    new <- jsonlite::toJSON(o, auto_unbox = TRUE, digits = NA, null = "null")
+    p <- file.path(tmp, name)
+    h2 <- sub(re, paste0("\\1", gsub("\\\\", "\\\\\\\\", new), "\\3"), html, perl = TRUE)
+    writeChar(h2, p, eos = NULL, useBytes = TRUE)
+    p
+  }
+  ci <- function(o, m, pane) {
+    which(vapply(o$x$calls, function(cl) {
+      identical(cl$method, m) && any(vapply(cl$args, function(a)
+        is.list(a) && identical(a[["pane"]], pane), logical(1)))
+    }, logical(1)))[1]
+  }
+  g <- function(r, pat) r[grepl(pat, names(r), fixed = TRUE)]
+  ok <- lapply(1:3, function(i) run(f[i], i))
+  # 1. A cell moved by one cell to the east (its corners are corners of
+  #    other cells, so only the check of the cells finds it).
+  r_move <- run(plant(1, function(o) {
+    i <- ci(o, "addPolygons", "tn_cells")
+    ring <- o$x$calls[[i]]$args[[1]][[1]][[1]][[1]]
+    ring$lng <- lapply(ring$lng, function(v) v + 0.2)
+    o$x$calls[[i]]$args[[1]][[1]][[1]][[1]] <- ring
+    o }, "p1.html"), 1)
+  # 2. fig_04: a cell with the colour of another class.
+  r_col4 <- run(plant(1, function(o) {
+    i <- ci(o, "addPolygons", "tn_cells")
+    fc <- o$x$calls[[i]]$args[[4]]$fillColor
+    fc[[1]] <- fc[[5]]
+    o$x$calls[[i]]$args[[4]]$fillColor <- fc
+    o }, "p2.html"), 1)
+  # 3. fig_05: a colour that is not the colour of the value.
+  r_col5 <- run(plant(2, function(o) {
+    i <- ci(o, "addPolygons", "tn_cells")
+    o$x$calls[[i]]$args[[4]]$fillColor[[2]] <- "#000000"
+    o }, "p3.html"), 2)
+  # 4. fig_05: a value in a hover text off by 0.05 (label and popup).
+  r_tip <- run(plant(2, function(o) {
+    i <- ci(o, "addPolygons", "tn_cells")
+    for (a in c(5, 7)) {
+      o$x$calls[[i]]$args[[a]][[2]] <- sub("model output: 0.15",
+                                           "model output: 0.20",
+                                           o$x$calls[[i]]$args[[a]][[2]], fixed = TRUE)
+    }
+    o }, "p4.html"), 2)
+  # 5. fig_04: a hatch line removed from the ink layer.
+  r_hat <- run(plant(1, function(o) {
+    i <- which(vapply(o$x$calls, function(cl) identical(cl$method, "addPolylines"),
+                      logical(1)))[2]
+    o$x$calls[[i]]$args[[1]] <- o$x$calls[[i]]$args[[1]][-1]
+    o }, "p5.html"), 1)
+  # 6. fig_06: a cell id in a hover text, and a layer id of each cell.
+  r_id <- run(plant(3, function(o) {
+    i <- ci(o, "addPolygons", "tn_cells")
+    o$x$calls[[i]]$args[[7]][[1]] <- paste0(o$x$calls[[i]]$args[[7]][[1]],
+                                            "<br>cell: ", x$pred$id[1])
+    o }, "p6.html"), 3)
+  r_lid <- run(plant(3, function(o) {
+    i <- ci(o, "addPolygons", "tn_cells")
+    o$x$calls[[i]]$args[[2]] <- as.list(paste0("c", seq_len(12)))
+    o }, "p7.html"), 3)
+  # 7. fig_06: a count of a class in the legend that is not the count.
+  r_leg <- run(plant(3, function(o) {
+    i <- which(vapply(o$x$calls, function(cl) identical(cl$method, "addControl"),
+                      logical(1)))
+    o$x$calls[[i]]$args[[1]] <- sub("Hot (3)", "Hot (4)", o$x$calls[[i]]$args[[1]],
+                                    fixed = TRUE)
+    o }, "p8.html"), 3)
+  others_ok <- function(r, pat) all(r[!grepl(pat, names(r), fixed = TRUE)])
+  chk <- list(
+    "read and check: each of the three maps of made-up layers passes each check" =
+      all(vapply(ok, function(r) length(r) >= 15 && all(r), logical(1))),
+    "a cell moved to the place of another cell is found (only by the check of the cells)" =
+      !all(g(r_move, "one polygon for each model cell")) &&
+      all(g(r_move, "allowed kind")),
+    "fig_04: a cell with the colour of another class is found" =
+      !all(g(r_col4, "the colour of each cell")) &&
+      others_ok(r_col4, "the colour of each cell"),
+    "fig_05: a colour that is not the colour of the value is found" =
+      !all(g(r_col5, "the colour of each cell")),
+    "fig_05: a value in a hover text that is not the value is found" =
+      !all(g(r_tip, "the hover text of each cell")) &&
+      others_ok(r_tip, "the hover text of each cell"),
+    "fig_04: a hatch line that is not in the file is found" =
+      !all(g(r_hat, "the hatched cells")),
+    "fig_06: a cell id in a text, and a layer id of each cell, are found" =
+      !all(g(r_id, "no cell id")) && !all(g(r_lid, "no cell id")),
+    "fig_06: a count of a class in the legend that is not the count is found" =
+      !all(g(r_leg, "the legend"))
   )
   data.frame(check = names(chk),
              pass = vapply(chk, function(v) isTRUE(v), logical(1)),
