@@ -2,13 +2,16 @@
 
 **Project:** India's Tiger Network
 **Author:** Kiran Balasubramanian
-**Status:** **Week 19 in progress (2026-11-27): tasks 19.1–19.5 done —
+**Status:** **Week 20 in progress (2026-11-28): task 20.1 done — the
+process choices of the maps of `fig_03`–`fig_08` (the change log,
+2026-11-28). Next: task 20.2, the map of `fig_03`.** **Week 19 complete
+(2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
 closed); the process choices of the maps and the chart; the interactive
 `fig_01` (a chart) and `fig_02` (a map) (STEP 19.1); the QA of the map
 files (STEP 19.2: 52 of 52; STEP 18.2: 57 of 57); the docs and the
 Week-20 plan. Task 19.6: the commits and the push (the push deploys the
-site).** **Week 18 complete (2026-11-21; tasks 18.1–18.7): the four
+site; done on 2026-11-27, `cf1bf3d` and `2717e71`).** **Week 18 complete (2026-11-21; tasks 18.1–18.7): the four
 open items closed; Decision 28 (the form of the story site); the site
 skeleton built, checked (QA 45 of 45) and deployed (`90ac814`,
 `c908447`); the Week-19 plan (W19a: Stage 4 in Weeks 18–22).**
@@ -117,8 +120,10 @@ the reserve outlines once, and the colours and the hover texts of each
 round as data, fs2; 4,026,202 bytes); STEP 19.2 checks the saved files by
 a second path (52 of 52; `tbl_21_map_qa.csv`), and STEP 18.2 checks the
 frames and the map files (57 of 57). **Task 19.5:** the docs and the
-Week-20 plan. **Next:** task 19.6 — the commits and the push, which
-deploys the site.
+Week-20 plan. **Task 19.6:** the commits and the push (2026-11-27;
+`cf1bf3d`, `2717e71`; the deploy). **Week 20, task 20.1 (2026-11-28):**
+the process choices of the maps of `fig_03`–`fig_08`. **Next:** task
+20.2 — the map of `fig_03`.
 Earlier stages: **Stage 1 (Growth) complete in Week 7; Stage 2
 (Connectivity) complete in Week 12** — least-cost paths (Decisions 17–18),
 the reserve network (Decision 19) and road pinch points (Decision 20; they
@@ -5817,6 +5822,10 @@ complete):**
      *(2026-11-27: `fig_02` is 4,026,202 bytes with the outlines once
      (fs2 of task 19.3); it was 9,660,415 bytes with one copy of the
      outlines for each round.)*
+     *(2026-11-28, ro1 of task 20.1: the maps of `fig_03`–`fig_08` read
+     this file. `fig_02` reads `stats_reserve_census_7755.gpkg`, the left
+     join of the census onto this file; the QA of task 20.2 compares the
+     vertices of the two files.)*
 3. **The Stage-2 paths (P4 with P4a).** The 73 baseline edge paths of
    `fig_03` and the 97 baseline paths of `fig_07` and `fig_08`.
    - The lines as built: each vertex is a centre of a 1 km cell of the
@@ -5916,6 +5925,12 @@ complete):**
     basemap in the attribution line; the map has no other text box (mb1).
     STEP 19.1 checks the legend heading and the sources line (the guards
     "fig_02 page text (mb1)").)*
+    *(2026-11-28, tx1 and ec1 of task 20.1: the maps of `fig_03`–`fig_08`
+    have the form of t2a, and each label is also in each hover text of a
+    path, a pinch point and a value. The legend of each map of
+    `fig_04`–`fig_08` holds a short line of the effort caveat (proposal
+    §7), and the map of `fig_02` gets the line of its census caveat (task
+    20.2).)*
 11. **Zoom (Z2).** Each map has a maximum zoom; the value is a process
     choice (task 19.2). It is a limit of the display, not a protection:
     the file holds the coordinates (point 3).
@@ -5947,6 +5962,11 @@ complete):**
     counts the features of each layer and compares each hover text, class
     and colour of `fig_02` with the source; check l of STEP 18.2 compares
     the MD5 of each map file on the site with the row of `tbl_21`.)*
+    *(2026-11-28, kp1 of task 20.1: each `leaflet` call of a map has its
+    own list of allowed kinds of points. `leaflet` writes the points of
+    `addCircleMarkers()` as two plain arrays (`lat`, `lng`), which the
+    functions of Week 19 do not read; task 20.2 adds this path to K1 (i)
+    and K1 (ii). `fig_02` has no marker, so its result stands.)*
 14. **Summary by figure.**
 
     | Figure | Form on the site | In the map file | Not in the map file |
@@ -6121,6 +6141,256 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 ## Change log
 
 *(Records as-built changes to data, code, or scope during execution.)*
+
+### 2026-11-28 — Week 20, task 20.1: process choices of the maps of `fig_03`–`fig_08` (no code, no run)
+
+- **No rule, value, data layer, table or script changed; no run.** No
+  Decision: Decision 29 fixes the layers of each map. These are process
+  choices of their form. *(Codes of task 20.1 have two letters, as those of
+  task 19.2. Write "kp1 of task 20.1".)*
+- **Entry state:** Week 19 is committed and pushed. Task 19.6 (the author,
+  2026-11-27) gave two commits, not the three of the plan:
+  - `cf1bf3d` has a `docs:` message, but it holds only the analysis files
+    of tasks 19.3–19.4 (`scripts/11`, `scripts/12`, `scripts/00a`,
+    `R/00_config.R`, `R/00_functions_map.R`, `R/00_functions_site.R`,
+    `renv.lock`, `tbl_20_site_qa.csv`, `tbl_21_map_qa.csv`);
+  - `2717e71` ("Week 19") holds the docs and the site files together.
+  - The two commits are pushed, so the history does not change; this
+    entry is the record. The Action built `gh-pages` (`a038a41`,
+    2026-11-28 00:55 UTC) with the two map files. The docs of task 19.5
+    said "task 19.6 open"; this entry and the dated notes of this task
+    close it.
+- **The author's answer (2026-11-28):** "wk1, sp1, ro1, oh1, hf1, tx1, ec1,
+  lg2, mk1, pm1, lc2, pn1, rn1, cc1, rg1, fh1, hs1", then "kp1" (a second
+  answer: the first answer had no code for kp). Each is the chat's
+  recommendation.
+  - **wk1:** tasks 20.2–20.4 stay in Week 20. The author decides again
+    after task 20.3.
+  - **sp1 (the STEPs):** STEP 20.1 (task 20.2) writes the map of
+    `fig_03`; STEP 20.2 (task 20.3) the maps of `fig_04`–`fig_06`; STEP
+    20.3 (task 20.4) the maps of `fig_07` and `fig_08`; each with K1 (i).
+    STEP 20.4 is the QA of the new map files by the second path; it gets
+    the checks of each map in the task that writes the map. STEP 19.2
+    keeps its checks of `fig_01` and `fig_02`, but it does not write
+    `tbl_21_map_qa.csv`: STEP 20.4 writes it with the rows of both QA
+    STEPs, then stops if a check fails. Task 20.5 adds the checks across
+    the files (R13; the sizes; the frames). Thus each task runs the full
+    run order with all checks, and no temporary guard (as qw1 of task
+    19.3) is needed. The order in the script: STEPs 19.1, 19.2, 20.1,
+    20.2, 20.3, 20.4.
+  - **ro1:** the maps of `fig_03`–`fig_08` read the reserve outlines from
+    `boundary_reserves_all_7755.gpkg` (Decision 29 point 2; the file that
+    the PNG code of these figures reads). `fig_02` keeps
+    `stats_reserve_census_7755.gpkg`. The QA compares the vertices of the
+    two files one time; this closes the item "no run compared the two
+    files" of task 19.3.
+  - **oh1:** a reserve outline shows the name and the state of the reserve
+    on hover. Only the line gets the pointer (no events of the fill), so
+    the cells below stay readable.
+  - **hf1:** the hover fields of the list below.
+  - **tx1 (Decision 29 T2):** each map has the form of t2a of task 19.3.
+    The title (a draft from the title of the PNG file) is the heading of
+    the legend. The attribution line gives the "Sources" line of the PNG
+    file after the credit of the basemap, with the GBIF DOIs from the two
+    DOI files under `data/raw/` (as `scripts/09` and `scripts/10`). Each
+    label of Decision 29 point 10 is in the legend and in each hover text
+    of a path, a pinch point and a value. No other text box.
+  - **ec1 (proposal §7):** the legend of each map of `fig_04`–`fig_08`
+    holds a short line of the effort caveat. The map of `fig_02` gets the
+    line of its census caveat: a change of a built file (its MD5 and its
+    QA rows change; task 20.2). In `fig_03` the label "modelled, not
+    observed" does this work (no record is an input of the Stage-2
+    surface). Reason: proposal §7 asks that each published map states
+    its effort caveat, and a map file has its own URL (Decision 28 R8);
+    mb1 of task 19.3 put the caveat of `fig_02` in the page text only.
+  - **lg2:** one legend for each map of `fig_03`–`fig_08`, written as its
+    own HTML (`addControl`) with small SVG symbols: a solid or a dashed
+    line, a circle, a ring, a square of 10 km, the hatch. Reason: the
+    marks of `fig_03` and the line types of `fig_08` differ by shape,
+    size or dash, not by colour only (the rule of the PNG file of
+    `fig_03`), and `addLegend()` writes a square of one colour. The legend
+    of `fig_02` stays `addLegend()`.
+  - **mk1 (the marks of `fig_03`):** circle markers with the colours of
+    the PNG file. A linchpin that is `cross_group_dependent` has a dashed
+    outline (the PNG: a diamond). A cut node is a ring (a second circle
+    with no fill). No linchpin number: the hover gives the names, and the
+    key list of the PNG file is not in the map. A pinch point is a small
+    circle at the centre of its 10 km cell, with the outline of the cell
+    (N1).
+  - **pm1:** one mark and one cell outline for each 10 km cell of
+    `tbl_03b_pinch_points.csv` (194 cells for the 200 pinch points). The
+    hover lists each pinch point of the cell. The colour is the highest
+    tier in the cell (the PNG file draws tier 1 last).
+  - **lc2:** check boxes (overlay groups) that hide a layer of lines or
+    marks: the paths, the nodes and the pinch points in `fig_03`; the
+    Stage-2 paths in `fig_07`; the SDM-based paths and the Stage-2 paths
+    in `fig_08`. No button in `fig_04`–`fig_06`. The cells, the hatch,
+    the reserve outlines and the state lines always show.
+  - **pn1:** map panes in the draw order of the PNG files. The highlight
+    then brings a feature to the front of its own pane only.
+  - **rn1:** the SVG renderer, as in `fig_02`. The chat's browser test
+    gives the time of the first draw at a width of 1280 px and 412 px; the
+    author checks the maps on a phone.
+  - **cc1 (start values):** the cells, the lines and the marks take the
+    colours of the PNG files: `fig_04`–`fig_08` from `R/00_config.R`
+    (`FIG_STAGE3_PALETTE`, `FIG_GISTAR_COLOURS`, `SDMRES_FIG07_*`,
+    `SDMRES_FIG08_*`), and `fig_03` from the top-level constants of
+    `scripts/07` STEP 12.7, read by `map_read_constants()` (parsed, not
+    run; `scripts/07` does not change). The state lines and the reserve
+    outlines are as in the map of `fig_02`: the frame colours of the PNG
+    files are for a plain background, not for a basemap. The widths in
+    pixels are in the `MAP_*` block.
+  - **rg1:** a read list for each map (`fig_reader()` of
+    `R/00_functions_fig.R`; k1 of task 16.2): a map reads only the files
+    of its list. No tiger layer (`occ_tiger_*`, `kde_tiger_*`,
+    `hot_tiger_*`) and no model file is on a list.
+  - **kp1 (Decision 29 K1):** each `leaflet` call of a map has its own
+    list of allowed kinds of points (the list below). K1 (i) and K1 (ii)
+    read the arrays of the markers as well as the lng/lat objects. This
+    agrees with ht1 of task 19.2 (the hatch points in the hatch layer
+    only).
+  - **fh1:** one frame for each map: `fig_03` on the Connectivity page;
+    `fig_04`, `fig_05` and `fig_06` on the Habitat page; `fig_07` and
+    `fig_08` on the Check page. Each has the class `tn-map` (620 px tall,
+    780 px below a screen width of 768 px; mp1 of task 19.3), a draft
+    caption, a draft description (`desc-<PNG stem>`) and the link to the
+    copy of its figure (fr1). In task 20.2 the CSS rule of the frames
+    moves from `growth.qmd` into `site/_quarto.yml` (`include-in-header`,
+    `text`), so that one rule holds for each page: a part of task 20.6,
+    done first. No new file goes into `_site/`, so check f does not
+    change.
+  - **hs1:** the hover texts as hv1 of task 19.2 (a label, and the same
+    text in a popup) in each layer. The size of the files and of the
+    Habitat page goes into the Limitations when it is measured (task
+    20.3).
+- **The hover fields (hf1).** Each value of a table with the numbers of d1
+  of task 18.4; a field as "field: value" (hv1).
+  - All maps, the reserve outlines: the name and the state (reserve
+    layer).
+  - `fig_03`, the edge paths: the pair, bridge link (yes or no),
+    `cost_rkm`, `path_km`, `gap_km`, "modelled, not observed"
+    (`tbl_13_network_links.csv`).
+  - `fig_03`, the nodes: `node_name`; each reserve of the node with its
+    state; `set_id`, `set_size`, `degree`, `betweenness_norm`,
+    `linchpin`, `stable_linchpin`, `cross_group_dependent`, `cut_node`,
+    `pendant`, `n_pinch_points` (`tbl_03_reserve_network.csv`; the values
+    of a node are the same in each of its rows).
+  - `fig_03`, the 10 km cells: "10 km cell; modelled, not observed";
+    `state`, `district`; for each pinch point of the cell `pinch_tier`,
+    `links`, `road_class_top`, `n_edges`, `n_bridges`, `n_variants_near`
+    (`tbl_03b_pinch_points.csv`; no 1 km field and no unit id).
+  - `fig_04` and `fig_05`, the cells: the class (by rank); the value to 2
+    decimals ("< 0.01" below 0.005; rd1) with `SDM_PUB_VALUE_LABEL`; for
+    a hatched cell, the line of Decision 29 point 9
+    (`sdm_prediction_cell02.csv`).
+  - `fig_06`, the cells: the Gi\* class (`hot_effort_inat_cell02.csv`
+    only).
+  - `fig_07`: the cells, the current class (by rank) and the line of
+    point 9 for a hatched cell (`circ_current_main_phase1_cell02.csv`);
+    the Stage-2 paths, the pair, `top_current_share` (the `main` rows of
+    `tbl_19_sdmres_compare.csv`) and "modelled, not observed".
+  - `fig_08`: the SDM-based paths, the pair, `route_overlap`,
+    `material_route`, `material_rank`, `material_pair`,
+    `path_length_ratio` (the `main` rows of `tbl_19_sdmres_compare.csv`
+    only) and "modelled, not observed"; the Stage-2 paths, the pair,
+    compared (yes or no) and "modelled, not observed"; the hatch outline,
+    the line of point 9 (no cell layer in `fig_08`).
+  - No hover: the state lines, the hatch lines, and the hatch outline of
+    `fig_04`, `fig_05` and `fig_07` (not interactive; the cell below gives
+    the line of point 9).
+- **The allowed points (kp1).** Each coordinate rounded by rd1, with the
+  same transform in the build and in the check.
+
+  | Map | Layer | Allowed points |
+  |---|---|---|
+  | all | state lines; reserve outlines | the vertices of `boundary_states_7755.gpkg`; of `boundary_reserves_all_7755.gpkg` (56 reserves) |
+  | all | `fitBounds` and the fit hook | the box of `map_bounds()` |
+  | `fig_03` | edge paths | the vertices of the 73 baseline lines (centres of 1 km cells) |
+  | `fig_03` | node marks | the 47 points of `pinch_node_points()` |
+  | `fig_03` | 10 km cells; pinch-point marks | the corners of the 194 cells; their centres |
+  | `fig_04`–`fig_07` | model cells | the 4 corners (multiples of 0.2°) of the 6,969 cells |
+  | `fig_04`, `fig_05`, `fig_07`, `fig_08` | hatch outline; hatch lines | the corners of the 32 cells; their corners and the midpoints of their edges |
+  | `fig_07`, `fig_08` | Stage-2 paths | the vertices of the 97 baseline lines |
+  | `fig_08` | SDM-based paths | the cell centres, (i + 0.5) × 0.2°, of the 94 lines |
+
+- **The calls of `MAP_QA_METHODS`.** Each map of `fig_03`–`fig_08`:
+  `addProviderTiles`, `createMapPane`, `addPolygons`, `addControl`; also
+  `addPolylines`, `addCircleMarkers` and `addLayersControl` (`fig_03`);
+  `addPolylines` (`fig_04`, `fig_05`); none (`fig_06`); `addPolylines`
+  and `addLayersControl` (`fig_07`, `fig_08`).
+- **Facts given with the choices** (the sources are in the new section of
+  `references.md`):
+  - `leaflet` 2.2.3 (the tag v2.2.3): `addCircleMarkers()` writes its
+    points as two plain arrays, `lat` first, then `lng`
+    (`R/layers.R`). `map_widget_points()` and `map_qa_points()` of Week 19
+    read only objects with the names `lng` and `lat`, so a marker layer
+    would pass K1 (i) and K1 (ii) with no point checked. `fig_02` has no
+    marker: its result stands. Task 20.2 adds the path of the markers to
+    both functions, with a planted error in the two hand-made cases.
+  - The highlight of `leaflet` brings a feature to the front on
+    mouse-over and does not put it back on mouse-out
+    (`javascript/src/methods.js`): the reason for pn1.
+  - `addLegend()` writes each colour into the CSS `background` of a
+    square (`javascript/src/methods.js`): the reason for lg2.
+  - `addMapPane()` writes the call `createMapPane` (`R/mapPane.R`).
+  - The Leaflet reference (1.9.4): the map option `preferCanvas` puts the
+    paths on a Canvas renderer; all paths are SVG by default. The
+    reference gives no speed figure (rn1).
+  - Quarto: `include-in-header` with `text:` in `_quarto.yml` applies to
+    each page of a website (a forum answer; not to be cited on the site;
+    the render of task 20.2 checks it) (fh1).
+  - From the files of the project: `tbl_13_network_links.csv` gives the
+    73 edges of `fig_03` (`link_role` = `edge`: 60 links and 13 bridges);
+    `tbl_03b_pinch_points.csv` has 200 pinch points in 194 cells of 10
+    km; `tbl_19_sdmres_compare.csv` has 94 compared rows and 3 rows that
+    are not compared for `main`; `sdm_rank_class()`
+    (`R/00_functions_sdm.R`) gives the current class of `fig_07` again
+    (FC1 of task 17.5); the colours of `fig_03` are single top-level
+    assignments in `scripts/07`, but `fig_spec` is assigned two times, so
+    `map_read_constants()` cannot read it.
+  - The lines of `fig_08` (Q2): `lcp_sdm_network_7755.gpkg` holds lines in
+    EPSG:7755, not the cells of a path. The map converts each vertex back
+    to longitude and latitude and rounds it by rd1; a guard stops the
+    script if a vertex is more than 1e-6° from a cell centre (an odd
+    multiple of 0.1°).
+  - The points of 0.1° are on separate lattices: a corner is (even,
+    even), a midpoint of an edge is (even, odd) or (odd, even), and a cell
+    centre is (odd, odd), in multiples of 0.1°. Thus the check of each
+    kind is exact.
+  - **The size of the files (an estimate, not measured):** `fig_02` is
+    4,026,202 bytes with 164,389 points, and each map holds the same
+    outlines and state lines (B1). The 6,969 cells add about 0.7 MB, and
+    their hover texts about 2 MB (hv1 writes each text two times).
+    Estimates: `fig_04` and `fig_05` about 6–7 MB each, `fig_06` about
+    5–6 MB, `fig_07` about 6 MB, `fig_03` and `fig_08` about 4–4.5 MB
+    each; the Habitat page about 17 MB in three lazy frames. Each is
+    below the limit of sz1 (10 MB).
+- **Errors of the chat:** (1) the fork list of task 20.1 said "17 forks"
+  and had 18 (the fork ec was added last); the first answer had no code
+  for kp, and the chat asked again. (2) A reply of 2026-11-28, before the
+  fork list, said that the lines of `fig_08` could also be made again from
+  the cell centres; the layer holds lines, not cells (corrected in the
+  fork list).
+- **Dated notes:** Decision 29 points 2, 10 and 13.
+- **`project-plan.md`:** tasks 19.6 and 20.1 ticked; dated notes on tasks
+  20.2–20.6 (sp1, fh1, ec1) and on the pitfalls; the progress row.
+  **`handoff.md`:** the Week-20 state; the dated notes of task 19.6;
+  three new gotchas. **`references.md`:** a new section "Maps of
+  `fig_03`–`fig_08` (task 20.1)". `README.md` changes at the docs close
+  (task 20.7).
+- **AI-word check:** the new text of task 20.1 (this entry, the dated
+  notes, the lines of `project-plan.md` and `handoff.md`, and the new
+  section of `references.md`) has no hit of a fallback pattern of 59
+  common AI words and phrases. The patterns of earlier tasks are not in
+  the repository, so this chat built the pattern again (the project
+  terms "robust" and "landscape" are not in it); the patterns can
+  differ.
+- **Next:** task 20.2 — STEP 20.1 of `scripts/12` (the map of `fig_03`),
+  its checks in STEP 20.4, the path of the markers in K1 (i) and K1 (ii),
+  the line of the census caveat in the map of `fig_02` (ec1), the frame of
+  the Connectivity page, the CSS rule in `_quarto.yml` (fh1) and the
+  values of the caption in `site/_variables.yml`; the chat's test first
+  (ts1).
 
 ### 2026-11-27 — Week 19, task 19.5: docs close; the Week-20 plan
 

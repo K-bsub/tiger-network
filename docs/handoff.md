@@ -99,10 +99,42 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 19 in progress — tasks 19.1–19.5 done (Decision 29; the interactive `fig_01` and `fig_02`; their QA; the docs); task 19.6 (the commits) open** · 2026-11-27
+## Current state  ·  **Week 20 in progress — task 20.1 done (the process choices of the maps of `fig_03`–`fig_08`); Week 19 complete and pushed** · 2026-11-28
 
 ### Where the project is
 
+- **Week 20 so far (2026-11-28; task 20.1; full record: the change log in
+  `methodology.md`):**
+  - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:
+    `cf1bf3d` (the analysis files of tasks 19.3–19.4, with a `docs:`
+    message) and `2717e71` ("Week 19": the docs and the site files);
+    pushed. The Action deployed the Growth page with the interactive
+    `fig_01` and `fig_02` (`gh-pages` `a038a41`). The history does not
+    change; the change log of task 20.1 is the record.
+  - Task 20.1: the process choices of the maps of `fig_03`–`fig_08` —
+    wk1, sp1, ro1, oh1, hf1, tx1, ec1, lg2, mk1, pm1, lc2, pn1, rn1, cc1,
+    rg1, kp1, fh1, hs1 (each as the chat recommended). In short:
+    - STEPs 20.1–20.3 write the maps (`fig_03`; `fig_04`–`fig_06`;
+      `fig_07` and `fig_08`); STEP 20.4 is their QA by the second path. It
+      gets the checks of each map in the task that writes the map, and it
+      writes `tbl_21_map_qa.csv` with the rows of STEP 19.2.
+    - The reserve outlines from `boundary_reserves_all_7755.gpkg`; a
+      legend of own HTML with SVG symbols in each new map; circle markers
+      and one mark for each 10 km cell in `fig_03`; check boxes for the
+      lines and the marks; map panes in the draw order of the PNG files;
+      a read list for each map; a list of allowed points for each call
+      (K1).
+    - The effort caveat in the legend of `fig_04`–`fig_08`, and the
+      census caveat in the map of `fig_02` (a change of a built file);
+      the CSS rule of the frames in `site/_quarto.yml`.
+  - Found in task 20.1: the K1 functions of Week 19 do not read the
+    points of a marker layer (see "Known gotchas"). `fig_02` has no
+    marker, so its result stands.
+  - **Next: task 20.2** — STEP 20.1 (the map of `fig_03`) and its checks
+    in STEP 20.4; the path of the markers in K1 (i) and K1 (ii); the line
+    of the census caveat in the map of `fig_02`; the frame of the
+    Connectivity page; the CSS rule in `_quarto.yml`; the values of the
+    caption; the chat's test first (ts1).
 - **Week 19 so far (2026-11-26 to 2026-11-27; tasks 19.1–19.5; full record:
   Decision 29 and the change log in `methodology.md`):**
   - Task 18.8 is done: the docs commit `3bac6f1` (2026-11-21), pushed.
@@ -162,6 +194,8 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     separate) and the push, by the author. The push deploys the Growth
     page with the two interactive figures. Nothing under `data/` may be
     staged.
+    *(2026-11-28: done on 2026-11-27 — `cf1bf3d`, `2717e71`; see "Week
+    20 so far".)*
 - **Week 18 in short (2026-11-21; tasks 18.1–18.7; full record: Decision
   28 and the change log in `methodology.md`):**
   - Task 18.1: the four open items — the author's choices a1, b1, c3, d1
@@ -332,9 +366,9 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
   15 complete (2026-11-01)**. Week 15 was committed on 2026-11-01
   (`7ae300a`). **Week 16 complete (2026-11-07): Stage 3 complete.**
   **Stage 4 (the story site; Weeks 18–22 since W19a):** Week 18 complete
-  (2026-11-21) — the skeleton is live. Week 19: tasks 19.1–19.5 done
-  (2026-11-27); the interactive `fig_01` and `fig_02` go live with the
-  push of task 19.6.
+  (2026-11-21) — the skeleton is live. Week 19 complete
+  (2026-11-27; tasks 19.1–19.6): the interactive `fig_01` and `fig_02`
+  are live. Week 20: task 20.1 done (2026-11-28).
 - **Week 15 in short** (full record: Decision 25 and the change log in
   `methodology.md`):
   - **Decision 25** (task 15.1): the prediction and its published form,
@@ -397,6 +431,7 @@ history.)*
   for K1; the frames. Then 20.2 (`fig_03`), 20.3 (`fig_04`–`fig_06`), 20.4
   (`fig_07`, `fig_08`), 20.5 (the QA), 20.6 (the layout item), 20.7 (docs;
   the Week-21 plan), 20.8 (commit).
+  *(2026-11-28: task 20.1 done — see "Week 20 so far". Next: task 20.2.)*
 - **Read before Week 20:** the Week-20 plan and pitfalls in
   `project-plan.md`; Decision 29 (all points, with the dated notes of
   2026-11-26 and 2026-11-27); the change log of tasks 19.2–19.4 (the
@@ -992,6 +1027,20 @@ of closed one-time work are in git history.)*
 - **The layers control of `leaflet` lists numeric group names in
   ascending order** (2014, 2018, 2022 from the top), whatever the order of
   the call; the first group of the call is the one selected (fg1).
+- **The markers of `leaflet` are two plain arrays** (2026-11-28, task
+  20.1). `addCircleMarkers()` writes `lat`, then `lng`, as two arguments
+  of the call, not as an object with the names `lng` and `lat` (as the
+  polygons and the lines). A check that looks for lng/lat objects does
+  not see a marker. `map_widget_points()` and `map_qa_points()` get a
+  path for the markers in task 20.2 (kp1).
+- **The highlight of `leaflet` brings a feature to the front** on
+  mouse-over and does not put it back on mouse-out (only `sendToBack`
+  moves it). With one pane, a hovered cell stays above the hatch and the
+  outlines. A pane for each layer keeps the order (pn1 of task 20.1).
+- **`addLegend()` draws a square of one colour** for each class (the
+  colour is the CSS `background`). It cannot show a dashed line, a ring
+  or a size. The maps of `fig_03`–`fig_08` have a legend of own HTML
+  (lg2 of task 20.1).
 
 ---
 
@@ -1036,6 +1085,7 @@ archive.)*
   reset of the highlight, the tie of the two fits at the minimum zoom.
 - Carried forward / next session: task 19.6 (the commits and the push, by
   the author); then Week 20, task 20.1.
+  *(2026-11-28: task 19.6 done on 2026-11-27 — `cf1bf3d`, `2717e71`.)*
 
 ### Week 18 — the open items and the site skeleton (Decision 28) · 2026-11-21
 - Entry state: Week 17 complete and committed (`0ee2243`, pushed).

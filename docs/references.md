@@ -1649,6 +1649,39 @@ https://cran.r-project.org/web/packages/htmlwidgets/news/news.html ·
 and call pandoc. Choices mt1 and rv1 of task 19.2.)* *(Through a search
 tool (a snippet). The version of this NEWS item is not recorded.)*
 
+## Maps of `fig_03`–`fig_08` (task 20.1)
+
+*Read on 2026-11-28. The `leaflet` files were read in full from a clone of
+the tag v2.2.3; the other entries through a search tool (snippets). Verify
+each entry before it is cited on the site.*
+
+Posit (RStudio). `leaflet` for R, version 2.2.3 (GitHub, the tag v2.2.3).
+https://github.com/rstudio/leaflet/tree/v2.2.3 · *(`R/layers.R`:
+`addCircleMarkers()` calls `invokeMethod()` with `pts$lat` and `pts$lng`
+as two plain arguments; `addPolylines()` and `addPolygons()` write the
+shapes of `derivePolygons()`. `javascript/src/methods.js`: with
+`highlightOptions(bringToFront = TRUE)` a feature comes to the front on
+mouse-over, and on mouse-out only `sendToBack` moves it; `addLegend()`
+writes each colour as the CSS `background` of an `<i>` element.
+`R/mapPane.R`: `addMapPane()` writes the call `createMapPane`. Choices
+kp1, pn1 and lg2 of task 20.1.)* *(The files in full, from a clone of the
+tag. The project uses `leaflet` 2.2.3.)*
+
+Leaflet. "Leaflet API reference" (Leaflet 1.9.4).
+https://leafletjs.com/reference.html · *(The map option `preferCanvas`:
+the paths on a Canvas renderer; by default all paths on an SVG renderer.
+No speed figure. Choice rn1 of task 20.1.)* *(Through a search tool (a
+snippet). The Leaflet version inside `leaflet` 2.2.3 is not recorded
+here.)*
+
+Posit Community. "Quarto: Adding `include-in-header` for _quarto.yml to
+Populate Script on All Website Pages".
+https://forum.posit.co/t/quarto-adding-include-in-header-for-quarto-yml-to-populate-script-on-all-website-pages/171755
+· *(`include-in-header` in `_quarto.yml`, with `text:`, is merged with the
+options of each document of the project. Choice fh1 of task 20.1.)*
+*(Through a search tool (a snippet). A forum answer; not to be cited on
+the site. The render of task 20.2 checks it.)*
+
 ## Tiger movement and landscape resistance (Decision 14)
 
 Dutta, S., & Krishnamurthy, R. (2024). Multiphasic movement and step-selection

@@ -1786,7 +1786,7 @@ measured).
 | 19.3 ✅ | The interactive `fig_01` (the chart; the values of `tbl_01` on hover) and `fig_02` (the growth map; the reserve outlines and the census values, tier T0), each with its caption as page text (Decision 28 n2; `site/_variables.yml`) and its alt text | The two figures render on the project machine *(2026-11-26: done — STEP 19.1 of `scripts/12`; the author's choices fn1, qw1, mb1 with t2a, mp1 and fs2 (fs2 changes fg1; built and run on 2026-11-27); `fig_01` 207,062 bytes, `fig_02` 4,026,202 bytes)* | 60–90 min |
 | 19.4 ✅ | The QA: STEP 18.2 extended (or a new STEP) — each map file against Decision 29 (the coordinates in the file; no other layer; the size of the file); the new files in the checks of `_site/` | QA passes *(2026-11-27: done — STEP 19.2 of `scripts/12`, 52 of 52 (`tbl_21_map_qa.csv`); STEP 18.2 with the checks b, c, f, g, i and the new check l, 57 of 57)* | 30–45 min |
 | 19.5 ✅ | Docs; the Week-20 plan (the maps that Decision 29 allows) | Docs match as-built *(2026-11-27: done — the Week-20 plan below)* | 30 min |
-| 19.6 | Commit (`analysis:`, `site:` and `docs:` separate). A push that changes `site/**` deploys the site | Committed and pushed; `git status --short` shows nothing under `data/` staged | 10 min |
+| 19.6 ✅ | Commit (`analysis:`, `site:` and `docs:` separate). A push that changes `site/**` deploys the site | Committed and pushed; `git status --short` shows nothing under `data/` staged *(2026-11-27: done by the author in two commits, not three — `cf1bf3d` (the analysis files, with a `docs:` message) and `2717e71` ("Week 19": the docs and the site files); pushed; the Action deployed the Growth page with the two map files. The record: the change log of task 20.1)* | 10 min |
 
 **Week 19 pitfalls:**
 - **A map file holds its coordinates.** A Leaflet widget keeps the
@@ -1862,7 +1862,7 @@ decides at the start of the week.
 
 | # | Task | Done when | Est. |
 |---|---|---|---|
-| 20.1 | Process choices before code (not numbered), for `fig_03`–`fig_08`: the STEPs (new STEPs in `scripts/12` or STEPs 19.1–19.2 made wider); the source file of the reserve outlines (`fig_02` reads `stats_reserve_census_7755.gpkg`, the join onto `boundary_reserves_all_7755.gpkg`); the hover fields of each layer (from `tbl_03`, `tbl_03b`, `tbl_19_sdmres_compare.csv`, the labels of Decision 25 point 6); the title, the legend and the labels of each map file (T2); the calls of each map (`MAP_QA_METHODS`); the allowed kinds of points of each layer for K1 (a 1 km cell centre, a corner or a centre of a 0.2° cell, a centre or a corner of a 10 km cell, a node mark, a hatch point); the order of the layers and the buttons; the frames on the pages and their heights | Choices recorded in the change log | 30–45 min |
+| 20.1 ✅ | Process choices before code (not numbered), for `fig_03`–`fig_08`: the STEPs (new STEPs in `scripts/12` or STEPs 19.1–19.2 made wider); the source file of the reserve outlines (`fig_02` reads `stats_reserve_census_7755.gpkg`, the join onto `boundary_reserves_all_7755.gpkg`); the hover fields of each layer (from `tbl_03`, `tbl_03b`, `tbl_19_sdmres_compare.csv`, the labels of Decision 25 point 6); the title, the legend and the labels of each map file (T2); the calls of each map (`MAP_QA_METHODS`); the allowed kinds of points of each layer for K1 (a 1 km cell centre, a corner or a centre of a 0.2° cell, a centre or a corner of a 10 km cell, a node mark, a hatch point); the order of the layers and the buttons; the frames on the pages and their heights | Choices recorded in the change log *(2026-11-28: done — wk1, sp1, ro1, oh1, hf1, tx1, ec1, lg2, mk1, pm1, lc2, pn1, rn1, cc1, rg1, kp1, fh1, hs1, each as the chat recommended)* | 30–45 min |
 | 20.2 | The interactive `fig_03` (Decision 29 points 3 and 4): the 73 Stage-2 edge paths as built (1 km; P4a), the node marks, the pinch points at the centre of their 10 km cell with the cell outline (N1), "modelled, not observed" with each path and pinch point; the maximum zoom 10 | The map renders on the project machine | 60–90 min |
 | 20.3 | The interactive `fig_04` and `fig_05` (two maps, lv1; the 6,969 model cells from their corners, Sf1; the class, and the value with its label, S3; the hatch of the 32 cells, H3 and ht1) and `fig_06` (the effort Gi\* class, G2) | The three maps render on the project machine | 60–90 min |
 | 20.4 | The interactive `fig_07` (the current class, C2, the 97 Stage-2 baseline paths, the hatch) and `fig_08` (the 94 phase-1 SDM-based paths at 0.2°, Q2, the 97 Stage-2 baseline paths, the hatch) | The two maps render on the project machine | 45–60 min |
@@ -1870,6 +1870,14 @@ decides at the start of the week.
 | 20.6 | The layout item of Week 18 (the empty area at the left in a wide window); the placeholder notes "(Week 20)"; the CSS rule of the map frames in one site file for all pages | The site renders; QA passes | 30 min |
 | 20.7 | Docs; the Week-21 plan | Docs match as-built | 30 min |
 | 20.8 | Commit (`analysis:`, `site:` and `docs:` separate). A push that changes `site/**` deploys the site | Committed and pushed; `git status --short` shows nothing under `data/` staged | 10 min |
+
+*(2026-11-28, task 20.1: sp1 — each of tasks 20.2–20.4 also writes the QA
+of its maps (STEP 20.4, the second path), so each task runs the full run
+order with all checks; task 20.5 keeps the checks across the files (R13,
+the sizes, the frames). fh1 — task 20.2 moves the CSS rule of the frames
+into `site/_quarto.yml` (a part of task 20.6). ec1 — task 20.2 also adds
+the line of the census caveat to the map of `fig_02`. wk1 — the author
+decides again after task 20.3 if task 20.4 moves to Week 21.)*
 
 **Week 20 pitfalls:**
 - **The size of a map file.** Each map holds the reserve outlines and the
@@ -1913,6 +1921,13 @@ decides at the start of the week.
   `fig_09` are the next free numbers.
 - **PROJ `proj.db` clash still applies** — fresh session (`scripts/12`
   reads the layers under `data/`).
+- **The markers of `leaflet`** *(2026-11-28, task 20.1)*:
+  `addCircleMarkers()` writes `lat` and `lng` as two plain arrays, not as
+  lng/lat objects. The K1 functions of Week 19 do not read them; task
+  20.2 adds the path (kp1).
+- **The highlight brings a feature to the front** and does not put it
+  back on mouse-out *(2026-11-28, task 20.1)*: a map pane for each layer
+  keeps the order (pn1).
 
 **Decisions due this week:** none planned (Decision 29 fixes the layers).
 A figure whose map fails a check of Decision 29, or the size limit, stays
@@ -1975,4 +1990,4 @@ deliverable exists.
 | 13–16 | Suitability track | ✅ Complete (2026-11-07) — Week 13 complete (Decisions 21–22; outcome `no_1km_model`; committed 2026-10-18). **Week 14 complete (2026-10-25)** — Decision 23, a model at the 0.2° grain on the obscured set; `scripts/09`; the count: `planned_model` (104 presence cells, 1,486 background cells); Decision 24 (the model settings); the fit: `lq`, multiplier 1, mean test Boyce 0.668 over 5 spatial folds; QA 133 of 133; the commit by the author (task 14.8). **Week 15:** tasks 15.1–15.2 done (2026-10-31) — Decision 25 (the prediction and its published form; point 9 added in task 15.2) and the process choices; task 15.3 done (2026-11-01) — the prediction; the gate open; task 15.4 done (2026-11-01) — the reserve check: r1 "agrees"; task 15.5 done (2026-11-01) — QA 84 of 84. **Week 15 complete (2026-11-01)**; the commit (task 15.7) by the author. **Week 15 committed** (`7ae300a`). **Week 16:** task 16.1 done (2026-11-07) — Decision 26 (the Gi* settings). Task 16.2 done (2026-11-07) — the process choices and Amendment 1 of Decision 26. Task 16.3 done (2026-11-07) — STEP 16.1, the four Gi\*. Task 16.4 done (2026-11-07) — STEP 16.2, the figures `fig_04`, `fig_05` and `fig_06`. Task 16.5 done (2026-11-07) — STEP 16.3, QA 113 of 113. Task 16.6 done (2026-11-07) — the docs of the Stage-3 close. **Week 16 complete** |
 | 17 | SDM-based resistance + circuit-theory check (Decision 27; added 2026-11-07) | ✅ Complete (2026-11-15) — Decision 27, the process choices, STEPs 17.1–17.5 (point 7: "differs"; the variant "sensitive"; point 8: "differs"; QA 196 of 196 and 62 of 62), the docs close and the Week-18 plan (task 17.7); the author committed each task; the commit of task 17.7 is task 17.8 *(done 2026-11-15: `0ee2243`, pushed)* |
 | 18 | Open items + site skeleton (Decision 28) | ✅ Complete (2026-11-21) — the four open items closed (a1, b1, c3, d1); Decision 28; `scripts/11_build_site.R`; the seven pages; QA 45 of 45; deployed (`c908447`); the docs commit is task 18.8 *(done 2026-11-21: `3bac6f1`)* |
-| 19–22 | Interactive figures, narrative, publish *(W19a, 2026-11-21; was Weeks 19–21)* | In progress — tasks 19.1–19.5 done (2026-11-26 to 2026-11-27): Decision 29 (the published layers); the process choices of the maps and the chart; the interactive `fig_01` and `fig_02` (STEP 19.1); their QA (STEP 19.2, 52 of 52; STEP 18.2, 57 of 57); the docs and the Week-20 plan. Task 19.6: the commits and the push (the deploy) |
+| 19–22 | Interactive figures, narrative, publish *(W19a, 2026-11-21; was Weeks 19–21)* | In progress — tasks 19.1–19.5 done (2026-11-26 to 2026-11-27): Decision 29 (the published layers); the process choices of the maps and the chart; the interactive `fig_01` and `fig_02` (STEP 19.1); their QA (STEP 19.2, 52 of 52; STEP 18.2, 57 of 57); the docs and the Week-20 plan. Task 19.6 done (2026-11-27; `cf1bf3d`, `2717e71`; the deploy). Week 20: task 20.1 done (2026-11-28) — the process choices of the maps of `fig_03`–`fig_08` |
