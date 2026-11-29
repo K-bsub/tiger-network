@@ -17,6 +17,9 @@
 #   map_keys()            the text key "lng,lat" of each point
 #   map_sfc_keys()        the keys of the vertices of an sfc
 #   map_widget_points()   each lng/lat pair in the calls of a leaflet widget
+#   map_call_points()     (task 20.2, kp1) the points of each call, with its
+#                         pane: the lng/lat objects and the marker arrays
+#   map_keys_by_pane_ok() (task 20.2, kp1) the allowed points by pane
 #   map_bounds()          the bounds of a map: wider if narrow, rounded
 #                         outward
 #   map_fit_js()          the JavaScript of the fit (the tools record); the
@@ -40,6 +43,9 @@
 #   map_qa_read()         one saved file: the HTML, the size, the MD5, the
 #                         JSON of the widget
 #   map_qa_points()       the lng/lat pairs of the parsed JSON
+#   map_qa_call_points(), map_qa_pane_ok()   (task 20.2, kp1) the points of
+#                         each call with its pane (the marker arrays too),
+#                         and the allowed points by pane: a second path
 #   map_qa_strings()      each text of the parsed JSON
 #   map_qa_external()     the references to another place in the HTML
 #   map_qa_keys()         the allowed points of a layer (rounded keys)
@@ -53,6 +59,12 @@
 # fig_02 are tier T0 (the census and the reserve outlines). No function
 # reads a tiger record, a model layer or a Gi* layer. The functions print
 # nothing; the script prints names and counts.
+#
+# Task 20.2 (2026-11-28): the map of fig_03 and its QA; see the section
+# "Task 20.2" at the end of this file. The K1 functions of Week 19 read the
+# marker arrays (leaflet writes the points of addCircleMarkers() as the
+# arrays lat and lng, not as lng/lat objects) and accept a list of allowed
+# points for each pane (kp1 of task 20.1).
 # =============================================================================
 
 # ---- The MAP_* block -------------------------------------------------------------
@@ -84,7 +96,11 @@ map_check_config <- function() {
       MAP_FIG02_FIRST %in% MAP_FIG02_ROUNDS,
     "MAP_FIG02_SOURCES: one line of text; MAP_FIG02_LEGEND_WIDTH_PX above 0" =
       is.character(MAP_FIG02_SOURCES) && length(MAP_FIG02_SOURCES) == 1L &&
-      nzchar(MAP_FIG02_SOURCES) && MAP_FIG02_LEGEND_WIDTH_PX > 0
+      nzchar(MAP_FIG02_SOURCES) && MAP_FIG02_LEGEND_WIDTH_PX > 0,
+    "MAP_FILL_OPACITY above 0 and at most 1; MAP_FIG03_RESERVE_FILL is a name of MAP_CONNECT_NAMES (fo1, cf2)" =
+      is.numeric(MAP_FILL_OPACITY) && length(MAP_FILL_OPACITY) == 1L &&
+      MAP_FILL_OPACITY > 0 && MAP_FILL_OPACITY <= 1 &&
+      MAP_FIG03_RESERVE_FILL %in% MAP_CONNECT_NAMES
   )
 }
 
@@ -154,25 +170,62 @@ map_sfc_keys <- function(g, digits = MAP_DIGITS) {
   unique(map_keys(co[, "X"], co[, "Y"], digits))
 }
 
-# Each lng/lat pair in the arguments of the calls of a leaflet widget: a
-# list with the numeric elements `lng` and `lat`, at any depth (the form of
-# the polygons and lines of leaflet). Returns a matrix: lng, lat.
-map_widget_points <- function(w) {
+# The points of each call of a leaflet widget (the R object), kp1 of task
+# 20.1 (2026-11-28): each lng/lat pair of a list with the numeric elements
+# `lng` and `lat`, at any depth (the form of the polygons and the lines of
+# leaflet), and for a call of `marker_methods` the two plain arrays of its
+# first two arguments (lat, then lng: the form of addCircleMarkers() in
+# leaflet 2.2.3, R/layers.R). The pane of a call is the element `pane` of a
+# list among its arguments (the options; pn1), or NA.
+# Returns a data frame: call (the index of the call), method, pane, lng, lat.
+map_call_points <- function(w, marker_methods = MAP_MARKER_METHODS) {
   acc <- list()
-  walk <- function(o) {
-    if (is.list(o)) {
-      if (all(c("lng", "lat") %in% names(o)) && is.numeric(o$lng) &&
-          is.numeric(o$lat)) {
-        acc[[length(acc) + 1L]] <<- cbind(lng = as.numeric(o$lng),
-                                          lat = as.numeric(o$lat))
-      } else {
-        for (e in o) walk(e)
+  for (i in seq_along(w$x$calls)) {
+    cl <- w$x$calls[[i]]
+    pts <- list()
+    walk <- function(o) {
+      if (is.list(o)) {
+        if (all(c("lng", "lat") %in% names(o)) && is.numeric(o$lng) &&
+            is.numeric(o$lat)) {
+          pts[[length(pts) + 1L]] <<- cbind(lng = as.numeric(o$lng),
+                                            lat = as.numeric(o$lat))
+        } else {
+          for (e in o) walk(e)
+        }
       }
     }
+    walk(cl$args)
+    if (cl$method %in% marker_methods && length(cl$args) >= 2L &&
+        is.numeric(cl$args[[1]]) && is.numeric(cl$args[[2]])) {
+      pts[[length(pts) + 1L]] <- cbind(lng = as.numeric(cl$args[[2]]),
+                                       lat = as.numeric(cl$args[[1]]))
+    }
+    pane <- NA_character_
+    for (a in cl$args) {
+      if (is.list(a) && !is.null(a$pane) && is.character(a$pane)) {
+        pane <- a$pane[1]; break
+      }
+    }
+    if (length(pts) > 0) {
+      m <- do.call(rbind, pts)
+      acc[[length(acc) + 1L]] <- data.frame(
+        call = i, method = cl$method, pane = pane, lng = m[, "lng"],
+        lat = m[, "lat"], stringsAsFactors = FALSE)
+    }
   }
-  for (cl in w$x$calls) walk(cl$args)
-  if (length(acc) == 0) return(cbind(lng = numeric(0), lat = numeric(0)))
+  if (length(acc) == 0) {
+    return(data.frame(call = integer(0), method = character(0),
+                      pane = character(0), lng = numeric(0), lat = numeric(0),
+                      stringsAsFactors = FALSE))
+  }
   do.call(rbind, acc)
+}
+
+# Each lng/lat pair in the calls of a leaflet widget (map_call_points()).
+# Returns a matrix: lng, lat.
+map_widget_points <- function(w) {
+  p <- map_call_points(w)
+  cbind(lng = p$lng, lat = p$lat)
 }
 
 # The bounds of the map: the bounding box of the sfc objects (lng/lat), made
@@ -279,9 +332,24 @@ map_hover_html <- function(df, title_col, fields) {
 # STEP 18.2, SITE_QA_DEGREE_RE).
 map_text_ok <- function(x) !grepl(SITE_QA_DEGREE_RE, x, perl = TRUE)
 
+# kp1 (task 20.1): TRUE for each point whose key is in the list of its pane.
+# A point with no pane, or with a pane that is not a name of `allowed`, is
+# not allowed. keys, panes: one value for each point; allowed: a named list
+# of keys (one element for each pane).
+map_keys_by_pane_ok <- function(keys, panes, allowed) {
+  ok <- logical(length(keys))
+  for (p in unique(panes[!is.na(panes)])) {
+    i <- which(panes == p)
+    ok[i] <- if (p %in% names(allowed)) keys[i] %in% allowed[[p]] else FALSE
+  }
+  ok
+}
+
 # ---- K1 (i): the check of a leaflet widget before the save ---------------------------
 #   w        : the leaflet widget
-#   allowed  : the keys (map_keys()) of the points that may be in the map
+#   allowed  : the keys (map_keys()) of the points that may be in the map;
+#              or (kp1 of task 20.1) a named list of keys, one element for
+#              each pane
 #   bounds   : c(lng1, lat1, lng2, lat2) of map_bounds()
 #   methods  : the leaflet calls that this map may hold
 #   texts    : each hover text and each text of a control
@@ -289,8 +357,17 @@ map_text_ok <- function(x) !grepl(SITE_QA_DEGREE_RE, x, perl = TRUE)
 map_check_leaflet <- function(w, allowed, bounds, methods, texts,
                               digits = MAP_DIGITS, tol = MAP_CHECK_TOL_DEG) {
   calls <- vapply(w$x$calls, function(cl) cl$method, character(1))
-  pts <- map_widget_points(w)
+  cp <- map_call_points(w)
+  pts <- cbind(lng = cp$lng, lat = cp$lat)
   keys <- map_keys(pts[, "lng"], pts[, "lat"], digits)
+  # kp1 (task 20.1): `allowed` can be a list by pane; a point is allowed
+  # only if its call is in a pane of the list and its key is in the list of
+  # that pane. A character vector is one list for the whole map (fig_02).
+  key_ok <- if (is.list(allowed)) {
+    map_keys_by_pane_ok(keys, cp$pane, allowed)
+  } else {
+    keys %in% allowed
+  }
   f <- 10^digits
   fb <- w$x$fitBounds
   hooks <- w$jsHooks$render
@@ -300,7 +377,7 @@ map_check_leaflet <- function(w, allowed, bounds, methods, texts,
     "calls: each call of the map is on its list" =
       length(calls) > 0 && all(calls %in% methods),
     "coordinates: each point is a point of an allowed kind (Decision 29 point 13)" =
-      nrow(pts) > 0 && all(keys %in% allowed),
+      nrow(pts) > 0 && all(key_ok),
     "coordinates: no point has more decimals than MAP_DIGITS (rd1)" =
       all(abs(pts * f - round(pts * f)) <= tol * f),
     "bounds: fitBounds holds the bounds of the map, as the last view" =
@@ -581,7 +658,10 @@ map_fig02_map <- function(res, states, k, element_id,
     "<div style='max-width:", MAP_FIG02_LEGEND_WIDTH_PX,
     "px;white-space:normal;line-height:1.25;'>",
     htmltools::htmlEscape(MAP_FIG02_TITLE),
-    "<br><span style='font-weight:normal;'>Tigers within reserve</span></div>")
+    "<br><span style='font-weight:normal;'>Tigers within reserve</span>",
+    # ec1 of task 20.1 (proposal section 7): the line of the census caveat.
+    "<br><span style='font-weight:normal;font-size:11px;'>",
+    htmltools::htmlEscape(MAP_FIG02_CAVEAT), "</span></div>")
   texts <- c(texts, legend_title)
   hook_js <- paste0("function(el, x, data) {\n  (", map_fit_js(),
                     ").call(this, el, x, data);\n  (", map_rounds_js(),
@@ -599,7 +679,7 @@ map_fig02_map <- function(res, states, k, element_id,
                            attribution = MAP_FIG02_SOURCES)) |>
     leaflet::addPolygons(
       data = sf::st_geometry(res), layerId = ids,
-      fillColor = fill[[f1]], fillOpacity = 0.9,
+      fillColor = fill[[f1]], fillOpacity = MAP_FILL_OPACITY,
       color = k$INK, weight = MAP_FIG02_WEIGHT[["line"]], opacity = 1,
       label = lapply(tips[[f1]], htmltools::HTML), popup = tips[[f1]],
       labelOptions = leaflet::labelOptions(textsize = "12px",
@@ -672,6 +752,65 @@ map_qa_points <- function(o) {
   list(pts = pts, bad = bad)
 }
 
+# The points of each call of a parsed JSON widget (kp1 of task 20.1; a
+# second path to map_call_points()): the lng/lat objects of the arguments
+# (map_qa_points()) and, for a call of `marker_methods`, the first two
+# arguments as the arrays lat and lng (leaflet 2.2.3 writes the markers so).
+# A marker call whose first two arguments are not two number arrays of one
+# length is counted in `bad`. The pane of a call is the element `pane` of an
+# object among its arguments. Returns list(pts = a data frame call, method,
+# pane, lng, lat; bad).
+map_qa_call_points <- function(calls, marker_methods = MAP_MARKER_METHODS) {
+  acc <- list(); bad <- 0L
+  for (i in seq_along(calls)) {
+    cl <- calls[[i]]
+    meth <- as.character(cl$method)
+    args <- cl$args
+    pane <- NA_character_
+    for (a in args) {
+      if (is.list(a) && !is.null(a[["pane"]])) {
+        pane <- as.character(a[["pane"]])[1]; break
+      }
+    }
+    wp <- map_qa_points(args)
+    bad <- bad + wp$bad
+    m <- wp$pts
+    if (meth %in% marker_methods) {
+      la <- if (length(args) >= 1L) args[[1]] else NULL
+      ln <- if (length(args) >= 2L) args[[2]] else NULL
+      if (is.numeric(la) && is.numeric(ln) && length(la) == length(ln) &&
+          length(la) > 0) {
+        m <- rbind(m, cbind(lng = as.numeric(ln), lat = as.numeric(la)))
+      } else {
+        bad <- bad + 1L
+      }
+    }
+    if (nrow(m) > 0) {
+      acc[[length(acc) + 1L]] <- data.frame(call = i, method = meth,
+                                            pane = pane, lng = m[, 1],
+                                            lat = m[, 2],
+                                            stringsAsFactors = FALSE)
+    }
+  }
+  pts <- if (length(acc) == 0) {
+    data.frame(call = integer(0), method = character(0), pane = character(0),
+               lng = numeric(0), lat = numeric(0), stringsAsFactors = FALSE)
+  } else do.call(rbind, acc)
+  list(pts = pts, bad = bad)
+}
+
+# TRUE for each point whose key is in the list of its pane (kp1; a second
+# path to map_keys_by_pane_ok()).
+map_qa_pane_ok <- function(keys, panes, allowed) {
+  ok <- rep(FALSE, length(keys))
+  have <- !is.na(panes) & panes %in% names(allowed)
+  for (p in unique(panes[have])) {
+    i <- which(panes == p & have)
+    ok[i] <- keys[i] %in% allowed[[p]]
+  }
+  ok
+}
+
 # Each text of a parsed JSON list (the names not included).
 map_qa_strings <- function(o) {
   unname(unlist(rapply(list(o), function(x) x, classes = "character",
@@ -724,7 +863,9 @@ map_qa_tip_fields <- function(tip) {
 # The checks of one saved leaflet map file that hold for each map.
 #   rd      : map_qa_read() of the file
 #   stem    : the name of the file without .html (the widget id)
-#   allowed : the allowed points (map_qa_keys() of the source layers)
+#   allowed : the allowed points (map_qa_keys() of the source layers); or
+#             (kp1 of task 20.1) a named list of keys, one element for each
+#             pane
 #   methods : the calls that the file may hold (MAP_QA_METHODS)
 # Returns a data frame: group, check, value, pass.
 map_qa_leaflet <- function(rd, stem, allowed, methods,
@@ -758,17 +899,29 @@ map_qa_leaflet <- function(rd, stem, allowed, methods,
             collapse = ", "),
       length(tiles) == 1L && identical(as.character(tiles[[1]]$args[[1]]),
                                        MAP_BASEMAP))
-  # The points: each part of the file but the data limits (checked below).
-  wp <- map_qa_points(list(j[setdiff(names(j), "x")],
-                           j$x[setdiff(names(j$x), "limits")]))
-  pts <- wp$pts
+  # The points (kp1 of task 20.1): the lng/lat objects and the marker arrays
+  # of each call (map_qa_call_points()), and each lng/lat object of the
+  # other parts of the file but the data limits (checked below).
+  cp <- map_qa_call_points(j$x$calls)
+  wo <- map_qa_points(list(j[setdiff(names(j), "x")],
+                           j$x[setdiff(names(j$x), c("limits", "calls"))]))
+  pts <- rbind(cbind(lng = cp$pts$lng, lat = cp$pts$lat), wo$pts)
   keys <- sprintf("%.*f,%.*f", digits, pts[, 1], digits, pts[, 2])
-  n_bad <- sum(!keys %in% allowed)
+  n_call <- nrow(cp$pts)
+  n_bad <- if (is.list(allowed)) {
+    # One list for each pane: a point of a call with no pane of the list,
+    # or outside a call, is not allowed.
+    sum(!map_qa_pane_ok(keys[seq_len(n_call)], cp$pts$pane, allowed)) +
+      nrow(wo$pts)
+  } else {
+    sum(!keys %in% allowed)
+  }
+  n_obj_bad <- cp$bad + wo$bad
   add("coordinates",
       "each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))",
       paste0(format(nrow(pts), big.mark = ","), " points; ", n_bad,
-             " not allowed; ", wp$bad, " objects that are not pairs"),
-      nrow(pts) > 0 && n_bad == 0 && wp$bad == 0)
+             " not allowed; ", n_obj_bad, " objects that are not pairs"),
+      nrow(pts) > 0 && n_bad == 0 && n_obj_bad == 0)
   f <- 10^digits
   n_dig <- sum(abs(pts * f - round(pts * f)) > tol * f)
   add("coordinates", "no point has more decimals than MAP_DIGITS (rd1)",
@@ -899,6 +1052,14 @@ map_qa_fig02 <- function(rd, res, states, k, rounds = MAP_FIG02_ROUNDS,
     identical(as.character(unlist(lg[[1]]$args[[1]]$labels)), names(ramp))
   add("layers", "the legend: the classes and the colours of scripts/05, with No estimate",
       paste(length(ramp), "classes"), lg_ok)
+  # ec1 of task 20.1 (T2; proposal section 7): the heading of the legend
+  # holds the title and the line of the census caveat.
+  lg_title <- if (length(lg) == 1L) map_qa_unescape(as.character(
+    lg[[1]]$args[[1]]$title %||% "")) else ""
+  cav_ok <- grepl(MAP_FIG02_TITLE, lg_title, fixed = TRUE) &&
+    grepl(MAP_FIG02_CAVEAT, lg_title, fixed = TRUE)
+  add("texts", "the heading of the legend holds the title and the line of the census caveat (T2, ec1)",
+      if (cav_ok) "the title and the caveat" else "not found", cav_ok)
   do.call(rbind, out)
 }
 
@@ -999,6 +1160,37 @@ map_qa_self_test <- function() {
   r_ext <- run(plant("</head>", "<script src=\"https://example.org/a.js\"></script></head>", "p4.html"))
   r_cal <- run(plant('"method":"addPolygons"', '"method":"addMarkers"', "p5.html"))
   r_big <- run(f, max_bytes = 10)
+  # (2026-11-28, kp1 of task 20.1) A file with a marker layer in a pane: the
+  # points of the markers are read; a moved marker and a marker that is
+  # allowed only in another pane are found.
+  wm <- leaflet::leaflet(elementId = "t_map",
+                         options = leaflet::leafletOptions(minZoom = 4, maxZoom = 9)) |>
+    leaflet::addProviderTiles(MAP_BASEMAP) |>
+    leaflet::addMapPane("pa", zIndex = 410) |>
+    leaflet::addMapPane("pb", zIndex = 420) |>
+    leaflet::addPolygons(data = sq, options = leaflet::pathOptions(pane = "pa")) |>
+    leaflet::addCircleMarkers(lng = 77.2, lat = 21.1,
+                              options = leaflet::pathOptions(pane = "pb")) |>
+    leaflet::fitBounds(bx[1], bx[2], bx[3], bx[4]) |>
+    htmlwidgets::onRender("function(el, x, data) {}",
+                          data = list(b = bx, pad = 8L))
+  fm <- file.path(tmp, "m_map.html")
+  map_save_widget(wm, fm, "t")
+  meth_m <- c("addProviderTiles", "createMapPane", "addPolygons", "addCircleMarkers")
+  run_m <- function(path, al) {
+    q <- map_qa_leaflet(map_qa_read(path), "t_map", al, meth_m, max_zoom = 9)
+    stats::setNames(q$pass, paste(q$group, q$check))
+  }
+  al_ok <- list(pa = allowed, pb = "77.20000,21.10000")
+  html_m <- readChar(fm, file.size(fm), useBytes = TRUE)
+  fm2 <- file.path(tmp, "m2.html")
+  writeChar(sub('"addCircleMarkers","args":[21.1,77.2',
+                '"addCircleMarkers","args":[21.15,77.2', html_m, fixed = TRUE),
+            fm2, eos = NULL, useBytes = TRUE)
+  rm_ok <- run_m(fm, al_ok)
+  rm_mv <- run_m(fm2, al_ok)
+  rm_pn <- run_m(fm, list(pa = c(allowed, "77.20000,21.10000"), pb = allowed))
+  cp_m <- map_qa_call_points(map_qa_read(fm)$json[[1]]$x$calls)$pts
   # A chart file by hand: one bar, its hover text escaped twice as ggiraph
   # writes it.
   t01 <- data.frame(unit_id = c("1", "2"), unit_name = c("A", "B"),
@@ -1035,6 +1227,11 @@ map_qa_self_test <- function() {
       !all(g(r_cal, "MAP_QA_METHODS")),
     "a file over the size limit is found" =
       !all(g(r_big, "MAP_MAX_BYTES")),
+    "kp1: the marker of a file is read (lat, lng) with its pane; a moved marker, or one allowed only in another pane, is found" =
+      sum(cp_m$method == "addCircleMarkers") == 1L &&
+      identical(cp_m$pane[cp_m$method == "addCircleMarkers"], "pb") &&
+      all(g(rm_ok, "allowed kind")) && !all(g(rm_mv, "allowed kind")) &&
+      !all(g(rm_pn, "allowed kind")),
     "chart: one bar with its id and its hover text passes; a lng/lat object is found" =
       all(q_ok$pass) && !all(q_geo$pass[q_geo$group == "coordinates"]),
     "hover text: the name and the fields, unescaped" =
@@ -1112,6 +1309,32 @@ map_self_test <- function() {
                           data = list(b = c(77, 20, 80, 24), pad = 8L))
   bad_dig <- map_check_leaflet(w6, map_sfc_keys(ln, 5L), c(77, 20, 80, 24),
                                "addPolylines", "A", digits = 5L)
+  # (2026-11-28, kp1 of task 20.1) A marker layer: its points are the arrays
+  # lat and lng; with a list by pane, a point must be in the list of its pane.
+  wm <- leaflet::leaflet(elementId = "tm") |>
+    leaflet::addMapPane("pa", zIndex = 410) |>
+    leaflet::addMapPane("pb", zIndex = 420) |>
+    leaflet::addPolylines(data = ln5, options = leaflet::pathOptions(pane = "pa")) |>
+    leaflet::addCircleMarkers(lng = c(77.3, 77.12346), lat = c(21.2, 20.98765),
+                              options = leaflet::pathOptions(pane = "pb")) |>
+    leaflet::fitBounds(77, 20, 80, 24) |>
+    htmlwidgets::onRender("function(el, x, data) {}",
+                          data = list(b = c(77, 20, 80, 24), pad = 8L))
+  mcp <- map_call_points(wm)
+  sq_keys <- map_sfc_keys(sq5, 5L); ln_keys <- map_sfc_keys(ln5, 5L)
+  mk_ok <- map_check_leaflet(wm, list(pa = ln_keys, pb = sq_keys),
+                             c(77, 20, 80, 24), c("createMapPane", "addPolylines",
+                                                  "addCircleMarkers"), "A",
+                             digits = 5L)
+  mk_bad <- map_check_leaflet(wm, list(pa = ln_keys,
+                                        pb = setdiff(sq_keys, "77.30000,21.20000")),
+                              c(77, 20, 80, 24), c("createMapPane", "addPolylines",
+                                                   "addCircleMarkers"), "A",
+                              digits = 5L)
+  mk_pane <- map_check_leaflet(wm, list(pa = c(ln_keys, sq_keys), pb = ln_keys),
+                               c(77, 20, 80, 24), c("createMapPane", "addPolylines",
+                                                    "addCircleMarkers"), "A",
+                               digits = 5L)
   # The save: written, then the same bytes (the same time stamp), then the
   # size limit.
   f <- file.path(tmp, "w.html")
@@ -1159,12 +1382,1042 @@ map_self_test <- function() {
       !isTRUE(bad_text[[7]]),
     "K1 (i): a coordinate with more decimals than MAP_DIGITS is found" =
       !isTRUE(bad_dig[[3]]),
+    "K1 (i), kp1: the points of a marker layer are read (lat, lng), with their pane" =
+      sum(mcp$method == "addCircleMarkers") == 2L &&
+      all(mcp$pane[mcp$method == "addCircleMarkers"] == "pb") &&
+      all(vapply(mk_ok, isTRUE, logical(1))),
+    "K1 (i), kp1: a marker point that is not allowed, or allowed only in another pane, is found" =
+      !isTRUE(mk_bad[[2]]) && !isTRUE(mk_pane[[2]]),
     "save: written, then the same (time stamp kept); a file over the limit stops" =
       identical(c(s1$status, s2$status), c("written", "same")) &&
       identical(t1, t2) && too_big,
     "save: one self-contained file, no script from another place" =
       !dir.exists(file.path(tmp, "lib")) &&
       !grepl("<script[^>]+src=\"(?!data:)", html, perl = TRUE)
+  )
+  data.frame(check = names(chk),
+             pass = vapply(chk, function(v) isTRUE(v), logical(1)),
+             stringsAsFactors = FALSE, row.names = NULL)
+}
+
+# =============================================================================
+# Task 20.2 (2026-11-28): STEP 20.1 — the map of fig_03 (Decision 29 points 3
+# and 4: P4a, N1, R13; the process choices of task 20.1: ro1, oh1, hf1, tx1,
+# lg2, mk1, pm1, lc2, pn1, rn1, cc1, rg1, kp1), and the second path of its QA
+# (STEP 20.4).
+#   map_reader()            the read guard of rg1 (in the form of fig_reader()
+#                           of k1 of task 16.2, with a layer of a GeoPackage,
+#                           a CSV file as text and the header of a GeoTIFF)
+#   map_svg_line(), map_svg_circle(), map_svg_cell()   the symbols (lg2)
+#   map_legend_html()       the legend of a map (lg2; the title as heading)
+#   map_round_xy()          points of the analysis CRS to lng/lat, rounded
+#   map_cell10_polys()      the outline of a 10 km cell: its 4 corners (N1)
+#   map_bool()              "TRUE"/"FALSE" text to logical
+#   map_pinch_tip()         the hover text of a 10 km cell (pm1)
+#   map_fig03_data()        the layers of fig_03 from the inputs
+#   map_fig03_map()         the leaflet widget of fig_03
+#   map_self_test_fig03()   the hand-made case of STEP 20.1
+#   map_qa_fig03()          the checks of the saved file of fig_03 (STEP 20.4)
+#   map_qa_self_test_fig03() the hand-made case of STEP 20.4
+# SENSITIVE DATA: fig_03 holds the Stage-2 paths as built (1 km; Decision 29
+# P4a), the node marks, and the pinch points at the centre of their 10 km
+# cell with the outline of the cell (N1). No 1 km crossing is read: the
+# pinch points come from tbl_03b_pinch_points.csv (the 10 km cell) only.
+# =============================================================================
+
+# ---- The read guard (rg1) ------------------------------------------------------------
+# lists : a named list; for each name (a map), the paths that it may read
+# Returns a list of two functions:
+#   read(path, map, layer = NULL) : stops if path is not on lists[[map]];
+#        otherwise reads it — .gpkg: sf::st_read() (the layer if given), in
+#        the analysis CRS; .csv: site_read_table() (each field as text);
+#        .tif: terra::rast() (the header; no value is read); .txt: lines
+#   log() : a data frame (map, file, layer) of the reads, in order
+map_reader <- function(lists, refused = MAP_READ_REFUSED) {
+  norm <- function(p) normalizePath(p, winslash = "/", mustWork = FALSE)
+  bad <- unlist(lapply(lists, function(p) p[grepl(refused, basename(p))]))
+  if (length(bad) > 0) {
+    stop("map_reader(): a list holds a file that no map may read (rg1): ",
+         paste(basename(bad), collapse = ", "), call. = FALSE)
+  }
+  allowed <- lapply(lists, norm)
+  reads <- data.frame(map = character(0), file = character(0),
+                      layer = character(0), stringsAsFactors = FALSE)
+  read <- function(path, map, layer = NULL) {
+    if (!map %in% names(allowed)) {
+      stop("map_reader(): no list for ", map, ".", call. = FALSE)
+    }
+    if (!norm(path) %in% allowed[[map]]) {
+      stop("map_reader(): ", basename(path), " is not on the list of ", map,
+           " (rg1 of task 20.1).", call. = FALSE)
+    }
+    if (!file.exists(path)) {
+      stop("map_reader(): file not found: ", path, call. = FALSE)
+    }
+    ext <- tolower(tools::file_ext(path))
+    out <- switch(ext,
+      gpkg = {
+        v <- if (is.null(layer)) sf::st_read(path, quiet = TRUE) else
+          sf::st_read(path, layer = layer, quiet = TRUE)
+        sf::st_transform(v, CRS_ANALYSIS)
+      },
+      csv = site_read_table(path),
+      tif = terra::rast(path),
+      txt = readLines(path, warn = FALSE),
+      stop("map_reader(): no read rule for .", ext, call. = FALSE))
+    reads <<- rbind(reads, data.frame(map = map, file = basename(path),
+                                      layer = if (is.null(layer)) "" else layer,
+                                      stringsAsFactors = FALSE))
+    out
+  }
+  list(read = read, log = function() reads)
+}
+
+# ---- The legend (lg2) -----------------------------------------------------------------
+# The symbols: small inline SVG (no file, no address). A colour must be a
+# hex colour (#rrggbb); NA is no fill. The size is MAP_LEGEND_SYMBOL_PX.
+map_hex_ok <- function(x) all(is.na(x) | grepl("^#[0-9A-Fa-f]{6}$", x))
+map_svg_open <- function(sz = MAP_LEGEND_SYMBOL_PX) {
+  sprintf(paste0("<svg width='%d' height='%d' viewBox='0 0 %d %d' ",
+                 "aria-hidden='true' style='flex:none;'>"),
+          sz[["width"]], sz[["height"]], sz[["width"]], sz[["height"]])
+}
+map_svg_line <- function(colour, weight, dash = NA, sz = MAP_LEGEND_SYMBOL_PX) {
+  stopifnot(map_hex_ok(colour))
+  y <- sz[["height"]] / 2
+  paste0(map_svg_open(sz),
+         sprintf("<line x1='2' y1='%g' x2='%g' y2='%g' stroke='%s' stroke-width='%g'%s/>",
+                 y, sz[["width"]] - 2, y, colour, weight,
+                 if (is.na(dash)) "" else sprintf(" stroke-dasharray='%s'", dash)),
+         "</svg>")
+}
+map_svg_circle <- function(fill, colour, radius, weight, dash = NA,
+                           sz = MAP_LEGEND_SYMBOL_PX) {
+  stopifnot(map_hex_ok(c(fill, colour)))
+  r <- min(radius, sz[["max_radius"]])
+  paste0(map_svg_open(sz),
+         sprintf("<circle cx='%g' cy='%g' r='%g' fill='%s' stroke='%s' stroke-width='%g'%s/>",
+                 sz[["width"]] / 2, sz[["height"]] / 2, r,
+                 if (is.na(fill)) "none" else fill, colour, weight,
+                 if (is.na(dash)) "" else sprintf(" stroke-dasharray='%s'", dash)),
+         "</svg>")
+}
+# The 10 km cell of a pinch point: a square outline with a small mark.
+map_svg_cell <- function(colour, mark_fill, weight, sz = MAP_LEGEND_SYMBOL_PX) {
+  stopifnot(map_hex_ok(c(colour, mark_fill)))
+  h <- sz[["height"]] - 4
+  x0 <- (sz[["width"]] - h) / 2
+  paste0(map_svg_open(sz),
+         sprintf("<rect x='%g' y='2' width='%g' height='%g' fill='none' stroke='%s' stroke-width='%g'/>",
+                 x0, h, h, colour, weight),
+         sprintf("<circle cx='%g' cy='%g' r='2.5' fill='%s' stroke='%s' stroke-width='0.8'/>",
+                 sz[["width"]] / 2, sz[["height"]] / 2, mark_fill, colour),
+         "</svg>")
+}
+
+# The legend of a map: the title (the heading; t2a and tx1), optional lines
+# of text, then the sections, each a heading and rows (a symbol and a
+# label). sections: a list of list(heading, symbols, labels). Returns one
+# HTML text (for addControl()).
+map_legend_html <- function(title, sections, lines = character(0),
+                            width_px = MAP_LEGEND_WIDTH_PX) {
+  esc <- htmltools::htmlEscape
+  sec <- vapply(sections, function(s) {
+    stopifnot(length(s$symbols) == length(s$labels))
+    rows <- paste0("<div style='display:flex;align-items:center;gap:6px;'>",
+                   s$symbols, "<span>", esc(s$labels), "</span></div>")
+    paste0("<div style='margin-top:5px;'><div style='font-weight:bold;'>",
+           esc(s$heading), "</div>", paste(rows, collapse = ""), "</div>")
+  }, character(1))
+  paste0("<div style='max-width:", width_px, "px;white-space:normal;",
+         "line-height:1.25;font-size:12px;'>",
+         "<div style='font-weight:bold;font-size:13px;'>", esc(title), "</div>",
+         paste0("<div style='font-size:11px;margin-top:2px;'>", esc(lines),
+                "</div>", collapse = ""),
+         paste(sec, collapse = ""), "</div>")
+}
+
+# ---- Coordinates of the analysis CRS --------------------------------------------------
+# Points (x, y in the analysis CRS) to lng/lat, rounded to `digits`
+# decimals. Returns a matrix: lng, lat.
+map_round_xy <- function(x, y, digits = MAP_DIGITS) {
+  ll <- sf::sf_project(from = sf::st_crs(CRS_ANALYSIS),
+                       to = sf::st_crs(CRS_WGS84), pts = cbind(x, y))
+  if (anyNA(ll)) stop("map_round_xy(): a point did not convert.", call. = FALSE)
+  cbind(lng = round(ll[, 1], digits), lat = round(ll[, 2], digits))
+}
+
+# The outline of each 10 km cell (N1): the 4 corners of the square of side
+# grid_m around the centre (cx, cy; metres of the analysis CRS), closed with
+# its first point, in lng/lat and rounded (no point between the corners).
+# Returns an sfc of POLYGON.
+map_cell10_polys <- function(cx, cy, grid_m = PINCH_PUBLISH_GRID_M,
+                             digits = MAP_DIGITS) {
+  h <- grid_m / 2
+  g <- sf::st_sfc(lapply(seq_along(cx), function(i) {
+    r <- rbind(c(cx[i] - h, cy[i] - h), c(cx[i] + h, cy[i] - h),
+               c(cx[i] + h, cy[i] + h), c(cx[i] - h, cy[i] + h))
+    sf::st_polygon(list(rbind(r, r[1, ])))
+  }), crs = CRS_ANALYSIS)
+  map_round_sfc(sf::st_transform(g, CRS_WGS84), digits)
+}
+
+map_bool <- function(x) toupper(trimws(as.character(x))) == "TRUE"
+
+# The hover text of a 10 km cell (pm1): the title, the note, then the fields
+# of each pinch point of the cell (rows: the pinch points, text).
+map_pinch_tip <- function(rows, fields = MAP_FIG03_HOVER_PINCH,
+                          title = MAP_FIG03_CELL_TITLE,
+                          note = MAP_FIG03_CELL_NOTE) {
+  esc <- function(x) htmltools::htmlEscape(ifelse(is.na(x), "NA", x))
+  n <- nrow(rows)
+  parts <- vapply(seq_len(n), function(i) {
+    paste0("pinch point: ", i, " of ", n, "<br>",
+           paste(paste0(fields, ": ", esc(unlist(rows[i, fields],
+                                                 use.names = FALSE))),
+                 collapse = "<br>"))
+  }, character(1))
+  paste0("<b>", esc(title), "</b><br>note: ", esc(note), "<br>",
+         paste(parts, collapse = "<br>"))
+}
+
+# ---- fig_03: the layers ---------------------------------------------------------------
+# The layers of the map of fig_03 from the inputs (as read by map_reader()).
+#   res    : the reserve layer (boundary_reserves_all_7755.gpkg; ro1)
+#   states : the state layer
+#   paths  : the Stage-2 baseline layer of lcp_reserve_network_7755.gpkg
+#   grid   : the analysis grid (the header of a 1 km layer)
+#   t03, t03b, t13 : tbl_03_reserve_network.csv, tbl_03b_pinch_points.csv,
+#            tbl_13_network_links.csv (text)
+# Returns a list: res (the reserve outlines, lng/lat, rounded, with tip),
+# states (sfc), paths (sf: pair_id, kind, tip), nodes (a data frame:
+# node_id, cls, cut, lng, lat, tip), cells (sf: grid10_id, tier, n, tip,
+# lng and lat of the centre), keys (the allowed points by pane; kp1), n (the
+# counts).
+map_fig03_data <- function(res, states, paths, grid, t03, t03b, t13,
+                           digits = MAP_DIGITS) {
+  fmt <- site_fmt_values
+  # The reserve outlines (ro1; B1): each reserve with a polygon.
+  has <- map_bool(res$geometry_present) & !sf::st_is_empty(res)
+  res_p <- res[has, ]
+  res_p <- res_p[order(res_p$unit_id), ]
+  # The nodes (N1): the reserves of tbl_03 and the position of
+  # pinch_node_points() (the PNG file of fig_03).
+  t03$unit_id <- as.integer(t03$unit_id)
+  t03$node_id <- as.integer(t03$node_id)
+  if (!setequal(t03$unit_id, as.integer(res_p$unit_id))) {
+    stop("map_fig03_data(): the reserves of tbl_03 are not the reserves with ",
+         "a polygon.", call. = FALSE)
+  }
+  node_cols <- c("node_name", "set_id", "set_size", "degree",
+                 "betweenness_norm", "linchpin", "stable_linchpin",
+                 "cross_group_dependent", "cut_node", "pendant", "isolated",
+                 "n_pinch_points")
+  nd <- t03[!duplicated(t03$node_id), c("node_id", node_cols)]
+  nd <- nd[order(nd$node_id), ]
+  same <- vapply(nd$node_id, function(n) {
+    z <- unique(t03[t03$node_id == n, node_cols])
+    nrow(z) == 1L
+  }, logical(1))
+  if (!all(same)) {
+    stop("map_fig03_data(): the rows of a node of tbl_03 hold other values.",
+         call. = FALSE)
+  }
+  if (any(map_bool(nd$isolated))) {
+    stop("map_fig03_data(): an isolated node has no mark class.", call. = FALSE)
+  }
+  t03o <- t03[order(t03$unit_id), ]
+  nd$reserves <- vapply(nd$node_id, function(n) {
+    z <- t03o[t03o$node_id == n, ]
+    paste0(z$unit_name, " (", z$state, ")", collapse = "; ")
+  }, character(1))
+  res_net <- res_p[as.integer(res_p$unit_id) %in% t03$unit_id, ]
+  xy <- pinch_node_points(res_net, t03[, c("unit_id", "node_id")])
+  xy <- xy[match(nd$node_id, xy$node_id), ]
+  ll <- map_round_xy(xy$x, xy$y, digits)
+  lp <- map_bool(nd$linchpin)
+  nd$cls <- ifelse(lp, paste0("lp_", ifelse(map_bool(nd$stable_linchpin), "s", "n"),
+                              ifelse(map_bool(nd$cross_group_dependent), "x", "")),
+                   ifelse(map_bool(nd$pendant), "pend", "oth"))
+  nd$cut <- map_bool(nd$cut_node)
+  shown <- as.data.frame(lapply(nd[, c("node_name", MAP_FIG03_HOVER_NODE)], fmt),
+                         check.names = FALSE, stringsAsFactors = FALSE)
+  nodes <- data.frame(node_id = nd$node_id, cls = nd$cls, cut = nd$cut,
+                      lng = ll[, "lng"], lat = ll[, "lat"],
+                      tip = map_hover_html(shown, "node_name", MAP_FIG03_HOVER_NODE),
+                      stringsAsFactors = FALSE)
+  # The edge paths (P4a): the edges of tbl_13 on the baseline layer.
+  if (!all(t13$surface == MAP_FIG03_PATH_LAYER)) {
+    stop("map_fig03_data(): tbl_13 holds a surface that is not ",
+         MAP_FIG03_PATH_LAYER, ".", call. = FALSE)
+  }
+  ed <- t13[t13$link_role %in% MAP_FIG03_EDGE_ROLES, ]
+  ed <- ed[order(as.integer(ed$pair_id)), ]
+  k <- match(as.integer(ed$pair_id), as.integer(paths$pair_id))
+  if (anyNA(k) || !all(paths$path_status[k] == "path") ||
+      any(sf::st_is_empty(paths[k, ]))) {
+    stop("map_fig03_data(): an edge of tbl_13 has no path on the baseline ",
+         "layer.", call. = FALSE)
+  }
+  bridge <- map_bool(ed$is_bridge)
+  pv <- data.frame(pair = paste(ed$from_name, "–", ed$to_name),
+                   link = ifelse(bridge, "bridge link", "link"),
+                   cost_rkm = fmt(ed$cost_rkm), path_km = fmt(ed$path_km),
+                   gap_km = fmt(ed$gap_km), note = MAP_LABEL_MODELLED,
+                   stringsAsFactors = FALSE)
+  pg <- map_round_sfc(sf::st_transform(sf::st_geometry(paths[k, ]), CRS_WGS84),
+                      digits)
+  pth <- sf::st_sf(pair_id = as.integer(ed$pair_id),
+                   kind = ifelse(bridge, "bridge", "link"),
+                   tip = map_hover_html(pv, "pair", MAP_FIG03_HOVER_PATH),
+                   geometry = pg)
+  # The pinch points (N1, pm1): one mark and one outline for each 10 km cell.
+  gp <- sprintf("grid%d", as.integer(PINCH_PUBLISH_GRID_M %/% 1000L))
+  gc <- paste0(gp, c("_id", "_x_km", "_y_km"))
+  tb <- t03b
+  for (cc in gc) tb[[cc]] <- as.numeric(tb[[cc]])
+  assert_publishable_table(tb, prefix = gp, r = grid,
+                           grid_m = PINCH_PUBLISH_GRID_M,
+                           name = "tbl_03b_pinch_points.csv (the map of fig_03)")
+  tb$pinch_tier <- as.integer(tb$pinch_tier)
+  tb <- tb[order(tb[[gc[1]]], tb$pinch_tier, as.integer(tb$site_id)), ]
+  ids <- unique(tb[[gc[1]]])
+  first <- match(ids, tb[[gc[1]]])
+  tier <- vapply(ids, function(g) min(tb$pinch_tier[tb[[gc[1]]] == g]), numeric(1))
+  shown_b <- as.data.frame(lapply(tb[, MAP_FIG03_HOVER_PINCH], fmt),
+                           check.names = FALSE, stringsAsFactors = FALSE)
+  tips_b <- vapply(ids, function(g) map_pinch_tip(shown_b[tb[[gc[1]]] == g, ,
+                                                          drop = FALSE]),
+                   character(1))
+  cx <- tb[[gc[2]]][first] * 1000; cy <- tb[[gc[3]]][first] * 1000
+  cll <- map_round_xy(cx, cy, digits)
+  cells <- sf::st_sf(grid10_id = ids, tier = as.integer(tier),
+                     n = as.integer(tabulate(match(tb[[gc[1]]], ids),
+                                             nbins = length(ids))),
+                     tip = unname(tips_b), lng = cll[, "lng"],
+                     lat = cll[, "lat"],
+                     geometry = map_cell10_polys(cx, cy, PINCH_PUBLISH_GRID_M,
+                                                 digits))
+  # The reserve outlines and the state lines (B1), rounded (rd1).
+  rv <- data.frame(unit_name = res_p$unit_name, state = res_p$state,
+                   stringsAsFactors = FALSE)
+  res_ll <- sf::st_sf(unit_id = as.integer(res_p$unit_id),
+                      tip = map_hover_html(rv, "unit_name", "state"),
+                      geometry = map_round_sfc(sf::st_transform(
+                        sf::st_geometry(res_p), CRS_WGS84), digits))
+  st_ll <- map_round_sfc(sf::st_geometry(sf::st_transform(states, CRS_WGS84)),
+                         digits)
+  key_xy <- function(m) unique(map_keys(m[, 1], m[, 2], digits))
+  keys <- list(
+    tn_states   = map_sfc_keys(st_ll, digits),
+    tn_reserves = map_sfc_keys(res_ll, digits),
+    tn_paths    = map_sfc_keys(pth, digits),
+    tn_cells10  = map_sfc_keys(cells, digits),
+    tn_pinch1   = key_xy(cll[cells$tier == 1L, , drop = FALSE]),
+    tn_pinch23  = key_xy(cll[cells$tier != 1L, , drop = FALSE]),
+    tn_nodes    = key_xy(ll))
+  list(res = res_ll, states = st_ll, paths = pth, nodes = nodes,
+       cells = cells, keys = keys,
+       n = list(reserves = nrow(res_ll), nodes = nrow(nodes),
+                cut = sum(nodes$cut), paths = nrow(pth),
+                bridges = sum(pth$kind == "bridge"), cells = nrow(cells),
+                pinch = nrow(tb), cells_two = sum(cells$n > 1L),
+                tiers = table(factor(tb$pinch_tier, levels = 1:3))))
+}
+
+# ---- fig_03: the map ------------------------------------------------------------------
+# The leaflet widget of fig_03 from map_fig03_data().
+#   d  : map_fig03_data()
+#   k5 : the constants of scripts/05 (STATE_LINE and INK: the state lines and
+#        the reserve outlines as in fig_02; cc1)
+#   k7 : the constants of scripts/07 (MAP_CONNECT_NAMES; cc1; the fill of
+#        the reserves: MAP_FIG03_RESERVE_FILL, cf2 of task 20.2)
+# Returns a list: widget, bounds, texts, keys (by pane), methods, legend.
+map_fig03_map <- function(d, k5, k7, element_id,
+                          max_zoom = MAP_MAX_ZOOM[[element_id]]) {
+  col <- function(nm) ifelse(is.na(nm), NA_character_,
+                             vapply(nm, function(z) if (is.na(z)) NA_character_
+                                    else k7[[z]], character(1)))
+  mk <- MAP_FIG03_MARKS
+  mk$fill_hex <- unname(col(mk$fill)); mk$colour_hex <- unname(col(mk$colour))
+  ps <- MAP_FIG03_PATH_STYLE
+  ps$colour_hex <- unname(col(ps$colour))
+  n_surf <- 1L + length(PINCH_COMPARE_VARIANTS)
+  lab <- MAP_FIG03_LABELS
+  lab[c("lp_n", "lp_nx")] <- sprintf(lab[c("lp_n", "lp_nx")], n_surf)
+  lab["t3"] <- sprintf(lab["t3"], PINCH_SHARED_MIN_EDGES)
+  bounds <- map_bounds(list(sf::st_geometry(d$res), d$states))
+  panes <- c("tn_states", "tn_reserves", "tn_paths", "tn_cells10",
+             "tn_pinch23", "tn_nodes", "tn_pinch1")
+  lo <- leaflet::labelOptions(textsize = "12px", direction = "auto")
+  html <- function(x) lapply(x, htmltools::HTML)
+  m <- leaflet::leaflet(
+    options = leaflet::leafletOptions(minZoom = MAP_MIN_ZOOM, maxZoom = max_zoom,
+                                      zoomSnap = MAP_ZOOM_SNAP,
+                                      zoomDelta = MAP_ZOOM_DELTA),
+    elementId = element_id) |>
+    leaflet::addProviderTiles(MAP_BASEMAP)
+  for (p in panes) m <- leaflet::addMapPane(m, p, zIndex = MAP_PANES[[p]])
+  m <- m |>
+    leaflet::addPolygons(data = d$states, fill = FALSE, color = k5$STATE_LINE,
+                         weight = MAP_LINE_WEIGHT[["state"]], opacity = 1,
+                         options = leaflet::pathOptions(
+                           pane = "tn_states", interactive = FALSE,
+                           attribution = MAP_FIG03_SOURCES)) |>
+    # The reserves: the fill of the PNG file and the outline of fig_02 (cf2
+    # and fo1 of task 20.2); the hover is on the whole reserve (oh2).
+    leaflet::addPolygons(data = d$res, fill = TRUE,
+                         fillColor = k7[[MAP_FIG03_RESERVE_FILL]],
+                         fillOpacity = MAP_FILL_OPACITY, color = k5$INK,
+                         weight = MAP_LINE_WEIGHT[["reserve"]], opacity = 1,
+                         label = html(d$res$tip), popup = d$res$tip,
+                         labelOptions = lo,
+                         highlightOptions = leaflet::highlightOptions(
+                           weight = MAP_LINE_WEIGHT[["reserve_hover"]],
+                           bringToFront = TRUE),
+                         options = leaflet::pathOptions(pane = "tn_reserves"))
+  # The paths: the links first, then the bridges (the draw order of the PNG).
+  pth <- d$paths[order(d$paths$kind == "bridge", d$paths$pair_id), ]
+  sty <- ps[match(pth$kind, ps$kind), ]
+  m <- m |>
+    leaflet::addPolylines(data = pth, layerId = paste0("pair_", pth$pair_id),
+                          group = MAP_FIG03_GROUPS[["paths"]],
+                          color = sty$colour_hex, weight = sty$weight,
+                          opacity = 1, label = html(pth$tip), popup = pth$tip,
+                          labelOptions = lo,
+                          highlightOptions = leaflet::highlightOptions(
+                            weight = max(ps$hover), bringToFront = TRUE),
+                          options = leaflet::pathOptions(pane = "tn_paths"))
+  # The 10 km cells (N1), in the colour of the outline of their mark.
+  cl <- d$cells
+  ccls <- paste0("t", cl$tier)
+  cmk <- mk[match(ccls, mk$cls), ]
+  m <- m |>
+    leaflet::addPolygons(data = cl, layerId = paste0("cell10_", cl$grid10_id),
+                         group = MAP_FIG03_GROUPS[["pinch"]], fill = FALSE,
+                         color = cmk$colour_hex,
+                         weight = MAP_FIG03_CELL10_WEIGHT[["line"]],
+                         opacity = 1, label = html(cl$tip), popup = cl$tip,
+                         labelOptions = lo,
+                         highlightOptions = leaflet::highlightOptions(
+                           weight = MAP_FIG03_CELL10_WEIGHT[["hover"]],
+                           bringToFront = TRUE),
+                         options = leaflet::pathOptions(pane = "tn_cells10"))
+  add_marks <- function(m, df, cls, pane, group, ids) {
+    s <- mk[match(cls, mk$cls), ]
+    leaflet::addCircleMarkers(
+      m, lng = df$lng, lat = df$lat, layerId = ids, group = group,
+      radius = s$radius, color = s$colour_hex, weight = s$weight, opacity = 1,
+      fillColor = ifelse(is.na(s$fill_hex), s$colour_hex, s$fill_hex),
+      fillOpacity = ifelse(is.na(s$fill_hex), 0, 1),
+      dashArray = ifelse(is.na(s$dash), NA, s$dash),
+      label = html(df$tip), popup = df$tip, labelOptions = lo,
+      options = leaflet::pathOptions(pane = pane))
+  }
+  # The pinch-point marks: tiers 3 and 2 (one pane), then tier 1 (on top).
+  o23 <- which(cl$tier != 1L); o23 <- o23[order(-cl$tier[o23], cl$grid10_id[o23])]
+  o1 <- which(cl$tier == 1L)
+  cdf <- sf::st_drop_geometry(cl)
+  if (length(o23) > 0) {
+    m <- add_marks(m, cdf[o23, ], ccls[o23], "tn_pinch23",
+                   MAP_FIG03_GROUPS[["pinch"]], paste0("pinch_", cdf$grid10_id[o23]))
+  }
+  # The nodes in the draw order of the PNG file: other, pendant, the rings
+  # of the cut nodes, then the linchpin classes.
+  nd <- d$nodes
+  ord <- c("oth", "pend", "cut", "lp_nx", "lp_n", "lp_sx", "lp_s")
+  rows <- rbind(
+    data.frame(nd[nd$cls %in% c("oth", "pend"), ], mark = nd$cls[nd$cls %in% c("oth", "pend")],
+               id = paste0("node_", nd$node_id[nd$cls %in% c("oth", "pend")]),
+               stringsAsFactors = FALSE),
+    data.frame(nd[nd$cut, ], mark = rep("cut", sum(nd$cut)),
+               id = paste0("cut_", nd$node_id[nd$cut]), stringsAsFactors = FALSE),
+    data.frame(nd[grepl("^lp_", nd$cls), ], mark = nd$cls[grepl("^lp_", nd$cls)],
+               id = paste0("node_", nd$node_id[grepl("^lp_", nd$cls)]),
+               stringsAsFactors = FALSE))
+  rows <- rows[order(match(rows$mark, ord), rows$node_id), ]
+  m <- add_marks(m, rows, rows$mark, "tn_nodes", MAP_FIG03_GROUPS[["nodes"]],
+                 rows$id)
+  if (length(o1) > 0) {
+    m <- add_marks(m, cdf[o1, ], ccls[o1], "tn_pinch1",
+                   MAP_FIG03_GROUPS[["pinch"]], paste0("pinch_", cdf$grid10_id[o1]))
+  }
+  # The legend (lg2): the classes that have a mark, in the order of the PNG
+  # legend; the title as the heading (t2a, tx1).
+  sym_mk <- function(cl) {
+    s <- mk[match(cl, mk$cls), ]
+    vapply(seq_len(nrow(s)), function(i) {
+      map_svg_circle(s$fill_hex[i], s$colour_hex[i], s$radius[i], s$weight[i],
+                     s$dash[i])
+    }, character(1))
+  }
+  node_cls <- c("lp_s", "lp_sx", "lp_n", "lp_nx", "oth", "pend", "cut")
+  node_cls <- node_cls[node_cls %in% c(nd$cls, if (any(nd$cut)) "cut")]
+  tier_cls <- c("t1", "t2", "t3")[c("t1", "t2", "t3") %in% ccls]
+  t2s <- mk[mk$cls == "t2", ]
+  sections <- list(
+    list(heading = sprintf(MAP_FIG03_HEADINGS[["paths"]], MAP_LABEL_MODELLED),
+         symbols = vapply(seq_len(nrow(ps)), function(i) {
+           map_svg_line(ps$colour_hex[i], ps$weight[i])
+         }, character(1)),
+         labels = unname(lab[ps$kind])),
+    list(heading = MAP_FIG03_HEADINGS[["nodes"]], symbols = sym_mk(node_cls),
+         labels = unname(lab[node_cls])),
+    list(heading = sprintf(MAP_FIG03_HEADINGS[["pinch"]], MAP_LABEL_MODELLED),
+         symbols = c(sym_mk(tier_cls),
+                     map_svg_cell(t2s$colour_hex, t2s$fill_hex,
+                                  MAP_FIG03_CELL10_WEIGHT[["line"]])),
+         labels = unname(c(lab[tier_cls], lab["cell10"]))))
+  legend <- map_legend_html(MAP_FIG03_TITLE, sections)
+  m <- m |>
+    leaflet::addLayersControl(
+      overlayGroups = unname(MAP_FIG03_GROUPS),
+      options = leaflet::layersControlOptions(collapsed = FALSE),
+      position = "topright") |>
+    leaflet::addControl(html = legend, position = "bottomright",
+                        className = "info legend") |>
+    leaflet::fitBounds(bounds[1], bounds[2], bounds[3], bounds[4]) |>
+    htmlwidgets::onRender(map_fit_js(), data = list(b = bounds,
+                                                    pad = MAP_FIT_PAD_PX))
+  texts <- c(MAP_FIG03_SOURCES, d$res$tip, d$paths$tip, d$cells$tip,
+             d$nodes$tip, legend)
+  list(widget = m, bounds = bounds, texts = texts, keys = d$keys,
+       methods = MAP_QA_METHODS[[element_id]], legend = legend,
+       labels = lab, node_cls = node_cls, tier_cls = tier_cls)
+}
+
+# ---- fig_03: made-up inputs for the hand-made cases --------------------------------------
+# Three square reserves in the analysis CRS (one node each), two paths
+# through 1 km cell centres (a link and a bridge), three pinch points in two
+# 10 km cells, a grid of 1 km cells and one state. Made-up values only.
+# Returns a list: res, states, paths, grid, t03, t03b, t13, k5, k7.
+map_fig03_test_inputs <- function() {
+  crs <- sf::st_crs(CRS_ANALYSIS)
+  sq <- function(x0, y0, s) {
+    sf::st_polygon(list(rbind(c(x0, y0), c(x0 + s, y0), c(x0 + s, y0 + s),
+                              c(x0, y0 + s), c(x0, y0))))
+  }
+  res <- sf::st_sf(unit_id = c(1, 2, 3, 4), unit_name = c("A", "B", "C", "D"),
+                   state = c("S1", "S1", "S2", "S2"),
+                   geometry_present = c(TRUE, TRUE, TRUE, FALSE),
+                   geometry = sf::st_sfc(sq(3950000, 3990000, 20000),
+                                         sq(4030000, 3990000, 20000),
+                                         sq(4100000, 3990000, 20000),
+                                         sf::st_polygon(), crs = crs))
+  states <- sf::st_sf(name = "S", geometry = sf::st_sfc(
+    sq(3900000, 3900000, 300000), crs = crs))
+  grid <- terra::rast(xmin = 3900000, xmax = 4200000, ymin = 3900000,
+                      ymax = 4100000, resolution = 1000, crs = "EPSG:7755")
+  ln <- function(x) sf::st_linestring(cbind(x, 4000500))
+  paths <- sf::st_sf(pair_id = c(1, 2, 3), path_status = c("path", "path", "contiguous"),
+                     geometry = sf::st_sfc(ln(seq(3970500, 4029500, 1000)),
+                                           ln(seq(4050500, 4099500, 1000)),
+                                           sf::st_linestring(), crs = crs))
+  t03 <- data.frame(
+    unit_id = c("1", "2", "3"), unit_name = c("A", "B", "C"),
+    state = c("S1", "S1", "S2"), node_id = c("1", "2", "3"),
+    node_name = c("A", "B", "C"), set_id = "1", set_size = "3",
+    degree = c("1", "2", "1"), betweenness_norm = c("0", "1", "0"),
+    linchpin = c("FALSE", "TRUE", "FALSE"),
+    stable_linchpin = c("FALSE", "TRUE", "FALSE"),
+    cross_group_dependent = "FALSE", cut_node = c("FALSE", "TRUE", "FALSE"),
+    pendant = c("TRUE", "FALSE", "TRUE"), isolated = "FALSE",
+    n_pinch_points = c("2", "3", "1"), stringsAsFactors = FALSE)
+  # 10 km cells: columns 10 and 11 of row 10 of the grid aggregated by 10
+  # (30 columns): ids 311 and 312.
+  t03b <- data.frame(
+    site_id = c("7", "8", "9"), pinch_tier = c("2", "1", "3"),
+    n_edges = c("1", "2", "2"), n_bridges = c("1", "1", "0"),
+    links = c("A - B", "A - B; B - C", "B - C"),
+    road_class_top = c("trunk", "primary", "secondary"),
+    n_variants_near = c("3", "2", "0"), state = "S1",
+    district = c("D1", "D1", "D2"), grid10_id = c("311", "311", "312"),
+    grid10_x_km = c("4005", "4005", "4015"),
+    grid10_y_km = c("3995", "3995", "3995"), stringsAsFactors = FALSE)
+  t13 <- data.frame(pair_id = c("1", "2", "3"), surface = "baseline",
+                    from_name = c("A", "B", "A"), to_name = c("B", "C", "C"),
+                    link_role = c("edge", "edge", "block"),
+                    is_bridge = c("FALSE", "TRUE", NA),
+                    cost_rkm = c("120.5", "300.25", "0"),
+                    path_km = c("59", "49", "0"), gap_km = c("60", "50", "0"),
+                    stringsAsFactors = FALSE)
+  k5 <- list(STATE_LINE = "#d4cfc4", INK = "#1e1e1e")
+  k7 <- list(PAL_GROW = "#225522", PAL_DECLINE = "#e34a33", INK = "#1e1e1e",
+             PAPER = "#f7f4ee", FIG_RESERVE_FILL = "#ACBCA6",
+             FIG_LINK_COL = "#7f7e7b",
+             FIG_TIER3_FILL = "#f0b8ac", FIG_TIER3_LINE = "#e87461")
+  list(res = res, states = states, paths = paths, grid = grid, t03 = t03,
+       t03b = t03b, t13 = t13, k5 = k5, k7 = k7)
+}
+
+# ---- The hand-made case of STEP 20.1 ------------------------------------------------------
+# Made-up values, layers and files only, in a temporary folder. Returns a
+# data frame: check, pass.
+map_self_test_fig03 <- function() {
+  tmp <- tempfile("map03test_"); dir.create(tmp)
+  on.exit(unlink(tmp, recursive = TRUE))
+  x <- map_fig03_test_inputs()
+  # The read guard (rg1).
+  f_ok <- file.path(tmp, "a.csv"); f_no <- file.path(tmp, "b.csv")
+  f_tg <- file.path(tmp, "occ_tiger_x.gpkg")
+  utils::write.csv(data.frame(id = c("01", "2")), f_ok, row.names = FALSE)
+  utils::write.csv(data.frame(id = 1), f_no, row.names = FALSE)
+  f_gp <- file.path(tmp, "l.gpkg")
+  sf::st_write(x$paths[1:2, ], f_gp, layer = "baseline", quiet = TRUE)
+  sf::st_write(x$paths[3, ], f_gp, layer = "other", quiet = TRUE, append = TRUE)
+  rdr <- map_reader(list(m = c(f_ok, f_gp)))
+  a <- rdr$read(f_ok, "m")
+  g <- rdr$read(f_gp, "m", layer = "baseline")
+  not_listed <- tryCatch({ rdr$read(f_no, "m"); FALSE }, error = function(e) TRUE)
+  tiger_list <- tryCatch({ map_reader(list(m = f_tg)); FALSE },
+                         error = function(e) TRUE)
+  # The cells of 10 km and the rounding.
+  cp <- map_cell10_polys(4005000, 3995000, 10000, 5L)
+  n_cp <- nrow(sf::st_coordinates(cp))
+  ll <- map_round_xy(4000000, 4000000, 5L)
+  # The layers and the map.
+  d <- map_fig03_data(x$res, x$states, x$paths, x$grid, x$t03, x$t03b, x$t13,
+                      digits = 5L)
+  mp <- map_fig03_map(d, x$k5, x$k7, "fig_03_reserve_network", max_zoom = 10L)
+  w <- mp$widget
+  cpts <- map_call_points(w)
+  k1 <- map_check_leaflet(w, mp$keys, mp$bounds, mp$methods, mp$texts,
+                          digits = 5L)
+  # A node point that is allowed only in the pane of the paths.
+  keys_bad <- mp$keys
+  keys_bad$tn_paths <- c(keys_bad$tn_paths, keys_bad$tn_nodes)
+  keys_bad$tn_nodes <- keys_bad$tn_nodes[-1]
+  k1_bad <- map_check_leaflet(w, keys_bad, mp$bounds, mp$methods, mp$texts,
+                              digits = 5L)
+  leg <- mp$legend
+  f <- file.path(tmp, "fig_03_reserve_network.html")
+  s1 <- map_save_widget(w, f, "t")
+  chk <- list(
+    "read guard: a listed CSV file is read as text; a layer of a GeoPackage by its name" =
+      identical(a$id, c("01", "2")) && nrow(g) == 2L,
+    "read guard: a file that is not on the list, and a list with a tiger file, stop" =
+      not_listed && tiger_list,
+    "10 km cell: 4 corners and the first point again; a centre to lng/lat with 5 decimals" =
+      n_cp == 5L && all(abs(ll * 1e5 - round(ll * 1e5)) < 1e-6),
+    "layers: 3 nodes (1 cut node), 2 paths (1 bridge), 2 cells of 10 km for 3 pinch points (1 cell with two)" =
+      d$n$nodes == 3L && d$n$cut == 1L && d$n$paths == 2L && d$n$bridges == 1L &&
+      d$n$cells == 2L && d$n$pinch == 3L && d$n$cells_two == 1L,
+    "classes: a stable linchpin, two pendant nodes; the cell of tiers 2 and 1 has tier 1" =
+      setequal(d$nodes$cls, c("lp_s", "pend")) &&
+      identical(d$cells$tier[d$cells$grid10_id == 311], 1L),
+    "hover: the label of each path and cell; the reserves of a node with their states; each pinch point of a cell" =
+      all(grepl(MAP_LABEL_MODELLED, c(d$paths$tip, d$cells$tip), fixed = TRUE)) &&
+      grepl("reserves: B (S1)", d$nodes$tip[d$nodes$node_id == 2], fixed = TRUE) &&
+      grepl("pinch point: 2 of 2", d$cells$tip[d$cells$grid10_id == 311], fixed = TRUE),
+    "markers: the points of the node and pinch-point marks are read (lat, lng arrays)" =
+      sum(cpts$method == "addCircleMarkers") == 3L + 1L + 2L,
+    "K1 (i): the map of made-up layers passes (each check)" =
+      all(vapply(k1, isTRUE, logical(1))),
+    "K1 (i), kp1: a node point that is allowed only in the pane of the paths is found" =
+      !isTRUE(k1_bad[[2]]),
+    "legend: the title, the label of the paths, one symbol for each label; no address" =
+      grepl(MAP_FIG03_TITLE, leg, fixed = TRUE) &&
+      grepl(MAP_LABEL_MODELLED, leg, fixed = TRUE) &&
+      lengths(regmatches(leg, gregexpr("<svg", leg))) ==
+        lengths(regmatches(leg, gregexpr("<span>", leg))) &&
+      !grepl("(src|href)\\s*=|url\\(", leg),
+    "save: the map of made-up layers is written" = identical(s1$status, "written")
+  )
+  data.frame(check = names(chk),
+             pass = vapply(chk, function(v) isTRUE(v), logical(1)),
+             stringsAsFactors = FALSE, row.names = NULL)
+}
+
+# ---- STEP 20.4: the second path for fig_03 -----------------------------------------------
+# The allowed points by pane and the expected marks, from the inputs read
+# again (own code: not map_fig03_data(), not pinch_node_points()).
+#   src : list(res, states, paths, grid, t03, t03b, t13)
+# Returns a list: allowed (by pane), node (node_id, key, cls, cut), cell
+# (grid10_id, centre key, corner keys, tier, n), edges (pair_id, bridge).
+map_qa_fig03_expect <- function(src, digits = MAP_DIGITS) {
+  key <- function(xy) sprintf("%.*f,%.*f", digits, round(xy[, 1], digits),
+                              digits, round(xy[, 2], digits))
+  to_ll <- function(x, y) {
+    sf::st_coordinates(sf::st_transform(sf::st_sfc(
+      lapply(seq_along(x), function(i) sf::st_point(c(x[i], y[i]))),
+      crs = CRS_ANALYSIS), CRS_WGS84))[, 1:2, drop = FALSE]
+  }
+  res <- src$res
+  has <- toupper(as.character(res$geometry_present)) == "TRUE" &
+    !sf::st_is_empty(res)
+  t03 <- src$t03
+  b <- function(v) toupper(v) == "TRUE"
+  # The nodes: the centroid of the union of the polygons of the reserves of
+  # each node (Decision 29 point 4), in the analysis CRS.
+  nid <- sort(unique(as.integer(t03$node_id)))
+  cxy <- t(vapply(nid, function(n) {
+    u <- as.integer(t03$unit_id[as.integer(t03$node_id) == n])
+    g <- sf::st_union(sf::st_geometry(res)[as.integer(res$unit_id) %in% u])
+    as.numeric(sf::st_coordinates(sf::st_centroid(g)))[1:2]
+  }, numeric(2)))
+  first <- match(nid, as.integer(t03$node_id))
+  cls <- ifelse(b(t03$linchpin[first]),
+                paste0("lp_", ifelse(b(t03$stable_linchpin[first]), "s", "n"),
+                       ifelse(b(t03$cross_group_dependent[first]), "x", "")),
+                ifelse(b(t03$pendant[first]), "pend", "oth"))
+  node <- data.frame(node_id = nid, key = key(to_ll(cxy[, 1], cxy[, 2])),
+                     cls = cls, cut = b(t03$cut_node[first]),
+                     name = t03$node_name[first], stringsAsFactors = FALSE)
+  # The 10 km cells from their id and the analysis grid (Decision 20 p1).
+  r <- src$grid
+  gm <- PINCH_PUBLISH_GRID_M
+  fact <- round(gm / terra::xres(r))
+  nc10 <- ceiling(terra::ncol(r) / fact)
+  tb <- src$t03b
+  id <- as.integer(tb$grid10_id)
+  cx <- terra::xmin(r) + (((id - 1L) %% nc10) + 0.5) * gm
+  cy <- terra::ymax(r) - (((id - 1L) %/% nc10) + 0.5) * gm
+  ids <- sort(unique(id))
+  k <- match(ids, id)
+  h <- gm / 2
+  corner <- lapply(seq_along(ids), function(i) {
+    key(to_ll(cx[k[i]] + c(-h, h, h, -h), cy[k[i]] + c(-h, -h, h, h)))
+  })
+  tier <- vapply(ids, function(g) min(as.integer(tb$pinch_tier[id == g])), numeric(1))
+  cell <- data.frame(grid10_id = ids, key = key(to_ll(cx[k], cy[k])),
+                     tier = as.integer(tier),
+                     n = vapply(ids, function(g) sum(id == g), integer(1)),
+                     stringsAsFactors = FALSE)
+  centre_ok <- all(abs(as.numeric(tb$grid10_x_km) * 1000 - cx) < 1e-6) &&
+    all(abs(as.numeric(tb$grid10_y_km) * 1000 - cy) < 1e-6)
+  # The edges of the network (tbl_13) and their lines.
+  t13 <- src$t13
+  ed <- t13[t13$link_role %in% MAP_FIG03_EDGE_ROLES, ]
+  edges <- data.frame(pair_id = as.integer(ed$pair_id), bridge = b(ed$is_bridge),
+                      from = ed$from_name, to = ed$to_name,
+                      cost = as.numeric(ed$cost_rkm),
+                      path_km = as.numeric(ed$path_km),
+                      gap_km = as.numeric(ed$gap_km), stringsAsFactors = FALSE)
+  lines <- src$paths[as.integer(src$paths$pair_id) %in% edges$pair_id, ]
+  allowed <- list(
+    tn_states = map_qa_keys(src$states, digits),
+    tn_reserves = map_qa_keys(res[has, ], digits),
+    tn_paths = map_qa_keys(lines, digits),
+    tn_cells10 = unique(unlist(corner)),
+    tn_pinch1 = cell$key[cell$tier == 1L],
+    tn_pinch23 = cell$key[cell$tier != 1L],
+    tn_nodes = unique(node$key))
+  list(allowed = allowed, node = node, cell = cell, corner = corner,
+       centre_ok = centre_ok, edges = edges, n_res = sum(has),
+       res_names = res$unit_name[has][order(as.integer(res$unit_id[has]))],
+       res_states = res$state[has][order(as.integer(res$unit_id[has]))],
+       n_states = nrow(src$states), tb = tb)
+}
+
+# The checks of the saved file of fig_03 that are its own (STEP 20.4).
+#   rd  : map_qa_read() of the file
+#   ex  : map_qa_fig03_expect()
+#   k5, k7 : the constants of scripts/05 and scripts/07 (the colours)
+# Returns a data frame: group, check, value, pass.
+map_qa_fig03 <- function(rd, ex, k5, k7) {
+  out <- list()
+  add <- function(group, check, value, pass) {
+    out[[length(out) + 1L]] <<- data.frame(
+      group = group, check = check, value = as.character(value),
+      pass = isTRUE(pass), stringsAsFactors = FALSE)
+  }
+  j <- rd$json[[1]]
+  calls <- j$x$calls
+  meth <- vapply(calls, function(cl) as.character(cl$method), character(1))
+  pane_of <- function(cl) {
+    for (a in cl$args) if (is.list(a) && !is.null(a[["pane"]])) return(as.character(a[["pane"]])[1])
+    NA_character_
+  }
+  pn <- vapply(calls, pane_of, character(1))
+  get <- function(m, p) calls[which(meth == m & pn %in% p)]
+  chr <- function(x) as.character(unlist(x))
+  num <- function(x) as.numeric(unlist(x))
+  hex <- function(x) tolower(chr(x))
+  # The panes (pn1).
+  cp <- calls[meth == "createMapPane"]
+  pane_tab <- stats::setNames(vapply(cp, function(cl) num(cl$args[[2]])[1], numeric(1)),
+                              vapply(cp, function(cl) chr(cl$args[[1]])[1], character(1)))
+  want_p <- c("tn_states", "tn_reserves", "tn_paths", "tn_cells10", "tn_pinch23",
+              "tn_nodes", "tn_pinch1")
+  add("layers", "the panes are those of fig_03, each with its zIndex of MAP_PANES (pn1)",
+      paste(length(pane_tab), "panes"),
+      setequal(names(pane_tab), want_p) && !anyDuplicated(names(pane_tab)) &&
+        all(pane_tab[want_p] == MAP_PANES[want_p]))
+  add("layers", "each call with a point is in a pane (kp1)",
+      paste(sum(is.na(pn) & meth %in% c("addPolygons", "addPolylines", MAP_MARKER_METHODS)),
+            "calls with no pane"),
+      !any(is.na(pn) & meth %in% c("addPolygons", "addPolylines", MAP_MARKER_METHODS)))
+  # The state lines and the reserves (B1; ro1; cf2 and oh2 of task 20.2).
+  st <- get("addPolygons", "tn_states")
+  add("layers", "the state lines: one layer, no fill, one feature for each state, the sources in the attribution (tx1)",
+      paste(length(st), "layer(s)"),
+      length(st) == 1L && length(st[[1]]$args[[1]]) == ex$n_states &&
+        isFALSE(st[[1]]$args[[4]]$fill) &&
+        identical(chr(st[[1]]$args[[4]]$attribution), MAP_FIG03_SOURCES))
+  rs <- get("addPolygons", "tn_reserves")
+  rtip <- if (length(rs) == 1L) chr(rs[[1]]$args[[7]]) else character(0)
+  r_ok <- length(rtip) == ex$n_res && all(vapply(seq_along(rtip), function(i) {
+    v <- map_qa_tip_fields(rtip[i])
+    identical(unname(v[".name"]), ex$res_names[i]) &&
+      identical(unname(v["state"]), ex$res_states[i])
+  }, logical(1)))
+  # cf2, fo1 and oh2 of task 20.2: the fill of the PNG file at
+  # MAP_FILL_OPACITY, the INK outline, the hover on the whole reserve.
+  r_sty <- length(rs) == 1L && isTRUE(rs[[1]]$args[[4]]$fill) &&
+    identical(unique(hex(rs[[1]]$args[[4]]$fillColor)),
+              tolower(k7[[MAP_FIG03_RESERVE_FILL]])) &&
+    isTRUE(all.equal(unique(num(rs[[1]]$args[[4]]$fillOpacity)),
+                     MAP_FILL_OPACITY)) &&
+    identical(unique(hex(rs[[1]]$args[[4]]$color)), tolower(k5$INK))
+  add("layers", "the reserves: one layer, the fill of the PNG file at MAP_FILL_OPACITY and the INK outline, one feature for each reserve with a polygon, with its name and state (cf2, fo1, oh2)",
+      paste(length(rtip), "of", ex$n_res, "reserves;",
+            if (r_sty) "the fill and the outline as set" else "not the fill or the outline as set"),
+      r_sty && r_ok && length(rs[[1]]$args[[1]]) == ex$n_res)
+  # The edge paths (P4a).
+  pc <- get("addPolylines", "tn_paths")
+  pid <- if (length(pc) == 1L) chr(pc[[1]]$args[[2]]) else character(0)
+  e <- ex$edges
+  k <- match(paste0("pair_", e$pair_id), pid)
+  ps <- MAP_FIG03_PATH_STYLE
+  want_col <- tolower(vapply(ifelse(e$bridge, "bridge", "link"), function(z)
+    k7[[ps$colour[ps$kind == z]]], character(1)))
+  want_w <- ps$weight[match(ifelse(e$bridge, "bridge", "link"), ps$kind)]
+  sty_ok <- length(pc) == 1L && !anyNA(k) && length(pid) == nrow(e) &&
+    identical(hex(pc[[1]]$args[[4]]$color)[k], unname(want_col)) &&
+    isTRUE(all.equal(num(pc[[1]]$args[[4]]$weight)[k], want_w))
+  add("paths", "one line for each edge of tbl_13, by its pair; the colour and the width of a link or a bridge link",
+      paste(length(pid), "lines;", nrow(e), "edges;", sum(e$bridge), "bridge links"),
+      sty_ok)
+  ptip <- if (length(pc) == 1L) chr(pc[[1]]$args[[7]]) else character(0)
+  tip_bad <- if (!sty_ok) nrow(e) else sum(!vapply(seq_len(nrow(e)), function(i) {
+    v <- map_qa_tip_fields(ptip[k[i]])
+    sig <- function(a) signif(a, SITE_SIGNIF)
+    identical(unname(v[".name"]), paste(e$from[i], "–", e$to[i])) &&
+      identical(unname(v["link"]), if (e$bridge[i]) "bridge link" else "link") &&
+      isTRUE(all.equal(as.numeric(v["cost_rkm"]), sig(e$cost[i]))) &&
+      isTRUE(all.equal(as.numeric(v["path_km"]), sig(e$path_km[i]))) &&
+      isTRUE(all.equal(as.numeric(v["gap_km"]), sig(e$gap_km[i]))) &&
+      identical(unname(v["note"]), MAP_LABEL_MODELLED)
+  }, logical(1)))
+  add("paths", "the hover text of each line: the pair, the link, the cost, the length and the gap of tbl_13, and the label (hf1, tx1)",
+      paste(tip_bad, "of", nrow(e), "not as tbl_13"), sty_ok && tip_bad == 0)
+  # The marks.
+  mk <- MAP_FIG03_MARKS
+  mcol <- function(cl, what) tolower(vapply(mk[[what]][match(cl, mk$cls)], function(z)
+    if (is.na(z)) NA_character_ else k7[[z]], character(1)))
+  marks <- function(cl) {
+    if (length(cl) != 1L) return(NULL)
+    a <- cl[[1]]$args
+    data.frame(id = chr(a[[4]]), key = sprintf("%.*f,%.*f", MAP_DIGITS, num(a[[2]]),
+                                                MAP_DIGITS, num(a[[1]])),
+               radius = num(a[[3]]), colour = hex(a[[6]]$color),
+               tip = chr(a[[11]]), stringsAsFactors = FALSE)
+  }
+  nm <- marks(get("addCircleMarkers", "tn_nodes"))
+  nd <- ex$node
+  want_ids <- c(paste0("node_", nd$node_id), paste0("cut_", nd$node_id[nd$cut]))
+  n_ok <- !is.null(nm) && setequal(nm$id, want_ids) && !anyDuplicated(nm$id)
+  pos_bad <- if (!n_ok) NA else {
+    kk <- match(sub("^(node|cut)_", "", nm$id), as.character(nd$node_id))
+    sum(nm$key != nd$key[kk])
+  }
+  add("nodes", "one mark for each node of tbl_03, and one ring for each cut node, by their node id",
+      if (is.null(nm)) "no layer" else paste(sum(startsWith(nm$id, "node_")), "nodes;",
+                                             sum(startsWith(nm$id, "cut_")), "rings"),
+      n_ok)
+  add("nodes", "each mark and ring is at the centroid of the union of the polygons of its node (Decision 29 point 4)",
+      paste(pos_bad, "not at the centroid"), n_ok && identical(pos_bad, 0L))
+  cls_bad <- if (!n_ok) NA else {
+    kk <- match(sub("^(node|cut)_", "", nm$id), as.character(nd$node_id))
+    want <- ifelse(startsWith(nm$id, "cut_"), "cut", nd$cls[kk])
+    sum(nm$colour != mcol(want, "colour") |
+          abs(nm$radius - mk$radius[match(want, mk$cls)]) > 1e-9)
+  }
+  add("nodes", "the class of each mark (its colour and its radius) is the class of its node in tbl_03 (mk1)",
+      paste(cls_bad, "not the class"), n_ok && identical(cls_bad, 0L))
+  ntip_bad <- if (!n_ok) NA else {
+    kk <- match(sub("^(node|cut)_", "", nm$id), as.character(nd$node_id))
+    sum(!vapply(seq_len(nrow(nm)), function(i) {
+      v <- map_qa_tip_fields(nm$tip[i])
+      identical(unname(v[".name"]), nd$name[kk[i]]) &&
+        identical(names(v)[-1], MAP_FIG03_HOVER_NODE)
+    }, logical(1)))
+  }
+  add("nodes", "the hover text of each mark: the name of its node and the fields of MAP_FIG03_HOVER_NODE (hf1)",
+      paste(ntip_bad, "not as tbl_03"), n_ok && identical(ntip_bad, 0L))
+  # The pinch points (N1, pm1).
+  cc <- get("addPolygons", "tn_cells10")
+  ce <- ex$cell
+  cid <- if (length(cc) == 1L) chr(cc[[1]]$args[[2]]) else character(0)
+  kc <- match(paste0("cell10_", ce$grid10_id), cid)
+  cell_ok <- length(cc) == 1L && length(cid) == nrow(ce) && !anyNA(kc)
+  corner_bad <- if (!cell_ok) NA else sum(!vapply(seq_len(nrow(ce)), function(i) {
+    p <- map_qa_points(cc[[1]]$args[[1]][[kc[i]]])$pts
+    kk <- sprintf("%.*f,%.*f", MAP_DIGITS, p[, 1], MAP_DIGITS, p[, 2])
+    nrow(p) == 5L && setequal(kk, ex$corner[[i]])
+  }, logical(1)))
+  add("pinch points", "one outline for each 10 km cell of tbl_03b, with the 4 corners of its cell (N1, pm1)",
+      paste(length(cid), "outlines;", nrow(ce), "cells;", corner_bad, "not the corners"),
+      cell_ok && identical(corner_bad, 0L))
+  pm <- rbind(marks(get("addCircleMarkers", "tn_pinch1")),
+              marks(get("addCircleMarkers", "tn_pinch23")))
+  kp <- if (is.null(pm)) integer(0) else match(paste0("pinch_", ce$grid10_id), pm$id)
+  pm_ok <- !is.null(pm) && nrow(pm) == nrow(ce) && !anyNA(kp)
+  pm_bad <- if (!pm_ok) NA else {
+    want <- paste0("t", ce$tier)
+    sum(pm$key[kp] != ce$key | pm$colour[kp] != mcol(want, "colour") |
+          abs(pm$radius[kp] - mk$radius[match(want, mk$cls)]) > 1e-9)
+  }
+  p1 <- marks(get("addCircleMarkers", "tn_pinch1"))
+  add("pinch points", "one mark for each 10 km cell at the centre of its cell, with the class of its highest tier; tier 1 in its own pane (pm1, pn1)",
+      paste(if (is.null(pm)) 0 else nrow(pm), "marks;", pm_bad, "not as the cell"),
+      pm_ok && identical(pm_bad, 0L) &&
+        setequal(if (is.null(p1)) character(0) else p1$id,
+                 paste0("pinch_", ce$grid10_id[ce$tier == 1L])))
+  tb <- ex$tb
+  ctip <- if (cell_ok) chr(cc[[1]]$args[[7]]) else character(0)
+  n_listed <- 0L
+  ptip_bad <- if (!cell_ok || !pm_ok) NA else sum(!vapply(seq_len(nrow(ce)), function(i) {
+    v <- map_qa_tip_fields(ctip[kc[i]])
+    rows <- tb[as.integer(tb$grid10_id) == ce$grid10_id[i], ]
+    rows <- rows[order(as.integer(rows$pinch_tier), as.integer(rows$site_id)), ]
+    n_listed <<- n_listed + sum(names(v) == "pinch point")
+    identical(unname(v[".name"]), MAP_FIG03_CELL_TITLE) &&
+      identical(unname(v["note"]), MAP_FIG03_CELL_NOTE) &&
+      sum(names(v) == "pinch point") == nrow(rows) &&
+      identical(unname(v[names(v) == "pinch_tier"]), rows$pinch_tier) &&
+      identical(unname(v[names(v) == "links"]), rows$links) &&
+      identical(ctip[kc[i]], pm$tip[kp[i]])
+  }, logical(1)))
+  add("pinch points", "the hover text of each cell lists each pinch point of the cell (its tier and its links, as tbl_03b), with the note (hf1, tx1)",
+      paste(n_listed, "pinch points listed;", nrow(tb), "in tbl_03b;", ptip_bad,
+            "cells not as tbl_03b"),
+      identical(ptip_bad, 0L) && n_listed == nrow(tb))
+  add("pinch points", "each centre of tbl_03b is the centre of its 10 km cell of the analysis grid (Decision 20 p1)",
+      if (ex$centre_ok) "each centre" else "not each centre", ex$centre_ok)
+  # The check boxes (lc2) and the groups of the layers.
+  lc <- calls[meth == "addLayersControl"]
+  grp <- function(cl, i) chr(cl[[1]]$args[[i]])
+  g_ok <- length(lc) == 1L &&
+    identical(chr(lc[[1]]$args[[2]]), unname(MAP_FIG03_GROUPS)) &&
+    length(pc) == 1L && identical(unique(grp(pc, 3)), MAP_FIG03_GROUPS[["paths"]]) &&
+    cell_ok && identical(unique(grp(cc, 3)), MAP_FIG03_GROUPS[["pinch"]]) &&
+    identical(unique(chr(get("addCircleMarkers", "tn_nodes")[[1]]$args[[5]])),
+              MAP_FIG03_GROUPS[["nodes"]])
+  add("layers", "the check boxes: the paths, the nodes and the pinch points, each layer in its group (lc2)",
+      paste(chr(if (length(lc) == 1L) lc[[1]]$args[[2]] else NULL), collapse = ", "), g_ok)
+  # The legend (lg2; tx1).
+  lg <- calls[meth == "addControl"]
+  lh <- if (length(lg) == 1L) chr(lg[[1]]$args[[1]]) else ""
+  labs <- MAP_FIG03_LABELS
+  labs[c("lp_n", "lp_nx")] <- sprintf(labs[c("lp_n", "lp_nx")], 1L + length(PINCH_COMPARE_VARIANTS))
+  labs["t3"] <- sprintf(labs["t3"], PINCH_SHARED_MIN_EDGES)
+  want_l <- c(labs[c("link", "bridge", "cell10")],
+              labs[unique(c(nd$cls, if (any(nd$cut)) "cut"))],
+              labs[unique(paste0("t", ce$tier))])
+  l_ok <- length(lg) == 1L && grepl(MAP_FIG03_TITLE, lh, fixed = TRUE) &&
+    grepl(MAP_LABEL_MODELLED, lh, fixed = TRUE) &&
+    all(vapply(want_l, function(z) grepl(htmltools::htmlEscape(z), lh, fixed = TRUE),
+               logical(1))) &&
+    !grepl("(src|href)\\s*=|url\\(", lh)
+  add("layers", "the legend: one control with the title, the label of the paths and of the pinch points, each class that has a mark; no address (lg2, tx1)",
+      paste(length(want_l), "labels"), l_ok)
+  do.call(rbind, out)
+}
+
+# The hand-made case of STEP 20.4: a map of the made-up inputs, saved, then
+# planted errors in its JSON. Returns a data frame: check, pass.
+map_qa_self_test_fig03 <- function() {
+  tmp <- tempfile("map03qa_"); dir.create(tmp)
+  on.exit(unlink(tmp, recursive = TRUE))
+  x <- map_fig03_test_inputs()
+  d <- map_fig03_data(x$res, x$states, x$paths, x$grid, x$t03, x$t03b, x$t13,
+                      digits = MAP_DIGITS)
+  mp <- map_fig03_map(d, x$k5, x$k7, "fig_03_reserve_network", max_zoom = 10L)
+  f <- file.path(tmp, "fig_03_reserve_network.html")
+  map_save_widget(mp$widget, f, "t")
+  ex <- map_qa_fig03_expect(x)
+  run <- function(path) {
+    rd <- map_qa_read(path)
+    q <- rbind(map_qa_leaflet(rd, "fig_03_reserve_network", ex$allowed,
+                              MAP_QA_METHODS$fig_03_reserve_network, max_zoom = 10L),
+               map_qa_fig03(rd, ex, x$k5, x$k7))
+    stats::setNames(q$pass, paste(q$group, q$check))
+  }
+  # A planted error: change the parsed JSON, write it back into a copy.
+  html <- readChar(f, file.size(f), useBytes = TRUE)
+  re <- '(?s)(<script type="application/json" data-for="[^"]*">)(.*?)(</script>)'
+  js <- sub(re, "\\2", regmatches(html, regexpr(re, html, perl = TRUE)), perl = TRUE)
+  plant <- function(fun, name) {
+    o <- jsonlite::fromJSON(js, simplifyVector = FALSE)
+    o <- fun(o)
+    new <- jsonlite::toJSON(o, auto_unbox = TRUE, digits = NA, null = "null")
+    p <- file.path(tmp, name)
+    h2 <- sub(re, paste0("\\1", gsub("\\\\", "\\\\\\\\", new), "\\3"), html, perl = TRUE)
+    writeChar(h2, p, eos = NULL, useBytes = TRUE)
+    p
+  }
+  ci <- function(o, m, pane) {
+    which(vapply(o$x$calls, function(cl) {
+      identical(cl$method, m) && any(vapply(cl$args, function(a)
+        is.list(a) && identical(a[["pane"]], pane), logical(1)))
+    }, logical(1)))[1]
+  }
+  g <- function(r, pat) r[grepl(pat, names(r), fixed = TRUE)]
+  ok <- run(f)
+  r_node <- run(plant(function(o) {
+    i <- ci(o, "addCircleMarkers", "tn_nodes")
+    o$x$calls[[i]]$args[[1]][[1]] <- o$x$calls[[i]]$args[[1]][[1]] + 0.01
+    o }, "p1.html"))
+  r_tier <- run(plant(function(o) {
+    i <- ci(o, "addCircleMarkers", "tn_pinch23")
+    o$x$calls[[i]]$args[[6]]$color <- x$k7$INK
+    o }, "p2.html"))
+  r_path <- run(plant(function(o) {
+    i <- ci(o, "addPolylines", "tn_paths")
+    o$x$calls[[i]]$args[[1]] <- o$x$calls[[i]]$args[[1]][1]
+    o$x$calls[[i]]$args[[2]] <- o$x$calls[[i]]$args[[2]][1]
+    o }, "p3.html"))
+  r_leg <- run(plant(function(o) {
+    i <- which(vapply(o$x$calls, function(cl) identical(cl$method, "addControl"), logical(1)))
+    o$x$calls[[i]]$args[[1]] <- paste0(o$x$calls[[i]]$args[[1]],
+                                       "<img src='https://example.org/a.png'>")
+    o }, "p4.html"))
+  r_cell <- run(plant(function(o) {
+    i <- ci(o, "addPolygons", "tn_cells10")
+    ring <- o$x$calls[[i]]$args[[1]][[1]][[1]][[1]]
+    ring$lng <- append(ring$lng, list((ring$lng[[1]] + ring$lng[[2]]) / 2), 1)
+    ring$lat <- append(ring$lat, list((ring$lat[[1]] + ring$lat[[2]]) / 2), 1)
+    o$x$calls[[i]]$args[[1]][[1]][[1]][[1]] <- ring
+    o }, "p5.html"))
+  r_tip <- run(plant(function(o) {
+    i <- ci(o, "addPolygons", "tn_cells10")
+    tp <- unlist(o$x$calls[[i]]$args[[7]])
+    tp <- sub("<br>pinch point: 2 of 2.*$", "", tp)
+    o$x$calls[[i]]$args[[7]] <- as.list(tp)
+    o }, "p6.html"))
+  r_fill <- run(plant(function(o) {
+    i <- ci(o, "addPolygons", "tn_reserves")
+    o$x$calls[[i]]$args[[4]]$fillColor <- x$k7$PAL_GROW
+    o }, "p7.html"))
+  chk <- list(
+    "read and check: the map of made-up layers passes each check" =
+      length(ok) >= 20 && all(ok),
+    "a node mark that is moved is found (K1 (ii) and the centroid)" =
+      !all(g(r_node, "allowed kind")) && !all(g(r_node, "centroid")),
+    "a pinch-point mark with the colour of another class is found" =
+      !all(g(r_tier, "highest tier")),
+    "a path that is not in the file is found" =
+      !all(g(r_path, "one line for each edge")),
+    "a legend with an address is found" =
+      !all(g(r_leg, "the legend")),
+    "a cell outline with a point that is not a corner is found" =
+      !all(g(r_cell, "allowed kind")) && !all(g(r_cell, "4 corners")),
+    "a cell whose hover text lists fewer pinch points is found" =
+      !all(g(r_tip, "lists each pinch point")),
+    "a reserve fill that is not the fill of the PNG file is found (cf2)" =
+      !all(g(r_fill, "the fill of the PNG file")) &&
+      all(r_fill[!grepl("the fill of the PNG file", names(r_fill), fixed = TRUE)])
   )
   data.frame(check = names(chk),
              pass = vapply(chk, function(v) isTRUE(v), logical(1)),

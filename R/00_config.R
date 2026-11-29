@@ -1413,10 +1413,13 @@ SITE_WIDGET_EXT    <- c("html", "htm", "js", "json")
 # its page. Week 19 (task 19.3): fig_01 and fig_02; Week 20: fig_03-fig_08.
 SITE_WIDGET_DIR <- "widgets"
 SITE_MAPS <- data.frame(
-  figure = c("fig_01_growth_ranking.png", "fig_02_growth_animation.gif"),
-  file   = c("fig_01_growth_ranking.html", "fig_02_growth_animation.html"),
-  kind   = c("chart", "map"),
+  figure = c("fig_01_growth_ranking.png", "fig_02_growth_animation.gif",
+             "fig_03_reserve_network.png"),
+  file   = c("fig_01_growth_ranking.html", "fig_02_growth_animation.html",
+             "fig_03_reserve_network.html"),
+  kind   = c("chart", "map", "map"),
   stringsAsFactors = FALSE)
+# (2026-11-28, task 20.2: fig_03, the map of STEP 20.1 of scripts/12.)
 # vy1: the numbers of the captions (Decision 28 point 5), written by STEP
 # 18.1 from the committed tables only; a page reads them with {{< var >}}.
 SITE_VARIABLES_FILE <- "_variables.yml"
@@ -1424,9 +1427,14 @@ SITE_VARS_METRIC    <- "change_pct"   # the metric of fig_01 (RANK_METRIC of
                                       # scripts/05; scripts/12 checks it)
 SITE_VARS_TABLES    <- c(t01 = "tbl_01_reserve_growth",
                          t02 = "tbl_02_regional_rollup",
-                         t07 = "tbl_07_census_join_check")  # mb1 (task
+                         t07 = "tbl_07_census_join_check",  # mb1 (task
                          # 19.3): the reserves with no polygon (the column
                          # geometry_present), named in the caption of fig_02
+                         # (2026-11-28, task 20.2) the caption of fig_03:
+                         t03  = "tbl_03_reserve_network",
+                         t03b = "tbl_03b_pinch_points",
+                         t13  = "tbl_13_network_links",
+                         t14p = "tbl_14_pinch_variant_comparison")
 SITE_SKIP_DIRS     <- c("_site", ".quarto", "site_libs")  # render folders
 
 # ---- Stage 4: the QA of the site (task 18.6, 2026-11-21) ---------------------
@@ -1535,10 +1543,147 @@ MAP_FIG02_WEIGHT <- c(line = 0.6, hover = 2)
 # site/_site/widgets/.
 MAP_QA_TABLE_NN   <- 21L
 MAP_QA_TABLE_SLUG <- "map_qa"
-# The calls that each map file may hold ("no other layer").
+# The calls that each map file may hold ("no other layer"). (2026-11-28,
+# task 20.1: the calls of fig_03; createMapPane is the call of addMapPane().)
 MAP_QA_METHODS <- list(
   fig_02_growth_animation = c("addProviderTiles", "addPolygons",
-                              "addLayersControl", "addLegend"))
+                              "addLayersControl", "addLegend"),
+  fig_03_reserve_network  = c("addProviderTiles", "createMapPane",
+                              "addPolygons", "addPolylines",
+                              "addCircleMarkers", "addLayersControl",
+                              "addControl"))
+
+# ---- Stage 4: the maps of fig_03-fig_08 (task 20.1, 2026-11-28) --------------
+# Process choices of task 20.1: wk1, sp1, ro1, oh1, hf1, tx1, ec1, lg2, mk1,
+# pm1, lc2, pn1, rn1, cc1, rg1, kp1, fh1, hs1. The widths, the radii and the
+# dashes are start values for the author's check; each text is a draft
+# (T2; the author's edit is in Week 21).
+# kp1: the calls whose first two arguments are the arrays lat and lng of
+# their points (leaflet 2.2.3, R/layers.R). Structure of leaflet, not a
+# value of the analysis.
+MAP_MARKER_METHODS <- c("addCircleMarkers", "addMarkers")
+# ec1 (proposal section 7): the line of the census caveat in the legend of
+# fig_02 (a draft; the full caveat, EFFORT_CAVEAT of scripts/05, is in the
+# caption of fig_01).
+MAP_FIG02_CAVEAT <- paste("Caveat: the estimates partly show survey effort",
+                          "and method; read a change as indicative.")
+# tx1 (Decision 29 points 3 and 10; sensitive-data policy section 3): the
+# label of each modelled path and pinch point, in the legend and in each
+# hover text.
+MAP_LABEL_MODELLED <- "modelled, not observed"
+# pn1: the map panes in the draw order of the PNG files (a higher zIndex is
+# on top; the overlay pane of leaflet is 400, its shadow pane 500). Each
+# layer is in its own pane: the highlight brings a feature to the front of
+# its pane only, and K1 gives each pane its list of allowed points (kp1).
+MAP_PANES <- c(tn_cells = 410L, tn_states = 420L, tn_reserves = 430L,
+               tn_hatch = 440L, tn_paths_sdm = 445L, tn_paths = 450L,
+               tn_cells10 = 460L, tn_pinch23 = 470L, tn_nodes = 480L,
+               tn_pinch1 = 490L)
+# rg1: a read list for each map (map_reader()); no file of these patterns
+# may be on a list (a tiger record layer, a tiger density surface, a tiger
+# Gi* layer, the model file).
+MAP_READ_REFUSED <- "^(occ_tiger|kde_tiger|hot_tiger|tiger_sdm)"
+# cc1: the state lines and the reserve outlines as in the map of fig_02 (the
+# colours STATE_LINE and INK of scripts/05); the widths in pixels.
+MAP_LINE_WEIGHT <- c(state = 0.8, reserve = 0.6, reserve_hover = 2)
+# fo1 of task 20.2: the fill opacity of the reserve polygons of fig_02 and
+# fig_03 (one value for the two maps).
+MAP_FILL_OPACITY <- 0.9
+MAP_LEGEND_WIDTH_PX <- 230L     # lg2: the legend of fig_03-fig_08
+MAP_LEGEND_SYMBOL_PX <- c(width = 28L, height = 18L, max_radius = 7)
+
+# fig_03 (task 20.2; Decision 29 points 3 and 4; P4a, N1, R13).
+# rg1: the files that the map reads (the grid file: its header only, for the
+# 10 km grid of Decision 20 p1; no value of it is read).
+MAP_FIG03_FILES <- c(
+  reserves = file.path(DIR_PROCESSED, "boundary_reserves_all_7755.gpkg"),
+  states   = file.path(DIR_PROCESSED, "boundary_states_7755.gpkg"),
+  paths    = file.path(DIR_PROCESSED, "lcp_reserve_network_7755.gpkg"),
+  grid     = file.path(DIR_PROCESSED, "resist_tiger_baseline_7755.tif"),
+  t03      = file.path(DIR_TABLES, "tbl_03_reserve_network.csv"),
+  t03b     = file.path(DIR_TABLES, "tbl_03b_pinch_points.csv"),
+  t13      = file.path(DIR_TABLES, "tbl_13_network_links.csv"))
+MAP_FIG03_PATH_LAYER <- "baseline"          # P4a: the Stage-2 baseline paths
+MAP_FIG03_EDGE_ROLES <- PINCH_RULE_LINK_ROLES   # "edge": the 73 edge paths
+# cc1: the colours of fig_03 are the top-level constants of scripts/07 STEP
+# 12.7, read by map_read_constants() (parsed, not run).
+MAP_CONNECT_SCRIPT <- here::here("scripts", "07_connectivity.R")
+MAP_CONNECT_NAMES  <- c("PAL_GROW", "PAL_DECLINE", "INK", "PAPER", "fig_mix",
+                        "FIG_RESERVE_FILL", "FIG_LINK_COL", "FIG_TIER3_FILL",
+                        "FIG_TIER3_LINE")
+# cf2 of task 20.2: the reserves have the fill of the PNG file (a name of
+# MAP_CONNECT_NAMES), at MAP_FILL_OPACITY, and the INK outline of fig_02.
+# oh2 of task 20.2: the hover and the popup are on the whole reserve, as in
+# fig_02 (oh1 of task 20.1 had them on the line only).
+MAP_FIG03_RESERVE_FILL <- "FIG_RESERVE_FILL"
+MAP_FIG03_TITLE   <- paste("Tiger reserve network: modelled links, linchpin",
+                           "nodes and road pinch points")
+# tx1: the "Sources" line of the PNG file (scripts/07 STEP 12.7), after the
+# credit of the basemap.
+MAP_FIG03_SOURCES <- paste(
+  "Data: roads © OpenStreetMap contributors (ODbL); state lines:",
+  "Natural Earth (approximate); reserve outlines: NTCA DSS (2022)")
+# lc2: the check boxes (overlay groups).
+MAP_FIG03_GROUPS <- c(paths = "Modelled paths", nodes = "Nodes",
+                      pinch = "Road pinch points")
+# The paths: fill and colour name a constant of MAP_CONNECT_NAMES (cc1).
+MAP_FIG03_PATH_STYLE <- data.frame(kind = c("link", "bridge"),
+                                   colour = c("FIG_LINK_COL", "INK"),
+                                   weight = c(1.2, 3), hover = c(4, 5),
+                                   stringsAsFactors = FALSE)
+# mk1: the marks (the classes of pinch_figure_classes(), in the draw order
+# of the PNG file in each pane). fill and colour name a constant of
+# MAP_CONNECT_NAMES (NA: no fill); radius and weight in pixels; dash: the
+# dash of the outline (NA: a solid line). "cut" is the ring of a cut node.
+MAP_FIG03_MARKS <- data.frame(
+  cls    = c("oth", "pend", "cut", "lp_nx", "lp_n", "lp_sx", "lp_s",
+             "t3", "t2", "t1"),
+  fill   = c("FIG_LINK_COL", "PAPER", NA, "PAPER", "PAPER", "PAL_GROW",
+             "PAL_GROW", "FIG_TIER3_FILL", "PAL_DECLINE", "PAL_DECLINE"),
+  colour = c("INK", "INK", "INK", "PAL_GROW", "PAL_GROW", "INK", "INK",
+             "FIG_TIER3_LINE", "PAL_DECLINE", "INK"),
+  radius = c(3.5, 3.5, 10, 7, 7, 7, 7, 2.5, 3.5, 5),
+  weight = c(0.8, 1.2, 1.5, 2, 2, 1, 1, 0.8, 0.8, 1.2),
+  dash   = c(NA, NA, NA, "3 2", NA, "3 2", NA, NA, NA, NA),
+  pane   = c(rep("tn_nodes", 7), "tn_pinch23", "tn_pinch23", "tn_pinch1"),
+  stringsAsFactors = FALSE)
+# The 10 km cell of a pinch point (N1): its outline, in the colour of the
+# outline of the mark of its highest tier.
+MAP_FIG03_CELL10_WEIGHT <- c(line = 1, hover = 3)
+# The labels of the legend (drafts; %d: the number of surfaces of
+# stable_linchpin, or PINCH_SHARED_MIN_EDGES).
+MAP_FIG03_LABELS <- c(
+  link   = "Least-cost path (a link of the network)",
+  bridge = "Bridge link: without it, its set divides",
+  lp_s   = "Linchpin node",
+  lp_sx  = "Linchpin node, only with the cross-group links (dashed)",
+  lp_n   = "Linchpin node, not on all %d surfaces",
+  lp_nx  = "Linchpin node, not on all %d surfaces; only with the cross-group links (dashed)",
+  oth    = "Other node",
+  pend   = "Pendant node (one link)",
+  cut    = "Cut node (ring): without it, its set divides",
+  t1     = "Tier 1: on a bridge link and shared",
+  t2     = "Tier 2: on a bridge link",
+  t3     = "Tier 3: shared by %d or more links",
+  cell10 = "The 10 km cell of a pinch point")
+MAP_FIG03_HEADINGS <- c(
+  paths = "Least-cost paths (%s)",
+  nodes = "Nodes of the network",
+  pinch = "Road pinch points (%s; each a 10 km cell)")
+# hf1: the hover fields (the columns of the tables; "reserves" is the list
+# of the reserves of a node with their states; "link" is "bridge link" or
+# "link"; "note" is MAP_LABEL_MODELLED).
+MAP_FIG03_HOVER_NODE  <- c("reserves", "set_id", "set_size", "degree",
+                           "betweenness_norm", "linchpin", "stable_linchpin",
+                           "cross_group_dependent", "cut_node", "pendant",
+                           "n_pinch_points")
+MAP_FIG03_HOVER_PATH  <- c("link", "cost_rkm", "path_km", "gap_km", "note")
+MAP_FIG03_HOVER_PINCH <- c("pinch_tier", "links", "road_class_top",
+                           "n_edges", "n_bridges", "n_variants_near",
+                           "state", "district")
+MAP_FIG03_CELL_TITLE  <- "Road pinch point (10 km cell)"
+MAP_FIG03_CELL_NOTE   <- paste0(MAP_LABEL_MODELLED,
+                                "; the position is the 10 km cell")
 
 # ---- Convenience -----------------------------------------------------------
 `%||%` <- function(a, b) if (is.null(a) || length(a) == 0) b else a

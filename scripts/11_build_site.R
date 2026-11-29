@@ -43,6 +43,11 @@
 #              fig_02) from the committed tables, and
 #              allows the files of SITE_MAPS in site/widgets/, which
 #              scripts/12_build_maps.R writes.)
+#   (2026-11-28, task 20.2; vy1: site/_variables.yml also holds the numbers
+#              and the lists of names of the caption of fig_03, from tbl_01,
+#              tbl_03, tbl_03b, tbl_13 and tbl_14_pinch_variant_comparison;
+#              SITE_MAPS holds fig_03, so the Connectivity page shows it in a
+#              frame.)
 #   STEP 18.2 (task 18.6)  the QA of the rendered site/_site/, by a second
 #              path (the site_qa_* functions; x1: xml2): it runs only if
 #              site/_site/index.html is newer than each file of site/;
@@ -59,6 +64,8 @@
 #              allowed; check i: no widget in a page itself and no frame
 #              that is not on SITE_MAPS; a new check l: tbl_21_map_qa.csv
 #              of STEP 19.2 passes and holds the MD5 of each map file.)
+#   (2026-11-28, task 20.2; sp1 of task 20.1: tbl_21_map_qa.csv is written
+#              by STEP 20.4 of scripts/12, with the rows of STEP 19.2.)
 #
 # RUN (r1 of task 18.4): in a NEW R session with tiger-network.Rproj open:
 #   source("scripts/11_build_site.R")
@@ -283,10 +290,12 @@ cat("files in outputs/tables/ (no dot files):", length(all_tabs), "->",
 
 # ---- The numbers of the captions (vy1 of task 19.2; Decision 28 point 5) ----------------
 cat("\n--- the numbers of the captions ---\n")
-vars <- site_vars_growth(
-  site_read_table(file.path(DIR_TABLES, paste0(SITE_VARS_TABLES[["t01"]], ".csv"))),
-  site_read_table(file.path(DIR_TABLES, paste0(SITE_VARS_TABLES[["t02"]], ".csv"))),
-  site_read_table(file.path(DIR_TABLES, paste0(SITE_VARS_TABLES[["t07"]], ".csv"))))
+vt <- lapply(SITE_VARS_TABLES, function(nm) {
+  site_read_table(file.path(DIR_TABLES, paste0(nm, ".csv")))
+})
+vars <- c(site_vars_growth(vt$t01, vt$t02, vt$t07),
+          # (2026-11-28, task 20.2) the caption of fig_03
+          site_vars_fig03(vt$t01, vt$t03, vt$t03b, vt$t13, vt$t14p))
 var_keys_used <- unique(unlist(lapply(have_refs, function(r) r$vars)))
 run_guards(list(
   "each {{< var >}} key of each page is a key of the file" =

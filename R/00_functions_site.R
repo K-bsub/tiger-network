@@ -33,6 +33,10 @@
 #                           from tbl_01 and tbl_02 (text)
 #   site_variables_lines()  the lines of site/_variables.yml
 #   (changed) site_check_config(), site_scan_files(), site_page_refs()
+# Task 20.2 (2026-11-28; vy1; task 20.1):
+#   site_vars_fig03()       the numbers and the lists of names of the caption
+#                           of fig_03, from tbl_01, tbl_03, tbl_03b, tbl_13
+#                           and tbl_14_pinch_variant_comparison (text)
 #
 # SENSITIVE DATA (docs/sensitive-data-policy.md; Decision 28 point 8): the
 # functions read committed outputs only (outputs/figures, outputs/tables).
@@ -320,6 +324,60 @@ site_vars_growth <- function(t01, t02, t07, metric = SITE_VARS_METRIC,
   out
 }
 
+# The keys and the values (text, with a thousands mark) of the caption of
+# fig_03 (task 20.2, 2026-11-28; Decision 28 point 5; vy1), from the
+# committed tables only.
+#   t01  : tbl_01_reserve_growth.csv (the reserves: a reserve that is not in
+#          tbl_03 is not in the network)
+#   t03  : tbl_03_reserve_network.csv (one row for each network reserve)
+#   t03b : tbl_03b_pinch_points.csv (one row for each pinch point)
+#   t13  : tbl_13_network_links.csv (link_role, is_bridge)
+#   t14p : tbl_14_pinch_variant_comparison.csv (tests, choice_label)
+#   edge_roles : MAP_FIG03_EDGE_ROLES
+# Returns a named character vector; the names are the keys ("fig03.n_nodes").
+# A list of names is in byte order, ", " between names, or "none".
+# It stops if a test of t14p has two labels.
+site_vars_fig03 <- function(t01, t03, t03b, t13, t14p,
+                            edge_roles = MAP_FIG03_EDGE_ROLES) {
+  n <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
+  b <- function(v) toupper(trimws(v)) == "TRUE"
+  names_or_none <- function(x) {
+    if (length(x) == 0) "none" else paste(sort(x, method = "radix"),
+                                          collapse = ", ")
+  }
+  ed <- t13[t13$link_role %in% edge_roles, , drop = FALSE]
+  tier <- as.integer(t03b$pinch_tier)
+  cell <- t03b$grid10_id
+  per_cell <- table(cell)
+  t1 <- table(t03b$state[tier == 1L])
+  t1 <- t1[order(names(t1), method = "radix")]
+  tests <- unique(t14p$tests)
+  lab <- vapply(tests, function(z) {
+    v <- unique(t14p$choice_label[t14p$tests == z])
+    if (length(v) != 1L) {
+      stop("site_vars_fig03(): the test ", z, " of tbl_14 has ", length(v),
+           " labels.", call. = FALSE)
+    }
+    v
+  }, character(1))
+  c("fig03.n_nodes" = n(length(unique(t03$node_id))),
+    "fig03.n_reserves" = n(nrow(t03)),
+    "fig03.n_links" = n(nrow(ed)),
+    "fig03.n_bridges" = n(sum(b(ed$is_bridge))),
+    "fig03.n_linchpin_nodes" = n(length(unique(t03$node_id[b(t03$linchpin)]))),
+    "fig03.n_pinch" = n(nrow(t03b)),
+    "fig03.n_tier1" = n(sum(tier == 1L)),
+    "fig03.n_tier2" = n(sum(tier == 2L)),
+    "fig03.n_tier3" = n(sum(tier == 3L)),
+    "fig03.n_cells10" = n(length(per_cell)),
+    "fig03.n_cells10_two" = n(sum(per_cell > 1L)),
+    "fig03.tier1_states" = if (length(t1) == 0) "none" else
+      paste0(names(t1), " (", as.integer(t1), ")", collapse = ", "),
+    "fig03.variants" = paste(paste(tests, lab), collapse = "; "),
+    "fig03.not_in_network" = names_or_none(
+      t01$unit_name[!t01$unit_id %in% t03$unit_id]))
+}
+
 # The lines of site/_variables.yml: one block for each first part of the
 # keys, the keys in byte order, each value as a quoted text.
 site_variables_lines <- function(vars) {
@@ -484,6 +542,28 @@ site_self_test <- function() {
   vg_bad7 <- tryCatch({ site_vars_growth(t01, t02, t07_bad, "change_pct", 2014L)
                         FALSE }, error = function(e) TRUE)
   yl <- site_variables_lines(c("b.x" = "1", "a.y" = "q\"r"))
+  # (2026-11-28, task 20.2) The caption of fig_03 from made-up tables.
+  v3 <- site_vars_fig03(
+    t01 = data.frame(unit_id = c("1", "2", "3", "9"),
+                     unit_name = c("A", "B", "C", "Z"), stringsAsFactors = FALSE),
+    t03 = data.frame(unit_id = c("1", "2", "3"), node_id = c("1", "1", "2"),
+                     linchpin = c("TRUE", "TRUE", "FALSE"), stringsAsFactors = FALSE),
+    t03b = data.frame(pinch_tier = c("1", "2", "3"), grid10_id = c("5", "5", "6"),
+                      state = c("S2", "S1", "S1"), stringsAsFactors = FALSE),
+    t13 = data.frame(link_role = c("edge", "edge", "block"),
+                     is_bridge = c("TRUE", "FALSE", NA), stringsAsFactors = FALSE),
+    t14p = data.frame(tests = c("g", "r", "r"),
+                      choice_label = c("sensitive", "robust", "robust"),
+                      stringsAsFactors = FALSE),
+    edge_roles = "edge")
+  v3_bad <- tryCatch({
+    site_vars_fig03(data.frame(unit_id = "1", unit_name = "A"),
+                    data.frame(unit_id = "1", node_id = "1", linchpin = "FALSE"),
+                    data.frame(pinch_tier = "1", grid10_id = "1", state = "S"),
+                    data.frame(link_role = "edge", is_bridge = "FALSE"),
+                    data.frame(tests = c("r", "r"), choice_label = c("robust", "sensitive")),
+                    edge_roles = "edge")
+    FALSE }, error = function(e) TRUE)
   links <- site_links_block(data.frame(name = "tbl_99_b", rows = 3080),
                             "https://example.org/r")
   la <- site_links_all(c("b.csv", "a.md"), "https://example.org/r")
@@ -537,6 +617,14 @@ site_self_test <- function() {
       identical(unname(vg0[c("fig01.no_panel", "fig02.n_not_drawn",
                              "fig02.not_drawn")]), c("none", "0", "none")) &&
       vg_bad7,
+    "vy1 (task 20.2): the counts of fig_03; the tier-1 states; the variant labels; a test with two labels stops" =
+      identical(unname(v3[c("fig03.n_nodes", "fig03.n_reserves", "fig03.n_links",
+                            "fig03.n_bridges", "fig03.n_linchpin_nodes",
+                            "fig03.n_pinch", "fig03.n_tier1", "fig03.n_cells10",
+                            "fig03.n_cells10_two", "fig03.tier1_states",
+                            "fig03.variants", "fig03.not_in_network")]),
+                c("2", "3", "2", "1", "1", "3", "1", "2", "1", "S2 (1)",
+                  "g sensitive; r robust", "Z")) && v3_bad,
     "vy1: the YAML lines: the groups and the keys in byte order, quoted values" =
       identical(yl[-(1:2)], c("a:", "  y: \"q\\\"r\"", "b:", "  x: \"1\"")),
     "link lists: the rows with a thousands mark; the files sorted" =

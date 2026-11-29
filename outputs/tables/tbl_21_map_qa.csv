@@ -12,6 +12,8 @@
 "test case","test case","STEP 19.1: K1 (i): a call that is not on the list is found","pass",TRUE
 "test case","test case","STEP 19.1: K1 (i): a decimal degree in a text is found","pass",TRUE
 "test case","test case","STEP 19.1: K1 (i): a coordinate with more decimals than MAP_DIGITS is found","pass",TRUE
+"test case","test case","STEP 19.1: K1 (i), kp1: the points of a marker layer are read (lat, lng), with their pane","pass",TRUE
+"test case","test case","STEP 19.1: K1 (i), kp1: a marker point that is not allowed, or allowed only in another pane, is found","pass",TRUE
 "test case","test case","STEP 19.1: save: written, then the same (time stamp kept); a file over the limit stops","pass",TRUE
 "test case","test case","STEP 19.1: save: one self-contained file, no script from another place","pass",TRUE
 "test case","test case","STEP 19.2: read and check: a made-up map file passes each check","pass",TRUE
@@ -21,6 +23,7 @@
 "test case","test case","STEP 19.2: a script from another place is found","pass",TRUE
 "test case","test case","STEP 19.2: a call that is not on the list is found","pass",TRUE
 "test case","test case","STEP 19.2: a file over the size limit is found","pass",TRUE
+"test case","test case","STEP 19.2: kp1: the marker of a file is read (lat, lng) with its pane; a moved marker, or one allowed only in another pane, is found","pass",TRUE
 "test case","test case","STEP 19.2: chart: one bar with its id and its hover text passes; a lng/lat object is found","pass",TRUE
 "test case","test case","STEP 19.2: hover text: the name and the fields, unescaped","pass",TRUE
 "fig_01_growth_ranking.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
@@ -33,8 +36,8 @@
 "fig_01_growth_ranking.html","texts","no text of the file holds a decimal degree (as check h)","0 texts",TRUE
 "fig_02_growth_animation.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_02_growth_animation.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_02_growth_animation.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,026,202 bytes",TRUE
-"fig_02_growth_animation.html","file","the MD5 of the file (read by check l of STEP 18.2)","7844afe998744b602ae4fcbef0a9864d",TRUE
+"fig_02_growth_animation.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,026,351 bytes",TRUE
+"fig_02_growth_animation.html","file","the MD5 of the file (read by check l of STEP 18.2)","b5ea1bc6aba0fb502c855d256b03c555",TRUE
 "fig_02_growth_animation.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, addPolygons, addLayersControl, addLegend",TRUE
 "fig_02_growth_animation.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
 "fig_02_growth_animation.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","164,389 points; 0 not allowed; 0 objects that are not pairs",TRUE
@@ -51,3 +54,52 @@
 "fig_02_growth_animation.html","rounds","the colours: each colour is the colour of the class in the legend of scripts/05","0 not the colour",TRUE
 "fig_02_growth_animation.html","rounds","the first view: the colours, the popups and the labels of the layer are those of MAP_FIG02_FIRST","2022",TRUE
 "fig_02_growth_animation.html","layers","the legend: the classes and the colours of scripts/05, with No estimate","7 classes",TRUE
+"fig_02_growth_animation.html","texts","the heading of the legend holds the title and the line of the census caveat (T2, ec1)","the title and the caveat",TRUE
+"test case","test case","STEP 20.1: read guard: a listed CSV file is read as text; a layer of a GeoPackage by its name","pass",TRUE
+"test case","test case","STEP 20.1: read guard: a file that is not on the list, and a list with a tiger file, stop","pass",TRUE
+"test case","test case","STEP 20.1: 10 km cell: 4 corners and the first point again; a centre to lng/lat with 5 decimals","pass",TRUE
+"test case","test case","STEP 20.1: layers: 3 nodes (1 cut node), 2 paths (1 bridge), 2 cells of 10 km for 3 pinch points (1 cell with two)","pass",TRUE
+"test case","test case","STEP 20.1: classes: a stable linchpin, two pendant nodes; the cell of tiers 2 and 1 has tier 1","pass",TRUE
+"test case","test case","STEP 20.1: hover: the label of each path and cell; the reserves of a node with their states; each pinch point of a cell","pass",TRUE
+"test case","test case","STEP 20.1: markers: the points of the node and pinch-point marks are read (lat, lng arrays)","pass",TRUE
+"test case","test case","STEP 20.1: K1 (i): the map of made-up layers passes (each check)","pass",TRUE
+"test case","test case","STEP 20.1: K1 (i), kp1: a node point that is allowed only in the pane of the paths is found","pass",TRUE
+"test case","test case","STEP 20.1: legend: the title, the label of the paths, one symbol for each label; no address","pass",TRUE
+"test case","test case","STEP 20.1: save: the map of made-up layers is written","pass",TRUE
+"test case","test case","STEP 20.4: read and check: the map of made-up layers passes each check","pass",TRUE
+"test case","test case","STEP 20.4: a node mark that is moved is found (K1 (ii) and the centroid)","pass",TRUE
+"test case","test case","STEP 20.4: a pinch-point mark with the colour of another class is found","pass",TRUE
+"test case","test case","STEP 20.4: a path that is not in the file is found","pass",TRUE
+"test case","test case","STEP 20.4: a legend with an address is found","pass",TRUE
+"test case","test case","STEP 20.4: a cell outline with a point that is not a corner is found","pass",TRUE
+"test case","test case","STEP 20.4: a cell whose hover text lists fewer pinch points is found","pass",TRUE
+"test case","test case","STEP 20.4: a reserve fill that is not the fill of the PNG file is found (cf2)","pass",TRUE
+"fig_03_reserve_network.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
+"fig_03_reserve_network.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
+"fig_03_reserve_network.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,565,569 bytes",TRUE
+"fig_03_reserve_network.html","file","the MD5 of the file (read by check l of STEP 18.2)","558fc8c9451d9a48ecd76ca3179a5a19",TRUE
+"fig_03_reserve_network.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addPolylines, addCircleMarkers, addLayersControl, addControl",TRUE
+"fig_03_reserve_network.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
+"fig_03_reserve_network.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","175,666 points; 0 not allowed; 0 objects that are not pairs",TRUE
+"fig_03_reserve_network.html","coordinates","no point has more decimals than MAP_DIGITS (rd1)","0 points",TRUE
+"fig_03_reserve_network.html","bounds","fitBounds and the fit of onRender hold one box: it holds each point and is no wider than needed","the same box",TRUE
+"fig_03_reserve_network.html","bounds","the data limits of the file are the range of the points","the range",TRUE
+"fig_03_reserve_network.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","4 and 10",TRUE
+"fig_03_reserve_network.html","texts","no text of the file holds a decimal degree (as check h)","0 of 2859 texts",TRUE
+"fig_03_reserve_network.html","layers","the panes are those of fig_03, each with its zIndex of MAP_PANES (pn1)","7 panes",TRUE
+"fig_03_reserve_network.html","layers","each call with a point is in a pane (kp1)","0 calls with no pane",TRUE
+"fig_03_reserve_network.html","layers","the state lines: one layer, no fill, one feature for each state, the sources in the attribution (tx1)","1 layer(s)",TRUE
+"fig_03_reserve_network.html","layers","the reserves: one layer, the fill of the PNG file at MAP_FILL_OPACITY and the INK outline, one feature for each reserve with a polygon, with its name and state (cf2, fo1, oh2)","56 of 56 reserves; the fill and the outline as set",TRUE
+"fig_03_reserve_network.html","paths","one line for each edge of tbl_13, by its pair; the colour and the width of a link or a bridge link","73 lines; 73 edges; 13 bridge links",TRUE
+"fig_03_reserve_network.html","paths","the hover text of each line: the pair, the link, the cost, the length and the gap of tbl_13, and the label (hf1, tx1)","0 of 73 not as tbl_13",TRUE
+"fig_03_reserve_network.html","nodes","one mark for each node of tbl_03, and one ring for each cut node, by their node id","47 nodes; 12 rings",TRUE
+"fig_03_reserve_network.html","nodes","each mark and ring is at the centroid of the union of the polygons of its node (Decision 29 point 4)","0 not at the centroid",TRUE
+"fig_03_reserve_network.html","nodes","the class of each mark (its colour and its radius) is the class of its node in tbl_03 (mk1)","0 not the class",TRUE
+"fig_03_reserve_network.html","nodes","the hover text of each mark: the name of its node and the fields of MAP_FIG03_HOVER_NODE (hf1)","0 not as tbl_03",TRUE
+"fig_03_reserve_network.html","pinch points","one outline for each 10 km cell of tbl_03b, with the 4 corners of its cell (N1, pm1)","194 outlines; 194 cells; 0 not the corners",TRUE
+"fig_03_reserve_network.html","pinch points","one mark for each 10 km cell at the centre of its cell, with the class of its highest tier; tier 1 in its own pane (pm1, pn1)","194 marks; 0 not as the cell",TRUE
+"fig_03_reserve_network.html","pinch points","the hover text of each cell lists each pinch point of the cell (its tier and its links, as tbl_03b), with the note (hf1, tx1)","200 pinch points listed; 200 in tbl_03b; 0 cells not as tbl_03b",TRUE
+"fig_03_reserve_network.html","pinch points","each centre of tbl_03b is the centre of its 10 km cell of the analysis grid (Decision 20 p1)","each centre",TRUE
+"fig_03_reserve_network.html","layers","the check boxes: the paths, the nodes and the pinch points, each layer in its group (lc2)","Modelled paths, Nodes, Road pinch points",TRUE
+"fig_03_reserve_network.html","layers","the legend: one control with the title, the label of the paths and of the pinch points, each class that has a mark; no address (lg2, tx1)","12 labels",TRUE
+"sources","sources","the reserve outlines of boundary_reserves_all_7755.gpkg and of stats_reserve_census_7755.gpkg have the same vertices (ro1)","56 of 56 reserves; 56 in the stats layer",TRUE
