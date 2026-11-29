@@ -7,7 +7,8 @@ Week 19 (Decision 29; task 19.3). The headings, the labels, the captions
 and the alt texts are drafts of the chat; the narrative is the author's
 (Week 21). Each figure is a frame of its file in widgets/ (fr1 of task
 19.2), with a link to its PNG file; its description is the div that its
-aria-describedby names (check c of STEP 18.2, task 19.4). The numbers of the captions come from
+aria-describedby names (check c of STEP 18.2, task 19.4). The CSS rule of the
+frames (the class tn-map) is in _quarto.yml (fh1 of task 20.1). The numbers of the captions come from
 _variables.yml (vy1): do not write a number by hand. The tables come from
 scripts/11_build_site.R: do not edit the files in tables/ by hand. -->
 
@@ -36,12 +37,6 @@ scripts/11_build_site.R: do not edit the files in tables/ by hand. -->
 ## `fig_02_growth_animation`
 
 ```{=html}
-<style>
-/* mp1 (task 19.3): a map frame is taller on a narrow screen, so that the
-   map at its minimum zoom and its controls fit one above the other. */
-.tn-map { border: 0; width: 100%; height: 620px; }
-@media (max-width: 767.98px) { .tn-map { height: 780px; } }
-</style>
 <iframe class="tn-map" src="widgets/fig_02_growth_animation.html" aria-describedby="desc-fig_02_growth_animation" title="Interactive map: the within-reserve tiger estimate of each tiger reserve of India in 2014, 2018 and 2022" loading="lazy"></iframe>
 ```
 
