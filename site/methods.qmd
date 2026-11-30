@@ -5,10 +5,10 @@ title: "Methods"
 <!-- Skeleton of Week 18 (Decision 28 m1; t1 of task 18.4). The table below
 is a draft of the chat: rows 1-27 are the table "Fixed Decisions" of
 docs/handoff.md (2026-11-21), word for word; row 28 is new. The author's edit
-is in Week 20. -->
+is in Week 21. -->
 
 ::: {.callout-note appearance="simple"}
-**Placeholder** — the author's text (Week 20).
+**Placeholder** — the author's text (Week 21).
 :::
 
 ## Decisions

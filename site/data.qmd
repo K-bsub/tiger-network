@@ -4,17 +4,17 @@ title: "Data & References"
 
 <!-- Skeleton of Week 18 (Decision 28 m1; t1 of task 18.4). The list of the
 data sources is a draft of the chat from docs/data-sources.md; the author's
-edit is in Week 20. The list of the tables comes from scripts/11_build_site.R:
+edit is in Week 21. The list of the tables comes from scripts/11_build_site.R:
 do not edit the files in tables/ by hand. -->
 
 ::: {.callout-note appearance="simple"}
-**Placeholder** — the author's text (Week 20).
+**Placeholder** — the author's text (Week 21).
 :::
 
 ## Data sources
 
 ::: {.callout-note appearance="simple"}
-**Draft (chat)** — from `docs/data-sources.md`. The author's edit is in Week 20.
+**Draft (chat)** — from `docs/data-sources.md`. The author's edit is in Week 21.
 :::
 
 - **Tiger population.** National Tiger Conservation Authority and Wildlife
@@ -51,5 +51,5 @@ do not edit the files in tables/ by hand. -->
 
 ## References
 
-The reference list follows in Week 20, after each entry is verified
+The reference list follows in Week 21, after each entry is verified
 (Decision 28 point 3).

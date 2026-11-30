@@ -15,7 +15,7 @@ from scripts/11_build_site.R: do not edit the files in tables/ by hand. Do
 not add a total of a table with "<3" values (Decision 22 point 9). -->
 
 ::: {.callout-note appearance="simple"}
-**Placeholder** — the author's text (Week 20).
+**Placeholder** — the author's text (Week 21).
 :::
 
 ## `fig_04_suitability_classes`
@@ -61,7 +61,7 @@ not add a total of a table with "<3" values (Decision 22 point 9). -->
 ## Effort
 
 ::: {.callout-note appearance="simple"}
-**Placeholder** — the author's text (Week 20).
+**Placeholder** — the author's text (Week 21).
 :::
 
 ### `fig_06_effort_gistar`

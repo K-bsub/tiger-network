@@ -15,7 +15,7 @@ neighbours) are text. The tables come from scripts/11_build_site.R: do not
 edit the files in tables/ by hand. -->
 
 ::: {.callout-note appearance="simple"}
-**Placeholder** — the author's text (Week 20).
+**Placeholder** — the author's text (Week 21).
 :::
 
 ## `fig_07_sdm_current`

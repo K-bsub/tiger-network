@@ -4,7 +4,7 @@ subtitle: "Growth, connectivity and habitat suitability across India's tiger res
 ---
 
 ::: {.callout-note appearance="simple"}
-**Placeholder** — the author's text (Week 20).
+**Placeholder** — the author's text (Week 21).
 :::
 
 This project joins two earlier efforts: the growth analysis of seven reserves

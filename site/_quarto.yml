@@ -28,6 +28,11 @@ format:
     theme: cosmo
     page-layout: full
     toc: true
+    # ly1 (task 20.6): a wider body column, so that a wide window has a small
+    # empty area at the left (the layout item of Week 18) and the map frames
+    # are wider. The text lines are longer too.
+    grid:
+      body-width: 1200px
     # mp1 (task 19.3) and fh1 (task 20.1): one CSS rule for the map frames of
     # each page (the class tn-map). A map frame is taller on a narrow screen,
     # so that the map at its minimum zoom and its controls fit one above the

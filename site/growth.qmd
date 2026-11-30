@@ -8,18 +8,20 @@ and the alt texts are drafts of the chat; the narrative is the author's
 (Week 21). Each figure is a frame of its file in widgets/ (fr1 of task
 19.2), with a link to its PNG file; its description is the div that its
 aria-describedby names (check c of STEP 18.2, task 19.4). The CSS rule of the
-frames (the class tn-map) is in _quarto.yml (fh1 of task 20.1). The numbers of the captions come from
+frames (the class tn-map) is in _quarto.yml (fh1 of task 20.1). The frame of
+fig_01 is at most 900 px wide (cw1 of task 20.6): the chart keeps its size
+when the body is wide (ly1). The numbers of the captions come from
 _variables.yml (vy1): do not write a number by hand. The tables come from
 scripts/11_build_site.R: do not edit the files in tables/ by hand. -->
 
 ::: {.callout-note appearance="simple"}
-**Placeholder** — the author's text (Week 20).
+**Placeholder** — the author's text (Week 21).
 :::
 
 ## `fig_01_growth_ranking`
 
 ```{=html}
-<iframe src="widgets/fig_01_growth_ranking.html" aria-describedby="desc-fig_01_growth_ranking" title="Interactive chart: the tiger reserves of India ranked by the change of the within-reserve tiger estimate" loading="lazy" style="border:0;width:100%;aspect-ratio:0.75;"></iframe>
+<iframe src="widgets/fig_01_growth_ranking.html" aria-describedby="desc-fig_01_growth_ranking" title="Interactive chart: the tiger reserves of India ranked by the change of the within-reserve tiger estimate" loading="lazy" style="border:0;width:100%;max-width:900px;aspect-ratio:0.75;"></iframe>
 ```
 
 ::: {.callout-note appearance="simple"}
