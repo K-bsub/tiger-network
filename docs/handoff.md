@@ -99,11 +99,11 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 20 in progress — tasks 20.1–20.6 done (the process choices of the maps of `fig_03`–`fig_08`; the interactive `fig_03`–`fig_08` and their QA; the checks across the map files; the layout and the placeholder notes); Week 19 complete and pushed** · 2026-11-29
+## Current state  ·  **Week 20 done to task 20.7 (the interactive `fig_03`–`fig_08` and their QA; the checks across the map files; the layout and the placeholder notes; the docs and the Week-21 plan); task 20.8, the commit of the docs, by the author; next Week 21** · 2026-11-29
 
 ### Where the project is
 
-- **Week 20 so far (2026-11-28 to 2026-11-29; tasks 20.1–20.6; full
+- **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:
     `cf1bf3d` (the analysis files of tasks 19.3–19.4, with a `docs:`
@@ -208,10 +208,14 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     STEP 18.2 72 of 72.
     - The author's choices: ly1, ph1, nl0, cw1 (each the chat's
       recommendation).
-    - Not committed yet (task 20.8, or earlier if the author chooses; the
-      push deploys the site).
-  - **Next: task 20.7** — the docs of Week 20 and the Week-21 plan. Then
-    20.8 (the commits).
+    - Committed and pushed by the author (`7d1655b`, `0d81d33`,
+      `89519fc`); the push deployed the site.
+  - Task 20.7 (2026-11-29): the docs of Week 20 checked against the code
+    and the runs; the Week-21 plan in `project-plan.md` (a draft); the
+    Week-21 entry point and the Week-20 log entry here; `README.md`;
+    `references.md`.
+  - **Next: task 20.8** — the commit of the docs of task 20.7 and the push
+    (by the author). Then Week 21, task 21.1.
 - **Week 19 so far (2026-11-26 to 2026-11-27; tasks 19.1–19.5; full record:
   Decision 29 and the change log in `methodology.md`):**
   - Task 18.8 is done: the docs commit `3bac6f1` (2026-11-21), pushed.
@@ -445,8 +449,9 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
   **Stage 4 (the story site; Weeks 18–22 since W19a):** Week 18 complete
   (2026-11-21) — the skeleton is live. Week 19 complete
   (2026-11-27; tasks 19.1–19.6): the interactive `fig_01` and `fig_02`
-  are live. Week 20: tasks 20.1–20.6 done (2026-11-28 to 2026-11-29;
-  tasks 20.1–20.5 committed and pushed; task 20.6 not yet committed).
+  are live. Week 20 done to task 20.7 (2026-11-28 to 2026-11-29): each of
+  the eight figures is an interactive map or chart on the site; tasks
+  20.1–20.6 are committed and pushed; task 20.8 commits the docs.
 - **Week 15 in short** (full record: Decision 25 and the change log in
   `methodology.md`):
   - **Decision 25** (task 15.1): the prediction and its published form,
@@ -492,44 +497,40 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
   `scripts/00a` list follows the code; `sfdep`, `spatstat.*` and
   `predicts` are out of it.)*
 
-### Week-20 entry point
+### Week-21 entry point
 
-*(Written 2026-11-27 at the Week-19 docs close (task 19.5). Read the
-Week-20 plan in `project-plan.md` first. The Week-19 entry point is in git
+*(Written 2026-11-29 at the Week-20 docs close (task 20.7). Read the
+Week-21 plan in `project-plan.md` first. The Week-20 entry point is in git
 history.)*
 
-- **Done: Week 19, tasks 19.1–19.5** (2026-11-26 to 2026-11-27). Task
-  19.6: the commits (`analysis:`, `site:` and `docs:` separate) and the
-  push, by the author; the push deploys the Growth page with the
-  interactive `fig_01` and `fig_02`. Nothing under `data/` may be staged.
-- **Task 20.1 — the process choices of the maps of `fig_03`–`fig_08`**,
-  before any code: the STEPs; the source of the reserve outlines; the
-  hover fields; the title, the legend and the labels of each map file
-  (T2); the calls of each map; the allowed kinds of points of each layer
-  for K1; the frames. Then 20.2 (`fig_03`), 20.3 (`fig_04`–`fig_06`), 20.4
-  (`fig_07`, `fig_08`), 20.5 (the QA), 20.6 (the layout item), 20.7 (docs;
-  the Week-21 plan), 20.8 (commit).
-  *(2026-11-28: task 20.1 done — see "Week 20 so far". Next: task 20.2.)*
-  *(2026-11-28: task 20.2 done — see "Week 20 so far". Next: task 20.3.)*
-  *(2026-11-29: task 20.3 done — see "Week 20 so far". Next: task 20.4.)*
-  *(2026-11-29: task 20.4 done — see "Week 20 so far". Next: task 20.5.)*
-  *(2026-11-29: task 20.5 done — see "Week 20 so far". Next: task 20.6.)*
-  *(2026-11-29: task 20.6 done — see "Week 20 so far". Next: task 20.7.)*
-- **Read before Week 20:** the Week-20 plan and pitfalls in
-  `project-plan.md`; Decision 29 (all points, with the dated notes of
-  2026-11-26 and 2026-11-27); the change log of tasks 19.2–19.4 (the
-  process choices, and the author's choices of task 19.3); the
-  "Published form" points of Decisions 20, 25, 26 and 27.
-- **Files for the Week-20 chat:** the docs; `R/00_config.R` (`SITE_*`,
-  `MAP_*`, `MAP_QA_*`), `R/00_functions_map.R`, `R/00_functions_site.R`,
-  `scripts/11_build_site.R`, `scripts/12_build_maps.R`; `site/_quarto.yml`
-  and the seven pages; the code that builds the layers of `fig_03`–`fig_08`
-  (`scripts/07`, `scripts/09`, `scripts/10`: the paths, the 0.2° cells,
-  the 10 km cells, the node marks); `.github/workflows/publish.yml` (the
-  author edits it). No data file (rule d1).
-- **Run order:** source `scripts/11`, source `scripts/12`, `quarto render
-  site` in the Terminal, source `scripts/11` again. A new QA table needs
-  one more render (the list of the Data page).
+- **Done: Week 20, tasks 20.1–20.7** (2026-11-28 to 2026-11-29). Task
+  20.8: the commit of the docs of task 20.7 and the push, by the author (no
+  file of `site/` changes, so no deploy). Nothing under `data/` may be
+  staged.
+- **Task 21.1 — the process choices before the text:** the order of the
+  work; the place of the Limitations; the headings of the figure sections;
+  the column of the Story page; the items of the narrow screen and their
+  week; a check that no "Placeholder" or "Draft (chat)" note is left. Then
+  21.2 (the text of the pages), 21.3 (the captions and the descriptions),
+  21.4 (the texts in the map files), 21.5 (the Limitations, Methods, Data &
+  References), 21.6 (the narrow screen), 21.7 (accessibility and QC), 21.8
+  (docs; the Week-22 plan), 21.9 (commit).
+- **Read before Week 21:** the Week-21 plan and pitfalls in
+  `project-plan.md`; the change log of tasks 20.1–20.6; Decision 28
+  (points 3, 5 and 8) and Decision 29 (point 10 and its Limitations); the
+  "Published form" points of Decisions 20, 25, 26 and 27;
+  `docs/sensitive-data-policy.md` §3; "Results by stage" below (each number
+  in a page text is a key of `site/_variables.yml`); "References still to
+  verify" below.
+- **Files for the Week-21 chat:** the docs; `site/_quarto.yml`, the seven
+  pages and `site/_variables.yml`; `R/00_config.R` (the blocks `SITE_*`
+  and `MAP_*`: the texts of the map files), `R/00_functions_site.R` (the
+  functions `site_vars_*`), `scripts/11_build_site.R`,
+  `scripts/12_build_maps.R`; `docs/references.md`. No data file (rule d1).
+- **Run order:** for a page text only — source `scripts/11`, `quarto
+  render site` in the Terminal, source `scripts/11` again. For a text of a
+  map file — source `scripts/11`, source `scripts/12`, the render, source
+  `scripts/11` again. The QA needs an R session that uses UTF-8.
 
 ### Results by stage (a record for the write-up of Weeks 17–21)
 
@@ -615,6 +616,20 @@ history.)*
   19.2 52 of 52 (`tbl_21_map_qa.csv`), STEP 18.2 57 of 57. Record:
   `methodology.md`, change log, 2026-11-26 and 2026-11-27, tasks
   19.3–19.4.
+- **Week 20 — the interactive maps of `fig_03`–`fig_08`.** Each figure of
+  the site is now an interactive map or chart in a frame, with a draft
+  caption, a draft description and a link to its PNG file: `fig_03` (4.57
+  MB; 73 edge paths at 1 km, 47 node marks, 200 pinch points in 194 cells
+  of 10 km), `fig_04` and `fig_05` (7.10 MB each; the 6,969 model cells
+  with the class or the value; the hatch of 32 cells), `fig_06` (5.73 MB;
+  the effort Gi\* class), `fig_07` (6.47 MB; the class of the current; 97
+  Stage-2 paths) and `fig_08` (4.38 MB; 94 paths of `main` through the
+  cell centres; 97 Stage-2 paths). R13: 170 of the 200 pinch-point marks
+  are more than 0.5 km from their line (the maximum 6.52 km). The map
+  files of a page: 4.2–19.9 MB raw, about 16–25 % as gzip; `_site/` 42.1
+  MB. QA: STEP 20.4 201 of 201 (`tbl_21` 257 of 257), STEP 18.2 72 of 72.
+  Record: `methodology.md`, change log, 2026-11-28 and 2026-11-29, tasks
+  20.1–20.7.
 
 ### Files that later weeks read
 
@@ -1199,6 +1214,50 @@ of closed one-time work are in git history.)*
 
 *(Weeks 0–13: git history, and the change log of `methodology.md` with its
 archive.)*
+
+### Week 20 — the interactive maps of `fig_03`–`fig_08`, their QA and the layout · 2026-11-28 to 2026-11-29
+- Entry state: Week 19 complete and pushed (`cf1bf3d`, `2717e71`).
+- Did: task 20.1 the process choices of the maps; task 20.2 `fig_03`
+  (STEP 20.1) and the QA STEP 20.4, with the path of the markers in K1;
+  task 20.3 `fig_04`–`fig_06` (STEP 20.2); task 20.4 `fig_07` and `fig_08`
+  (STEP 20.3); task 20.5 the checks across the map files (R13, the sizes,
+  the frames); task 20.6 the layout in a wide window and the placeholder
+  notes; task 20.7 the docs and the Week-21 plan.
+- Decisions made: none (Decision 29 fixes the layers). Choices: task 20.1
+  wk1, sp1, ro1, oh1, hf1, tx1, ec1, lg2, mk1, pm1, lc2, pn1, rn1, cc1,
+  rg1, kp1, fh1, hs1; task 20.2 so1, cf2 with fo1, oh2, cv1, rd1 (cf2 is
+  not the chat's recommendation); task 20.3 co1, ca1, sr1, and wk1 again
+  (task 20.4 stays in Week 20); task 20.4 nz1, and im1 (a change of the
+  chat to check b, stated before the run); task 20.5 r1, ro1, pz1, fa1;
+  task 20.6 ly1, ph1, nl0, cw1.
+- Outputs: STEPs 20.1–20.4 of `scripts/12_build_maps.R`; the sections of
+  tasks 20.2–20.5 in `R/00_functions_map.R`; `site_vars_fig03()`,
+  `site_vars_fig04()`, `site_vars_fig06()`, `site_vars_fig07()` and the
+  new checks of STEP 18.2 in `R/00_functions_site.R` and `scripts/11`; the
+  `MAP_*` blocks of tasks 20.2–20.5 in `R/00_config.R`; `site/widgets/`
+  (8 files), `site/_variables.yml` (65 keys), the frames of the
+  Connectivity, Habitat and Check pages, the CSS rule of the frames and
+  `grid: body-width` in `site/_quarto.yml`; `tbl_21_map_qa.csv` (257
+  rows); `tbl_20_site_qa.csv` (72 rows); the docs. Commits by the author:
+  `2c1e752`; `ddef281`, `cf30d99`, `32c0697`; `a11abf0`, `4ae8789`,
+  `1292ba0`; `9bd9b8d`, `e221c21`, `51ecc50`; `9c12e6d`, `7bd7bd4`;
+  `7d1655b`, `0d81d33`, `89519fc`. The commit of the docs of task 20.7 is
+  task 20.8.
+- Gotchas found: see "Known gotchas" (the arrays of the markers; the
+  pointer and the panes; a fill with `fill = FALSE`; `SDM_ID_BASE`; the
+  colours of `viridisLite`; a gradient in a legend; the layer id of
+  `leaflet`; "°" as an escape and the UTF-8 session; the start size of a
+  map).
+- Errors of the chat: the question cf of task 20.2 (the PNG file of
+  `fig_03` has a reserve fill); the size forecasts of `fig_03` (1 byte),
+  `fig_07` and `fig_08`, and the count forecast of STEP 20.4 in task 20.4;
+  the en dash of the code of task 20.4 (fixed in task 20.5). Found by the
+  chat's own tests before delivery: `SDM_ID_BASE`, two made-up tables, the
+  "°" escape.
+- Carried forward / next session: task 20.8 (the commit of the docs of
+  task 20.7, by the author); then Week 21, task 21.1. For Week 21: the
+  author's text, the edit of the drafts, the Limitations (the sizes, R13),
+  the narrow screen (nl0), the column of the Story page.
 
 ### Week 19 — Decision 29, the interactive `fig_01` and `fig_02`, and their QA · 2026-11-26 to 2026-11-27
 - Entry state: Week 18 complete and committed (`3bac6f1`, pushed).

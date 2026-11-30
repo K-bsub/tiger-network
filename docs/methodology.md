@@ -2,15 +2,17 @@
 
 **Project:** India's Tiger Network
 **Author:** Kiran Balasubramanian
-**Status:** **Week 20 in progress (2026-11-29): tasks 20.1–20.6 done —
+**Status:** **Week 20 done to task 20.7 (2026-11-28 to 2026-11-29) —
 the process choices of the maps of `fig_03`–`fig_08`; the interactive
 `fig_03` (STEP 20.1); the interactive `fig_04`, `fig_05` and `fig_06`
 (STEP 20.2); the interactive `fig_07` and `fig_08` (STEP 20.3); their QA
 and the checks across the map files (R13, the sizes, the frames; STEP
 20.4: 201 of 201; `tbl_21` 257 of 257; STEP 18.2: 72 of 72) (the change
 log, 2026-11-28 and 2026-11-29); the layout in a wide window and the
-placeholder notes (task 20.6). Next: task 20.7, the docs of Week 20 and the
-Week-21 plan.** **Week 19 complete
+placeholder notes (task 20.6); the docs and the Week-21 plan (task 20.7).
+Task 20.8: the commit of the docs, by the author. Next: Week 21 — the
+author's text, the edit of the drafts, the Limitations and the narrow
+screen.** **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
 closed); the process choices of the maps and the chart; the interactive
@@ -149,8 +151,9 @@ the checks across the map files — R13 (170 of the 200 pinch-point marks of
 `_site/` (42.1 MB), and the class, the lazy load and the CSS rule of the
 frames. **Task 20.6 (2026-11-29):** a wider body column in a wide window
 (`grid: body-width: 1200px`; the frame of `fig_01` at most 900 px wide) and
-the placeholder notes of the pages set to Week 21. **Next:** task 20.7 —
-the docs of Week 20 and the Week-21 plan.
+the placeholder notes of the pages set to Week 21. **Task 20.7
+(2026-11-29):** the docs close and the Week-21 plan. **Next:** Week 21,
+task 21.1 — the process choices before the text.
 Earlier stages: **Stage 1 (Growth) complete in Week 7; Stage 2
 (Connectivity) complete in Week 12** — least-cost paths (Decisions 17–18),
 the reserve network (Decision 19) and road pinch points (Decision 20; they
@@ -6261,6 +6264,46 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 ## Change log
 
 *(Records as-built changes to data, code, or scope during execution.)*
+
+### 2026-11-29 — Week 20, task 20.7: docs close; the Week-21 plan
+
+- **No rule, value, data layer, table, script or site file changed; no
+  run.** The docs of tasks 20.1–20.6 were checked against the code and the
+  runs of 2026-11-28 and 2026-11-29. Tasks 20.1–20.6 are committed and
+  pushed (the last commits `7d1655b`, `0d81d33`, `89519fc`; the push of
+  task 20.6 deployed the site). The commit of these docs is task 20.8 (no
+  file of `site/` changes, so no deploy).
+- **`methodology.md`:** the status lines; this entry.
+- **`project-plan.md`:** task 20.7 ticked; the progress row of Weeks
+  19–22; the Week-21 plan ("Week 21 — task breakdown"; a draft plan; it
+  makes no Decision). Its size (about 5–7 hours, estimates) is above the
+  3–4 hours of the Stage-4 table; the author decides in task 21.1 which
+  items move to Week 22.
+- **`handoff.md`:** the Week-20 state; the Week-21 entry point (in place
+  of the Week-20 entry point, which is in git history); the Week-20 entry
+  of "Results by stage"; the Week-20 log entry.
+- **`naming-conventions.md`:** a dated note on the `tbl_20` row (72 rows);
+  a dated note on the site files (`site/figures/` holds the files of the
+  PNG links of the frames).
+- **`data-dictionary.md`:** a dated note on `site/figures/`: since task
+  20.4 no page shows a figure as an image; each copy is the file of the
+  link "Static version (PNG)" after the frame of its figure.
+- **`references.md`:** a new section for tasks 20.5–20.6 — the page
+  "GitHub Pages limits" (pz1), and a forum thread on the compression of
+  GitHub Pages (not to be cited on the site). The option `grid:
+  body-width` of ly1 was not read in the Quarto docs: its effect was
+  measured in the chat's render (task 20.6).
+- **`README.md`:** the status, the story-site row, the repository tree
+  (`site/widgets/`), and the run steps of the site (STEPs 19.1–20.4 of
+  `scripts/12`).
+- **`sensitive-data-policy.md`:** no change. §3 has the note on P4a and
+  names Decision 29 point 13 for the check of a map file; the maps of
+  Week 20 follow it.
+- **AI-word check:** the new text of task 20.7 in the docs has no hit of
+  the fallback pattern of 59 common AI words and phrases of task 20.1.
+- **Next:** task 20.8 — the commit of the docs of task 20.7 and the push,
+  by the author; then Week 21, task 21.1 (the process choices before the
+  text).
 
 ### 2026-11-29 — Week 20, task 20.6 complete: the layout in a wide window and the placeholder notes
 

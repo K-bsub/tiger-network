@@ -1682,6 +1682,30 @@ options of each document of the project. Choice fh1 of task 20.1.)*
 *(Through a search tool (a snippet). A forum answer; not to be cited on
 the site. The render of task 20.2 checks it.)*
 
+## The checks across the map files and the layout (tasks 20.5–20.6)
+
+*Read on 2026-11-29 through a search tool (snippets). Verify each entry
+before it is cited on the site.*
+
+GitHub Docs. "GitHub Pages limits".
+https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+· *(A published GitHub Pages site may be no larger than 1 GB; a source
+repository has a recommended limit of 1 GB; a soft bandwidth limit of 100
+GB per month; a deployment times out after 10 minutes. Choice pz1 of task
+20.5: `SITE_QA_MAX_SITE_BYTES`.)* *(Through a search tool (snippets of the
+page).)*
+
+Hugo Discourse. "Serve SVGZ images with hugo server" (a thread, January
+2023). https://discourse.gohugo.io/t/serve-svgz-images-with-hugo-server-ignore-browser-support-is-not-there-yet-1-2023/42266
+· *(The response headers of a GitHub Pages server in the thread show
+`content-encoding: gzip` for a text file. The reason that check m of task
+20.5 gives a gzip size as an estimate of the download.)* *(Through a
+search tool (a snippet). A forum thread; not to be cited on the site. The
+chat did not read the headers of the live site of this project.)*
+
+The option `grid: body-width` of Quarto (ly1 of task 20.6): no page read.
+Its effect was measured in the chat's render with Quarto 1.10.18.
+
 ## Tiger movement and landscape resistance (Decision 14)
 
 Dutta, S., & Krishnamurthy, R. (2024). Multiphasic movement and step-selection

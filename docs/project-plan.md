@@ -1870,7 +1870,7 @@ decides at the start of the week.
 | 20.4 ✅ | The interactive `fig_07` (the current class, C2, the 97 Stage-2 baseline paths, the hatch) and `fig_08` (the 94 phase-1 SDM-based paths at 0.2°, Q2, the 97 Stage-2 baseline paths, the hatch) | The two maps render on the project machine *(2026-11-29: done — STEP 20.3 and STEP 20.4 of `scripts/12`; 6,469,605 and 4,375,441 bytes (the Check page 10.8 MB); STEP 20.4 196 of 196, `tbl_21` 252 of 252, STEP 18.2 60 of 60. The author's choice before the code: nz1 (the chat's recommendation). im1: the chat's change to the first check of `b images` of STEP 18.2 (the count of the images is the count of the figures that are not maps; 0 now))* | 45–60 min |
 | 20.5 ✅ | The QA of the new map files: K1 (ii) for each kind of point; the features of each layer against its source; the hover texts; the count of R13 (pinch-point marks off their path line; no mark moves); the size of each file (sz1); STEP 18.2 for the new frames | QA passes *(2026-11-29: done — the checks across the files (sp1): R13 in STEP 20.4 (r1, ro1: 170 of the 200 pinch-point marks are more than 0.5 km from their line; the maximum 6.52 km; no mark moves), the bytes of the map files of each page, raw and as gzip, and `_site/` at most 1 GB in STEP 18.2 (pz1: 42.1 MB), the class, the lazy load and the CSS rule of the frames (fa1). STEP 20.4 201 of 201, `tbl_21` 257 of 257, STEP 18.2 72 of 72. The author's choices before the code: r1, ro1, pz1, fa1 (each the chat's recommendation))* | 45–60 min |
 | 20.6 ✅ | The layout item of Week 18 (the empty area at the left in a wide window); the placeholder notes "(Week 20)"; the CSS rule of the map frames in one site file for all pages | The site renders; QA passes *(2026-11-29: done — ly1: `grid: body-width: 1200px` (the body 989–1,295 px in a window of 1280–1920 px; the empty area at the left 26 px up to 1440 px); cw1: the frame of `fig_01` at most 900 px wide; ph1: the placeholder notes say Week 21; nl0: the narrow screen in Week 21; the CSS rule was done in task 20.2 (fh1). STEP 18.2 72 of 72. The author's choices: ly1, ph1, nl0, cw1 (each the chat's recommendation))* | 30 min |
-| 20.7 | Docs; the Week-21 plan | Docs match as-built | 30 min |
+| 20.7 ✅ | Docs; the Week-21 plan | Docs match as-built *(2026-11-29: done — the docs of Week 20 checked against the code and the runs; the Week-21 plan ("Week 21 — task breakdown"; a draft); the Week-20 log entry and the Week-21 entry point of `handoff.md`; `README.md`; `references.md`)* | 30 min |
 | 20.8 | Commit (`analysis:`, `site:` and `docs:` separate). A push that changes `site/**` deploys the site | Committed and pushed; `git status --short` shows nothing under `data/` staged | 10 min |
 
 *(2026-11-28, task 20.1: sp1 — each of tasks 20.2–20.4 also writes the QA
@@ -1970,6 +1970,103 @@ its PNG file (Decision 29 point 1), or the author decides again.
 site passed; the layout item done; docs updated; the Week-21 plan
 written; Week 20 ticked.
 
+### Week 21 — task breakdown
+
+*(Written 2026-11-29 at the Week-20 docs close (task 20.7). This is a
+draft plan. It makes no Decision. The narrative is the author's: the chat
+does not write it. The process choices of the text and of the narrow
+screen come first (task 21.1).)*
+
+Entry state (as of the Week-20 docs close, 2026-11-29; the commit of the
+docs of task 20.7 is task 20.8):
+
+- **Live:** the seven pages, with each of the eight figures as an
+  interactive map or chart in a frame: `fig_01` and `fig_02` (Growth),
+  `fig_03` (Connectivity), `fig_04`–`fig_06` (Habitat), `fig_07` and
+  `fig_08` (Check). Each frame has a draft caption, a draft description,
+  a draft title and a link to its PNG file. The body is wider in a wide
+  window (ly1 of task 20.6).
+- **Committed and pushed:** tasks 20.1–20.6 (the last commits `7d1655b`,
+  `0d81d33`, `89519fc`). `scripts/12_build_maps.R` has STEPs 19.1–19.2 and
+  20.1–20.4; `site/_variables.yml` holds 65 keys.
+- **QA:** STEP 20.4 201 of 201 (`tbl_21` 257 of 257); STEP 18.2 72 of 72
+  (`tbl_20`).
+- **Sizes:** the map files of a page: Growth 4.23 MB, Connectivity 4.57
+  MB, Habitat 19.93 MB, Check 10.85 MB (about 16–25 % as gzip); `_site/`
+  42.1 MB.
+- **Drafts of the chat on the pages (each marked):** the captions, the
+  descriptions and the frame titles of the eight figures; the headings of
+  the figure sections (the PNG stems, for example `fig_01_growth_ranking`);
+  the table of the Decisions (Methods); the list of the data sources
+  (Data & References). **Drafts in the map files:** the titles, the lines
+  of the legends (the labels, T1, the effort and census caveats), the
+  headings, the path labels, the names of the check boxes and the hover
+  labels (`MAP_FIG0*_*`, `MAP_FIG45_*`, `MAP_FIG78_*` in `R/00_config.R`).
+  **Placeholders:** the author's text on each page ("(Week 21)").
+- **Carried from Week 20 (nl0 of task 20.6):** the narrow screen — on a
+  screen of 412 px or less the legend and the sources line cover about
+  half of a map; on a screen of 320 px India is wider than the frame of
+  `fig_02`; at 390 px the Check and Data pages are wider than the screen
+  (long names in code font, one URL). The Story page has no TOC, so with
+  ly1 its text lines are up to 1,535 px long.
+- **For the Limitations (hs1 of task 20.1; R13):** the sizes above; 170
+  of the 200 pinch-point marks of `fig_03` are more than 0.5 km from their
+  line (the maximum 6.52 km); the points of Decision 29 "Limitations" (P4a,
+  the zoom limit, the hover value of a cell).
+
+**Size.** The tasks below add up to about 5–7 hours (estimates, not
+measured), more than the 3–4 hours of the Stage-4 table. The author
+decides in task 21.1 which items stay in Week 21 and which move to Week 22
+(for example the narrow screen, task 21.6).
+
+| # | Task | Done when | Est. |
+|---|---|---|---|
+| 21.1 | Process choices before the text (not numbered): the order of the work; the place of the Limitations (a section of Methods or a page of its own); the headings of the figure sections (the PNG stems or words); the column of the Story page with ly1 (for example `page-layout: article` in its front matter); which items of the narrow screen to do, and in which week; a check of STEP 18.2 that no "Placeholder" or "Draft (chat)" note is left before the last deploy | Choices recorded in the change log | 30 min |
+| 21.2 | The author's text of the seven pages (the Story page and the text of each page); each number from `site/_variables.yml` (vy1), with a new key and its guard where a new number is needed | The placeholders are replaced; the render passes | 90–120 min |
+| 21.3 | The author's edit of the captions, the descriptions and the frame titles of the eight figures (Decision 28 point 5) | No "Draft (chat)" note on a figure; STEP 18.2 passes | 45–60 min |
+| 21.4 | The author's edit of the texts in the map files (titles, legend lines, labels, hover labels; `R/00_config.R`); the maps written again (STEPs 19.1–20.3) and checked (STEP 20.4, check l of STEP 18.2) | The maps render; STEP 20.4 and STEP 18.2 pass | 30–60 min |
+| 21.5 | The Limitations (hs1, R13, P4a, the zoom, the labels of the values); the table of the Decisions (Methods); the data sources and the reference list (Data & References; only entries verified in `references.md`; the list "References still to verify" of `handoff.md`) | Each cited entry is verified; the render passes | 60–90 min |
+| 21.6 | The narrow screen (the items chosen in task 21.1): for example a legend that folds on a narrow map, the frame of `fig_02` at 320 px, the long names in code font | The chosen items done; the author's look on a phone; QA passes | 30–90 min |
+| 21.7 | The accessibility pass and the QC: the frame titles and descriptions, the headings, the link texts, the colour contrast of the text; a look with the keyboard only; a browser check of each page at a wide and a narrow width | The pass recorded; QA passes | 30–45 min |
+| 21.8 | Docs; the Week-22 plan | Docs match as-built | 30 min |
+| 21.9 | Commit (`analysis:`, `site:` and `docs:` separate). A push that changes `site/**` deploys the site | Committed and pushed; `git status --short` shows nothing under `data/` staged | 10 min |
+
+**Week 21 pitfalls:**
+- **The labels stay with the text** (`docs/sensitive-data-policy.md`;
+  Decisions 20, 25–29): "modelled, not observed" with each path, current
+  and pinch point; "relative suitability; not a probability of presence"
+  and the label of Decision 25 point 6 with each value; the presences are
+  obscured records (T1); the effort caveat (proposal §7). The tiger Gi\*
+  is never published in any form; a pinch point is given as its 10 km
+  cell, never as a 1 km crossing.
+- **Numbers from code** (vy1; Decision 28 point 5): a number in the page
+  text is a `{{< var >}}` key; `scripts/11` reads committed tables only.
+  No decimal degree with 3 or more decimals in a page text (check h).
+- **A text in a map file is in the file:** a change of `R/00_config.R`
+  writes the map again, so its MD5 and its rows of `tbl_21` change. Run
+  the full order (`scripts/11`, `scripts/12`, the render, `scripts/11`).
+- **The HTML comments of the pages are public** (in the rendered HTML).
+  Remove the notes of the chat that a reader does not need.
+- **A push deploys** (Decision 28 d1): STEP 20.4 and STEP 18.2 pass before
+  each commit that changes `site/**`.
+- **The chat cannot see the basemap**: the author checks the live maps,
+  also on a phone.
+- **The QA code of the maps needs an R session that uses UTF-8** (the
+  gotcha of task 20.5).
+- **Numbers.** Decision 30 is the next Decision number; `tbl_22` and
+  `fig_09` are the next free numbers.
+
+**Decisions due this week:** none planned. A text that changes what the
+site publishes (a new kind of number, a new layer) needs its own Decision
+first.
+
+**Exit state:** the author's text on each page; the captions, the
+descriptions and the map texts edited (no "Placeholder" and no "Draft
+(chat)" note left, or a dated record of each that stays); the
+Limitations; the reference list of verified entries; the narrow-screen
+items done or moved; the QA passed; docs updated; the Week-22 plan
+written; Week 21 ticked.
+
 ---
 
 ## Milestone summary
@@ -2022,4 +2119,4 @@ deliverable exists.
 | 13–16 | Suitability track | ✅ Complete (2026-11-07) — Week 13 complete (Decisions 21–22; outcome `no_1km_model`; committed 2026-10-18). **Week 14 complete (2026-10-25)** — Decision 23, a model at the 0.2° grain on the obscured set; `scripts/09`; the count: `planned_model` (104 presence cells, 1,486 background cells); Decision 24 (the model settings); the fit: `lq`, multiplier 1, mean test Boyce 0.668 over 5 spatial folds; QA 133 of 133; the commit by the author (task 14.8). **Week 15:** tasks 15.1–15.2 done (2026-10-31) — Decision 25 (the prediction and its published form; point 9 added in task 15.2) and the process choices; task 15.3 done (2026-11-01) — the prediction; the gate open; task 15.4 done (2026-11-01) — the reserve check: r1 "agrees"; task 15.5 done (2026-11-01) — QA 84 of 84. **Week 15 complete (2026-11-01)**; the commit (task 15.7) by the author. **Week 15 committed** (`7ae300a`). **Week 16:** task 16.1 done (2026-11-07) — Decision 26 (the Gi* settings). Task 16.2 done (2026-11-07) — the process choices and Amendment 1 of Decision 26. Task 16.3 done (2026-11-07) — STEP 16.1, the four Gi\*. Task 16.4 done (2026-11-07) — STEP 16.2, the figures `fig_04`, `fig_05` and `fig_06`. Task 16.5 done (2026-11-07) — STEP 16.3, QA 113 of 113. Task 16.6 done (2026-11-07) — the docs of the Stage-3 close. **Week 16 complete** |
 | 17 | SDM-based resistance + circuit-theory check (Decision 27; added 2026-11-07) | ✅ Complete (2026-11-15) — Decision 27, the process choices, STEPs 17.1–17.5 (point 7: "differs"; the variant "sensitive"; point 8: "differs"; QA 196 of 196 and 62 of 62), the docs close and the Week-18 plan (task 17.7); the author committed each task; the commit of task 17.7 is task 17.8 *(done 2026-11-15: `0ee2243`, pushed)* |
 | 18 | Open items + site skeleton (Decision 28) | ✅ Complete (2026-11-21) — the four open items closed (a1, b1, c3, d1); Decision 28; `scripts/11_build_site.R`; the seven pages; QA 45 of 45; deployed (`c908447`); the docs commit is task 18.8 *(done 2026-11-21: `3bac6f1`)* |
-| 19–22 | Interactive figures, narrative, publish *(W19a, 2026-11-21; was Weeks 19–21)* | In progress — tasks 19.1–19.5 done (2026-11-26 to 2026-11-27): Decision 29 (the published layers); the process choices of the maps and the chart; the interactive `fig_01` and `fig_02` (STEP 19.1); their QA (STEP 19.2, 52 of 52; STEP 18.2, 57 of 57); the docs and the Week-20 plan. Task 19.6 done (2026-11-27; `cf1bf3d`, `2717e71`; the deploy). Week 20: task 20.1 done (2026-11-28) — the process choices of the maps of `fig_03`–`fig_08`; task 20.2 done (2026-11-28) — the interactive `fig_03` and its QA (STEP 20.4, 48 of 48; STEP 18.2, 58 of 58); task 20.3 done (2026-11-29) — the interactive `fig_04`–`fig_06` and their QA (STEP 20.4, 132 of 132; STEP 18.2, 59 of 59); task 20.4 done (2026-11-29) — the interactive `fig_07` and `fig_08` and their QA (STEP 20.4, 196 of 196; STEP 18.2, 60 of 60); task 20.5 done (2026-11-29) — the checks across the map files (R13, the sizes, the frames; STEP 20.4, 201 of 201; STEP 18.2, 72 of 72); task 20.6 done (2026-11-29) — the layout in a wide window and the placeholder notes (STEP 18.2, 72 of 72) |
+| 19–22 | Interactive figures, narrative, publish *(W19a, 2026-11-21; was Weeks 19–21)* | In progress — tasks 19.1–19.5 done (2026-11-26 to 2026-11-27): Decision 29 (the published layers); the process choices of the maps and the chart; the interactive `fig_01` and `fig_02` (STEP 19.1); their QA (STEP 19.2, 52 of 52; STEP 18.2, 57 of 57); the docs and the Week-20 plan. Task 19.6 done (2026-11-27; `cf1bf3d`, `2717e71`; the deploy). Week 20: task 20.1 done (2026-11-28) — the process choices of the maps of `fig_03`–`fig_08`; task 20.2 done (2026-11-28) — the interactive `fig_03` and its QA (STEP 20.4, 48 of 48; STEP 18.2, 58 of 58); task 20.3 done (2026-11-29) — the interactive `fig_04`–`fig_06` and their QA (STEP 20.4, 132 of 132; STEP 18.2, 59 of 59); task 20.4 done (2026-11-29) — the interactive `fig_07` and `fig_08` and their QA (STEP 20.4, 196 of 196; STEP 18.2, 60 of 60); task 20.5 done (2026-11-29) — the checks across the map files (R13, the sizes, the frames; STEP 20.4, 201 of 201; STEP 18.2, 72 of 72); task 20.6 done (2026-11-29) — the layout in a wide window and the placeholder notes (STEP 18.2, 72 of 72); task 20.7 done (2026-11-29) — the docs and the Week-21 plan; task 20.8: the commit of the docs |

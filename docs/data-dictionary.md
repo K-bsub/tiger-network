@@ -2171,7 +2171,7 @@ files are public on the site.
 
 | File | Content |
 |---|---|
-| `site/figures/fig_01_*` – `fig_08_*` | Copies of `outputs/figures/` (the same MD5); the static stand-ins of the skeleton |
+| `site/figures/fig_01_*` – `fig_08_*` | Copies of `outputs/figures/` (the same MD5); the static stand-ins of the skeleton *(2026-11-29, Week 20: since task 20.4 no page shows a figure as an image; each copy is the file of the link "Static version (PNG)" after the frame of its figure; STEP 18.2 checks the MD5 and the link)* |
 | `site/tables/_<table name>.md` | A table of `SITE_TABLES_PAGE` (60 rows or fewer) as a pipe table: the columns of w2; numbers by d1 (a whole number as it is, other numbers to 3 significant digits); the mark `<3` kept. Then a line with the rows, the columns shown and a link to the full CSV file in the repository |
 | `site/tables/_links_<page>.md` | The links of a page to its longer tables (`SITE_TABLES_LINK`), each with its row count |
 | `site/tables/_links_tables.md` | The links to all files of `outputs/tables/`, for the Data page (sorted in byte order) |

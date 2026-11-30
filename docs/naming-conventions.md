@@ -192,7 +192,7 @@ suffix marks a companion table to a numbered one (`tbl_05b_…`). As built:
 | `tbl_17` | `reserve_suitability` — the publishable table of the reserve values (Decision 25 point 7; `scripts/09` STEP 15.2, task 15.4; reserved by process choice n1 of task 15.2). One row per reserve; no presence column *(built 2026-11-01: 58 rows)* |
 | `tbl_18` | `gistar` — the publishable statistics of the Gi\* (Decision 26 point 7; `scripts/09` STEP 16.1, task 16.3); `gistar_qa` — the QA of STEP 16.3 (task 16.5). Reserved by t1 of task 16.2 (2026-11-07). A landscape-complex name only in the `tiger_5km` rows of `gistar` *(built 2026-11-07: `gistar`, 92 rows; `gistar_qa`, 113 rows)* |
 | `tbl_19` | `sdmres_surface`, `sdmres_pairs`, `sdmres_compare`, `sdmres_compare_summary`, `sdmres_phase2`, `sdmres_phase2_summary`, `sdmres_qa`, `sdmres_phase2_qa` — the SDM-based resistance and the circuit-theory check (Decision 27; `scripts/10`). Reserved by n1 of task 17.2 (2026-11-14); `sdmres_compare_summary` added by TB1 of task 17.5; `sdmres_phase2_summary` and `sdmres_phase2_qa` added by T2a and Q2a of task 17.6b. Counts, statistics and pair rows with reserve names; no position and no cell id (Decision 27 point 10) *(built 2026-11-14: `sdmres_surface`, 52 rows; `sdmres_pairs`, 212 rows; `sdmres_compare`, 194 rows; `sdmres_compare_summary`, 2 rows; `sdmres_qa`, 196 rows; built 2026-11-15: `sdmres_phase2`, 3,080 rows; `sdmres_phase2_summary`, 48 rows; `sdmres_phase2_qa`, 62 rows)* |
-| `tbl_20` | `site_qa` — the QA of the render of the story site (`scripts/11` STEP 18.2, task 18.6; Decision 28). Check names, counts and file names; no position *(built 2026-11-21: 45 rows)* |
+| `tbl_20` | `site_qa` — the QA of the render of the story site (`scripts/11` STEP 18.2, task 18.6; Decision 28). Check names, counts and file names; no position *(built 2026-11-21: 45 rows)* *(2026-11-29, Week 20: 72 rows; the groups `b frames`, `l map QA` and `m sizes` are new since Week 19)* |
 | `tbl_21` | `map_qa` — the QA of the map and chart files (`scripts/12` STEP 19.2, task 19.4; Decision 29 point 13). Reserved by nm1 of task 19.2 (2026-11-26). Check names, counts and file names; no position *(built 2026-11-27: 52 rows; the columns of `tbl_20` and `file`; one row of each file holds its MD5)* *(2026-11-28, task 20.2: written by STEP 20.4; 104 rows)* *(2026-11-29, task 20.3: 188 rows)* *(2026-11-29, task 20.4: 252 rows)* *(2026-11-29, task 20.5: 257 rows; the row of R13)* |
 
 Before a new table is written, check that its full filename is not already in
@@ -268,6 +268,9 @@ holds the include files: `_<table name>.md` for a table on a page,
 `_links_<page>.md` for the links of a page to its longer tables,
 `_links_tables.md` for the list of all tables, and `_tbl_03_notes.md`. The
 underscore prefix tells Quarto not to render the file as a page.
+*(2026-11-29, Week 20: each figure of the site is a frame of its file in
+`site/widgets/`; the copy in `site/figures/` is the file of the link
+"Static version (PNG)" after the frame.)*
 `scripts/11_build_site.R` writes all of these files; do not edit them by
 hand. A page file has a short name of its page; the page "Habitat" is
 `suitability.qmd`.
