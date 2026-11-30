@@ -99,11 +99,11 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 20 in progress — tasks 20.1–20.5 done (the process choices of the maps of `fig_03`–`fig_08`; the interactive `fig_03`–`fig_08` and their QA; the checks across the map files); Week 19 complete and pushed** · 2026-11-29
+## Current state  ·  **Week 20 in progress — tasks 20.1–20.6 done (the process choices of the maps of `fig_03`–`fig_08`; the interactive `fig_03`–`fig_08` and their QA; the checks across the map files; the layout and the placeholder notes); Week 19 complete and pushed** · 2026-11-29
 
 ### Where the project is
 
-- **Week 20 so far (2026-11-28 to 2026-11-29; tasks 20.1–20.5; full
+- **Week 20 so far (2026-11-28 to 2026-11-29; tasks 20.1–20.6; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:
     `cf1bf3d` (the analysis files of tasks 19.3–19.4, with a `docs:`
@@ -197,10 +197,21 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     - The chat's browser test (made-up layers, no tiles): each legend fits
       in its frame; on a narrow screen the legend and the sources line
       cover about half of a map.
-    - Not committed yet (task 20.8, or earlier if the author chooses).
-  - **Next: task 20.6** — the layout item of Week 18 and the placeholders
-    "(Week 20)"; the narrow screen if the author wants it. Then 20.7 (docs;
-    the Week-21 plan) and 20.8 (the commits).
+    - Committed and pushed by the author (`9c12e6d`, `7bd7bd4`).
+  - Task 20.6 (one run on the project machine, 2026-11-29): ly1 —
+    `grid: body-width: 1200px` in `site/_quarto.yml`, so the body and the
+    map frames grow with a wide window (989 px at 1280, 1,149 px at 1440,
+    1,295 px at 1920; the empty area at the left is 26 px up to 1440 px);
+    cw1 — the frame of `fig_01` is at most 900 px wide; ph1 — the
+    placeholder notes say Week 21; nl0 — the narrow screen goes to the
+    Week-21 plan. The CSS rule of the frames was done in task 20.2 (fh1).
+    STEP 18.2 72 of 72.
+    - The author's choices: ly1, ph1, nl0, cw1 (each the chat's
+      recommendation).
+    - Not committed yet (task 20.8, or earlier if the author chooses; the
+      push deploys the site).
+  - **Next: task 20.7** — the docs of Week 20 and the Week-21 plan. Then
+    20.8 (the commits).
 - **Week 19 so far (2026-11-26 to 2026-11-27; tasks 19.1–19.5; full record:
   Decision 29 and the change log in `methodology.md`):**
   - Task 18.8 is done: the docs commit `3bac6f1` (2026-11-21), pushed.
@@ -434,9 +445,8 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
   **Stage 4 (the story site; Weeks 18–22 since W19a):** Week 18 complete
   (2026-11-21) — the skeleton is live. Week 19 complete
   (2026-11-27; tasks 19.1–19.6): the interactive `fig_01` and `fig_02`
-  are live. Week 20: tasks 20.1–20.5 done (2026-11-28 to 2026-11-29;
-  `fig_03`–`fig_08` committed and pushed; the checks of task 20.5 not yet
-  committed).
+  are live. Week 20: tasks 20.1–20.6 done (2026-11-28 to 2026-11-29;
+  tasks 20.1–20.5 committed and pushed; task 20.6 not yet committed).
 - **Week 15 in short** (full record: Decision 25 and the change log in
   `methodology.md`):
   - **Decision 25** (task 15.1): the prediction and its published form,
@@ -504,6 +514,7 @@ history.)*
   *(2026-11-29: task 20.3 done — see "Week 20 so far". Next: task 20.4.)*
   *(2026-11-29: task 20.4 done — see "Week 20 so far". Next: task 20.5.)*
   *(2026-11-29: task 20.5 done — see "Week 20 so far". Next: task 20.6.)*
+  *(2026-11-29: task 20.6 done — see "Week 20 so far". Next: task 20.7.)*
 - **Read before Week 20:** the Week-20 plan and pitfalls in
   `project-plan.md`; Decision 29 (all points, with the dated notes of
   2026-11-26 and 2026-11-27); the change log of tasks 19.2–19.4 (the
@@ -674,6 +685,14 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
   browser test: on a screen of 412 px or less, the legend and the sources
   line cover about half of a map (task 20.6 or Week 21; the author
   decides).)*
+  *(2026-11-29, task 20.6: the layout in a wide window is closed (ly1:
+  `grid: body-width: 1200px`; the frame of `fig_01` at most 900 px, cw1),
+  and the placeholder notes say Week 21 (ph1). For Week 21 (nl0): the
+  narrow screen — the legend and the sources line of a map; on a screen of
+  320 px India is wider than the frame of `fig_02`; at 390 px the Check
+  and Data pages are wider than the screen (long names in code font, one
+  URL). The Story page has no TOC, so with ly1 its text lines are up to
+  1,535 px long: a narrower column for it is the author's choice.)*
 - `scripts/03` line 101: wrap the literal text in `I()` for `readr` ≥ 2.2
   (no output change; **closed 2026-11-21**). *(2026-11-15: in Week 18, task 18.1 (b);
   the author's answer "W1 + W2".)*

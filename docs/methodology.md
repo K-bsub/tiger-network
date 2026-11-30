@@ -2,14 +2,15 @@
 
 **Project:** India's Tiger Network
 **Author:** Kiran Balasubramanian
-**Status:** **Week 20 in progress (2026-11-29): tasks 20.1–20.5 done —
+**Status:** **Week 20 in progress (2026-11-29): tasks 20.1–20.6 done —
 the process choices of the maps of `fig_03`–`fig_08`; the interactive
 `fig_03` (STEP 20.1); the interactive `fig_04`, `fig_05` and `fig_06`
 (STEP 20.2); the interactive `fig_07` and `fig_08` (STEP 20.3); their QA
 and the checks across the map files (R13, the sizes, the frames; STEP
 20.4: 201 of 201; `tbl_21` 257 of 257; STEP 18.2: 72 of 72) (the change
-log, 2026-11-28 and 2026-11-29). Next: task 20.6, the layout item and the
-placeholders.** **Week 19 complete
+log, 2026-11-28 and 2026-11-29); the layout in a wide window and the
+placeholder notes (task 20.6). Next: task 20.7, the docs of Week 20 and the
+Week-21 plan.** **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
 closed); the process choices of the maps and the chart; the interactive
@@ -146,7 +147,10 @@ the checks across the map files — R13 (170 of the 200 pinch-point marks of
 `fig_03` are more than 0.5 km from the line of their path; the maximum
 6.52 km), the bytes of the map files of each page (raw and gzip) and of
 `_site/` (42.1 MB), and the class, the lazy load and the CSS rule of the
-frames. **Next:** task 20.6 — the layout item and the placeholders.
+frames. **Task 20.6 (2026-11-29):** a wider body column in a wide window
+(`grid: body-width: 1200px`; the frame of `fig_01` at most 900 px wide) and
+the placeholder notes of the pages set to Week 21. **Next:** task 20.7 —
+the docs of Week 20 and the Week-21 plan.
 Earlier stages: **Stage 1 (Growth) complete in Week 7; Stage 2
 (Connectivity) complete in Week 12** — least-cost paths (Decisions 17–18),
 the reserve network (Decision 19) and road pinch points (Decision 20; they
@@ -6258,6 +6262,92 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 
 *(Records as-built changes to data, code, or scope during execution.)*
 
+### 2026-11-29 — Week 20, task 20.6 complete: the layout in a wide window and the placeholder notes
+
+- **No Decision, no rule of a Decision, no data layer, no analysis table,
+  no map file and no R code changed.** Changed: `site/_quarto.yml`, the
+  seven pages, and `tbl_20_site_qa.csv` (the bytes of `_site/`).
+- **Entry state:** the commits of task 20.5 are pushed (`9c12e6d`,
+  `7bd7bd4`, by the author); the working tree was clean before this task.
+- **The chat's test before the questions:** the made-up site of the chat
+  rendered with Quarto 1.10.18 in four more settings (the TOC at the left;
+  `page-layout: article`; `grid: body-width: 1200px`; `article` with a body
+  of 1,100 px), and one page with its frames in the class
+  `.column-page-left`. A headless browser measured the body and the frames
+  at 390, 800, 1280, 1440 and 1920 px. In the full layout,
+  `.column-page-left` gave no wider frame (the page grid changed to that
+  of `article`), so it was not offered.
+- **The questions, and the author's answers (2026-11-29; each the chat's
+  recommendation):**
+  - **ly1 (the layout item of Week 18):** `grid: body-width: 1200px` in
+    `site/_quarto.yml`. The body and the map frames grow with a wide
+    window; the text lines are longer too. (The other options: ly2, the
+    TOC at the left; ly0, no change.)
+  - **ph1:** the notes that give the week of the author's text say Week 21
+    (W19a). The notes that say what Week 20 built stay.
+  - **nl0:** no change of the maps for a narrow screen in Week 20; the
+    author looks at the live maps on a phone, and the Week-21 plan (task
+    20.7) gets the item.
+  - **cw1 (asked after ly1; a side effect that the chat found):** the
+    frame of `fig_01` has the style `width:100%; aspect-ratio:0.75`, so
+    with ly1 the chart would grow to 1,295 × 1,727 px in a 1920 px window.
+    The frame now has `max-width:900px`: the chart is at most 900 × 1,200
+    px, about its size before.
+- **The changes (written by the chat to the repository folder):**
+  - `site/_quarto.yml`: `grid: body-width: 1200px`, with a comment (ly1).
+  - `site/growth.qmd`: `max-width:900px` in the style of the frame of
+    `fig_01`, and a line in the comment at the top (cw1).
+  - The eight notes "**Placeholder** — the author's text (Week 20)." of
+    the seven pages, the two notes of `data.qmd` and the one of
+    `methods.qmd` on the author's edit, and the note of `data.qmd` on the
+    reference list now say Week 21 (ph1).
+- **The measures of ly1 (the chat's render; made-up maps):**
+
+  | Window | Body before | Body now | Empty area at the left now |
+  |---|---|---|---|
+  | 1280 px | 895 px | 989 px | 26 px (was 73 px) |
+  | 1440 px | 895 px | 1,149 px | 26 px (was 153 px) |
+  | 1920 px | 895 px | 1,295 px | 193 px (was 393 px) |
+
+  At 800 px and 390 px nothing changes. The map frames have the width of
+  the body and the height of the CSS rule (620 px; 780 px below 768 px).
+- **The run on the project machine (2026-11-29; `scripts/11`, the render,
+  `scripts/11`):** the first run: `site_self_test` 22 of 22; `SITE_*
+  settings` 13 of 13; 65 keys, the same; 0 files written; "STEP 18.2 is
+  not run: 8 file(s) of site/ are newer than the render". The second run:
+  STEP 18.2 72 of 72 (35 hand-made); check b 7 of 7, 1 of 1, 4 of 4 pages,
+  0 files; check l `tbl_21` 257 of 257 and MD5 8 of 8; check m the same
+  bytes of the map files as in task 20.5; `_site/` 42,083,747 bytes (156
+  bytes more than in task 20.5: the pages). As the chat forecast.
+- **Facts found in this task:**
+  - The Story page has no heading, so it has no TOC, and with ly1 its text
+    column is 1,389 px wide at 1440 px and 1,535 px at 1920 px (it was
+    1,135 px). These are long lines for the narrative of Week 21; a
+    narrower column for that page (for example `page-layout: article` in
+    its front matter) is the author's choice then.
+  - At 390 px the Check page and the Data page are wider than the screen
+    by up to about 50 px: long names in code font (headings such as
+    `tbl_19_sdmres_compare_summary`, file names of the list of tables) and
+    one URL. The old layout has the same; ly1 does not cause it. An item
+    of the narrow screen (Week 21).
+  - The author's view of the pages in a browser is not recorded here.
+- **Errors of the chat:** none found.
+- **Dated notes:** the limitation "The layout in a wide window" of
+  Decision 28.
+- **`project-plan.md`:** task 20.6 ticked; a dated note on the open items
+  of Week 20; the progress row. **`handoff.md`:** the Week-20 state; the
+  open items of the site.
+- **Not committed at the time of this entry:** the site files, `tbl_20`
+  and these docs. A push that changes `site/**` deploys the site
+  (Decision 28 d1).
+- **AI-word check:** the new text of task 20.6 (the page notes, the
+  comments, this entry and the lines of the other docs) has no hit of the
+  fallback pattern of 59 common AI words and phrases of task 20.1.
+- **Next:** task 20.7 — the docs of Week 20 and the Week-21 plan (with the
+  items above: the narrow screen, nl0; the column of the Story page; the
+  sizes of hs1 and the count of R13 for the Limitations; the drafts of the
+  captions and the maps). Then task 20.8, the commits.
+
 ### 2026-11-29 — Week 20, task 20.5 complete: the checks across the map files (R13, the sizes, the frames)
 
 - **No Decision, no rule of a Decision, no data layer, no analysis table
@@ -10179,6 +10269,10 @@ SDM-based check needs.)*
 - **The layout in a wide window.** The text column starts near the middle,
   with an empty area at the left (`page-layout: full` with `toc: true`); a
   layout item for Week 20.
+  *(2026-11-29, ly1 of task 20.6: `grid: body-width: 1200px` in
+  `site/_quarto.yml`; the empty area at the left is 26 px up to a window of
+  1440 px and 193 px at 1920 px. The text lines are longer: the Story page,
+  which has no TOC, is up to 1,535 px wide.)*
 - **The HTML comments of the pages are public.** Quarto keeps them in the
   rendered HTML (the skeleton notes and the draft marks); the `.qmd`
   files are public in the repository too.
