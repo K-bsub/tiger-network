@@ -109,6 +109,10 @@
 "test case","test case","STEP 20.4: fig_07: a value in the hover text of a Stage-2 path that is not the value of tbl_19 is found","pass",TRUE
 "test case","test case","STEP 20.4: fig_08: paths in the group of the other set are found (lc2)","pass",TRUE
 "test case","test case","STEP 20.4: fig_08: a hatch outline with no hover text is found","pass",TRUE
+"test case","test case","STEP 20.4: R13: the distance to the nearest drawn edge path of the links (a parallel link is not drawn); the bands and the count above 0.5 km","pass",TRUE
+"test case","test case","STEP 20.4: R13: a link name that is not in tbl_13, and a count of edge paths that is not n_edges, are found","pass",TRUE
+"test case","test case","STEP 20.4: R13: a pinch point with no drawn edge path, and paths in another CRS, are found","pass",TRUE
+"test case","test case","STEP 20.4: R13: the row of tbl_21 holds the counts, the bands and the maximum only; it passes","pass",TRUE
 "fig_03_reserve_network.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_03_reserve_network.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
 "fig_03_reserve_network.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,565,569 bytes",TRUE
@@ -137,6 +141,7 @@
 "fig_03_reserve_network.html","pinch points","each centre of tbl_03b is the centre of its 10 km cell of the analysis grid (Decision 20 p1)","each centre",TRUE
 "fig_03_reserve_network.html","layers","the check boxes: the paths, the nodes and the pinch points, each layer in its group (lc2)","Modelled paths, Nodes, Road pinch points",TRUE
 "fig_03_reserve_network.html","layers","the legend: one control with the title, the label of the paths and of the pinch points, each class that has a mark; no address (lg2, tx1)","12 labels",TRUE
+"fig_03_reserve_network.html","pinch points","R13 (Decision 29 point 4; r1, ro1 of task 20.5): the pinch points whose mark (the centre of the 10 km cell) is more than 0.5 km from the nearest drawn edge path of their links (EPSG:7755); no mark moves; each pinch point has its edge paths of tbl_13 and a distance","200 pinch points; 170 more than 0.5 km from the line (at most 0.5 km: 30; 0.5 to 2 km: 50; 2 to 5 km: 115; above 5 km: 5); the maximum 6.52 km; 0 with no drawn edge path; 0 link names not in tbl_13; 0 not n_edges",TRUE
 "sources","sources","the reserve outlines of boundary_reserves_all_7755.gpkg and of stats_reserve_census_7755.gpkg have the same vertices (ro1)","56 of 56 reserves; 56 in the stats layer",TRUE
 "fig_04_suitability_classes.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_04_suitability_classes.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE

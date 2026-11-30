@@ -93,7 +93,13 @@ site_check_config <- function() {
     "SITE_VARIABLES_FILE: a .yml file at the top of site/ (vy1)" =
       grepl("^_[a-z_]+\\.yml$", SITE_VARIABLES_FILE),
     "SITE_BANNED_EXT holds csv, gpkg, tif and rds" =
-      all(c("csv", "gpkg", "tif", "rds") %in% SITE_BANNED_EXT)
+      all(c("csv", "gpkg", "tif", "rds") %in% SITE_BANNED_EXT),
+    "task 20.5: the frame class, the loading and the patterns are texts; SITE_QA_MAX_SITE_BYTES above 0 (fa1, pz1)" =
+      all(vapply(list(SITE_QA_FRAME_CLASS, SITE_QA_FRAME_LOADING,
+                      SITE_QA_CHART_STYLE_RE, SITE_QA_RULE_RE),
+                 function(x) is.character(x) && length(x) == 1L && nzchar(x),
+                 logical(1))) &&
+      is.numeric(SITE_QA_MAX_SITE_BYTES) && SITE_QA_MAX_SITE_BYTES > 0
   )
 }
 
@@ -934,7 +940,11 @@ site_qa_fresh <- function(site_dir, out = SITE_OUT_DIR) {
 #   frames  data frame: src, title, desc (the text of the element that
 #           aria-describedby names), static (the href of the first link to
 #           figures/ after the frame, in the same section and before the
-#           next frame) (task 19.4, ck1)
+#           next frame) (task 19.4, ck1); (2026-11-29, fa1 of task 20.5)
+#           class, loading, style (the attributes of the frame; NA if
+#           absent)
+#   styles  (fa1 of task 20.5) the text of each <style> element, with each
+#           run of white space as one space (site_qa_norm_css())
 #   widgets the number of widgets in the page itself (an element of the
 #           class html-widget, or a script with data-for) (task 19.4)
 #   tables  list of list(header = text, cells = a character matrix)
@@ -987,13 +997,62 @@ site_qa_page <- function(path) {
   frames <- data.frame(src = xml2::xml_attr(ifr, "src"),
                        title = xml2::xml_attr(ifr, "title"),
                        desc = fr_desc, static = fr_static,
+                       class = xml2::xml_attr(ifr, "class"),
+                       loading = xml2::xml_attr(ifr, "loading"),
+                       style = xml2::xml_attr(ifr, "style"),
                        stringsAsFactors = FALSE)
+  styles <- site_qa_norm_css(xml2::xml_text(xml2::xml_find_all(doc, "//style")))
   n_wid <- length(xml2::xml_find_all(doc, paste0(
     "//*[contains(concat(' ', normalize-space(@class), ' '), ' html-widget ')]",
     " | //script[@data-for]")))
-  list(img = img, frames = frames, widgets = n_wid, tables = tabs, links = links,
+  list(img = img, frames = frames, styles = styles, widgets = n_wid,
+       tables = tabs, links = links,
        text = if (inherits(body, "xml_missing")) "" else xml2::xml_text(body),
        html = html)
+}
+
+# ---- The frames and the sizes across the pages (task 20.5, 2026-11-29) ---------
+# fa1: a CSS text with each run of white space as one space, trimmed.
+site_qa_norm_css <- function(x) trimws(gsub("\\s+", " ", x))
+
+# fa1: the CSS text of the first <style> block in the lines of
+# site/_quarto.yml (the text of include-in-header; fh1 of task 20.1),
+# normalized (site_qa_norm_css()). NA if there is no block.
+site_qa_yml_css <- function(lines) {
+  a <- grep("<style>", lines, fixed = TRUE)
+  b <- grep("</style>", lines, fixed = TRUE)
+  if (length(a) == 0 || length(b) == 0 || b[1] < a[1]) return(NA_character_)
+  txt <- paste(lines[a[1]:b[1]], collapse = "\n")
+  txt <- sub("^.*<style>", "", sub("</style>.*$", "", txt))
+  site_qa_norm_css(txt)
+}
+
+# fa1: the .qmd files of a folder (not the render folders) whose lines hold
+# a CSS rule of the class of the frames (pattern: SITE_QA_RULE_RE).
+site_qa_qmd_rules <- function(site_dir, pattern = SITE_QA_RULE_RE,
+                              skip = SITE_SKIP_DIRS) {
+  f <- list.files(site_dir, pattern = "\\.qmd$", recursive = TRUE)
+  f <- f[!vapply(strsplit(f, "/", fixed = TRUE),
+                 function(p) any(p %in% skip), logical(1))]
+  f[vapply(f, function(x) {
+    any(grepl(pattern, readLines(file.path(site_dir, x), warn = FALSE,
+                                 encoding = "UTF-8"), perl = TRUE))
+  }, logical(1))]
+}
+
+# pz1: the bytes of a file, raw and as gzip (memCompress(); an estimate of
+# the download from a server that compresses text). NA for a missing file.
+site_qa_bytes <- function(path) {
+  if (!file.exists(path)) return(c(raw = NA_real_, gzip = NA_real_))
+  n <- file.size(path)
+  c(raw = n, gzip = length(memCompress(readBin(path, "raw", n), "gzip")))
+}
+
+# pz1: the bytes of all files of a folder (all levels, dot files too).
+site_qa_dir_bytes <- function(dir) {
+  f <- list.files(dir, recursive = TRUE, all.files = TRUE, full.names = TRUE,
+                  no.. = TRUE)
+  sum(file.size(f[!dir.exists(f)]))
 }
 
 # A committed CSV file with each field as text ("NA" -> NA).
@@ -1023,11 +1082,13 @@ site_qa_self_test <- function() {
             "<p><a href=\"https://example.org/r/outputs/tables/t.csv\">t</a> at 21.1234\u00b0 N</p>",
             "</main></body></html>")
   writeLines(page, file.path(out, "index.html"), useBytes = TRUE)
-  writeLines(c("<html><body><h2>A</h2>",
-               "<iframe src=\"widgets/m.html\" title=\"T\" aria-describedby=\"d1\"></iframe>",
+  writeLines(c("<html><head><style>",
+               ".tn-map { border: 0;", "   height: 620px; }", "</style></head>",
+               "<body><h2>A</h2>",
+               "<iframe class=\"tn-map other\" src=\"widgets/m.html\" title=\"T\" aria-describedby=\"d1\" loading=\"lazy\"></iframe>",
                "<div id=\"d1\"><p><strong>Description.</strong> D</p></div>",
                "<p><a href=\"figures/m.png\">Static version (PNG)</a></p>",
-               "<iframe src=\"widgets/n.html\"></iframe>",
+               "<iframe src=\"widgets/n.html\" style=\"border:0;aspect-ratio:0.75;\"></iframe>",
                "<h2>B</h2><p><a href=\"figures/z.png\">z</a></p>",
                "<div class=\"leaflet html-widget\"></div></body></html>"),
              file.path(out, "map.html"))
@@ -1037,6 +1098,24 @@ site_qa_self_test <- function() {
   Sys.sleep(1.1)
   writeLines("p2", file.path(sd, "page.qmd"))
   fr2 <- site_qa_fresh(sd, "_site")
+  # (2026-11-29, fa1 and pz1 of task 20.5) the CSS rule, the .qmd files and
+  # the sizes.
+  qy <- c("    include-in-header:", "      - text: |", "          <style>",
+          "          .tn-map { border: 0; height: 620px; }", "          </style>")
+  css <- site_qa_yml_css(qy)
+  css2 <- site_qa_yml_css(sub("620px", "600px", qy, fixed = TRUE))
+  qd <- file.path(tmp, "qmd"); dir.create(file.path(qd, "_site"), recursive = TRUE)
+  writeLines("<iframe class=\"tn-map\" src=\"widgets/m.html\"></iframe>",
+             file.path(qd, "a.qmd"))
+  writeLines(c("<style>", " .tn-map{height:1px}", "</style>"),
+             file.path(qd, "b.qmd"))
+  writeLines("<style>.tn-map { }</style>", file.path(qd, "_site", "c.qmd"))
+  bd <- file.path(tmp, "bytes"); dir.create(file.path(bd, "sub"), recursive = TRUE)
+  writeBin(charToRaw(strrep("a", 1000)), file.path(bd, "f.html"))
+  writeBin(charToRaw(strrep("b", 10)), file.path(bd, "sub", "g.txt"))
+  writeBin(charToRaw("ccccc"), file.path(bd, ".h"))
+  by1 <- site_qa_bytes(file.path(bd, "f.html"))
+  by0 <- site_qa_bytes(file.path(bd, "none.html"))
   tb <- pg$tables[[1]]
   yml <- c("      - name: Set up Quarto", "        uses: quarto-dev/quarto-actions/setup@v2",
            "        with:", "          version: 1.10.18")
@@ -1068,9 +1147,23 @@ site_qa_self_test <- function() {
       !grepl(SITE_QA_POSITION_COLS, "unit_name", perl = TRUE),
     "frames: the src, the title, the description and the PNG link of a frame; none for a bare frame or a link in the next section" =
       nrow(pw$frames) == 2 && nrow(pg$frames) == 0 &&
-      identical(unname(unlist(pw$frames[1, ])),
+      identical(unname(unlist(pw$frames[1, c("src", "title", "desc", "static")])),
                 c("widgets/m.html", "T", "Description. D", "figures/m.png")) &&
       all(is.na(unlist(pw$frames[2, c("title", "desc", "static")]))),
+    "frames (fa1): the class, the loading and the style of a frame; NA for an attribute that is absent" =
+      identical(pw$frames$class, c("tn-map other", NA)) &&
+      identical(pw$frames$loading, c("lazy", NA)) && is.na(pw$frames$style[1]) &&
+      grepl(SITE_QA_CHART_STYLE_RE, pw$frames$style[2], perl = TRUE) &&
+      !grepl(SITE_QA_CHART_STYLE_RE, "border:0;width:100%", perl = TRUE),
+    "css (fa1): the rule of _quarto.yml is in the page once, with other white space; a changed rule is not; a .qmd file with a rule of the class is found (a class attribute is not; the render folder is not read)" =
+      identical(css, ".tn-map { border: 0; height: 620px; }") &&
+      sum(pw$styles == css) == 1L && sum(pw$styles == css2) == 0L &&
+      length(pg$styles) == 0L && is.na(site_qa_yml_css("no style")) &&
+      identical(site_qa_qmd_rules(qd), "b.qmd"),
+    "sizes (pz1): the bytes and the gzip bytes of a file (NA for a missing file); the bytes of a folder with its dot files" =
+      identical(unname(by1[["raw"]]), 1000) && by1[["gzip"]] > 0 &&
+      by1[["gzip"]] < 100 && all(is.na(by0)) &&
+      identical(site_qa_dir_bytes(bd), 1015),
     "widgets: a widget in the page itself is found; the plain page has none" =
       pw$widgets == 1L && pg$widgets == 0L,
     "version: the pinned line is found; another version is not" =

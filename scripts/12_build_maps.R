@@ -84,7 +84,11 @@
 #              (task 20.4; map_qa_self_test_fig78() first) for fig_07 and
 #              fig_08 the cells and their classes (own rank code), each path
 #              by its pair against the layer, the cell centres of the paths
-#              of main, the hover values against tbl_19, the check boxes ->
+#              of main, the hover values against tbl_19, the check boxes;
+#              (task 20.5; map_self_test_r13() first) R13 for fig_03: the
+#              count of the pinch points whose mark is more than
+#              MAP_R13_OFF_KM from the nearest drawn edge path of their
+#              links (r1; one row, ro1) ->
 #              outputs/tables/tbl_21_map_qa.csv (the rows of STEPs 19.2 and
 #              20.4), then a stop if a check fails
 #
@@ -124,6 +128,10 @@
 # paths as built (each vertex a centre of a 1 km cell; P4a) and fig_08 the
 # 94 paths of main through the centres of the 0.2 degree cells (Q2). Each
 # path is labelled "modelled, not observed".
+# (2026-11-29, task 20.5) R13: STEP 20.4 computes the distance from the
+# centre of the 10 km cell of each pinch point to the drawn edge paths, from
+# the files that it reads for fig_03. The distances stay in the session; the
+# console and tbl_21 hold the count, the bands and the maximum only.
 #
 # INPUTS:  outputs/tables/tbl_01_reserve_growth.csv; tbl_02_regional_rollup.csv
 #          and tbl_07_census_join_check.csv (the values of the captions, to
@@ -837,14 +845,19 @@ print(mq22, right = FALSE, row.names = FALSE)
 # (2026-11-29, task 20.4) the hand-made case of the maps of fig_07, fig_08.
 mq23 <- map_qa_self_test_fig78()
 print(mq23, right = FALSE, row.names = FALSE)
-if (!all(mq20$pass) || !all(mq22$pass) || !all(mq23$pass)) {
+# (2026-11-29, task 20.5) the hand-made case of R13 (r1, ro1).
+mq25 <- map_self_test_r13()
+print(mq25, right = FALSE, row.names = FALSE)
+if (!all(mq20$pass) || !all(mq22$pass) || !all(mq23$pass) || !all(mq25$pass)) {
   stop("The hand-made case of STEP 20.4 failed; no QA table was written.",
        call. = FALSE)
 }
 tc <- c(paste("STEP 20.1:", st20$check), paste("STEP 20.2:", st22$check),
         paste("STEP 20.3:", st23$check), paste("STEP 20.4:", mq20$check),
-        paste("STEP 20.4:", mq22$check), paste("STEP 20.4:", mq23$check))
-tp <- c(st20$pass, st22$pass, st23$pass, mq20$pass, mq22$pass, mq23$pass)
+        paste("STEP 20.4:", mq22$check), paste("STEP 20.4:", mq23$check),
+        paste("STEP 20.4:", mq25$check))
+tp <- c(st20$pass, st22$pass, st23$pass, mq20$pass, mq22$pass, mq23$pass,
+        mq25$pass)
 qa <- rbind(qa, data.frame(
   file = "test case", group = "test case", check = tc,
   value = ifelse(tp, "pass", "fail"), pass = tp, stringsAsFactors = FALSE))
@@ -863,6 +876,13 @@ rd3 <- map_qa_read(f03)
 qa <- add_file(rbind(map_qa_leaflet(rd3, f03_name, ex03$allowed,
                                     MAP_QA_METHODS[[f03_name]]),
                      map_qa_fig03(rd3, ex03, k, k7)), basename(f03))
+# (2026-11-29, task 20.5) R13 of Decision 29 point 4 (r1, ro1): the pinch
+# points of fig_03 whose mark is more than MAP_R13_OFF_KM from the nearest
+# drawn edge path of their links, from the inputs read again (EPSG:7755).
+# One row of tbl_21: the count, the bands and the maximum; no mark moves.
+r13 <- map_r13_distances(src03$t03b, src03$t13, src03$paths)
+qa <- add_file(map_r13_row(r13), basename(f03))
+cat("R13 (fig_03): ", qa$value[nrow(qa)], "\n", sep = "")
 # ro1 of task 20.1: the reserve outlines of the maps of fig_03-fig_08 and of
 # fig_02 come from two files (the stats layer is the left join of the
 # census onto the reserve layer, scripts/03 STEP 6); their vertices must be

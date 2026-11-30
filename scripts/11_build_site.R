@@ -83,6 +83,12 @@
 #   (2026-11-29, task 20.4; im1: the first check of b: the count of the
 #              images is the count of the figures that are not on
 #              SITE_MAPS. With fig_07 and fig_08 in frames, this count is 0.)
+#   (2026-11-29, task 20.5; fa1: check b also reads the class, the loading
+#              and the style of each frame, the CSS rule of the frames of
+#              _quarto.yml on each page with a map frame (once), and the
+#              .qmd files (no rule of the class there). pz1: a new check m,
+#              the bytes of the map files of each page, raw and as gzip
+#              (report only), and the bytes of _site/ (at most 1 GB).)
 #
 # RUN (r1 of task 18.4): in a NEW R session with tiger-network.Rproj open:
 #   source("scripts/11_build_site.R")
@@ -503,7 +509,8 @@ if (!fr$fresh) {
   if (is.null(fr_all)) {
     fr_all <- data.frame(page = character(0), src = character(0),
                          title = character(0), desc = character(0),
-                         static = character(0))
+                         static = character(0), class = character(0),
+                         loading = character(0), style = character(0))
   }
   map_page <- SITE_FIGURES$page[match(SITE_MAPS$figure, SITE_FIGURES$file)]
   fr_place <- vapply(seq_len(nrow(SITE_MAPS)), function(i) {
@@ -527,6 +534,52 @@ if (!fr$fresh) {
       "each map file in _site/widgets/ has the MD5 of its file in site/widgets/",
       paste(sum(md5_same(m_out, m_site)), "of", length(m_out)),
       all(md5_same(m_out, m_site)))
+  # (2026-11-29, fa1 of task 20.5) the class, the loading and the style of
+  # each frame; the CSS rule of the frames on each page with a map frame;
+  # no rule of the class in a .qmd file (fh1 of task 20.1).
+  has_cls <- function(x) {
+    !is.na(x) && SITE_QA_FRAME_CLASS %in% strsplit(trimws(x), "\\s+")[[1]]
+  }
+  is_map <- SITE_MAPS$kind == "map"
+  fr_one <- function(i) fr_all[fr_all$src == map_paths[i], , drop = FALSE]
+  fr_map_ok <- vapply(which(is_map), function(i) {
+    f <- fr_one(i)
+    nrow(f) == 1L && has_cls(f$class) &&
+      identical(f$loading, SITE_QA_FRAME_LOADING)
+  }, logical(1))
+  add("b frames",
+      paste0("each frame of a map of SITE_MAPS has the class ",
+             SITE_QA_FRAME_CLASS, " of the CSS rule and loading=\"",
+             SITE_QA_FRAME_LOADING, "\" (fh1, fa1)"),
+      paste(sum(fr_map_ok), "of", sum(is_map)), all(fr_map_ok))
+  fr_chart_ok <- vapply(which(!is_map), function(i) {
+    f <- fr_one(i)
+    nrow(f) == 1L && !has_cls(f$class) &&
+      identical(f$loading, SITE_QA_FRAME_LOADING) && !is.na(f$style) &&
+      grepl(SITE_QA_CHART_STYLE_RE, f$style, perl = TRUE)
+  }, logical(1))
+  add("b frames",
+      paste0("each frame of a chart of SITE_MAPS has loading=\"",
+             SITE_QA_FRAME_LOADING, "\" and its own height in its style ",
+             "(height or aspect-ratio), not the class of the map frames (fa1)"),
+      paste(sum(fr_chart_ok), "of", sum(!is_map)), all(fr_chart_ok))
+  yml_css <- site_qa_yml_css(readLines(file.path(DIR_SITE, "_quarto.yml"),
+                                       warn = FALSE, encoding = "UTF-8"))
+  map_pages <- unique(fr_all$page[fr_all$src %in% map_paths[is_map]])
+  css_ok <- vapply(map_pages, function(k) {
+    !is.na(yml_css) && sum(pages[[k]]$styles == yml_css) == 1L
+  }, logical(1))
+  add("b frames",
+      paste("each page with a map frame holds the CSS rule of the frames of",
+            "site/_quarto.yml once (fh1, fa1)"),
+      paste(sum(css_ok), "of", length(map_pages), "pages"),
+      length(map_pages) > 0 && all(css_ok))
+  qmd_rules <- site_qa_qmd_rules(DIR_SITE)
+  add("b frames",
+      paste("no .qmd file of site/ holds a CSS rule of the class of the map",
+            "frames: the rule is in _quarto.yml only (fh1, fa1)"),
+      if (length(qmd_rules)) paste(qmd_rules, collapse = ", ") else "0 files",
+      length(qmd_rules) == 0)
 
   # c. the alt text and the caption
   alt_ok <- !is.na(img_all$alt) & nchar(trimws(img_all$alt)) > 0
@@ -680,6 +733,27 @@ if (!fr$fresh) {
         paste0(sum(mq$pass == "TRUE"), " of ", nrow(mq), " pass; MD5 ",
                sum(mq_same), " of ", nrow(SITE_MAPS)),
       mq_pass && all(mq_same))
+
+  # m. the sizes (2026-11-29, pz1 of task 20.5; hs1 of task 20.1): for each
+  # page with frames, the bytes of the files of its frames, raw and as gzip
+  # (an estimate of the download; report only, no limit for a page); the
+  # bytes of _site/ against the limit of a published GitHub Pages site.
+  fmt_b <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
+  for (k in unique(fr_all$page)) {
+    src_k <- unique(fr_all$src[fr_all$page == k])
+    by <- vapply(file.path(out_dir, src_k), site_qa_bytes, c(raw = 0, gzip = 0))
+    add("m sizes",
+        paste0("the page ", k, ": the bytes of the files of its frames, raw ",
+               "and as gzip (an estimate of the download; report only; pz1)"),
+        paste0(length(src_k), " frame(s); ", fmt_b(sum(by["raw", ])),
+               " bytes; gzip ", fmt_b(sum(by["gzip", ])), " bytes"),
+        !anyNA(by))
+  }
+  site_b <- site_qa_dir_bytes(out_dir)
+  add("m sizes",
+      paste0("_site/ holds at most ", fmt_b(SITE_QA_MAX_SITE_BYTES),
+             " bytes (1 GB, the limit of a published GitHub Pages site; pz1)"),
+      paste(fmt_b(site_b), "bytes"), site_b <= SITE_QA_MAX_SITE_BYTES)
 
   # ---- The QA table (q1), then a stop if a check fails -------------------------------
   qa_file <- file.path(DIR_TABLES, sprintf("tbl_%02d_%s.csv", SITE_QA_TABLE_NN,

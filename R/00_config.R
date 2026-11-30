@@ -1895,5 +1895,28 @@ MAP_FIG78_PATH_WEIGHT <- c(casing = 3, line = 1.5, sdm = 2.5, stage2 = 1.5,
                            hover = 4)
 MAP_FIG08_DASH <- "6 4"
 
+# ---- Stage 4: the checks across the map files (task 20.5, 2026-11-29) --------
+# sp1 of task 20.1: the checks across the files. The process choices of task
+# 20.5 (the author, 2026-11-29; each the chat's recommendation):
+# r1 and ro1 (R13 of Decision 29 point 4): STEP 20.4 of scripts/12 counts the
+# pinch points of fig_03 whose mark (the centre of the 10 km cell) is more
+# than MAP_R13_OFF_KM from the nearest drawn edge path of the pinch point
+# (the edges among its `links` in tbl_03b), in EPSG:7755. One row of
+# tbl_21 gives the count, the bands and the maximum; no mark moves.
+MAP_R13_OFF_KM   <- 0.5            # half a 1 km cell: the grain of a path
+MAP_R13_BANDS_KM <- c(0.5, 2, 5)   # the bands of the count (km)
+# fa1: the frames on the pages (STEP 18.2 of scripts/11). A frame of a map
+# has the class of the CSS rule of site/_quarto.yml (fh1 of task 20.1); each
+# frame loads lazy; a frame of a chart has its own height in its style. No
+# .qmd file holds a CSS rule of the class (SITE_QA_RULE_RE).
+SITE_QA_FRAME_CLASS    <- "tn-map"
+SITE_QA_FRAME_LOADING  <- "lazy"
+SITE_QA_CHART_STYLE_RE <- "(^|;)\\s*(height|aspect-ratio)\\s*:"
+SITE_QA_RULE_RE        <- "\\.tn-map\\s*\\{"
+# pz1: the bytes of the map files of each page, raw and as gzip (an estimate
+# of the download; report only, no limit; hs1 of task 20.1), and the limit
+# of a published GitHub Pages site (1 GB) for _site/.
+SITE_QA_MAX_SITE_BYTES <- 1e9
+
 # ---- Convenience -----------------------------------------------------------
 `%||%` <- function(a, b) if (is.null(a) || length(a) == 0) b else a

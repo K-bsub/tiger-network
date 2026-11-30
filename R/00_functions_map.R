@@ -106,7 +106,12 @@ map_check_config <- function() {
       identical(names(SDM_CELL_AREA_KM2), c("min", "max")) &&
       SDM_CELL_AREA_KM2[["min"]] <= SDM_CELL_AREA_KM2[["max"]] &&
       all(MAP_CELL_WEIGHT > 0) && all(MAP_HATCH_WEIGHT > 0) &&
-      map_hex_ok(MAP_HATCH_HALO) && all(MAP_FIG05_TICKS >= 0 & MAP_FIG05_TICKS <= 1)
+      map_hex_ok(MAP_HATCH_HALO) && all(MAP_FIG05_TICKS >= 0 & MAP_FIG05_TICKS <= 1),
+    "task 20.5: MAP_R13_OFF_KM above 0 and one of MAP_R13_BANDS_KM; the bands above 0, in order (r1)" =
+      is.numeric(MAP_R13_OFF_KM) && length(MAP_R13_OFF_KM) == 1L &&
+      MAP_R13_OFF_KM > 0 && is.numeric(MAP_R13_BANDS_KM) &&
+      all(MAP_R13_BANDS_KM > 0) && !is.unsorted(MAP_R13_BANDS_KM, strictly = TRUE) &&
+      MAP_R13_OFF_KM %in% MAP_R13_BANDS_KM
   )
 }
 
@@ -3391,7 +3396,7 @@ map_fig78_compare <- function(t19c, surface = MAP_FIG78_COMPARE_SURFACE) {
   fmt <- site_fmt_values
   data.frame(
     pair_id = as.integer(cm$pair_id),
-    pair = paste(cm$from_name, "–", cm$to_name),
+    pair = paste(cm$from_name, "\u2013", cm$to_name),
     compared_flag = map_bool(cm$compared),
     compared = map_yes_no(cm$compared),
     top_current_share = fmt(cm$top_current_share),
@@ -3837,7 +3842,7 @@ map_self_test_fig78 <- function() {
       grepl("top_current_share: 0.937", d07$stage2$tip07[1], fixed = TRUE) &&
       grepl("compared: no", d08$stage2$tip08[3], fixed = TRUE) &&
       grepl("material_pair: yes", d08$sdm$tip[2], fixed = TRUE) &&
-      grepl("A – B", d08$sdm$tip[1], fixed = TRUE) &&
+      grepl("A \u2013 B", d08$sdm$tip[1], fixed = TRUE) &&
       grepl(esc(MAP_HATCH_LABEL), d08$hatch_tip, fixed = TRUE),
     "K1 (i): both maps of made-up layers pass (each check)" =
       all(vapply(k1, function(z) all(vapply(z, isTRUE, logical(1))), logical(1))),
@@ -4110,7 +4115,7 @@ map_qa_fig78 <- function(rd, ex, k5) {
                        "material_pair")) yn(r[[f]]) else fmt(r[[f]])
       }, character(1))
       identical(names(v), c(".name", fields)) &&
-        identical(unname(v[".name"]), paste(r$from_name, "–", r$to_name)) &&
+        identical(unname(v[".name"]), paste(r$from_name, "\u2013", r$to_name)) &&
         identical(unname(v[fields]), unname(want))
     }, logical(1)))
   }
@@ -4288,6 +4293,168 @@ map_qa_self_test_fig78 <- function() {
       !all(g(r_grp, "the check boxes")),
     "fig_08: a hatch outline with no hover text is found" =
       !all(g(r_hat, "the hatched cells"))
+  )
+  data.frame(check = names(chk),
+             pass = vapply(chk, function(v) isTRUE(v), logical(1)),
+             stringsAsFactors = FALSE, row.names = NULL)
+}
+
+# =============================================================================
+# Task 20.5 (2026-11-29): the checks across the map files (sp1 of task 20.1)
+# R13 of Decision 29 point 4 (r1 and ro1 of task 20.5): the mark of a pinch
+# point of fig_03 is at the centre of its 10 km cell (N1), so it can be off
+# the 1 km line of its path. STEP 20.4 counts these pinch points; no mark
+# moves.
+#   map_r13_distances()   the distance of each pinch point and the guards
+#   map_r13_row()         the row of tbl_21: the count, the bands, the maximum
+#   map_self_test_r13()   the hand-made case (made-up lines and cells)
+# SENSITIVE DATA: the function reads the 10 km centres of tbl_03b and the
+# Stage-2 edge paths (both are in the map file of fig_03). The distances
+# stay in the script; only the counts, the bands and the maximum go into
+# tbl_21. No distance of a pinch point is written or printed.
+# =============================================================================
+
+# The distance (km, EPSG:7755) from the centre of the 10 km cell of each
+# pinch point to the nearest drawn edge path of its links (r1).
+#   t03b  : tbl_03b_pinch_points.csv (text): links, n_edges, grid10_x_km,
+#           grid10_y_km
+#   t13   : tbl_13_network_links.csv (text): pair_id, link_role, from_name,
+#           to_name
+#   paths : the Stage-2 baseline layer (sf, EPSG:7755, with pair_id)
+#   edge_roles : the link roles that the map draws (MAP_FIG03_EDGE_ROLES)
+# A link of tbl_03b is "<from_name> - <to_name>" (pinch_site_table()); the
+# links of a pinch point are separated by "; ". Returns a list: d_km (one
+# value for each row of t03b; NA if no drawn edge path), ok (the guards),
+# and the counts of the guards: unknown (link names not in tbl_13), dup
+# (names in tbl_13 more than once), bad_edges (rows where the drawn edge
+# paths found are not n_edges), no_path (rows with no distance), crs_ok.
+map_r13_distances <- function(t03b, t13, paths,
+                              edge_roles = MAP_FIG03_EDGE_ROLES) {
+  need_b <- c("links", "n_edges", "grid10_x_km", "grid10_y_km")
+  need_l <- c("pair_id", "link_role", "from_name", "to_name")
+  if (!all(need_b %in% names(t03b)) || !all(need_l %in% names(t13)) ||
+      !"pair_id" %in% names(paths)) {
+    stop("map_r13_distances(): a column is missing (tbl_03b: ",
+         paste(need_b, collapse = ", "), "; tbl_13: ",
+         paste(need_l, collapse = ", "), "; the paths: pair_id).",
+         call. = FALSE)
+  }
+  nm13 <- paste(t13$from_name, "-", t13$to_name)
+  is_e <- t13$link_role %in% edge_roles
+  nm_e <- nm13[is_e]
+  pid_e <- as.integer(t13$pair_id[is_e])
+  crs_ok <- isTRUE(sf::st_crs(paths) == sf::st_crs(CRS_ANALYSIS))
+  lines <- paths[as.integer(paths$pair_id) %in% pid_e &
+                   !sf::st_is_empty(paths), ]
+  lk <- strsplit(as.character(t03b$links), "; ", fixed = TRUE)
+  own <- lapply(lk, function(x) {
+    k <- match(unique(x), nm_e)
+    pid_e[k[!is.na(k)]]
+  })
+  n_found <- vapply(own, function(p) sum(p %in% as.integer(lines$pair_id)),
+                    integer(1))
+  x <- as.numeric(t03b$grid10_x_km) * 1000
+  y <- as.numeric(t03b$grid10_y_km) * 1000
+  d_km <- rep(NA_real_, nrow(t03b))
+  if (crs_ok && nrow(t03b) > 0 && nrow(lines) > 0 && !anyNA(c(x, y))) {
+    pts <- sf::st_sfc(lapply(seq_along(x), function(i) sf::st_point(c(x[i], y[i]))),
+                      crs = sf::st_crs(paths))
+    dm <- matrix(as.numeric(sf::st_distance(pts, sf::st_geometry(lines))),
+                 nrow = length(pts))
+    lp <- as.integer(lines$pair_id)
+    d_km <- vapply(seq_along(own), function(i) {
+      j <- which(lp %in% own[[i]])
+      if (length(j) == 0) NA_real_ else min(dm[i, j]) / 1000
+    }, numeric(1))
+  }
+  unknown <- sum(!unlist(lk) %in% nm13)
+  dup <- sum(duplicated(nm13))
+  bad_edges <- sum(n_found != as.integer(t03b$n_edges))
+  no_path <- sum(is.na(d_km))
+  list(d_km = d_km, unknown = unknown, dup = dup, bad_edges = bad_edges,
+       no_path = no_path, crs_ok = crs_ok,
+       ok = crs_ok && nrow(t03b) > 0 && unknown == 0 && dup == 0 &&
+         bad_edges == 0 && no_path == 0)
+}
+
+# The row of tbl_21 for R13 (ro1): the count above off_km, the bands and the
+# maximum. pass: the guards of map_r13_distances(). No value of a single
+# pinch point other than the maximum.
+map_r13_row <- function(r, off_km = MAP_R13_OFF_KM, bands = MAP_R13_BANDS_KM) {
+  d <- r$d_km
+  ok_d <- d[!is.na(d)]
+  b <- findInterval(ok_d, bands, left.open = TRUE)
+  cnt <- tabulate(b + 1L, nbins = length(bands) + 1L)
+  lab <- c(paste("at most", bands[1], "km"),
+           if (length(bands) > 1)
+             paste(bands[-length(bands)], "to", bands[-1], "km"),
+           paste("above", bands[length(bands)], "km"))
+  value <- paste0(
+    length(d), " pinch points; ", sum(ok_d > off_km), " more than ", off_km,
+    " km from the line (", paste(paste0(lab, ": ", cnt), collapse = "; "),
+    "); the maximum ",
+    if (length(ok_d)) paste(site_fmt_values(max(ok_d)), "km") else "none",
+    "; ", r$no_path, " with no drawn edge path; ", r$unknown,
+    " link names not in tbl_13; ", r$bad_edges, " not n_edges")
+  data.frame(
+    group = "pinch points",
+    check = paste0("R13 (Decision 29 point 4; r1, ro1 of task 20.5): the ",
+                   "pinch points whose mark (the centre of the 10 km cell) ",
+                   "is more than ", off_km, " km from the nearest drawn edge ",
+                   "path of their links (EPSG:7755); no mark moves; each ",
+                   "pinch point has its edge paths of tbl_13 and a distance"),
+    value = value, pass = isTRUE(r$ok), stringsAsFactors = FALSE)
+}
+
+# The hand-made case of R13 (made-up lines and cells in EPSG:7755). Returns
+# a data frame: check, pass.
+map_self_test_r13 <- function() {
+  x0 <- 4e6; y0 <- 3e6
+  ln <- function(xy) sf::st_linestring(matrix(xy, ncol = 2, byrow = TRUE))
+  paths <- sf::st_sf(
+    pair_id = c(1L, 2L, 3L),
+    geometry = sf::st_sfc(ln(c(x0, y0, x0 + 2e4, y0)),
+                          ln(c(x0 + 2e4, y0, x0 + 2e4, y0 + 2e4)),
+                          ln(c(x0, y0 + 5000, x0 + 2e4, y0 + 5000)),
+                          crs = CRS_ANALYSIS))
+  t13 <- data.frame(pair_id = c("1", "2", "3"),
+                    link_role = c("edge", "edge", "parallel"),
+                    from_name = c("A", "B", "A"), to_name = c("B", "C", "C"),
+                    stringsAsFactors = FALSE)
+  # s1 0.3 km from A - B; s2 4 km from A - B (5 km from B - C); s3 1.2 km
+  # from B - C (0.1 km from the parallel link A - C, which the map does not
+  # draw); s4 6 km from A - B.
+  t03b <- data.frame(
+    site_id = c("1", "2", "3", "4"),
+    links = c("A - B", "A - B; B - C", "A - C; B - C", "A - B"),
+    n_edges = c("1", "2", "1", "1"),
+    grid10_x_km = as.character((x0 + c(5000, 15000, 18800, 10000)) / 1000),
+    grid10_y_km = as.character((y0 + c(300, 4000, 5100, -6000)) / 1000),
+    stringsAsFactors = FALSE)
+  r <- map_r13_distances(t03b, t13, paths, edge_roles = "edge")
+  row <- map_r13_row(r, off_km = 0.5, bands = c(0.5, 2, 5))
+  bad1 <- t03b; bad1$links[1] <- "A - Z"
+  bad2 <- t03b; bad2$n_edges[1] <- "2"
+  bad3 <- t03b; bad3$links[4] <- "A - C"; bad3$n_edges[4] <- "0"
+  r1 <- map_r13_distances(bad1, t13, paths, edge_roles = "edge")
+  r2 <- map_r13_distances(bad2, t13, paths, edge_roles = "edge")
+  r3 <- map_r13_distances(bad3, t13, paths, edge_roles = "edge")
+  r4 <- map_r13_distances(t03b, t13, sf::st_transform(paths, 4326),
+                          edge_roles = "edge")
+  want <- paste0("4 pinch points; 3 more than 0.5 km from the line (at most ",
+                 "0.5 km: 1; 0.5 to 2 km: 1; 2 to 5 km: 1; above 5 km: 1); ",
+                 "the maximum 6 km; 0 with no drawn edge path; 0 link names ",
+                 "not in tbl_13; 0 not n_edges")
+  chk <- list(
+    "R13: the distance to the nearest drawn edge path of the links (a parallel link is not drawn); the bands and the count above 0.5 km" =
+      isTRUE(r$ok) && isTRUE(all.equal(r$d_km, c(0.3, 4, 1.2, 6))),
+    "R13: a link name that is not in tbl_13, and a count of edge paths that is not n_edges, are found" =
+      !r1$ok && r1$unknown == 1L && !r2$ok && r2$bad_edges == 1L,
+    "R13: a pinch point with no drawn edge path, and paths in another CRS, are found" =
+      !r3$ok && r3$no_path == 1L && !r4$ok && !r4$crs_ok,
+    "R13: the row of tbl_21 holds the counts, the bands and the maximum only; it passes" =
+      identical(row$value, want) && isTRUE(row$pass) &&
+      !isTRUE(map_r13_row(r1)$pass)
   )
   data.frame(check = names(chk),
              pass = vapply(chk, function(v) isTRUE(v), logical(1)),

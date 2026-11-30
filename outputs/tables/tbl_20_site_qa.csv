@@ -29,6 +29,9 @@
 "test case","STEP 18.2: positions: the degree text is found; 0.2 degrees, 0.123 NA and 0.456 are not","pass",TRUE
 "test case","STEP 18.2: positions: grid10_x_km, lon and x are position columns; unit_name is not","pass",TRUE
 "test case","STEP 18.2: frames: the src, the title, the description and the PNG link of a frame; none for a bare frame or a link in the next section","pass",TRUE
+"test case","STEP 18.2: frames (fa1): the class, the loading and the style of a frame; NA for an attribute that is absent","pass",TRUE
+"test case","STEP 18.2: css (fa1): the rule of _quarto.yml is in the page once, with other white space; a changed rule is not; a .qmd file with a rule of the class is found (a class attribute is not; the render folder is not read)","pass",TRUE
+"test case","STEP 18.2: sizes (pz1): the bytes and the gzip bytes of a file (NA for a missing file); the bytes of a folder with its dot files","pass",TRUE
 "test case","STEP 18.2: widgets: a widget in the page itself is found; the plain page has none","pass",TRUE
 "test case","STEP 18.2: version: the pinned line is found; another version is not","pass",TRUE
 "a pages","each page of SITE_PAGES has its HTML file in _site/","7 of 7",TRUE
@@ -40,6 +43,10 @@
 "b frames","each map of SITE_MAPS is a frame on the page of its figure, once","8 of 8",TRUE
 "b frames","each frame has a link to the file of its figure in figures/, after it","8 of 8",TRUE
 "b frames","each map file in _site/widgets/ has the MD5 of its file in site/widgets/","8 of 8",TRUE
+"b frames","each frame of a map of SITE_MAPS has the class tn-map of the CSS rule and loading=""lazy"" (fh1, fa1)","7 of 7",TRUE
+"b frames","each frame of a chart of SITE_MAPS has loading=""lazy"" and its own height in its style (height or aspect-ratio), not the class of the map frames (fa1)","1 of 1",TRUE
+"b frames","each page with a map frame holds the CSS rule of the frames of site/_quarto.yml once (fh1, fa1)","4 of 4 pages",TRUE
+"b frames","no .qmd file of site/ holds a CSS rule of the class of the map frames: the rule is in _quarto.yml only (fh1, fa1)","0 files",TRUE
 "c alt text","each image has an alt text","0 of 0",TRUE
 "c alt text","each image has a caption (the stand-in label)","0 of 0",TRUE
 "c alt text","each frame has a title and a description (the element of its aria-describedby)","8 of 8",TRUE
@@ -58,4 +65,9 @@
 "i widgets","no page holds a frame that is not a map of SITE_MAPS","0 frames",TRUE
 "j tables list","the Data page names each file of outputs/tables/ once","76 listed; 76 on disk",TRUE
 "k version","publish.yml pins the Quarto version of the QA render (v1)","1.10.18",TRUE
-"l map QA","tbl_21_map_qa.csv passes, and it holds the MD5 of each map file in _site/widgets/ (the QA is of these files)","252 of 252 pass; MD5 8 of 8",TRUE
+"l map QA","tbl_21_map_qa.csv passes, and it holds the MD5 of each map file in _site/widgets/ (the QA is of these files)","257 of 257 pass; MD5 8 of 8",TRUE
+"m sizes","the page growth: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","2 frame(s); 4,233,413 bytes; gzip 1,057,700 bytes",TRUE
+"m sizes","the page connectivity: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","1 frame(s); 4,565,569 bytes; gzip 1,088,908 bytes",TRUE
+"m sizes","the page habitat: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","3 frame(s); 19,930,015 bytes; gzip 3,249,534 bytes",TRUE
+"m sizes","the page check: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","2 frame(s); 10,845,046 bytes; gzip 2,291,108 bytes",TRUE
+"m sizes","_site/ holds at most 1,000,000,000 bytes (1 GB, the limit of a published GitHub Pages site; pz1)","42,083,591 bytes",TRUE
