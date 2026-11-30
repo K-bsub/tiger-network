@@ -99,11 +99,11 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 20 in progress — tasks 20.1–20.4 done (the process choices of the maps of `fig_03`–`fig_08`; the interactive `fig_03`–`fig_08` and their QA); Week 19 complete and pushed** · 2026-11-29
+## Current state  ·  **Week 20 in progress — tasks 20.1–20.5 done (the process choices of the maps of `fig_03`–`fig_08`; the interactive `fig_03`–`fig_08` and their QA; the checks across the map files); Week 19 complete and pushed** · 2026-11-29
 
 ### Where the project is
 
-- **Week 20 so far (2026-11-28 to 2026-11-29; tasks 20.1–20.4; full
+- **Week 20 so far (2026-11-28 to 2026-11-29; tasks 20.1–20.5; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:
     `cf1bf3d` (the analysis files of tasks 19.3–19.4, with a `docs:`
@@ -180,11 +180,27 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
       `b images` of STEP 18.2 asked for more than 0 images; now the count
       of the images is the count of the figures that are not maps (0).
       The author can still choose to remove the check.
+    - Committed and pushed by the author (`9bd9b8d`, `e221c21`,
+      `51ecc50`).
+  - Task 20.5 (one run on the project machine, 2026-11-29): the checks
+    across the map files. STEP 20.4 counts R13: 170 of the 200 pinch-point
+    marks of `fig_03` are more than 0.5 km from the nearest drawn edge
+    path of their links (30 at 0.5 km or less, 50 at 0.5–2 km, 115 at 2–5
+    km, 5 above 5 km; the maximum 6.52 km); no mark moves. STEP 18.2 gives
+    the bytes of the map files of each page (raw; gzip): Growth 4.23 MB
+    (1.06), Connectivity 4.57 MB (1.09), Habitat 19.93 MB (3.25), Check
+    10.85 MB (2.29); `_site/` 42.1 MB, below the 1 GB limit. Check b also
+    checks the class, the lazy load and the CSS rule of the frames. STEP
+    20.4 201 of 201 (`tbl_21` 257 of 257); STEP 18.2 72 of 72.
+    - The author's choices before the code: r1, ro1, pz1, fa1 (each the
+      chat's recommendation).
+    - The chat's browser test (made-up layers, no tiles): each legend fits
+      in its frame; on a narrow screen the legend and the sources line
+      cover about half of a map.
     - Not committed yet (task 20.8, or earlier if the author chooses).
-  - **Next: task 20.5** — the checks across the map files (sp1): the
-    count of R13, the size of each file and each page (sz1, hs1), the
-    frames of all pages. Then 20.6 (the layout item and the placeholders
-    "(Week 20)"), 20.7 (docs; the Week-21 plan) and 20.8 (the commits).
+  - **Next: task 20.6** — the layout item of Week 18 and the placeholders
+    "(Week 20)"; the narrow screen if the author wants it. Then 20.7 (docs;
+    the Week-21 plan) and 20.8 (the commits).
 - **Week 19 so far (2026-11-26 to 2026-11-27; tasks 19.1–19.5; full record:
   Decision 29 and the change log in `methodology.md`):**
   - Task 18.8 is done: the docs commit `3bac6f1` (2026-11-21), pushed.
@@ -418,9 +434,9 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
   **Stage 4 (the story site; Weeks 18–22 since W19a):** Week 18 complete
   (2026-11-21) — the skeleton is live. Week 19 complete
   (2026-11-27; tasks 19.1–19.6): the interactive `fig_01` and `fig_02`
-  are live. Week 20: tasks 20.1–20.4 done (2026-11-28 to 2026-11-29;
-  `fig_03`–`fig_06` committed and pushed; `fig_07` and `fig_08` built,
-  not yet committed).
+  are live. Week 20: tasks 20.1–20.5 done (2026-11-28 to 2026-11-29;
+  `fig_03`–`fig_08` committed and pushed; the checks of task 20.5 not yet
+  committed).
 - **Week 15 in short** (full record: Decision 25 and the change log in
   `methodology.md`):
   - **Decision 25** (task 15.1): the prediction and its published form,
@@ -487,6 +503,7 @@ history.)*
   *(2026-11-28: task 20.2 done — see "Week 20 so far". Next: task 20.3.)*
   *(2026-11-29: task 20.3 done — see "Week 20 so far". Next: task 20.4.)*
   *(2026-11-29: task 20.4 done — see "Week 20 so far". Next: task 20.5.)*
+  *(2026-11-29: task 20.5 done — see "Week 20 so far". Next: task 20.6.)*
 - **Read before Week 20:** the Week-20 plan and pitfalls in
   `project-plan.md`; Decision 29 (all points, with the dated notes of
   2026-11-26 and 2026-11-27); the change log of tasks 19.2–19.4 (the
@@ -650,6 +667,13 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
   (T1, the effort caveat) and hover texts (`MAP_FIG07_*`, `MAP_FIG08_*`,
   `MAP_FIG78_*`) — the author's edit is in Week 21. The page loads 10.8 MB
   in two frames (hs1). No page has an image now (im1).)*
+  *(2026-11-29, task 20.5: for the Limitations (hs1) — the download of a
+  page is about 16–25 % of its raw size (gzip estimate: Habitat 3.25 MB,
+  Check 2.29 MB); R13 — 170 of the 200 pinch-point marks of `fig_03` are
+  more than 0.5 km from their line (the maximum 6.52 km). The chat's
+  browser test: on a screen of 412 px or less, the legend and the sources
+  line cover about half of a map (task 20.6 or Week 21; the author
+  decides).)*
 - `scripts/03` line 101: wrap the literal text in `I()` for `readr` ≥ 2.2
   (no output change; **closed 2026-11-21**). *(2026-11-15: in Week 18, task 18.1 (b);
   the author's answer "W1 + W2".)*
@@ -1141,6 +1165,10 @@ of closed one-time work are in git history.)*
   machine uses UTF-8 (R 4.5.2 on Windows), so both pass there; a test that
   compares the two can fail in another session. Write the escape in code
   that a test compares.
+  *(2026-11-29, task 20.5: the en dash of the code of task 20.4 is now an
+  escape too. The QA code of the maps as a whole needs a session that
+  uses UTF-8: with the C locale, several hand-made cases of STEP 20.4
+  fail.)*
 - **A map with the reserve outlines and the state lines starts at about
   4 MB** (2026-11-29, task 20.4): `fig_02` 4.03 MB, `fig_08` 4.38 MB. A
   size forecast starts from this, then adds the own layers and the hover

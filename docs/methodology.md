@@ -2,13 +2,14 @@
 
 **Project:** India's Tiger Network
 **Author:** Kiran Balasubramanian
-**Status:** **Week 20 in progress (2026-11-29): tasks 20.1–20.4 done —
+**Status:** **Week 20 in progress (2026-11-29): tasks 20.1–20.5 done —
 the process choices of the maps of `fig_03`–`fig_08`; the interactive
 `fig_03` (STEP 20.1); the interactive `fig_04`, `fig_05` and `fig_06`
 (STEP 20.2); the interactive `fig_07` and `fig_08` (STEP 20.3); their QA
-(STEP 20.4: 196 of 196; `tbl_21` 252 of 252; STEP 18.2: 60 of 60) (the
-change log, 2026-11-28 and 2026-11-29). Next: task 20.5, the checks across
-the map files.** **Week 19 complete
+and the checks across the map files (R13, the sizes, the frames; STEP
+20.4: 201 of 201; `tbl_21` 257 of 257; STEP 18.2: 72 of 72) (the change
+log, 2026-11-28 and 2026-11-29). Next: task 20.6, the layout item and the
+placeholders.** **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
 closed); the process choices of the maps and the chart; the interactive
@@ -140,8 +141,12 @@ STEP 20.3 writes the interactive `fig_07` (the current class of the 6,969
 model cells, the 97 Stage-2 paths, the hatch) and `fig_08` (the 94 paths
 of the main surface through the cell centres, the 97 Stage-2 paths, the
 hatch); STEP 20.4 checks them (196 of 196 with `fig_03`–`fig_06`); the
-Check page shows them in frames (10.8 MB). **Next:** task 20.5 — the
-checks across the map files.
+Check page shows them in frames (10.8 MB). **Task 20.5 (2026-11-29):**
+the checks across the map files — R13 (170 of the 200 pinch-point marks of
+`fig_03` are more than 0.5 km from the line of their path; the maximum
+6.52 km), the bytes of the map files of each page (raw and gzip) and of
+`_site/` (42.1 MB), and the class, the lazy load and the CSS rule of the
+frames. **Next:** task 20.6 — the layout item and the placeholders.
 Earlier stages: **Stage 1 (Growth) complete in Week 7; Stage 2
 (Connectivity) complete in Week 12** — least-cost paths (Decisions 17–18),
 the reserve network (Decision 19) and road pinch points (Decision 20; they
@@ -5893,6 +5898,13 @@ complete):**
    - **R13 (as read for P4):** a pinch-point mark is at the centre of its
      10 km cell, and that centre can be off the 1 km line of its path. The
      QA (task 19.4) counts these marks; no mark is moved.
+     *(2026-11-29, task 20.5: counted — STEP 20.4 of `scripts/12` (r1 and
+     ro1 of task 20.5): the distance in EPSG:7755 from the centre of the
+     10 km cell of each pinch point to the nearest drawn edge path of its
+     links. 170 of the 200 pinch points are more than 0.5 km from the line:
+     30 at 0.5 km or less, 50 at 0.5–2 km, 115 at 2–5 km, 5 above 5 km;
+     the maximum 6.52 km. No mark moves. The mark shows the 10 km cell, not
+     the crossing (N1).)*
    - **R12** (raised for P2) does not apply: with P4 the map lines are the
      lines of the PNG files.
 5. **Suitability (S3 with Sf1; `fig_04`, `fig_05`; tier T1).**
@@ -6061,6 +6073,11 @@ complete):**
     20.3. A point of a path of main in the pane of the Stage-2 paths is
     found (a hand-made case). `fig_07`: 227,250 points; `fig_08`: 179,440
     points; 0 not allowed.)*
+    *(2026-11-29, pz1 of task 20.5: STEP 18.2 also gives the bytes of the
+    map files of each page, raw and as gzip (report only), and checks that
+    `_site/` holds at most 1 GB (the limit of a published GitHub Pages
+    site). The limit of each file (sz1, 10 MB) stays in STEPs 19.2 and
+    20.4.)*
 14. **Summary by figure.**
 
     | Figure | Form on the site | In the map file | Not in the map file |
@@ -6160,8 +6177,13 @@ the check and the size limit of a map file are process choices of task
   can be read from the page source at their full precision.
 - A pinch-point mark at the centre of its 10 km cell can be off the 1 km
   line of its path (R13).
+  *(2026-11-29, task 20.5: 170 of 200 marks are more than 0.5 km from
+  the line, 120 more than 2 km; the maximum 6.52 km.)*
 - With B1 the map files can be large; the size is not known before the
   build.
+  *(2026-11-29, task 20.5: measured — the map files of a page are 4.2–19.9
+  MB raw and about 1.1–3.2 MB as gzip; see the change log of task
+  20.5.)*
 - The hover text of point 5 gives a number for each cell. The value is
   relative, and the label says so; a reader can still read it as a
   probability.
@@ -6235,6 +6257,158 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 ## Change log
 
 *(Records as-built changes to data, code, or scope during execution.)*
+
+### 2026-11-29 — Week 20, task 20.5 complete: the checks across the map files (R13, the sizes, the frames)
+
+- **No Decision, no rule of a Decision, no data layer, no analysis table
+  and no site file changed.** New: the count of R13 (one row of `tbl_21`),
+  four rows of check b and a new check m of STEP 18.2, the code and its
+  hand-made cases. Changed: the two QA tables, and three lines of the code
+  of task 20.4 (the en dash as an escape; the same bytes).
+- **Entry state:** the commits of task 20.4 are pushed (`9bd9b8d`,
+  `e221c21`, `51ecc50`, by the author); the working tree was clean before
+  the code of this task.
+- **The questions before the code, and the author's answers (2026-11-29;
+  each the chat's recommendation):**
+  - **r1 (the count of R13):** for each of the 200 pinch points of
+    `tbl_03b`, the distance in EPSG:7755 from the centre of its 10 km
+    cell (the mark of `fig_03`) to the nearest drawn edge path of its
+    links. A link of `tbl_03b` is "<from_name> - <to_name>"; the map draws
+    the edge links only (a parallel link has no line). "Off the line" is
+    more than 0.5 km (half a 1 km cell, the grain of a path;
+    `MAP_R13_OFF_KM`); the bands are 0.5, 2 and 5 km (`MAP_R13_BANDS_KM`).
+  - **ro1:** one row of `tbl_21` (file `fig_03`, group `pinch points`)
+    with the count, the bands and the maximum. It passes when each pinch
+    point has its `n_edges` drawn edge paths, each link name is a link of
+    `tbl_13` once, the layer is in EPSG:7755 and each distance is a number.
+    No caption key now; Week 21 adds one if the text needs it.
+  - **pz1:** STEP 18.2 gives the bytes of the map files of each page with
+    frames, raw and as gzip (`memCompress()`; an estimate of the download;
+    report only, no limit for a page; hs1 of task 20.1), and checks that
+    `_site/` holds at most 1 GB (`SITE_QA_MAX_SITE_BYTES`).
+  - **fa1:** check b of STEP 18.2 also checks that each map frame has the
+    class `tn-map` and `loading="lazy"`; that the chart frame of `fig_01`
+    has `loading="lazy"` and its own height in its style, not the class;
+    that each page with a map frame holds the CSS rule of
+    `site/_quarto.yml` once; and that no `.qmd` file holds a rule of the
+    class. The chat also tests the legends in a browser.
+- **The chat's test first (ts1):** each hand-made case; STEPs 19.1–20.4
+  of `scripts/12` on a made-up project; STEP 18.2 on a made-up render with
+  Quarto 1.10.18 (72 of 72); a browser test of the legends (see below).
+- **The code (written by the chat to the repository folder):**
+  - `R/00_config.R`: a new block for task 20.5 — `MAP_R13_OFF_KM`,
+    `MAP_R13_BANDS_KM`, `SITE_QA_FRAME_CLASS`, `SITE_QA_FRAME_LOADING`,
+    `SITE_QA_CHART_STYLE_RE`, `SITE_QA_RULE_RE`,
+    `SITE_QA_MAX_SITE_BYTES`.
+  - `R/00_functions_map.R`: a new section for task 20.5 —
+    `map_r13_distances()`, `map_r13_row()` and the hand-made case
+    `map_self_test_r13()`; one more row of `map_check_config()`. In the
+    code of task 20.4, the en dash of the pair in `map_fig78_compare()`,
+    in the hand-made case of STEP 20.3 and in `map_qa_fig78()` is now the
+    escape `–` (the gotcha of task 20.4).
+  - `R/00_functions_site.R`: `site_qa_page()` also reads the class, the
+    loading and the style of each frame and the text of each `<style>`
+    block; new `site_qa_norm_css()`, `site_qa_yml_css()`,
+    `site_qa_qmd_rules()`, `site_qa_bytes()`, `site_qa_dir_bytes()`;
+    three more hand-made checks of STEP 18.2; one more row of
+    `site_check_config()`.
+  - `scripts/12_build_maps.R`: STEP 20.4 runs the hand-made case of R13,
+    then writes the row of R13 and prints it.
+  - `scripts/11_build_site.R`: STEP 18.2 has the four new rows of check b
+    and the new check m.
+- **The run on the project machine (2026-11-29; `scripts/11`,
+  `scripts/12`, `scripts/11`):**
+  - **The first run of `scripts/11`:** `site_self_test` 22 of 22;
+    `SITE_* settings` 13 of 13; 65 keys, the same; 0 files written. No
+    site file was newer than the render, so STEP 18.2 ran at once: 72 of
+    72, with `tbl_21` 252 of 252 (before `scripts/12`).
+  - **STEPs 19.1–20.3:** `MAP_* settings` 13 of 13; the 8 map files are
+    the same (not written). `fig_07` and `fig_08` are the same with the
+    escape of the en dash, as in the chat's test. STEP 19.2 56 of 56.
+  - **STEP 20.4:** the hand-made case of R13 4 of 4. R13 (`fig_03`): 200
+    pinch points; 170 more than 0.5 km from the line (at most 0.5 km: 30;
+    0.5 to 2 km: 50; 2 to 5 km: 115; above 5 km: 5); the maximum 6.52 km;
+    0 with no drawn edge path; 0 link names not in `tbl_13`; 0 not
+    `n_edges`. 201 of 201 (58 hand-made checks: 11 of STEP 20.1, 11 of
+    STEP 20.2, 9 of STEP 20.3, 8, 8, 7 and 4 of STEP 20.4; 29 checks of
+    `fig_03`, 1 of the sources, 22 of `fig_04`, 22 of `fig_05`, 21 of
+    `fig_06`, 25 of `fig_07`, 23 of `fig_08`). `tbl_21_map_qa.csv`: 257
+    rows, 257 pass (85 hand-made).
+  - **STEP 18.2 (the second run of `scripts/11`):** 72 of 72 (35
+    hand-made checks: 22 of STEP 18.1, 13 of STEP 18.2; 37 checks of the
+    render). Check b: 7 of 7 map frames with the class and the lazy load;
+    1 of 1 chart frame with its own height; the CSS rule on 4 of 4 pages;
+    0 `.qmd` files with a rule. Check l: `tbl_21` 257 of 257 and the MD5
+    of 8 of 8 map files. Check m: the table below.
+- **The sizes (measured; check m):**
+
+  | Page | Frames | Raw (bytes) | Gzip (bytes) | Gzip / raw |
+  |---|---|---|---|---|
+  | Growth | 2 | 4,233,413 | 1,057,700 | 25.0 % |
+  | Connectivity | 1 | 4,565,569 | 1,088,908 | 23.9 % |
+  | Habitat | 3 | 19,930,015 | 3,249,534 | 16.3 % |
+  | Check | 2 | 10,845,046 | 2,291,108 | 21.1 % |
+
+  `_site/`: 42,083,591 bytes (4.2 % of the limit of 1 GB). The gzip size
+  is an estimate: the chat did not read the headers of the live site. The
+  forecast of the raw sizes and of `_site/` (about 42 MB) was correct; the
+  chat gave no forecast of the gzip sizes. hs1 of task 20.1: these sizes go
+  into the Limitations in Week 21.
+- **R13, read:** most marks (170 of 200) are more than 0.5 km from their
+  line, and 120 are more than 2 km from it: the mark shows the 10 km cell
+  of the pinch point (N1), not the place where the line meets the road.
+  The maximum (6.52 km) is below the half diagonal of a 10 km cell (7.07
+  km). A line for the caption of `fig_03` or the Limitations is the
+  author's text in Week 21.
+- **The browser test of the legends (fa1; the chat's workspace; made-up
+  layers with the legends of `R/00_config.R`; no basemap tiles):** at 1100
+  × 620, 900 × 620, 412 × 780, 360 × 780 and 320 × 780 pixels, the legend
+  of each map of `fig_03`–`fig_08` is inside the frame and does not
+  overlap the check boxes, the zoom buttons or the sources line. On a
+  narrow screen the controls cover much of the map: at 360 px the legend
+  and the sources line (116 px high) cover 43–49 % of `fig_04` and
+  `fig_07`; at 320 px all controls cover 27–58 % of the six maps. On a
+  wide screen, 12–26 %. Not changed in this task: an item for task 20.6 or
+  Week 21; the author decides.
+- **Facts found in this task:**
+  - The 327 link names of the 200 pinch points are each a link of
+    `tbl_13` (73 edge, 3 parallel, 9 block links; each name once); for each
+    pinch point, its edge links are its `n_edges` (read-only counts on the
+    project machine before the code).
+  - The QA code of tasks 20.2–20.4 needs an R session that uses UTF-8: in
+    a session with the C locale, several hand-made cases of STEP 20.4 fail
+    (the chat did not look for the cause of each). The project machine
+    uses UTF-8. The chat did not change this.
+  - GitHub Pages (docs.github.com, read on 2026-11-29): a published site
+    may be no larger than 1 GB; a source repository has a recommended
+    limit of 1 GB; a soft bandwidth limit of 100 GB per month. The `.git`
+    folder of the project holds about 28 MB; each new version of a map
+    file adds one more compressed copy to the history.
+- **Errors of the chat:**
+  - In the made-up project of the chat's test (made in task 20.2), a row
+    of `tbl_03b` had the links "B - C" with `n_edges` 2. The new guard of
+    R13 found it; the chat corrected the made-up row. The real table has
+    no such row.
+  - The gotcha of task 20.4 says to write the escape in code that a test
+    compares, but the chat had not done this for the en dash in its own
+    code of task 20.4. Found by the chat's test in a session with the C
+    locale; fixed in this task (the same bytes, as the run shows).
+- **Dated notes:** Decision 29 point 4 (R13), point 13 and the
+  Limitations of Decision 29.
+- **`project-plan.md`:** task 20.5 ticked; a dated note; the progress row.
+  **`handoff.md`:** the Week-20 state; the open items of the site; a dated
+  note on one gotcha. **`data-dictionary.md`:** `tbl_21_map_qa.csv` and
+  `tbl_20_site_qa.csv`. **`naming-conventions.md`:** the `tbl_21` row; the
+  functions of task 20.5.
+- **Not committed at the time of this entry:** the code, the two QA tables
+  and these docs.
+- **AI-word check:** the new text of task 20.5 (the code comments, this
+  entry, the dated notes and the lines of the other docs) has no hit of the
+  fallback pattern of 59 common AI words and phrases of task 20.1.
+- **Next:** task 20.6 — the layout item of Week 18 (the empty area at the
+  left in a wide window), the placeholder notes "(Week 20)", the CSS rule
+  of the frames (in `_quarto.yml` since task 20.2; fh1), and, if the author
+  wants it, the narrow screen of the browser test above.
 
 ### 2026-11-29 — Week 20, task 20.4 complete: STEP 20.3 (the maps of `fig_07` and `fig_08`) and their QA in STEP 20.4
 

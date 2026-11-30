@@ -2099,10 +2099,17 @@ STEP 18.1, 10 of STEP 18.2) and 28 checks of the render; 8 map files. im1:
 the first row of `b images` checks that the count of the images is the
 count of the figures that are not on `SITE_MAPS` (value "0 of 0 ;
 expected 0").)*
+*(2026-11-29, task 20.5: 72 rows, 72 pass — 35 hand-made checks (22 of
+STEP 18.1, 13 of STEP 18.2) and 37 checks of the render. fa1: four more
+rows of `b frames` (the class and the lazy load of the map frames; the
+chart frame; the CSS rule of `_quarto.yml` on each page with a map frame;
+no rule in a `.qmd` file). pz1: the new group `m sizes` — one row for each
+page with frames (value: the frames, the raw bytes and the gzip bytes;
+report only) and one row for `_site/` (at most 1 GB).)*
 
 | Field | Type | Meaning |
 |---|---|---|
-| `group` | character | `test case`, `a pages`, `b images`, `b frames`, `c alt text`, `d tables`, `e links`, `f _site`, `g site/`, `h positions`, `i widgets`, `j tables list`, `k version`, `l map QA` *(`b frames` and `l map QA` since 2026-11-27)* |
+| `group` | character | `test case`, `a pages`, `b images`, `b frames`, `c alt text`, `d tables`, `e links`, `f _site`, `g site/`, `h positions`, `i widgets`, `j tables list`, `k version`, `l map QA` *(`b frames` and `l map QA` since 2026-11-27)*, `m sizes` *(since 2026-11-29, pz1 of task 20.5)* |
 | `check` | character | What the row checks |
 | `value` | character | A count (for example `8 of 8`), the items that fail, or a fact (`k version`: the pinned Quarto version) |
 | `pass` | logical | TRUE if the check passes |
@@ -2138,6 +2145,12 @@ STEP 19.1, 10 of STEP 19.2, 11 of STEP 20.1, 11 of STEP 20.2, 9 of STEP
 of the sources, 22 of `fig_04`, 22 of `fig_05`, 21 of `fig_06`, 25 of
 `fig_07_sdm_current.html` and 23 of `fig_08_sdm_paths.html`; no new
 group.)*
+*(2026-11-29, task 20.5: 257 rows, 257 pass — 85 hand-made checks (4 more
+of STEP 20.4, the case of R13); `fig_03_reserve_network.html` has 29
+checks: the new row of R13 (group `pinch points`; r1, ro1) gives the count
+of the pinch points more than 0.5 km from the nearest drawn edge path of
+their links, the count in each band and the maximum distance; no distance
+of a single pinch point other than the maximum, and no position.)*
 
 | Field | Type | Meaning |
 |---|---|---|
