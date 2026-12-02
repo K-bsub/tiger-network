@@ -10,9 +10,11 @@ and the checks across the map files (R13, the sizes, the frames; STEP
 20.4: 201 of 201; `tbl_21` 257 of 257; STEP 18.2: 72 of 72) (the change
 log, 2026-11-28 and 2026-11-29); the layout in a wide window and the
 placeholder notes (task 20.6); the docs and the Week-21 plan (task 20.7).
-Task 20.8: the commit of the docs, by the author. Next: Week 21 — the
-author's text, the edit of the drafts, the Limitations and the narrow
-screen.** **Week 19 complete
+Task 20.8: the commit of the docs, by the author (done: `ebd5f24`,
+2026-11-29).** **Week 21, task 21.1 done (2026-12-01): the process choices
+before the text — or2, lp1, hd1, tc2, nw1, dn1, wk1 (the change log,
+2026-12-01). Next: task 21.5, with the site part of task 21.6 (or2).**
+**Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
 closed); the process choices of the maps and the chart; the interactive
@@ -152,8 +154,10 @@ the checks across the map files — R13 (170 of the 200 pinch-point marks of
 frames. **Task 20.6 (2026-11-29):** a wider body column in a wide window
 (`grid: body-width: 1200px`; the frame of `fig_01` at most 900 px wide) and
 the placeholder notes of the pages set to Week 21. **Task 20.7
-(2026-11-29):** the docs close and the Week-21 plan. **Next:** Week 21,
-task 21.1 — the process choices before the text.
+(2026-11-29):** the docs close and the Week-21 plan. **Task 20.8:** the
+docs commit (`ebd5f24`). **Week 21, task 21.1 (2026-12-01):** the process
+choices before the text. **Next:** task 21.5, with the site part of task
+21.6 (or2 of task 21.1).
 Earlier stages: **Stage 1 (Growth) complete in Week 7; Stage 2
 (Connectivity) complete in Week 12** — least-cost paths (Decisions 17–18),
 the reserve network (Decision 19) and road pinch points (Decision 20; they
@@ -6264,6 +6268,196 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 ## Change log
 
 *(Records as-built changes to data, code, or scope during execution.)*
+
+### 2026-12-01 — Week 21, task 21.1: process choices before the text (no code, no run)
+
+- **No Decision, no rule of a Decision, no data layer, no table, no script
+  and no site file changed; no run.** These are process choices of the
+  work of Week 21. *(Codes of task 21.1 have two letters, as those of tasks
+  19.2 and 20.1. Write "tc2 of task 21.1".)*
+- **Entry state:** task 20.8 is done. The author committed the docs of
+  task 20.7 (`ebd5f24`, 2026-11-29, "docs: close Week 20 and write the
+  Week-21 plan (task 20.7)") and pushed them; no file of `site/` changed,
+  so no deploy. The working tree was clean on 2026-12-01 (`git status
+  --short`, a read-only command of the chat). The docs of task 20.7 said
+  "task 20.8 open"; this entry and the dated notes of this task close it.
+- **The chat's read of the folder (2026-12-01) found five problems.** The
+  author's answer: "fix the problems in the appropriate Week 21 tasks".
+  1. The docs said that task 20.8 was open. Task 21.1: the entry state
+     above and the dated notes.
+  2. `site/methods.qmd`: the table of the Decisions has rows 1–28 (the
+     table "Fixed Decisions" of `handoff.md` of 2026-11-21). It has no row
+     29, and its row 28 is shorter than row 28 of `handoff.md` now. Task
+     21.5.
+  3. The table "Fixed Decisions" of `handoff.md`: row 29 ended with "the
+     tiger Gi\* never" (the last words were missing), and rows 26–29 had
+     no indent of two spaces, so GitHub can show them as plain text after
+     the list item. Task 21.1: row 29 now ends with "the tiger Gi\* in no
+     map file (Decision 26 point 7)" (Decision 29, "Fixed by earlier
+     Decisions"), and rows 26–29 have the indent of rows 1–25. Task 21.5
+     then copies a correct table.
+  4. The Story page holds a line of the first commit (`a06eb4b`,
+     2026-09-06: "This project joins two earlier efforts: …") with no
+     draft mark. A check of the notes "Placeholder" and "Draft (chat)"
+     cannot find it. Task 21.1: dn1 and the list below; the mark in task
+     21.6; task 21.7.
+  5. `docs/sensitive-data-policy.md`: the sentence "Bobcat-style finer
+     publication…" is not checked against the rule for the modelled paths
+     and crossings (an open item of `handoff.md`). Task 21.5: a question
+     to the author there.
+- **The chat's measures before the questions.** Input: the render of
+  task 20.6 on the project machine — the 7 pages and `site_libs/`, copied
+  into the chat's workspace. No map file was copied (rule d1: a map file
+  holds the 1 km paths). Tool: Chrome with Playwright; a test rule or a
+  test text goes into the page in the browser only. The fonts are those of
+  the chat's workspace (Linux), so a count on Windows can differ by a few
+  characters.
+  - **Line length.** The text of the pages is 17 px. The median number
+    of characters in a line of a long paragraph, now:
+
+    | Window | Story page (made-up test text) | A caption of the Growth page |
+    |---|---|---|
+    | 1280 px | 146 | 118–121 |
+    | 1440 px | 171 | 136–144 |
+    | 1920 px | 188 | 157–158 |
+
+    With a fixed width, a line holds the same count in each window of
+    1280 px or more: 800 px, 95–97 characters, and 75ch (804 px), 96–97
+    (both measured at 1280, 1440 and 1920 px); 60ch (643 px), 77–78, the
+    longest line 81–83 (measured at 1440 px). At 390 px a line holds 38–40
+    characters, and no width rule changes it.
+  - **The narrow screen.** The width of a page above the width of the
+    screen:
+
+    | Screen | Growth | Connectivity | Habitat | Check | Data |
+    |---|---|---|---|---|---|
+    | 390 px | 0 | 0 | 0 | 34 px | 52 px |
+    | 360 px | 0 | 0 | 25 px | 62 px | 82 px |
+    | 320 px | 25 px | 13 px | 62 px | 99 px | 122 px |
+
+    The Story and Methods pages fit. The causes: the headings and the file
+    names in code font (the CSS of Quarto gives inline code `white-space:
+    pre`, so it does not wrap), the DOI and web addresses of the Data
+    page, and the anchors of the headings. With the test rule `main code {
+    white-space: pre-wrap; overflow-wrap: anywhere; } main a {
+    overflow-wrap: anywhere; }`, each page fits at 360 and 390 px; at 320
+    px one heading anchor of the Connectivity page is 11 px too wide. A
+    first test rule with `overflow-wrap` only did not change the widths.
+  - **India in a map frame at 320 px** (an estimate from the projection,
+    not measured in a browser). Each map has `minZoom` 4 (`MAP_MIN_ZOOM`).
+    At zoom 4, India (about 29.2° of longitude) is about 333 px wide; at
+    zoom 3.5, about 235 px. A frame at 320 px gives about 253 px (a body of
+    about 269 px, less the fit pad of 8 px on each side).
+- **The questions, and the author's answer (2026-12-01): "or2, lp1, hd1,
+  tc2, nw1, dn1, wk1"** — each the chat's recommendation.
+  - **or2 (the order of the work):** the chat's preparation first: task
+    21.5 (the check of the references, the table of the Decisions of the
+    Methods page with rows 28 and 29, a draft of the Limitations section,
+    the data sources, the question on the sentence of the policy) and the
+    site part of task 21.6 (tc2, nw1 (i), the headings of hd1, dn1 with
+    the mark of the Story line), in one render. Then the author's text
+    and edits (tasks 21.2–21.4), with one full run of the maps at the end
+    of task 21.4 (with nw1 (ii)). Then tasks 21.7, 21.8 and 21.9. The
+    numbers of the tasks do not change. Reason: the author writes with the
+    checked references, the final text width and the Limitations in view,
+    and the map files change one time only. (Other option: or1, the order
+    of the plan.)
+  - **lp1 (the place of the Limitations):** a section "Limitations" on
+    the Methods page, after the table of the Decisions. (Other options:
+    lp2, a page of its own, which needs an amendment of Decision 28 point
+    1, "seven pages", first; lp3, a section on each stage page.)
+  - **hd1 (the headings):** words for the headings of the figure and the
+    table sections. The chat writes the drafts (from the titles of the
+    maps and from the tables) with the site part of task 21.6 and marks
+    them; the author's edit is in task 21.3. The file name stays in the
+    link line below each figure and table. (Other options: hd2, words for
+    the figures only; hd0, no change.)
+  - **tc2 (the text width):** one CSS rule in `site/_quarto.yml` for all
+    pages: a paragraph and a list item of the page content are at most
+    60ch wide (about 78 characters at the 17 px text). The frames and the
+    tables keep the width of ly1. Task 21.6. The plan named the Story page
+    only; since ly1, each page has long lines. (Other options: tc1,
+    `page-layout: article` and `grid: body-width: 800px` for the Story
+    page only, about 97 characters; tc0, no change.)
+  - **nw1 (the narrow screen; nl0 of task 20.6):**
+    - (i) the CSS rule for the code and the links of the measure above:
+      task 21.6;
+    - (ii) `MAP_MIN_ZOOM` 3.5 (the value of the estimate above) in the
+      full run of task 21.4. Each of the 8 map files changes (its MD5 and
+      its rows of `tbl_21`); a browser check of a frame at 320 px then
+      confirms the value or changes it;
+    - (iii) a legend that the reader can close (a button), in the 6 maps
+      with a legend of own HTML (lg2): Week 22, after the author's look at
+      the maps on a phone, or a line in the Limitations.
+
+    (Other options: nw2, all three in Week 21; nw3, (i) only; nw0, no
+    change.)
+  - **dn1 (the check of the draft notes):** a new check of STEP 18.2
+    counts the notes "Placeholder" and "Draft (chat)" on each rendered
+    page. With `SITE_QA_FINAL` = `FALSE` it gives the count and passes;
+    with `TRUE` a count above 0 fails. The author sets `TRUE` in Week 22,
+    before the last deploy. The code is in task 21.6, with a "Draft
+    (chat)" note above the line of the Story page (problem 4), in the same
+    render. On 2026-12-01 the 7 pages hold 8 "Placeholder" notes and 9
+    "Draft (chat)" notes. (Other options: dn2, a fail at once; dn3, a
+    written list only.)
+  - **wk1 (the size of the week):** all tasks stay in Week 21 (about 5–7
+    hours, estimates; the Stage-4 table gives 3–4 hours). The author
+    decides again after task 21.4 if task 21.7 moves to Week 22. (Other
+    option: wk2, tasks 21.6 and 21.7 to Week 22 now.)
+- **The drafts of the chat with no visible mark** (dn1; the check of the
+  notes cannot find them; task 21.7 ticks each item):
+  1. the line of the Story page from `a06eb4b` (dn1 puts a mark on it in
+     task 21.6);
+  2. the titles of the seven pages (for example "A check from the
+     suitability"), the subtitle of the Story page and the labels of the
+     navbar (`site/_quarto.yml`);
+  3. the headings of the figure and the table sections (hd1);
+  4. the frame titles (the attribute `title` of each frame) and the link
+     texts "Static version (PNG)" and "Animated version (GIF)" (task
+     21.3);
+  5. the line of the Data page "The reference list follows in Week 21, …"
+     (task 21.5);
+  6. the texts in the map files: the titles, the legend lines, the labels
+     and the hover labels (`MAP_FIG0*_*`, `MAP_FIG45_*`, `MAP_FIG78_*` and
+     the labels of the `MAP_*` blocks in `R/00_config.R`; task 21.4);
+  7. the column lists of the tables on the pages (`SITE_TABLES_PAGE`, w2
+     of task 18.4);
+  8. the HTML comments at the top of each page: they are public in the
+     rendered HTML (a pitfall of Week 21; tasks 21.2 and 21.7).
+- **Facts given with the questions** (the sources are in the new section
+  of `references.md`): the default width of the body column of the page
+  grid of Quarto is 800 px, and `page-layout` and `grid` are options of
+  the HTML format (tc1). WCAG 2.2, success criterion 1.4.8 (Level AAA):
+  a mechanism is available so that a block of text is no more than 80
+  characters wide (tc2). Level AAA is a guide here, not a rule of the
+  site.
+- **Errors of the chat:** none found in the questions as sent. Found by
+  the chat's own tests before the questions were sent: a width of 75ch
+  gives about 97 characters, not about 75 (a `ch` is the width of "0",
+  and an average character of the text is narrower), so the questions
+  give 60ch; the first test rule of the narrow screen (`overflow-wrap`
+  only) did not wrap the code (inline code has `white-space: pre`).
+- **`project-plan.md`:** tasks 20.8 and 21.1 ticked; a dated note on the
+  Week-21 plan (or2, lp1, nw1, dn1, wk1); the progress row.
+  **`handoff.md`:** the current state; the Week-21 entry point; the table
+  "Fixed Decisions" (problem 3); dated notes on task 20.8, on the open item
+  of the narrow screen and on the open item of the policy sentence; one
+  gotcha (inline code and the unit `ch`). **`references.md`:** a new
+  section "Process choices of Week 21 (task 21.1)".
+- **AI-word check:** the new text of task 21.1 (this entry, the dated
+  notes, the lines of `project-plan.md` and `handoff.md`, and the new
+  section of `references.md`) has no hit of a fallback pattern of 60
+  common AI words and phrases, built again by this chat (the project terms
+  "robust" and "landscape" are not in it; the patterns of earlier chats
+  can differ).
+- **Next:** task 21.5 (or2) — the chat's part first: the check of the
+  references (the list "References still to verify" of `handoff.md`, and
+  each entry that a page will cite), the table of the Decisions (rows 28
+  and 29), a draft of the Limitations section (lp1), the data sources, and
+  the question on the sentence of the policy (problem 5). With it, the
+  site part of task 21.6 (tc2; nw1 (i); the headings of hd1; dn1 and the
+  mark of the Story line). Then one render and STEP 18.2.
 
 ### 2026-11-29 — Week 20, task 20.7: docs close; the Week-21 plan
 

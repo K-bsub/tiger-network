@@ -54,10 +54,14 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
   | 23 | A `maxnet` model at the 0.2° grain on the obscured set; model cell = complete-case cover ≥ 50 %; the limits 25 and 80 presence cells; background = the clean iNaturalist Mammalia records (two parts), ≥ 10 × the presence cells; the Facebook dataset is a check (0 records); Gi* of the effort and of the tiger records (tiger Gi* never published); no ratio. Outcome `planned_model` (locked) |
   | 24 | Model settings: nine candidates summarised over the 1 km cells of a cell; no water cells in the terrain means, elevation floor 0 m; \|r\| > 0.7 removes the later candidate of a fixed order; AICc over `lq`/`lqh`/`lqph` × regmult 1–4 (fewest coefficients within ΔAICc 2); no bias covariate; presences added to the background; 2° blocks in 5 folds (Boyce, test AUC, OR10, AUCdiff; cloglog); gate: mean test Boyce ≤ 0 → no suitability map; reserve check (Week 15); two sensitivity runs; the model file under `data/processed/` |
   | 25 | Prediction and publication: the model file of 2026-10-25, cloglog with clamping; a cell with a covariate outside the training range is flagged, counted and hatched; five equal-count classes by rank (a tie to the lower cell id; class 5 = the top-20 % set of the sensitivity rule), no value in the legend; no published layer before the rule of the pending item "Published layers" (Week 18 in the Decision text; Week 19 since 2026-11-07); tier T1; two static figures, `fig_04` (classes) and `fig_05` (value, label "model output (cloglog), relative; not a probability of presence"); nine caption items; a reserve table (58 rows, no presence column); reserve check: a 1 km cell is inside if its centre is, a 1 km cell outside the model cells has no value and is counted; point 9 (task 15.2): r2 only if each count of the 2 × 2 table is 3 or more, and a QA stop on a reserve whose presence state the outputs show |
-| 26 | Gi\*: four Gi\* — `effort_inat` (the model background, before `maxnet` adds a presence cell) with `tiger_obscured`; `effort_all` (the clean background of all datasets) with `tiger_5km`; no comparison with Phase 1; the 6,969 model cells, value 0/1; a 50 km band on the sphere (Amendment 1), the cell itself included; a class only with 8 neighbours or more; QA bands queen and 75 km (descriptive); the exact p (hypergeometric, random relabelling); Benjamini–Hochberg, q = 0.05; `fig_06` = `effort_inat` (`effort_all`: table only, a reading); the tiger Gi\* never published: counts only (obscured set), and counts by landscape complex by rule L1 (5 km set); all years; own code. The tiger Gi\* cannot show a cold spot |
-| 27 | SDM-based resistance and circuit theory: input = the percentile rank of the cloglog value over the 6,969 model cells (the 32 hatched cells kept and counted); `main` R = 1 + 99 × (1 − x) and the variant `negexp8` (c = 8), range 1–100; a graph of the model cells only (8 neighbours; link = distance on the sphere × mean R; reserve cells by the centre rule); circuit theory (each reserve of a pair joined into one node; zero current in the two reserves of a pair) and least-cost paths on the same graph; own R code, checked by hand-made circuits and `gdistance`; phase 1 = the 106 pairs of D17, compared with the Stage-2 baseline paths by the D18 rule with d = 20 km ("agrees"/"differs"; the variant "robust"/"sensitive") and descriptive values; phase 2 = all 1,540 pairs on both surfaces, a check of the D17 pair rule ("agrees" if 2/3 or more of the D17 pairs are among the same number of lowest effective resistances); no layer; `fig_07` (the phase-1 current, P3a) and `fig_08` (the paths, plain background) |
-| 28 | Story site: seven pages (a page "Check" for Decision 27); interactive maps, and an interactive `fig_01`, where the rule of "Published layers" allows, with the PNG files as the record in the repository and as the stand-ins of the skeleton; tables of 60 rows or fewer on a page, longer tables as links; captions as page text with the numbers from `site/_variables.yml`; no R code in the pages (`scripts/11_build_site.R` copies the figures and writes the tables); deploy on each push of `site/**`; a publish check in code (STEPs 18.1–18.2); draft alt text |
-| 29 | Published layers: a map holds only the layers of its figure (A1); the reserve outlines and state lines as built (B1); the Stage-2 paths as built (1 km) with a maximum zoom — a reader can find a modelled crossing to about 1 km; the tables and hover texts stay at 10 km; policy §3 amended (P4a); `fig_03` nodes at the centroid, pinch points at the 10 km cell centre with the cell outline (N1; R13); the 0.2° cells from their corners — the suitability class and value (S3, Sf1), the effort Gi\* class (G2), the current class (C2); the SDM-based paths at 0.2° (Q2); the hatch as an outline and lines (H3; R11); labels and attribution in the map file, the caption items as page text (T2); a maximum zoom, a limit of the display only (Z2); no download (D1); a check of each coordinate of a map file, on the object and on the file (K1); the tiger Gi\* never |
+  | 26 | Gi\*: four Gi\* — `effort_inat` (the model background, before `maxnet` adds a presence cell) with `tiger_obscured`; `effort_all` (the clean background of all datasets) with `tiger_5km`; no comparison with Phase 1; the 6,969 model cells, value 0/1; a 50 km band on the sphere (Amendment 1), the cell itself included; a class only with 8 neighbours or more; QA bands queen and 75 km (descriptive); the exact p (hypergeometric, random relabelling); Benjamini–Hochberg, q = 0.05; `fig_06` = `effort_inat` (`effort_all`: table only, a reading); the tiger Gi\* never published: counts only (obscured set), and counts by landscape complex by rule L1 (5 km set); all years; own code. The tiger Gi\* cannot show a cold spot |
+  | 27 | SDM-based resistance and circuit theory: input = the percentile rank of the cloglog value over the 6,969 model cells (the 32 hatched cells kept and counted); `main` R = 1 + 99 × (1 − x) and the variant `negexp8` (c = 8), range 1–100; a graph of the model cells only (8 neighbours; link = distance on the sphere × mean R; reserve cells by the centre rule); circuit theory (each reserve of a pair joined into one node; zero current in the two reserves of a pair) and least-cost paths on the same graph; own R code, checked by hand-made circuits and `gdistance`; phase 1 = the 106 pairs of D17, compared with the Stage-2 baseline paths by the D18 rule with d = 20 km ("agrees"/"differs"; the variant "robust"/"sensitive") and descriptive values; phase 2 = all 1,540 pairs on both surfaces, a check of the D17 pair rule ("agrees" if 2/3 or more of the D17 pairs are among the same number of lowest effective resistances); no layer; `fig_07` (the phase-1 current, P3a) and `fig_08` (the paths, plain background) |
+  | 28 | Story site: seven pages (a page "Check" for Decision 27); interactive maps, and an interactive `fig_01`, where the rule of "Published layers" allows, with the PNG files as the record in the repository and as the stand-ins of the skeleton; tables of 60 rows or fewer on a page, longer tables as links; captions as page text with the numbers from `site/_variables.yml`; no R code in the pages (`scripts/11_build_site.R` copies the figures and writes the tables); deploy on each push of `site/**`; a publish check in code (STEPs 18.1–18.2); draft alt text |
+  | 29 | Published layers: a map holds only the layers of its figure (A1); the reserve outlines and state lines as built (B1); the Stage-2 paths as built (1 km) with a maximum zoom — a reader can find a modelled crossing to about 1 km; the tables and hover texts stay at 10 km; policy §3 amended (P4a); `fig_03` nodes at the centroid, pinch points at the 10 km cell centre with the cell outline (N1; R13); the 0.2° cells from their corners — the suitability class and value (S3, Sf1), the effort Gi\* class (G2), the current class (C2); the SDM-based paths at 0.2° (Q2); the hatch as an outline and lines (H3; R11); labels and attribution in the map file, the caption items as page text (T2); a maximum zoom, a limit of the display only (Z2); no download (D1); a check of each coordinate of a map file, on the object and on the file (K1); the tiger Gi\* in no map file (Decision 26 point 7) |
+
+  *(2026-12-01, task 21.1: row 29 completed from Decision 29 (its last
+  words were missing), and rows 26–29 indented as rows 1–25, so that the
+  four rows stay in the table.)*
 
 ## Ways of working (apply every chat)
 
@@ -99,10 +103,48 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 20 done to task 20.7 (the interactive `fig_03`–`fig_08` and their QA; the checks across the map files; the layout and the placeholder notes; the docs and the Week-21 plan); task 20.8, the commit of the docs, by the author; next Week 21** · 2026-11-29
+## Current state  ·  **Week 21 to task 21.1 (the process choices before the text; or2: next task 21.5 with the site part of task 21.6); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
 
 ### Where the project is
 
+- **Week 21 so far (2026-12-01; task 21.1; full record: the change log in
+  `methodology.md`):**
+  - Task 20.8 is done: the docs commit `ebd5f24` (2026-11-29), pushed by
+    the author; no deploy. The working tree was clean on 2026-12-01.
+  - The chat's read of the folder found five problems; each goes to a task
+    (the author: "fix the problems in the appropriate Week 21 tasks"): the
+    docs said that task 20.8 was open (task 21.1); the table of the
+    Decisions of the Methods page has no row 29 and a short row 28 (task
+    21.5); the table "Fixed Decisions" of this file had an incomplete row
+    29 and no indent on rows 26–29 (fixed in task 21.1); the line of the
+    Story page from the first commit has no draft mark (dn1; tasks 21.6 and
+    21.7); the policy sentence "Bobcat-style finer publication…" (task
+    21.5).
+  - Task 21.1 (2026-12-01): the author's answer "or2, lp1, hd1, tc2, nw1,
+    dn1, wk1" (each the chat's recommendation). In short:
+    - or2: task 21.5 and the site part of task 21.6 first, in one render;
+      then tasks 21.2–21.4, with one full run of the maps at the end of
+      task 21.4; then tasks 21.7–21.9.
+    - lp1: the Limitations are a section of the Methods page.
+    - hd1: words for the headings of the figure and table sections
+      (drafts of the chat; the author's edit in task 21.3).
+    - tc2: a CSS rule in `site/_quarto.yml`: a paragraph or a list item is
+      at most 60ch wide (about 78 characters). The chat's measure: a line
+      holds 118–188 characters now, in a window of 1280–1920 px.
+    - nw1: (i) a CSS rule so that code and links wrap (task 21.6; the
+      chat's measure: each page then fits at 360 and 390 px); (ii)
+      `MAP_MIN_ZOOM` 3.5 in the run of task 21.4 (an estimate; a browser
+      check then); (iii) a legend that the reader can close: Week 22, or a
+      line in the Limitations.
+    - dn1: a check of STEP 18.2 counts the notes "Placeholder" (8 now) and
+      "Draft (chat)" (9 now); it fails only with `SITE_QA_FINAL` = `TRUE`
+      (Week 22). The change log of task 21.1 lists the drafts with no
+      visible mark; task 21.7 ticks them.
+    - wk1: all tasks stay in Week 21; the author decides again after task
+      21.4 about task 21.7.
+  - **Next: task 21.5** (with the site part of task 21.6), then one render
+    and STEP 18.2. Before it: the commit of the docs of task 21.1, by the
+    author.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:
@@ -216,6 +258,8 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     `references.md`.
   - **Next: task 20.8** — the commit of the docs of task 20.7 and the push
     (by the author). Then Week 21, task 21.1.
+    *(2026-12-01: done — `ebd5f24`, pushed; no deploy. Task 21.1 is done:
+    see "Week 21 so far".)*
 - **Week 19 so far (2026-11-26 to 2026-11-27; tasks 19.1–19.5; full record:
   Decision 29 and the change log in `methodology.md`):**
   - Task 18.8 is done: the docs commit `3bac6f1` (2026-11-21), pushed.
@@ -452,6 +496,8 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
   are live. Week 20 done to task 20.7 (2026-11-28 to 2026-11-29): each of
   the eight figures is an interactive map or chart on the site; tasks
   20.1–20.6 are committed and pushed; task 20.8 commits the docs.
+  *(2026-12-01: Week 20 complete — the docs commit `ebd5f24`. Week 21:
+  task 21.1 done.)*
 - **Week 15 in short** (full record: Decision 25 and the change log in
   `methodology.md`):
   - **Decision 25** (task 15.1): the prediction and its published form,
@@ -506,7 +552,7 @@ history.)*
 - **Done: Week 20, tasks 20.1–20.7** (2026-11-28 to 2026-11-29). Task
   20.8: the commit of the docs of task 20.7 and the push, by the author (no
   file of `site/` changes, so no deploy). Nothing under `data/` may be
-  staged.
+  staged. *(2026-12-01: task 20.8 done — `ebd5f24`.)*
 - **Task 21.1 — the process choices before the text:** the order of the
   work; the place of the Limitations; the headings of the figure sections;
   the column of the Story page; the items of the narrow screen and their
@@ -515,6 +561,10 @@ history.)*
   21.4 (the texts in the map files), 21.5 (the Limitations, Methods, Data &
   References), 21.6 (the narrow screen), 21.7 (accessibility and QC), 21.8
   (docs; the Week-22 plan), 21.9 (commit).
+  *(2026-12-01: task 21.1 done — or2, lp1, hd1, tc2, nw1, dn1, wk1. The
+  order of or2: task 21.5 and the site part of task 21.6, in one render;
+  tasks 21.2–21.4, with one full run of the maps; tasks 21.7–21.9. Next:
+  task 21.5.)*
 - **Read before Week 21:** the Week-21 plan and pitfalls in
   `project-plan.md`; the change log of tasks 20.1–20.6; Decision 28
   (points 3, 5 and 8) and Decision 29 (point 10 and its Limitations); the
@@ -708,6 +758,10 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
   and Data pages are wider than the screen (long names in code font, one
   URL). The Story page has no TOC, so with ly1 its text lines are up to
   1,535 px long: a narrower column for it is the author's choice.)*
+  *(2026-12-01, task 21.1: nw1 and tc2 — the CSS rules of the text width
+  and of the long names in task 21.6; `MAP_MIN_ZOOM` 3.5 in the run of task
+  21.4; the legend that the reader can close in Week 22, or a line in the
+  Limitations.)*
 - `scripts/03` line 101: wrap the literal text in `I()` for `readr` ≥ 2.2
   (no output change; **closed 2026-11-21**). *(2026-11-15: in Week 18, task 18.1 (b);
   the author's answer "W1 + W2".)*
@@ -751,6 +805,8 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
 - `sensitive-data-policy.md`: the sentence "Bobcat-style finer
   publication…" was not reviewed against the rule for modelled paths and
   crossings.
+  *(2026-12-01, task 21.1: a question to the author in task 21.5 (problem
+  5 of the chat's read of the folder).)*
 - **Reserve polygons overlap:** 6 pairs, 20.7 km² (Bandipur–Sathyamangalam
   10.9 km², Parambikulam–Anamalai 5.5, Periyar–Srivilliputhur-Megamalai
   3.0, Manas–Buxa 0.85, Pakke–Nameri 0.34, Bandipur–Mudumalai 0.09).
@@ -1207,6 +1263,12 @@ of closed one-time work are in git history.)*
   4 MB** (2026-11-29, task 20.4): `fig_02` 4.03 MB, `fig_08` 4.38 MB. A
   size forecast starts from this, then adds the own layers and the hover
   texts.
+- **Inline code on a page of the site does not wrap** (2026-12-01, task
+  21.1): the CSS of Quarto gives `code` the style `white-space: pre`, so a
+  long file name in code font makes a page wider than a narrow screen;
+  `overflow-wrap` alone does not change it. A width in `ch` is a count of
+  the "0" glyph, not of characters: at the 17 px text of the site, 60ch
+  holds about 78 characters and 75ch about 97 (the chat's measure).
 
 ---
 

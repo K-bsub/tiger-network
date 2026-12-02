@@ -1706,6 +1706,32 @@ chat did not read the headers of the live site of this project.)*
 The option `grid: body-width` of Quarto (ly1 of task 20.6): no page read.
 Its effect was measured in the chat's render with Quarto 1.10.18.
 
+## Process choices of Week 21 (task 21.1)
+
+*Read on 2026-12-01 through a search tool (snippets). Verify each entry
+before it is cited on the site.*
+
+Quarto documentation. "Page Layout", section "Grid Customization".
+https://quarto.org/docs/output-formats/page-layout.html · *(The default
+widths of the grid: `sidebar-width` 250px, `body-width` 800px,
+`margin-width` 250px. Choice tc1 of task 21.1, not chosen.)* *(Through a
+search tool (a snippet).)*
+
+Quarto documentation. "HTML Options".
+https://quarto.org/docs/reference/formats/html · *(`page-layout` (article,
+full or custom) and `grid` are options of the HTML format of a document.
+Choice tc1 of task 21.1, not chosen.)* *(Through a search tool (a
+snippet).)*
+
+W3C. "Understanding SC 1.4.8: Visual Presentation (Level AAA)", WCAG 2.2.
+https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation · *(For
+the visual presentation of blocks of text, a mechanism is available so
+that the width is no more than 80 characters or glyphs (40 if CJK).
+Technique C20, https://www.w3.org/WAI/WCAG21/Techniques/css/C20, does not
+ask for a limit of the line length in the default view; it asks for
+relative widths, so that a reader can get lines of 80 characters or
+fewer. Choice tc2 of task 21.1.)* *(Through a search tool (snippets).)*
+
 ## Tiger movement and landscape resistance (Decision 14)
 
 Dutta, S., & Krishnamurthy, R. (2024). Multiphasic movement and step-selection
