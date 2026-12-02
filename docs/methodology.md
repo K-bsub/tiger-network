@@ -13,7 +13,9 @@ placeholder notes (task 20.6); the docs and the Week-21 plan (task 20.7).
 Task 20.8: the commit of the docs, by the author (done: `ebd5f24`,
 2026-11-29).** **Week 21, task 21.1 done (2026-12-01): the process choices
 before the text — or2, lp1, hd1, tc2, nw1, dn1, wk1 (the change log,
-2026-12-01). Next: task 21.5, with the site part of task 21.6 (or2).**
+2026-12-01). Task 21.5 in progress: pd1, uv1, rf1, rg1, li1; the policy
+sentence deleted; the reference check, batch 1 (16 of the entries
+verified, 4 corrected). Next: the next batches of the check.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -6268,6 +6270,111 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 ## Change log
 
 *(Records as-built changes to data, code, or scope during execution.)*
+
+### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batch 1
+
+- **No Decision, no data layer, no table, no script and no site file
+  changed; no run.** Changed: `docs/sensitive-data-policy.md` (pd1) and
+  `docs/references.md` (batch 1 of the check).
+- **The reading of the author's message (2026-12-01):** "Start 12.5" is
+  read as task 21.5, and "List all entries in references.md" as the answer
+  to the question of the scope: the Data page lists all entries of
+  `references.md`. The chat stated this reading in its reply (the gotcha
+  "a short answer can be read in two ways").
+- **The check of the policy sentence (problem 5 of task 21.1).** The
+  sentence of §3: "Bobcat-style finer publication is allowed for tigers at
+  reserve scale, because reserve boundaries are public. The publish floor
+  still applies to any sub-reserve continuous surface." The chat's result:
+  it adds no rule.
+  - Its first part allows values at reserve level; the second rule of §3
+    ("aggregated … to reserve level or grid cell") allows them already.
+    The published reserve tables (`tbl_01`, `tbl_03`,
+    `tbl_15_occ_by_reserve`, `tbl_17`) follow that rule and their own
+    Decisions.
+  - Read alone, the first part allows a tiger count of 1 or 2 for a
+    reserve; the rule "Watch small-n" and Decision 22 point 9 suppress it.
+  - Its second part repeats the first rule of §3, which holds for each
+    published continuous surface, not only one inside a reserve.
+  - "Bobcat-style" is a term of the Bay Area project; this repository does
+    not define it.
+  - No conflict with the rule for the modelled paths and crossings (that
+    rule is about positions between reserves).
+  - No Decision, script, page or table refers to the sentence (a search of
+    the repository).
+- **The scope of the reference list (the chat's count).** 212 entries in
+  29 sections, about 186 works (17 works are in two or more sections). By
+  type: 52 papers or reports with a DOI, 46 papers, reports or books with
+  no DOI on the entry, 29 data sets, pages of an organisation or entries
+  with no year, 27 documentation or reference web pages, 26 software,
+  package pages or source code, 24 news or press items, 8 forum posts or
+  user answers. 53 entries have a DOI; 5 carry the note "not to be cited
+  on the site"; about 70 say that only a summary, a snippet, an abstract or
+  an extract was read. The Crossref API is not open from the chat's
+  workspace (one request, refused), so each check is a web search, a page
+  fetch or a PDF of the project.
+- **The questions, and the author's answer (2026-12-01): "pd1, uv1, rf1,
+  rg1, li1"** — each the chat's recommendation.
+  - **pd1:** delete the sentence, with a dated note in §3. (Other options:
+    pd2, the sentence in plain words with the small-n rule; pd3, keep it.)
+  - **uv1:** an entry that the check cannot confirm is not on the site;
+    `references.md` keeps it with the reason; the Data page gives the count
+    of such entries and links `references.md`. This agrees with Decision 28
+    point 3. (Other option: uv2, listed with "(not verified)", which needs
+    an amendment of Decision 28 point 3.)
+  - **rf1:** the 8 forum posts and user answers are a group of their own on
+    the site, "Forum posts and user answers (read for a process choice; not
+    a source of a result)". (Other option: rf2, not on the site.)
+  - **rg1:** groups by type (papers, reports and books; data sets; software
+    and documentation; news; forum posts), each in alphabetical order, each
+    work one time. (Other option: rg2, one alphabetical list.)
+  - **li1:** a short Limitations section for a reader of the site (about
+    12–15 items: the main items of each stage and the items of the site —
+    P4a, the zoom limit, the sizes of the pages, R13, the value of a cell
+    on hover, and the narrow screen if nw1 (iii) stays), with a link to the
+    full list of 76 items in `methodology.md`. (Other option: li2, all
+    items.)
+- **pd1, done:** the sentence is deleted from §3 of
+  `sensitive-data-policy.md`, with a dated note that gives the reason. The
+  open item of `handoff.md` is closed.
+- **The check of the references, batch 1** (the sections "Tiger population
+  and landscape", "Tiger ranging and connectivity (Decision 11)" and
+  "Connectivity methods (Decision 17)": 13 entries, 16 after a split). Each
+  entry is verified, and four had errors, now corrected:
+  1. the 2022 census report: the editors (Qureshi, Jhala, Yadav and
+     Mallick) and the title ("Status of tigers, co-predators and prey in
+     India, 2022"); the entry gave "Jhala, Qureshi, Nayak, et al." and "All
+     India Tiger Estimation Report 2022";
+  2. one entry for four census rounds ("2008–2019"): now four entries, with
+     the editors, the titles, the years and the report numbers of the
+     citation pages of the PDFs under `data/raw/ntca/`;
+  3. Singh & Sen 2015: the subtitle, the journal name ("American Research
+     Thoughts"), the issue (8) and a DOI (figshare), from the PDF of the
+     project;
+  4. Harihar et al. 2017: two co-authors were wrong (the authors are
+     Harihar, Chanchani, Pariwakam, Noon and Goodrich).
+
+  Also added: two DOIs (Harihar et al. 2017; Wikramanayake et al. 2011), an
+  issue (Sarkar et al. 2016) and the full author list (Hussain et al.
+  2022). McRae & Kavanagh 2011: the title of the old entry was not seen on a
+  record; the entry now gives the name of the software. `references.md`
+  has a note under its title on the form of the new notes.
+- **The records read:** the citation pages of the five census PDFs and the
+  first page of the Singh & Sen PDF under `data/raw/ntca/` (with
+  `pdftotext` on the project machine; public reports, no position); the
+  other records through a search tool (snippets).
+- **What it means:** 4 of the 13 entries of batch 1 had an error, so the
+  check of the other 196 entries is needed before the list goes on the
+  site. The census reports are also named in `docs/data-sources.md` and on
+  the Data page ("All India Tiger Estimation reports, 2006–2022"); the
+  check of the data sources (task 21.5) uses the corrected entries.
+- **Errors of the chat:** none found.
+- **AI-word check:** the new text of this entry, the dated notes and the
+  new text of `references.md` and `sensitive-data-policy.md` have no hit of
+  the fallback pattern of 60 common AI words and phrases of task 21.1.
+- **Next:** the next batches of the check of the references, one section
+  after the other; then the other parts of task 21.5 (the table of the
+  Decisions, the Limitations of li1, the data sources, the list of rg1) and
+  the site part of task 21.6, in one render.
 
 ### 2026-12-01 — Week 21, task 21.1: process choices before the text (no code, no run)
 

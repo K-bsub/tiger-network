@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21 to task 21.1 (the process choices before the text; or2: next task 21.5 with the site part of task 21.6); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
+## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batch 1 of the 29 sections); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
 
 ### Where the project is
 
@@ -142,9 +142,18 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
       visible mark; task 21.7 ticks them.
     - wk1: all tasks stay in Week 21; the author decides again after task
       21.4 about task 21.7.
-  - **Next: task 21.5** (with the site part of task 21.6), then one render
-    and STEP 18.2. Before it: the commit of the docs of task 21.1, by the
-    author.
+  - Task 21.5 (in progress, 2026-12-01): the author's answer "pd1, uv1,
+    rf1, rg1, li1" (each the chat's recommendation). The Data page lists
+    all entries of `references.md` that pass the check (uv1); the 8 forum
+    posts and user answers are a group of their own (rf1); groups by type
+    (rg1); a short Limitations section (li1). pd1: the policy sentence
+    "Bobcat-style finer publication…" is deleted (it added no rule). The
+    reference check, batch 1 (3 of the 29 sections): 16 entries verified,
+    4 corrected (the 2022 census report; one entry for four rounds, now
+    four; Singh & Sen 2015; two wrong co-authors of Harihar et al. 2017).
+  - **Next:** the next batches of the reference check (about 196 entries),
+    then the rest of task 21.5 and the site part of task 21.6, in one
+    render, then STEP 18.2.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:
@@ -807,6 +816,8 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
   crossings.
   *(2026-12-01, task 21.1: a question to the author in task 21.5 (problem
   5 of the chat's read of the folder).)*
+  *(2026-12-01: closed — pd1 of task 21.5: the sentence added no rule and
+  is deleted, with a dated note in §3.)*
 - **Reserve polygons overlap:** 6 pairs, 20.7 km² (Bandipur–Sathyamangalam
   10.9 km², Parambikulam–Anamalai 5.5, Periyar–Srivilliputhur-Megamalai
   3.0, Manas–Buxa 0.85, Pakke–Nameri 0.34, Bandipur–Mudumalai 0.09).
@@ -828,6 +839,12 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
   repo would make the check exact.
 
 ### References still to verify (before they are cited on the site)
+
+*(2026-12-01, task 21.5 (uv1): the chat checks each entry of
+`references.md`, one section after the other, and marks it "Verified" or
+"Not verified". Batch 1 verified Hussain et al. 2022, WHCWG 2010 and McRae
+& Kavanagh 2011 of the list below. The notes in `references.md` are now the
+record; this list stays until the check is complete.)*
 
 Entries marked in `references.md`. Sarkar et al. 2016, Jhala et al. 2021,
 Habib et al. 2020, Hussain et al. 2022, WHCWG 2010, McRae & Kavanagh 2011,

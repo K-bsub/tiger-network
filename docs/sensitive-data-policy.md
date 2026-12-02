@@ -66,9 +66,12 @@ written agreement, following the Bay Area policy §4.
 - [ ] **Check before every commit** that nothing under `data/restricted/` is
       staged: `git status --short`.
 
-Bobcat-style finer publication is allowed for tigers at reserve scale, because
-reserve boundaries are public. The publish floor still applies to any
-sub-reserve continuous surface.
+*(2026-12-01, pd1 of task 21.5: a sentence on a "Bobcat-style finer
+publication" at reserve scale is deleted. It added no rule: the second
+rule above allows values at reserve level, the rule "Watch small-n" limits
+them, and the first rule holds for each published continuous surface. Its
+term came from the Bay Area project and was not defined here. The old text
+is in git history.)*
 
 ---
 

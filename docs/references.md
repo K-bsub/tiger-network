@@ -1,16 +1,56 @@
 # References
 
+*(2026-12-01, task 21.5 (uv1, rf1, rg1): each entry gets a note "Verified
+<date>: <the record>" or "Not verified: <the reason>". A record was read
+through a search tool (the snippets of the record page) unless the note
+names a PDF file of the project. The story site lists the verified entries
+only (uv1).)*
+
 ## Tiger population and landscape
 
-Jhala, Y.V., Qureshi, Q., Nayak, A.K., et al. (2023). *All India Tiger
-Estimation Report 2022*. National Tiger Conservation Authority & Wildlife
-Institute of India.
+Qureshi, Q., Jhala, Y.V., Yadav, S.P., & Mallick, A. (Eds.). (2023). *Status
+of tigers, co-predators and prey in India, 2022*. National Tiger Conservation
+Authority, Government of India, New Delhi, and Wildlife Institute of India,
+Dehradun. ISBN 81-85496-92-7. *(Verified 2026-12-01 against the citation
+page of the report that the project uses, `data/raw/ntca/Tiger_Status_2022.pdf`,
+and the summary page of WII. Corrected: the entry gave "Jhala, Y.V., Qureshi,
+Q., Nayak, A.K., et al." and the title "All India Tiger Estimation Report
+2022".)*
 
-Jhala, Y.V., Qureshi, Q., & Gopal, R. (Eds.). (2008–2019). *Status of Tigers in
-India* (2006, 2010, 2014, 2018 rounds). NTCA & WII.
+Jhala, Y.V., Gopal, R., & Qureshi, Q. (Eds.). (2008). *Status of tigers,
+co-predators and prey in India*. National Tiger Conservation Authority and
+Wildlife Institute of India. TR08/001. *(Verified 2026-12-01 against the
+citation page of `data/raw/ntca/Tiger_Status_2006.pdf`.)*
 
-Singh, B.V.R., & Sen, A. (2015). Comparative Analysis of Tiger Landscape
-Complexes and Reserves in India. *Am Research Thoughts*, 1, 1796–1812.
+Jhala, Y.V., Qureshi, Q., Gopal, R., & Sinha, P.R. (Eds.). (2011). *Status of
+the tigers, co-predators, and prey in India, 2010*. National Tiger
+Conservation Authority, Government of India, New Delhi, and Wildlife
+Institute of India, Dehradun. TR 2011/003. *(Verified 2026-12-01 against the
+citation page of `data/raw/ntca/Tiger_Status_2010.pdf`.)*
+
+Jhala, Y.V., Qureshi, Q., & Gopal, R. (Eds.). (2015). *The status of tigers,
+copredators & prey in India 2014*. National Tiger Conservation Authority, New
+Delhi, and Wildlife Institute of India, Dehradun. TR2015/021. *(Verified
+2026-12-01 against the citation page of `data/raw/ntca/Tiger_Status_2014.pdf`.)*
+
+Jhala, Y.V., Qureshi, Q., & Nayak, A.K. (Eds.). (2020). *Status of tigers,
+copredators and prey in India, 2018*. National Tiger Conservation Authority,
+Government of India, New Delhi, and Wildlife Institute of India, Dehradun.
+ISBN 81-85496-50-1. *(Verified 2026-12-01 against the citation page of
+`data/raw/ntca/Tiger_Status_2018.pdf`. These four entries replace one entry,
+"Jhala, Y.V., Qureshi, Q., & Gopal, R. (Eds.). (2008–2019). Status of Tigers
+in India (2006, 2010, 2014, 2018 rounds)": the editors, the titles and the
+years differ by round. A summary report of 2018 has the year 2019 (Jhala,
+Qureshi & Nayak; TR No./2019/05); the project uses the full report.)*
+
+Singh, B.V.R., & Sen, A. (2015). Comparative analysis of tiger landscape
+complexes and reserves in India: an evaluation of the tiger population
+2006–2014. *American Research Thoughts*, 1(8), 1796–1812.
+https://doi.org/10.6084/m9.figshare.1456225 *(Verified 2026-12-01 against
+the paper, `data/raw/ntca/2015ART1-8BVRSinghAnjanSen.pdf`: the authors, the
+title, the journal, the volume, the issue, the pages and the DOI (figshare).
+Corrected: the subtitle was missing, the journal name was short, and the
+issue was missing. Context only, not a data source (`data-sources.md`).)*
 
 Gopal, R., Qureshi, Q., Bhardwaj, M., Singh, R.K.J., & Jhala, Y.V. (2010).
 Evaluating the status of the Endangered tiger *Panthera tigris* and its prey in
@@ -18,20 +58,32 @@ Panna Tiger Reserve, Madhya Pradesh, India. *Oryx*, 44(3), 383–389.
 https://doi.org/10.1017/S0030605310000529 · *(Reserve-specific 2006 occupancy;
 secondary context only — see
 outputs/tables/tbl_04_secondary_sources_2006_2010.md.)*
+*(Verified 2026-12-01: the record and the article PDF of the publisher
+(Cambridge Core): the authors, the title, Oryx 44(3), 383–389, the DOI.)*
 
 Jhala, Y.V., Qureshi, Q., & Gopal, R. (2011). Can the abundance of tigers be
 assessed from their signs? *Journal of Applied Ecology*, 48, 14–24.
 https://doi.org/10.1111/j.1365-2664.2010.01901.x · *(Method behind the 2010
 double-sampling; source-population scale, not per-reserve.)*
+*(Verified 2026-12-01: the article PDF and the record of the British
+Ecological Society: the authors, the title, the journal, 48, 14–24, the
+DOI.)*
 
-Harihar, A., Pandav, B., MacMillan, D.C., et al. (2017). Defensible inference:
-questioning global trends in tiger populations. *Conservation Letters*, 10(5),
-502–505. · *(Documents non-comparability of 2006/2010 vs 2014+ estimates —
-supports Decision 6.)*
+Harihar, A., Chanchani, P., Pariwakam, M., Noon, B.R., & Goodrich, J. (2017).
+Defensible inference: questioning global trends in tiger populations.
+*Conservation Letters*, 10(5), 502–505. https://doi.org/10.1111/conl.12406 ·
+*(Documents non-comparability of 2006/2010 vs 2014+ estimates — supports
+Decision 6.)* *(Verified 2026-12-01: the article PDF and a library record: the
+authors, the title, the journal, 10, 502–505, the DOI; the issue number 5 was
+not seen. Corrected: the entry gave the co-authors "Pandav, B., MacMillan,
+D.C., et al.", who are not authors of this paper; the DOI is added.)*
 
 Wikramanayake, E., Dinerstein, E., Seidensticker, J., et al. (2011). A
 landscape-based conservation strategy to double the wild tiger population.
 *Conservation Letters*, 4(3), 219–227.
+https://doi.org/10.1111/j.1755-263X.2010.00162.x *(Verified 2026-12-01: the
+records of the Smithsonian and of the University of New England: the authors,
+the title, the journal, 4(3), 219–227, the DOI (added).)*
 
 ## Tiger ranging and connectivity (Decision 11)
 
@@ -44,26 +96,34 @@ high-prey sites; tiger movement across water channels — about five channels
 > 30 m crossed per day, channels > 400 m rarely crossed, one 800 m crossing.
 Decision 11: buffer width, threshold. Decision 14: water values, the
 Sundarban water region, mangroves. Decision 18: the 5 km route tolerance.)*
+*(Verified 2026-12-01: the record of PubMed Central: the authors, the title,
+PLOS ONE 11(4), e0152119, the DOI.)*
 
 Sarkar, M.S., Ramesh, K., Johnson, J.A., et al. (2016). Movement and home range
 characteristics of reintroduced tiger (*Panthera tigris*) population in Panna
-Tiger Reserve, central India. *European Journal of Wildlife Research*, 62,
+Tiger Reserve, central India. *European Journal of Wildlife Research*, 62(5),
 537–547. https://doi.org/10.1007/s10344-016-1026-9 · *(Mean annual female home
 range 73.6 km², male 132.7 km². Decision 11: buffer width and threshold.
 Decision 18: the 5 km route tolerance, with Naha et al. 2016.)*
+*(Verified 2026-12-01: two library records: the authors, the title, the
+journal, 62(5), 537–547, the DOI; the issue is added.)*
 
 Yumnam, B., Jhala, Y.V., Qureshi, Q., et al. (2014). Prioritizing tiger
 conservation through landscape genetics and habitat linkages. *PLOS ONE*,
 9(11), e111207. https://doi.org/10.1371/journal.pone.0111207 · *(Least-cost
 corridors between central-Indian tiger reserves, buffered by 1.5 km as the
 minimal corridor. Decision 11: a narrower buffer, considered and rejected.)*
+*(Verified 2026-12-01: the record of PubMed Central: the authors (eight),
+the title, PLOS ONE 9(11), e111207, the DOI.)*
 
-Hussain, Z., Ghaskadbi, P., Panchbhai, P., et al. (2022). Long-distance
+Hussain, Z., Ghaskadbi, P., Panchbhai, P., Govekar, R., Nigam, P., & Habib, B.
+(2022). Long-distance
 dispersal by a male sub-adult tiger in a human-dominated landscape. *Ecology
 and Evolution*, 12(9), e9307. https://doi.org/10.1002/ece3.9307 · *(T1-C1 from
 Tipeshwar: 315 km straight-line dispersal over 225 days, about 3,000 km
-cumulative. Decision 17: the pair gap cap.)* *(Author list after the third
-name not verified — complete from the DOI.)*
+cumulative. Decision 17: the pair gap cap.)* *(Verified 2026-12-01: the article PDF
+and the record of PubMed Central: the six authors, the title, Ecology and
+Evolution 12(9), e9307, the DOI; the author list is complete now.)*
 
 ## Connectivity methods (Decision 17)
 
@@ -72,13 +132,21 @@ Washington Wildlife Habitat Connectivity Working Group (WHCWG). (2010).
 Washington Departments of Fish and Wildlife and Transportation, Olympia, WA.
 https://waconnected.org/ · *(Linkage Mapper workflow: adjacent cores in
 Euclidean or cost-weighted space, a maximum Euclidean distance, cost-weighted
-distance from core edges. Decision 17: pair rule, edge to edge.)* *(Publisher
-details not verified — complete from the report.)*
+distance from core edges. Decision 17: pair rule, edge to edge.)* *(Verified
+2026-12-01: the report and its Appendix D on waconnected.org: the citation
+of the report (WHCWG 2010; Washington Departments of Fish and Wildlife, and
+Transportation, Olympia, WA); Appendix D is "Linkage Modeling Algorithms"
+(its file is dated 2 February 2011).)*
 
-McRae, B.H., & Kavanagh, D.M. (2011). *Linkage Mapper Connectivity Analysis
-Software*. The Nature Conservancy, Seattle, WA. · *(Option to drop corridors
-that cross a core area. Decision 17: point 2.)* *(Year and version not
-verified — complete from the user guide.)*
+McRae, B.H., & Kavanagh, D.M. (2011). *Linkage Mapper* (connectivity analysis
+software; an ArcGIS toolbox). The Nature Conservancy, Seattle, WA. · *(Option
+to drop corridors that cross a core area. Decision 17: point 2.)* *(Verified
+2026-12-01: the authors, the year, the name of the software and the
+organisation agree with the report of the first author to the North Pacific
+LCC (2014) and with other works that cite "McRae and Kavanagh 2011" for the
+toolbox. The title of the old entry, "Linkage Mapper Connectivity Analysis
+Software", and a version were not seen on a record; the entry gives the name
+of the software.)*
 
 ## Week-10 path extremes — literature check (2026-10-03)
 
