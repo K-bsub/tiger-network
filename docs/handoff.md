@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–6: 13 of the 29 sections; rc1); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
+## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–7: 15 of the 29 sections; rc1); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
 
 ### Where the project is
 
@@ -170,8 +170,10 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     2026-12-02): 23 entries verified, no error; the `maxnet` note is
     updated (0.1.4 is in `renv.lock`, with the same default classes).
     Batch 6 (Decisions 23–24, 2026-12-02): 16 entries verified, no error;
-    six DOIs added.
-  - **Next:** the next batches of the reference check (about 96 entries),
+    six DOIs added. Batch 7 (Decisions 25–26, 2026-12-02): 22 entries
+    verified, 2 corrected (the address of the Bivand 2024 message; the
+    source of the words on a negative MESS value in Elith et al. 2010).
+  - **Next:** the next batches of the reference check (about 74 entries),
     then the rest of task 21.5 and the site part of task 21.6, in one
     render, then STEP 18.2.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
@@ -884,7 +886,16 @@ help page and source file, the forum thread, the `maxnet` files (at
 version 0.1.4), Radosavljevic & Anderson 2014 and Warren & Seifert 2011
 (records verified; the papers not read), Dormann et al. 2013, Roberts et
 al. 2017 (DOI added), Hirzel et al. 2006, Valavi et al. 2019 and the
-`ecospat.boyce` page.
+`ecospat.boyce` page. Batch 7 verified the entries of the sections of
+Decisions 25 and 26: Elith et al. 2010 and Phillips & Elith 2013 (records;
+the papers not read), Lei et al. 2023 (full author list), Brewer & Pickle
+2002, Hastie & Fithian 2013, Phillips et al. 2017, Gilmartin & Shelton
+1990, the Hirzel et al. 2007 poster, the Maxent tutorial and the
+user-group thread; Getis & Ord 1992, Ord & Getis 1995, Caldas de Castro &
+Singer 2006 and Benjamini & Yekutieli 2001 (records; the papers not read),
+Benjamini & Hochberg 1995 (series, issue and DOI added), Anselin & Li 2019,
+Anselin 2023, the Esri page, the R-sig-Geo message (address corrected)
+and the `sfdep` manual.
 The notes in `references.md` are now the
 record; this list stays until the check is complete.)*
 

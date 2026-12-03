@@ -14,8 +14,8 @@ Task 20.8: the commit of the docs, by the author (done: `ebd5f24`,
 2026-11-29).** **Week 21, task 21.1 done (2026-12-01): the process choices
 before the text — or2, lp1, hd1, tc2, nw1, dn1, wk1 (the change log,
 2026-12-01). Task 21.5 in progress: pd1, uv1, rf1, rg1, li1; the policy
-sentence deleted; the reference check, batches 1–6 (116 of the entries
-verified, 13 corrected, 1 not verified); rc1. Next: the next batches of the
+sentence deleted; the reference check, batches 1–7 (138 of the entries
+verified, 15 corrected, 1 not verified); rc1. Next: the next batches of the
 check.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
@@ -6273,11 +6273,11 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 
 *(Records as-built changes to data, code, or scope during execution.)*
 
-### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–6; rc1
+### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–7; rc1
 
 - **No Decision, no data layer, no table, no script and no site file
   changed; no run.** Changed: `docs/sensitive-data-policy.md` (pd1) and
-  `docs/references.md` (batches 1–6 of the check).
+  `docs/references.md` (batches 1–7 of the check).
 - **The reading of the author's message (2026-12-01):** "Start 12.5" is
   read as task 21.5, and "List all entries in references.md" as the answer
   to the question of the scope: the Data page lists all entries of
@@ -6531,6 +6531,38 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   no retraction type for Botella et al. 2020 and Warren & Seifert 2011.
 - **Count after batch 6:** 13 of the 29 sections; 116 entries verified, 13
   of them corrected; 1 not verified; about 96 entries to go.
+- **The check of the references, batch 7 (2026-12-02)** (the sections
+  "Prediction and publication (Decision 25)" and "Gi\* settings (Decision
+  26)": 22 entries). Each entry is verified. Two had errors, now
+  corrected:
+  1. Bivand 2024 (R-sig-Geo): the entry gave the address 029450 and said
+     that it was the first message of the thread. 029450 is a reply of 8
+     July 2024 by another user that quotes the message of Bivand; the
+     message of Bivand (4 July 2024) is 029449, and the thread starts at
+     029447. The address is corrected; the four statements of the note are
+     in the message of Bivand;
+  2. Elith et al. 2010: the note gave the reading of a negative MESS value
+     as words of the paper; they are words of the GRASS manual page, which
+     quotes the paper only for the first part of the definition. The
+     wording of Decision 25 b2 does not depend on who wrote the words.
+
+  Also: the statement of Benjamini & Yekutieli 2001 on positive dependence
+  (a "verify" item of the entry) is in the abstract of the paper. The
+  records of Elith et al. 2010 and Phillips & Elith 2013 (two other
+  "verify" items) are verified. Added: the series, the issue and the DOI of
+  Benjamini & Hochberg 1995; the DOI of Benjamini & Yekutieli 2001; the
+  full author list of Lei et al. 2023 and the DOI that the arXiv page
+  gives; the title, the author and the dates of the Maxent user-group
+  thread; three PMIDs. The 0.63 statement is in the Maxent tutorial itself
+  (it was first read as a user-group post quotes it).
+- **Records read in batch 7:** the PubMed connector (3 records and two ID
+  conversions); the handle records of doi.org for three DOIs; page fetches
+  of 14 web pages, manual pages, mailing-list messages and PDFs; search
+  snippets of records for the other papers. PubMed shows no retraction
+  type for Hastie & Fithian 2013, Anselin & Li 2019 and Phillips & Elith
+  2013.
+- **Count after batch 7:** 15 of the 29 sections; 138 entries verified, 15
+  of them corrected; 1 not verified; about 74 entries to go.
 - **Errors of the chat:** none found.
 - **AI-word check:** the new text of this entry, the dated notes and the
   new text of `references.md` and `sensitive-data-policy.md` have no hit of

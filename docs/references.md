@@ -1568,6 +1568,11 @@ equal-interval method gave responses "less than 70 percent as accurate as
 for quantiles"; careful optimisation gave "no benefit over the simpler
 quantile method". Decision 25 c1 and n5.)* *(From the repository record and
 the abstract. The number of classes of the test was not found.)*
+*(Verified 2026-12-02: the record of Penn State University and two
+citation index records: the two authors, the title, Annals of the
+Association of American Geographers 92(4), 662–681, December 2002, the
+DOI; seven methods, 56 subjects and the result for quantiles are in the
+abstract.)*
 
 Elith, J., Kearney, M., & Phillips, S. (2010). The art of modelling
 range-shifting species. *Methods in Ecology and Evolution*, 1(4), 330–342.
@@ -1576,12 +1581,17 @@ environmental similarity surface (MESS): the similarity of a point to a
 reference set of points over a set of predictors, as the minimum of the
 similarity for each predictor; a negative value marks a point "outside the
 range of environments over the reference set, so these are novel
-environments". Decision 25 b2.)* *(Not read: the definition is as the
-GRASS manual page of `r.mess` quotes the paper
-(https://grass.osgeo.org/grass65/manuals/addons/r.mess.html), and the
-title and year are from the university record. The volume, the pages and
-the DOI were not checked against a record; verify before the entry is
-cited on the site.)*
+environments". Decision 25 b2.)* *(Not read. The GRASS manual page of `r.mess`
+(https://grass.osgeo.org/grass65/manuals/addons/r.mess.html) quotes the
+paper for the first part of the definition, the similarity of a point to a
+reference set of points over a set of predictors. The minimum over the
+predictors and the reading of a negative value (the quoted words above)
+are the text of the GRASS page, not a quote of the paper.)*
+*(Verified 2026-12-02: the first page of the article PDF (on a course
+site), the record of the University of Melbourne and a citation index
+record: the three authors, the title, Methods in Ecology and Evolution
+1(4), 330–342, the DOI. Corrected: the note gave the reading of a negative
+value as words of the paper; they are words of the GRASS page.)*
 
 Gilmartin, P., & Shelton, E. (1990). Choropleth maps on high resolution
 CRTs: the effects of number of classes and hue on communication.
@@ -1594,6 +1604,9 @@ as seven or eight (Jenks and Knos, 1961); certainly it would rarely exceed
 ten or fall below four." Decision 25 n5.)* *(From an extract of the text
 that a search tool gave; the paper was not read in full. Evans (1977) was
 not read; Lei et al. (2023) cite Evans differently, see below.)*
+*(Verified 2026-12-02: the PDF at the link (CORE) opens; its title, the two
+authors and the citation line "Cartographica, v. 26(2): 40-52" are on the
+first page.)*
 
 Hastie, T., & Fithian, W. (2013). Inference from presence-only data; the
 ongoing controversy. *Ecography*, 36(8), 864–867.
@@ -1602,6 +1615,9 @@ data with a background sample, "one cannot learn the overall species
 occurrence probability, or prevalence, without making unjustified
 simplifying assumptions". Decision 25 c1.)* *(From the abstract and an
 extract of the PMC author manuscript, PMC4258395.)*
+*(Verified 2026-12-02: the PubMed record (PMID 25492992): the two authors,
+the title, Ecography 36(8), 864–867, the DOI; the quoted sentence is in the
+abstract. PubMed shows no retraction type.)*
 
 Hirzel, A.H., Le Lay, G., Helfer, V., Randin, C., & Guisan, A. (2007).
 *Evaluating presence-only habitat-suitability models.* Poster, ECEM 2007.
@@ -1612,17 +1628,23 @@ computed for each class. Decision 25, the rejected option n4.)* *(Poster,
 read through an extract of the text; the layout of the poster was not
 seen. That the class boundaries come from the P/E curve is from Hirzel et
 al. (2006), section "Model settings (Decision 24)".)*
+*(Verified 2026-12-02: a search snippet of the PDF at the link: the title
+and the five authors. The year and the meeting (ECEM 2007) are from the
+name of the file only.)*
 
-Lei, F., et al. (2023). GeoLinter: a linting framework for choropleth
-maps. arXiv:2310.13707. https://arxiv.org/pdf/2310.13707 · *(For simple
+Lei, F., Fan, A., MacEachren, A.M., & Maciejewski, R. (2023). GeoLinter: a
+linting framework for choropleth maps. arXiv:2310.13707. https://arxiv.org/pdf/2310.13707 · *(For simple
 maps, "cartographers generally recommend that the number of classes is
 confined between three (3) to seven (7)", citing the textbook of Slocum et
 al.; in line with Miller's 7 ± 2; "Evans [20] recommends that five or
 fewer classes be used for novice map readers". Decision 25 n5.)* *(From
-an extract of the text that a search tool gave. The full author list was
-not recorded; the textbook of Slocum et al. and Evans (1977) were not
-read. The two readings of Evans (here and in Gilmartin & Shelton 1990) do
-not agree. Verify before the entry is cited on the site.)*
+an extract of the text that a search tool gave. The textbook of Slocum et
+al. and Evans (1977) were not read. The two readings of Evans (here and in
+Gilmartin & Shelton 1990) do not agree.)*
+*(Verified 2026-12-02: the arXiv page: the title, the four authors,
+submitted 5 October 2023. The page gives a DOI of a published version,
+10.1109/TVCG.2023.3322372; the record of that DOI was not read. The author
+list is complete now.)*
 
 Maxent user group (Google group "Maxent"). A thread on how to read the
 cloglog output. https://groups.google.com/g/maxent/c/f8t5VvHtzII ·
@@ -1630,9 +1652,10 @@ cloglog output. https://groups.google.com/g/maxent/c/f8t5VvHtzII ·
 as an estimate of suitability. If that sounds vague to you, it is vague for
 a reason -- because we are assuming some or all assumptions have not been
 met to call it a probability of presence." Decision 25 f3, the legend
-label.)* *(User-group posts, read through an extract; the author of the
-answer and the title of the thread were not recorded. Not a source to
-cite on the site.)*
+label.)* *(User-group posts. Not a source to cite on the site.)*
+*(Verified 2026-12-02: the thread opens. Its title is "Interpretation of
+output" (first post 18 September 2017); the answer is by Jamie M. Kass, 25
+May 2019, and gives the advice of the note. rf1 group.)*
 
 Phillips, S.J. (2017). *A Brief Tutorial on Maxent.*
 https://biodiversityinformatics.amnh.org/open_source/maxent/Maxent_tutorial2017.pdf
@@ -1644,7 +1667,11 @@ presence depends strongly on details of the sampling design"; cloglog
 such that typical presence localities have an expected abundance of one
 individual per quadrat, which results in a probability of presence of about
 0.63". Decision 25 a1 and f3.)* *(Tutorial, read through an extract of the
-text; the last quote is as a Maxent user-group post quotes the tutorial.)*
+text; the last quote was first read as a Maxent user-group post quotes the
+tutorial.)*
+*(Verified 2026-12-02: the PDF opens (title "A Brief Tutorial on Maxent",
+Steven J. Phillips); the four statements of the note, the one on 0.63
+included, are in the text.)*
 
 Phillips, S.J., Anderson, R.P., Dudík, M., Schapire, R.E., & Blair, M.E.
 (2017). Opening the black box: an open-source release of Maxent.
@@ -1653,6 +1680,9 @@ open-source release uses a cloglog transform "to produce an estimate of
 occurrence probability", from the reading of Maxent as an inhomogeneous
 Poisson process; the raw output is an estimate of relative abundance.
 Decision 25 a1.)* *(From the repository record and the abstract.)*
+*(Verified 2026-12-02: the records of Princeton University and of the
+NSF public access repository, and the appendix page of Ecography: the five
+authors, the title, Ecography 40(7), 887–893, July 2017, the DOI.)*
 
 Phillips, S.J., & Elith, J. (2013). On estimating probability of presence
 from use–availability or presence–background data. *Ecology*, 94(6),
@@ -1661,9 +1691,11 @@ species: methods that do not take the prevalence as an extra parameter
 "grossly under- or overestimated probability of presence" for six species;
 "Presence–background data must be augmented with an additional datum,
 e.g., species' prevalence, to reliably estimate absolute (rather than
-relative) probability of presence." Decision 25 c1.)* *(From the abstract.
-The title, the volume and the pages are not on the record that was read;
-verify before the entry is cited on the site.)*
+relative) probability of presence." Decision 25 c1.)* *(From the abstract.)*
+*(Verified 2026-12-02: the PubMed record (PMID 23923504): the two
+authors, the title, Ecology 94(6), 1409–1419, June 2013, the DOI; the
+seven species and the quoted words are in the abstract. PubMed shows no
+retraction type.)*
 
 Phillips, S.J. *maxnet*, version 0.1.4. Reference manual: `predict.maxnet`
 and the model object. https://stat.ethz.ch/CRAN/web/packages/maxnet/refman/maxnet.html
@@ -1674,6 +1706,9 @@ range seen during model training"; cloglog is `1-exp(-exp(entropy+lp))`;
 the object holds `varmin` and `varmax` ("minimum of each predictor, to be
 used for clamping") and `featuremins` and `featuremaxs`. Decision 25 a1 and
 b2.)* *(Package manual.)*
+*(Verified 2026-12-02: the manual page at the first link opens (version
+0.1.4): the usage of `predict`, the text on `clamp`, the cloglog formula
+and the bounds of the object, as in the note.)*
 
 ## Gi\* settings (Decision 26)
 
@@ -1697,6 +1732,10 @@ criterion" [sic]. "The p-values of the local statistic may be affected by
 the presence of global spatial autocorrelation." Decision 26 e1, m1 and
 "Limitations".)* *(Extracts through a fetch tool. The print edition was
 not checked.)*
+*(Verified 2026-12-02: the page opens (§16.5 "Significance and
+Interpretation" of the book); the four quoted sentences are on the page.
+The limit for n > 1000 is for α = 0.01 and the largest number of
+permutations of GeoDa, 99,999.)*
 
 Anselin, L., & Li, X. (2019). Operational local join count statistics for
 cluster detection. *Journal of Geographical Systems*, 21(2), 189–210.
@@ -1710,35 +1749,50 @@ preferred, since it does not require any parametric assumptions";
 asymptotic approximations for a local statistic "are not pursued". Decision
 26 e1.)* *(Open-access paper; extracts through a fetch tool; the full text
 was not read.)*
+*(Verified 2026-12-02: the PubMed record (PMID 31171898): the two authors,
+the title, Journal of Geographical Systems 21(2), 189–210, the DOI; online
+2 May 2019. PubMed shows no retraction type.)*
 
 Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery
 rate: a practical and powerful approach to multiple testing. *Journal of
-the Royal Statistical Society*, 57, 289–300.
+the Royal Statistical Society, Series B (Methodological)*, 57(1), 289–300.
+https://doi.org/10.1111/j.2517-6161.1995.tb02031.x ·
 https://planosphere.stowers.org/pub/197 · *("It calls for controlling the
 expected proportion of falsely rejected hypotheses-the false discovery
-rate." Decision 26 m1.)* *(From a repository record and the abstract. The
-series (B), the issue and the DOI are not on the record that was read.)*
+rate." Decision 26 m1.)* *(From a repository record and the abstract.)*
+*(Verified 2026-12-02: the record of Tel Aviv University and two data
+repository citations: the two authors, the title, Journal of the Royal
+Statistical Society Series B 57(1), 289–300, the DOI. The series, the issue
+and the DOI are added. Older citations give the JSTOR DOI
+10.2307/2346101.)*
 
 Benjamini, Y., & Yekutieli, D. (2001). The control of the false discovery
 rate in multiple testing under dependency. *The Annals of Statistics*,
-29(4), 1165–1188. http://www.jstor.org/stable/2674075 · *(Cited for the
+29(4), 1165–1188. https://doi.org/10.1214/aos/1013699998 ·
+http://www.jstor.org/stable/2674075 · *(Cited for the
 condition of positive dependence under which the Benjamini–Hochberg
 procedure controls the false discovery rate. Decision 26 "Limitations".)*
-*(From the PySAL reference list only; the paper was not read. The
-statement about positive dependence is not from a text that was read:
-verify it.)*
+*(The paper was not read; the statement is in its abstract.)*
+*(Verified 2026-12-02: the Project Euclid page and the first page of the
+article PDF: the two authors, the title, The Annals of Statistics 29(4),
+1165–1188, August 2001, the DOI (added). The abstract says that the
+Benjamini–Hochberg procedure controls the false discovery rate under
+positive regression dependency on the true null hypotheses.)*
 
 Bivand, R. (2024, 4 July). Re: Seeking guidance for best application of
 spdep localG_perm. R-sig-Geo mailing list.
-https://stat.ethz.ch/pipermail/r-sig-geo/2024-July/029450.html · *(For a
+https://stat.ethz.ch/pipermail/r-sig-geo/2024-July/029449.html · *(For a
 variable that is not bell-shaped, with conditional permutations, "Pr(z !=
 E(Gi)) Sim" is preferred; "In all cases, adjustment for multiple
 comparisons is judicious", and FDR adjustment is "a reasonable
 compromise"; "All one gets from increasing the number of simulations is
-more digits in the p-value." Decision 26 e1 and m1.)* *(Through a summary
-of the thread. The URL is the message that starts the thread; the URL of
-the reply was not checked. A mailing-list post: not to be cited on the
-site.)*
+more digits in the p-value." Decision 26 e1 and m1.)*
+*(A mailing-list post: not to be cited on the site.)*
+*(Verified 2026-12-02: the message at the link is by Roger Bivand, 4 July
+2024, and gives the four statements of the note. Corrected: the entry gave
+the address 029450 and said that it was the message that starts the
+thread; 029450 is a reply of 8 July 2024 by the user who started the thread
+that quotes the message of Bivand, and the thread starts at 029447. rf1 group.)*
 
 Caldas de Castro, M., & Singer, B.H. (2006). Controlling the false
 discovery rate: a new application to account for multiple and dependent
@@ -1747,6 +1801,10 @@ tests in local statistics of spatial association. *Geographical Analysis*,
 *(The false discovery rate for local statistics of spatial association.
 Decision 26 m1.)* *(From the PySAL reference list only; the paper was not
 read.)*
+*(Verified 2026-12-02: the reference list of the PySAL `esda`
+documentation (Geographical Analysis 38(2), 180–208, April 2006). The DOI
+exists (the handle record of doi.org) and resolves to the page of the
+publisher.)*
 
 Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or fiducial
 limits illustrated in the case of the binomial. *Biometrika*, 26(4),
@@ -1758,6 +1816,9 @@ the shortest-length confidence intervals." The interval of the permutation
 check of STEP 16.3 (q1 of task 16.2).)* *(From the help page of R 4.3.3 in
 the chat's workspace and a bibliography record (bibbase); the paper was not
 read.)*
+*(Verified 2026-12-02: a bibliography record and a citation index record:
+the two authors, the title, Biometrika 26(4), 404–413, December 1934, the
+DOI.)*
 
 Esri. How Hot Spot Analysis (Getis-Ord Gi\*) works. ArcGIS Pro
 documentation.
@@ -1768,12 +1829,18 @@ neighbors each, especially if the values for the Input Field parameter
 value are skewed"; incident data are aggregated before the analysis.
 Decision 26 k1.)* *(Tool documentation, through a fetch tool; the
 software version of the page was not recorded.)*
+*(Verified 2026-12-02: the page opens (the title of the entry); the three
+quoted sentences are on the page. The page shows no software version.)*
 
 Getis, A., & Ord, J.K. (1992). The analysis of spatial association by use
 of distance statistics. *Geographical Analysis*, 24(3), 189–206.
 https://doi.org/10.1111/j.1538-4632.1992.tb00261.x · *(The G statistics,
 defined by a distance band. Decision 26 d1.)* *(From the PySAL reference
 list only; the paper was not read.)*
+*(Verified 2026-12-02: a search snippet of the first page of the paper
+(Geographical Analysis, Vol. 24, No. 3, July 1992) and the reference list
+of the PySAL `esda` documentation (pages 189–206, the DOI). The DOI exists
+(the handle record of doi.org).)*
 
 Ord, J.K., & Getis, A. (1995). Local spatial autocorrelation statistics:
 distributional issues and an application. *Geographical Analysis*, 27(4),
@@ -1784,6 +1851,9 @@ is the standard form as the chat knows it; it was not checked against the
 paper or against a page that was read. Its denominator was checked by
 algebra: the standard deviation of a window sum under sampling without
 replacement.)*
+*(Verified 2026-12-02: a reference work entry of Springer (Geographical
+Analysis 27, 286–306) and an abstract record. The DOI exists (the handle
+record of doi.org). The issue (4) was not seen on a record.)*
 
 *sfdep*, version 0.2.4. Reference manual: `local_gstar`,
 `local_gstar_perm`.
@@ -1793,6 +1863,8 @@ https://search.r-project.org/CRAN/refmans/sfdep/html/local_gstar.html ·
 always assumes a two-sided test taking the minimum possible p-value".
 Decision 26 g2, rejected.)* *(Package manual. The author is not on the
 page that was read.)*
+*(Verified 2026-12-02: the page opens (version 0.2.4); the usage line and
+the text on `p_folded_sim` are as in the note; no author on the page.)*
 
 ## Figures (task 16.4)
 
