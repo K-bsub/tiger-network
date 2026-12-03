@@ -14,8 +14,9 @@ Task 20.8: the commit of the docs, by the author (done: `ebd5f24`,
 2026-11-29).** **Week 21, task 21.1 done (2026-12-01): the process choices
 before the text — or2, lp1, hd1, tc2, nw1, dn1, wk1 (the change log,
 2026-12-01). Task 21.5 in progress: pd1, uv1, rf1, rg1, li1; the policy
-sentence deleted; the reference check, batches 1–3 (56 of the entries
-verified, 11 corrected); rc1. Next: the next batches of the check.**
+sentence deleted; the reference check, batches 1–4 (77 of the entries
+verified, 13 corrected, 1 not verified); rc1. Next: the next batches of the
+check.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -6272,11 +6273,11 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 
 *(Records as-built changes to data, code, or scope during execution.)*
 
-### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–3; rc1
+### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–4; rc1
 
 - **No Decision, no data layer, no table, no script and no site file
   changed; no run.** Changed: `docs/sensitive-data-policy.md` (pd1) and
-  `docs/references.md` (batches 1–3 of the check).
+  `docs/references.md` (batches 1–4 of the check).
 - **The reading of the author's message (2026-12-01):** "Start 12.5" is
   read as task 21.5, and "List all entries in references.md" as the answer
   to the question of the scope: the Data page lists all entries of
@@ -6454,6 +6455,39 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   Carroll et al. 2012 (added to that entry of batch 2).
 - **Count after batch 3:** 8 of the 29 sections; 56 entries verified, 11
   of them corrected (3 of 17 in batch 3); about 157 entries to go.
+- **The check of the references, batch 4 (2026-12-02)** (the section
+  "Week-12 pinch points — literature check (2026-10-10)": 22 entries, most
+  of them news items). 21 entries are verified and 1 is not verified. Two
+  had errors, now corrected:
+  1. Kulkarni 2023 (Deccan Herald): the note and the table row
+     "Bhadra–Nagarhole" said that the article names no district and that
+     the 26 km stretch is widened to four lanes. The article names
+     Dakshina Kannada, but only as the constituency of an MP, and it
+     reports the four-lane tenders and the 26 km tender without joining
+     them. The result of the row does not change: no source names tigers
+     or gives the place of the road;
+  2. Variyar 2023: the entry gave "n.d." and "no date on the page"; the
+     page gives 20 August 2023 (the same work as in batch 3).
+
+  **Not verified:** Saxena & Habib 2022. The DOI exists (the handle record
+  of doi.org) and resolves to a page of Transportation Research Part D;
+  the authors and the study are in the Mongabay India report. The title and
+  the volume were not seen. The rc1 run (Crossref) will give them.
+
+  Added: the authors and the days of news items (Kulkarni, Karmakar,
+  Chandra, Jain and James are now the first element of their entries); the
+  title of Patil 2020 (the entry had a description in brackets); the source
+  that the KP IAS page names (Telangana Today, not read); the date of the
+  WWF-India report on the portal (31 May 2014). The labels in the tables of
+  the Week-11 and Week-12 sections follow the new first elements (for
+  example "Cheema (2024, Outlook Traveller)").
+- **Menon 2019 and Srivastava 2019 (Mongabay India):** a page fetch goes
+  to a redirect loop (https to http); search snippets give the data. The
+  author of Menon 2019 is from a reprint of the same text (The Bastion,
+  Arathi Menon); its day, the night-ban hours and the figures of the
+  2004–2007 study were not seen again. The note of the entry says this.
+- **Count after batch 4:** 9 of the 29 sections; 77 entries verified, 13
+  of them corrected; 1 not verified; about 135 entries to go.
 - **Errors of the chat:** none found.
 - **AI-word check:** the new text of this entry, the dated notes and the
   new text of `references.md` and `sensitive-data-policy.md` have no hit of
