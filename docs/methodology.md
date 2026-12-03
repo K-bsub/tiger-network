@@ -14,8 +14,8 @@ Task 20.8: the commit of the docs, by the author (done: `ebd5f24`,
 2026-11-29).** **Week 21, task 21.1 done (2026-12-01): the process choices
 before the text — or2, lp1, hd1, tc2, nw1, dn1, wk1 (the change log,
 2026-12-01). Task 21.5 in progress: pd1, uv1, rf1, rg1, li1; the policy
-sentence deleted; the reference check, batches 1–2 (39 of the entries
-verified, 8 corrected). Next: the next batches of the check.**
+sentence deleted; the reference check, batches 1–3 (56 of the entries
+verified, 11 corrected); rc1. Next: the next batches of the check.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -6272,11 +6272,11 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 
 *(Records as-built changes to data, code, or scope during execution.)*
 
-### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–2
+### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–3; rc1
 
 - **No Decision, no data layer, no table, no script and no site file
   changed; no run.** Changed: `docs/sensitive-data-policy.md` (pd1) and
-  `docs/references.md` (batches 1–2 of the check).
+  `docs/references.md` (batches 1–3 of the check).
 - **The reading of the author's message (2026-12-01):** "Start 12.5" is
   read as task 21.5, and "List all entries in references.md" as the answer
   to the question of the scope: the Data page lists all entries of
@@ -6405,6 +6405,55 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   all entries.
 - **Count after batch 2:** 6 of the 29 sections; 39 entries verified, 8 of
   them corrected (4 of 23 in batch 2); about 173 entries to go.
+- **rc1 (the author's answer, 2026-12-02):** a check for retraction and
+  correction notices at Crossref, at the end of the reference check. The
+  chat writes a short script that asks Crossref about each DOI of
+  `references.md`; the author runs it once and gives its output to the
+  chat (the DOIs, the titles and the notices only; no positions, rule d1).
+  (Other option: rc2, no check and a line in the Limitations.)
+- **The check of the references, batch 3 (2026-12-02)** (the sections
+  "Week-11 network — literature check (2026-10-04)" and "Road pinch points
+  (Decision 20)": 16 entries, 17 after a split). Each entry is verified.
+  Three had errors, now corrected:
+  1. Johnsingh et al. 2009: the authors are Johnsingh, Pillay, Raghunath,
+     Osuri and Madhusudan (the record of the Nature Conservation
+     Foundation); the entry gave "M., Anand" and did not name Madhusudan.
+     The name of the proceedings was not found;
+  2. the chapters of Qureshi et al. 2014: the north-east chapter gives
+     agriculture on the north bank of the Brahmaputra as the reason why
+     Kaziranga lost its connection to Pakke; the note and the table row
+     "Pakke + Nameri" said "because of the river". No Decision, table or
+     page uses this statement (a search of `docs/` and `site/`);
+  3. News On Air 2025: the article is of the morning of the inauguration
+     and says that a male and a female tiger will be released; the note
+     said "were released".
+
+  Also: the two web articles of the Wildlife Conservation Trust are now two
+  entries, with their authors and dates (Mithawala 2021; Variyar 2023); the
+  note of the first now follows the words of the article (the corridor is
+  the only way for a dispersing tiger to colonise Sahyadri). Added: the
+  authors and the days of the Down To Earth (Zumbish) and Outlook Traveller
+  (Cheema) items; the full author lists of Singh et al. 2015 (eight) and
+  Pariwakam et al. 2018 (four); the full title of WHCWG 2013 and the
+  authors of its Chapter 1; the DOI of Singh et al. 2015; four PMIDs; the
+  issue of Cushman et al. 2013; the web address of McRae 2012; the report
+  number of Jhala et al. 2015 (the same work as the census entry of batch
+  1). Three cross-references were out of date and are corrected: the
+  "2008–2019 series entry" (now four entries), "Jhala et al. 2023" (now
+  Qureshi et al. 2023) and "NTCA & DNPWC" in the table (now Yadav et al.
+  2014).
+- **Records read in batch 3:** a PubMed connector of the chat (5 records,
+  with the publication types); page fetches of 14 web pages; search
+  snippets for the rest. The central-India chapter of Qureshi et al. 2014
+  did not open with a page fetch (client error); a search snippet of the
+  same address shows its title and the section "Ranthambore-Kuno-Madhav".
+- **PubMed connector:** for the five papers with a PMID so far (Carter et
+  al. 2020, Cushman et al. 2013, Singh et al. 2015, Joshi et al. 2013,
+  Carroll et al. 2012) it shows no "Retracted Publication" type. It does
+  not show the links to errata, so rc1 stays. It also gave the DOI of
+  Carroll et al. 2012 (added to that entry of batch 2).
+- **Count after batch 3:** 8 of the 29 sections; 56 entries verified, 11
+  of them corrected (3 of 17 in batch 3); about 157 entries to go.
 - **Errors of the chat:** none found.
 - **AI-word check:** the new text of this entry, the dated notes and the
   new text of `references.md` and `sensitive-data-policy.md` have no hit of

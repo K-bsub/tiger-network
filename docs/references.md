@@ -11,6 +11,12 @@ retraction or a correction notice at a registry. Crossref and the PubMed
 E-utilities refuse the tools of this chat. No record that was read shows
 such a notice.)*
 
+*(2026-12-02, batch 3 of task 21.5: a PubMed connector of this chat gives
+the publication types of a paper in PubMed. A note "PubMed shows no
+retraction type" comes from it; the connector does not show the links to
+errata. rc1: a check of all DOIs at Crossref at the end of the reference
+check, run by the author.)*
+
 ## Tiger population and landscape
 
 Qureshi, Q., Jhala, Y.V., Yadav, S.P., & Mallick, A. (Eds.). (2023). *Status
@@ -326,13 +332,15 @@ was read through the `grainscape` documentation only.)*
 Carroll, C., McRae, B.H., & Brookes, A. (2012). Use of linkage mapping and
 centrality analysis across habitat gradients to conserve connectivity of gray
 wolf populations in western North America. *Conservation Biology*, 26(1),
-78–87. PMID 22010832. · *(Shortest-path betweenness identified a minimal
+78–87. https://doi.org/10.1111/j.1523-1739.2011.01753.x · PMID 22010832 ·
+*(Shortest-path betweenness identified a minimal
 network like least-cost-path mapping; current-flow betweenness identified a
 diffuse network with alternative linkages. Decision 19: shortest-path
 betweenness goes with least-cost paths; current-flow centrality not built.)*
 *(Verified 2026-12-01: a library record and the PubMed abstract: the three
 authors, the title, Conservation Biology 26(1), 78–87 (online 2011); the
-PMID (added). No DOI was seen in a record.)*
+PMID (added). No DOI was seen in a record.)* *(2026-12-02, batch 3: the
+PubMed record gives the DOI (added). PubMed shows no retraction type.)*
 
 Freeman, L.C. (1977). A set of measures of centrality based on betweenness.
 *Sociometry*, 40(1), 35–41. https://doi.org/10.2307/3033543 · *(Definition of
@@ -370,6 +378,7 @@ threshold. Read from the abstract.)*
 *(Verified 2026-12-01: the record of PubMed Central and two library
 records: the five authors, the title, PLoS ONE 8(11), e77980, the DOI;
 PMID 24223132.)*
+*(2026-12-02, batch 3: PubMed shows no retraction type.)*
 
 NetworkX. `edge_betweenness_centrality` (documentation, version 1.9.1).
 https://networkx.org/documentation/networkx-1.9.1/reference/generated/networkx.algorithms.centrality.edge_betweenness_centrality.html
@@ -414,9 +423,9 @@ read in parts only.*
 | Bandipur + Nagarhole + Mudumalai + Sathyamangalam | Linchpin, set 2 rank 1; cut node | Jhala et al. (2015); Down To Earth (2023); WII MEE-TR (Bandipur) | The largest tiger population; a source for nearby areas. The sources add Wayanad and BRT to this block. |
 | Bhadra | Linchpin, set 2 rank 2; cut node | Jhala et al. (2015) | Loss of tiger occupancy between Kudremukh–Bhadra and Anshi-Dandeli (Kali) threatens that connection. Agrees with Bhadra between Kali and the Bandipur block; the Bhadra–Kali link (a bridge) is described as at risk. |
 | Parambikulam + Anamalai | Linchpin, set 2 rank 2; cut node | Johnsingh et al. (2009) | A primary source habitat. Connection from Anamalai to Periyar along Kerala is described as non-existent. Does not support the Anamalai–Srivilliputhur-Megamalai link (a bridge) as a route in use. |
-| Pakke + Nameri | Linchpin, set 3 rank 1; cut node | Jhala et al. (2015); Qureshi et al. (2014, fragments) | Part of one metapopulation with Kaziranga, Karbi Anglong and Orang. Kaziranga connects with Nameri; its connection north to Pakke is described as lost because of the Brahmaputra. |
+| Pakke + Nameri | Linchpin, set 3 rank 1; cut node | Jhala et al. (2015); Qureshi et al. (2014, fragments) | Part of one metapopulation with Kaziranga, Karbi Anglong and Orang. Kaziranga connects with Nameri; its connection north to Pakke is described as lost because of agriculture on the north bank of the Brahmaputra (corrected 2026-12-02, batch 3 of task 21.5). |
 | Orang | Linchpin, set 3 rank 2; cut node | WII MEE-TR (Orang); Qureshi et al. (2014, fragments); NTCA Kaziranga brief note (Week-10 section) | Sources connect Orang with Kaziranga through the river islands. In the network, Kaziranga–Orang is not a link (P3); Orang's edges go to Nameri, Manas and Dampa. **No source found** for an Orang–Dampa connection (a 305 km gap). |
-| Valmiki | Pendant; cheapest-link rank 1 | Week-10 section (Johnsingh et al. 2004; NTCA & DNPWC); Down To Earth (2023) | Connected with Chitwan (Nepal), outside the India-only surface; genetically divergent. Agrees. |
+| Valmiki | Pendant; cheapest-link rank 1 | Week-10 section (Johnsingh et al. 2004; Yadav et al. 2014); Down To Earth (2023) | Connected with Chitwan (Nepal), outside the India-only surface; genetically divergent. Agrees. |
 | Sundarbans | Pendant; cheapest-link rank 2 | Singh et al. (2015) | Not connected to any mainland tiger population at present. Agrees. |
 | Nagarjunsagar-Srisailam + Amrabad | Degree 2; cheapest-link rank 3 | WII MEE-TR (NSTR) | The two reserves are contiguous; connected south to Seshachalam (no tiger reserve there). **No source found** for a connection north to Indravati or Kawal. |
 | Sariska | Cut node; cheapest-link rank 4 | Week-10 section (Sharma et al. 2009) | No new search. |
@@ -433,18 +442,22 @@ so the pair is not contiguous by Decision 17 and the two are separate nodes;
 both are baseline linchpins. The same applies to BRT (10.1 km from
 Sathyamangalam). No value or rule was changed.
 
-Down To Earth. (2023, April). Tiger Census 2022: India's tiger population
-increased by 200 in last four years.
+Zumbish. (2023, April 9). Tiger Census 2022: India's tiger population
+increased by 200 in last four years. *Down To Earth*.
 https://www.downtoearth.org.in/news/wildlife-biodiversity/tiger-census-2022-india-s-tiger-population-increased-by-200-in-last-four-years-88673
 · *(News report of the Status of Tigers 2022: the Nilgiri cluster (Nagarahole
 to Biligiriranga Hills) is the largest tiger population and has contributed
 to colonisation of neighbouring areas; the Valmiki population is genetically
 divergent; the Simlipal population is genetically unique and small. Grey
-literature; check the claims in Jhala et al. 2023.)*
+literature; check the claims in the 2022 census report, Qureshi et al.
+2023.)* *(Verified 2026-12-02: the page opens; the headline, the author
+(Zumbish) and the date (9 April 2023) are on the page, and the three
+statements of the note. The author and the day are added; the
+cross-reference "Jhala et al. 2023" is now Qureshi et al. 2023.)*
 
 Jhala, Y.V., Qureshi, Q., & Gopal, R. (Eds.). (2015). *The status of tigers,
-copredators and prey in India 2014*. National Tiger Conservation Authority &
-Wildlife Institute of India.
+copredators & prey in India 2014*. National Tiger Conservation Authority, New
+Delhi, and Wildlife Institute of India, Dehradun. TR2015/021.
 https://digitalrepository.wii.gov.in/handle/123456789/1029 · *(From the
 repository abstract: the Nagarhole–Bandipur–Mudumalai–Wayanad–Sathyamangalam–
 BRT population is the largest; loss of tiger occupancy between
@@ -452,37 +465,57 @@ Kudremukh–Bhadra and Anshi-Dandeli threatens the connection between those
 populations; the Kaziranga–Karbi Anglong–Pakke–Nameri–Orang population is the
 largest source in the north-east and should be managed as one metapopulation;
 populations south of the Palghat gap differ from those to the north; Sahyadri
-tigers share their genetic makeup with central India.)* *(Report number not
-verified. See also the 2008–2019 series entry under "Tiger population".)*
+tigers share their genetic makeup with central India.)*
+*(Verified 2026-12-02: the same work as the 2015 census entry under "Tiger
+population and landscape" (verified 2026-12-01 against the citation page of
+`data/raw/ntca/Tiger_Status_2014.pdf`: the title with "&", TR2015/021); the
+WII repository record of the link gives the three editors, the title with
+"and", the year 2014, WII and NTCA. The report number is added. Corrected:
+the cross-reference to a "2008–2019 series entry" (that entry is now four
+entries).)*
 
-Johnsingh, A.J.T., Pillay, R., Raghunath, R., & M., Anand. (2009).
-Opportunities and challenges for tiger (*Panthera tigris*) conservation in
-the southern Western Ghats, India. Conference proceedings; abstract at
-https://www.ncf-india.org/western-ghats/350 · *(Parambikulam, Anamalai and
-Periyar are primary source habitats; the region is divided from north to
-south into the Anamalai, Periyar and Agasthyamalai parts; connection between
-the Anamalai and Periyar parts along Kerala is non-existent, with a possible
-corridor at Kottavasal; tigers in Kalakad-Mundanthurai are in a precarious
-state.)* *(Author list and proceedings title not verified.)*
+Johnsingh, A.J.T., Pillay, R., Raghunath, R., Osuri, A.M., & Madhusudan, M.D.
+(2009). Opportunities and challenges for tiger (*Panthera tigris*)
+conservation in the southern Western Ghats, India. Conference proceedings;
+abstract at https://www.ncf-india.org/western-ghats/350 · *(Parambikulam,
+Anamalai and Periyar are primary source habitats; the region is divided from
+north to south into the Anamalai, Periyar and Agasthyamalai parts;
+connection between the Anamalai and Periyar parts along Kerala is
+non-existent, with a possible corridor at Kottavasal; tigers in
+Kalakad-Mundanthurai are in a precarious state.)* *(Verified 2026-12-02: the
+publication record of the Nature Conservation Foundation (NCF): the five
+authors, the title, the year, the type "Conference Proceedings". Corrected:
+the entry gave "M., Anand" for Anand M. Osuri and did not name M.D.
+Madhusudan. The name of the proceedings is not on the record and was not
+found.)*
 
 News On Air (Akashvani). (2025, March 10). Madhya Pradesh to get its 9th
 Tiger Reserve today.
 https://www.newsonair.gov.in/madhya-pradesh-to-get-its-9th-tiger-reserve-with-inauguration-of-madhav-national-park/
 · *(Madhav Tiger Reserve lies between Panna and Ranthambore and is connected
-to Kuno; a tiger and a tigress were released at the inauguration. Grey
+to Kuno; a male and a female tiger were to be released at the inauguration. Grey
 literature, government broadcaster.)*
+*(Verified 2026-12-02: the page opens; the headline and the date (10 March
+2025, 9:44 AM) are on the page, and the statements of the note. Corrected:
+the note said that the tigers "were released"; the article is of the
+morning of the inauguration and says that they will be released.)*
 
 National Tiger Conservation Authority. *Dampa Tiger Reserve* (brief note).
 https://ntca.gov.in/assets/uploads/briefnote/dampa.pdf (accessed
 2026-10-04) · *(Low tiger density; connected with Thorang Wildlife Sanctuary
 to the south-east and with the Sazek hill range of Bangladesh.)*
+*(Verified 2026-12-02: the PDF opens; its title is "Dampa Tiger Reserve";
+it gives the low tiger density and the two connections of the note.)*
 
-Outlook Traveller. (2024, November). Chhattisgarh's Guru Ghasidas-Tamor
-Pingla declared India's 56th and 3rd largest tiger reserve.
+Cheema, S. (2024, November 21). Chhattisgarh's Guru Ghasidas-Tamor Pingla
+declared India's 56th and 3rd largest tiger reserve. *Outlook Traveller*.
 https://www.outlooktraveller.com/whats-new/chhattisgarhs-guru-ghasidas-tamor-pingla-declared-indias-56th-and-3rd-largest-tiger-reserve
 · *(The reserve connects to Sanjay Dubri, a complex of about 4,500 km², and
 links to Bandhavgarh in the west and Palamau in the east. Grey literature;
 the origin is the government notification release, not read.)*
+*(Verified 2026-12-02: the page opens; the headline, the author (Shreya
+Cheema) and the date (21 November 2024) are on the page, and the statements
+of the note. The author and the day are added.)*
 
 Qureshi, Q., et al. (2014). *Connecting Tiger Populations for Long-term
 Conservation* — see the full entry under "Tiger movement and landscape
@@ -495,16 +528,30 @@ https://wii.gov.in/uploads/media/software/tiger-reports/conn_tiger_north_east.pd
 as the source population and Madhav National Park among the sink areas at
 that time; the Kaziranga population is contiguous with Orang through the
 island systems of the Brahmaputra and connects with Nameri; Kaziranga's
-connection north to Pakke is lost because of the river. Check the wording in
-the report.)*
+connection north to Pakke is lost because of agriculture on the north bank
+of the Brahmaputra.)*
+*(Verified 2026-12-02, the two chapter links only (the full entry is
+checked under "Tiger movement and landscape resistance"): the north-east
+chapter opens (the title of the report and the heading "North-East
+Landscape") and gives the Orang, Nameri and Pakke statements. Corrected:
+the note said that the connection to Pakke is lost "because of the river";
+the chapter gives agriculture on the north bank as the reason. The
+central-India chapter did not open with a page fetch (client error); a
+search snippet of the same address shows the title of the report and a
+section "Ranthambore-Kuno-Madhav National Park".)*
 
-Singh, S.K., Mishra, S., et al. (2015). Tigers of Sundarbans in India: is
-the population a separate conservation unit? *PLoS ONE*, 10(4), e0118846.
+Singh, S.K., Mishra, S., Aspi, J., Kvist, L., Nigam, P., Pandey, P., Sharma,
+R., & Goyal, S.P. (2015). Tigers of Sundarbans in India: is the population a
+separate conservation unit? *PLoS ONE*, 10(4), e0118846.
+https://doi.org/10.1371/journal.pone.0118846 · PMC:
 https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4412631/ · *(The Sundarbans
 population is not connected to any mainland tiger population at present; it
 has low genetic variation and is the most divergent group of Bengal tigers;
 the molecular data support migration with the mainland until recent times.)*
-*(Author list, issue and article number not verified.)*
+*(Verified 2026-12-02: the PubMed record (PMID 25919139): the eight
+authors, the title, PLoS ONE 10(4), e0118846, the DOI (added); online 28
+April 2015 (PubMed gives the issue year as 2014). PubMed shows no
+retraction type. The author list is complete now.)*
 
 Tamil Nadu Forest Department. *Tiger reserves* (web page).
 https://forests.tn.gov.in/pages/view/TigerReserve (accessed 2026-10-04) ·
@@ -512,18 +559,39 @@ https://forests.tn.gov.in/pages/view/TigerReserve (accessed 2026-10-04) ·
 separated by the Shencottah gap (about 450 km²), with national highways, the
 Punalur–Shencottah railway and a 400 kV power line as barriers. Grey
 literature, government page.)*
+*(Verified 2026-12-02: the page opens (no title of its own; profiles of
+the tiger reserves) and gives the Shencottah gap of 450 km² and the three
+barriers of the note.)*
 
-Wildlife Conservation Trust. *Securing the Sahyadri-Konkan corridor* and
-*Piecing together a threatened corridor and fates of large carnivores* (web
-articles). https://www.wildlifeconservationtrust.org/securing-the-sahyadri-konkan-corridor/
+Mithawala, R. (2021, April 8). *Securing the Sahyadri-Konkan corridor*
+(web article). Wildlife Conservation Trust.
+https://www.wildlifeconservationtrust.org/securing-the-sahyadri-konkan-corridor/
 (accessed 2026-10-04) · *(The corridor connects Sahyadri Tiger Reserve with
-Kali Tiger Reserve and is the one remaining connection from Sahyadri to the
-nearest tiger source population; breeding tigresses only in the Tillari and
-Chandgad area. Grey literature, NGO.)*
+Kali Tiger Reserve and is the only way for a dispersing tiger to colonise
+Sahyadri; the source population is in Kali and the nearby protected areas
+of Goa and Karnataka; breeding tigresses only in the Tillari and Chandgad
+area. Grey literature, NGO.)* *(Verified 2026-12-02: the page opens; the
+title, the author (Rizwan Mithawala) and the date (8 April 2021) are on the
+page, and the statements of the note. This entry and the next were one
+entry with no author and no date; the note now follows the words of the
+article (it said "the one remaining connection from Sahyadri to the
+nearest tiger source population").)*
+
+Variyar, P. (2023, August 20). *Piecing together a threatened corridor and
+fates of large carnivores* (web article). Wildlife Conservation Trust.
+https://www.wildlifeconservationtrust.org/piecing-together-a-threatened-corridor-and-fates-of-large-carnivores/
+(accessed 2026-10-04) · *(The four large carnivores along the
+Sahyadri-Konkan corridor. Read with the article above; each statement of
+its note is in that article. Grey literature, NGO.)* *(Verified 2026-12-02:
+the page opens; the title, the author (Purva Variyar) and the date (20
+August 2023) are on the page; the address is the canonical address of the
+page.)*
 
 Wildlife Institute of India. *Management Effectiveness Evaluation of Tiger
 Reserves — reserve pages* (web portal, accessed 2026-10-04). Grey literature,
-government portal.
+government portal. *(Verified 2026-12-02: the five pages open; each
+gives the statement of its line. The pages have no title of their own; the
+heading is "About Tiger Reserve".)*
 - Orang: https://mee-tr.wii.gov.in/Home/Geospatial/orang-tiger-reserve ·
   *(Connection with the Kaziranga buffer (Laokhowa-Burhachapori) is through
   the river and its islands, and has been affected; the future of the Orang
@@ -558,41 +626,64 @@ Advances*, 6(18), eaaz9619. https://doi.org/10.1126/sciadv.aaz9619 · *(134,000
 km of roads in the tiger conservation landscapes; 57 % of their area and 43 %
 of the breeding area is in the road-effect zone. Decision 20: a road crossing
 is true for almost every link.)* *(From the abstract.)*
+*(Verified 2026-12-02: the PubMed record (PMID 32494684): the five
+authors, the title, Science Advances 6(18), eaaz9619, the DOI; online 29
+April 2020; the figures of the note are in the abstract. PubMed shows no
+retraction type.)*
 
 Cushman, S.A., Lewis, J.S., & Landguth, E.L. (2013). Evaluating the
 intersection of a regional wildlife connectivity network with highways.
-*Movement Ecology*, 1, 12. https://doi.org/10.1186/2051-3933-1-12 ·
+*Movement Ecology*, 1(1), 12. https://doi.org/10.1186/2051-3933-1-12 ·
 *(Factorial least-cost paths for American black bear in Montana and Idaho;
 the places where the predicted corridors cross major highways are found and
 ranked by intensity; the predictions agree with recorded highway crossings.
 Decision 20: path × highway as a method; `shared`.)* *(From the abstract.)*
+*(Verified 2026-12-02: the PubMed record (PMID 25709825): the three
+authors, the title, Movement Ecology 1(1), 12, the DOI; online 22 November
+2013. PubMed shows no retraction type. The issue is added.)*
 
 McRae, B.H. (2012). *Pinchpoint Mapper Connectivity Analysis Software*. The
-Nature Conservancy, Seattle, WA. · *(The tool that maps pinch points with
+Nature Conservancy, Seattle, WA. Available at:
+www.circuitscape.org/linkagemapper · *(The tool that maps pinch points with
 current flow from circuit theory inside least-cost corridors. Decision 20:
-meaning of the term.)* *(Cited through WHCWG; title, year and version not
-verified — complete from the user guide.)*
+meaning of the term.)* *(Verified 2026-12-02: two citations of the software
+in other documents (a data record of The Nature Conservancy in Oregon,
+which gives the title as "Pinch-point Mapper", and the WHCWG
+climate-gradient addendum of 2014, "McRae 2012a"): the author, the year,
+the title, the publisher and the web address (not opened). The user guide
+and the version were not read.)*
 
-Pariwakam, M., Joshi, A., et al. (2018). *A Policy Framework for Connectivity
-Conservation and Smart Green Linear Infrastructure Development in the Central
-Indian and Eastern Ghats Tiger Landscape*. Wildlife Conservation Trust, India.
+Pariwakam, M., Joshi, A., Navgire, S., & Vaidyanathan, S. (2018). *A Policy
+Framework for Connectivity Conservation and Smart Green Linear Infrastructure
+Development in the Central Indian and Eastern Ghats Tiger Landscape*
+(Volume 1). Wildlife Conservation Trust, Mumbai.
 https://www.wildlifeconservationtrust.org/wp-content/uploads/2018/11/Vol-1-Policy-Framework-CI-and-EG-Landscape-Low-Res-.pdf
 · *(A count of proposed linear infrastructure projects against mapped tiger
 corridors: 399 pass through corridors; 345 of them stated no need for a
 wildlife clearance. Decision 20: the project count as a planning unit.)*
 *(Figures from news reports — Down To Earth; The Better India — not from the
-report. Year and the authors after the second name not verified. Grey
-literature.)*
+report. Grey literature.)* *(Verified 2026-12-02: the cover and the title
+page of the PDF at the link (a search snippet): the four authors, the
+title, Volume 1, WCT, Mumbai. The year is from the address of the file
+(2018/11); the text that was read shows no year. The author list is
+complete now.)*
 
 Washington Wildlife Habitat Connectivity Working Group (WHCWG). (2013).
-*Columbia Plateau Ecoregion Addendum: Habitat Connectivity Centrality,
-Pinch-Points, and Barriers and Restoration Analyses*, Chapter 1. Washington
-Departments of Fish and Wildlife and Transportation, Olympia, WA.
+*Columbia Plateau Ecoregion Connectivity Analysis Addendum: Habitat
+Connectivity Centrality, Pinch-Points, and Barriers/Restoration Analyses*.
+Chapter 1, Addendum overview (prepared by Schuett-Hames, J., Robb, L., &
+McRae, B.H.). Washington Departments of Fish and Wildlife and
+Transportation, Olympia, WA.
 https://waconnected.org/wp-content/uploads/2013/04/PHASE-II_CHAPTER-1_April_18_Final-for-Posting.pdf
 · *(Pinch points — also bottlenecks or choke points — are areas where animal
 movement is funnelled inside a linkage; mapped with current flow. Decision
-20: meaning of the term.)* *(Year and publisher details not verified — read
-in fragments.)*
+20: meaning of the term.)* *(Verified 2026-12-02: the front matter of the
+addendum (April 2013; the full-document citation) and the first page of
+Chapter 1 (its title and its three authors), both PDFs on waconnected.org
+(search snippets). The entry gave the running header as the title; the
+full title and the authors of the chapter are added. The publisher line
+was not seen in the 2013 snippets; the 2014 addendum of the same group
+gives the same two departments.)*
 
 *See also:* Dutta, T., et al. (2016), under "Tiger movement and landscape
 resistance" — from the abstract: pinch points are sections of the linkages

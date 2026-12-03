@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–2: 6 of the 29 sections); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
+## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–3: 8 of the 29 sections; rc1); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
 
 ### Where the project is
 
@@ -156,7 +156,14 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     transboundary TAL report; the author and the date of the Down To Earth
     item; the year of Jan et al., 2000, also in Decision 18). No registry
     was open for a check of retraction notices (Crossref, PubMed).
-  - **Next:** the next batches of the reference check (about 173 entries),
+    rc1 (the author, 2026-12-02): at the end of the check, the chat writes
+    a short Crossref script for the DOIs; the author runs it once. Batch 3
+    (2 more sections, 2026-12-02): 17 entries verified, 3 corrected (the
+    authors of Johnsingh et al. 2009; the reason for the lost Kaziranga–
+    Pakke connection in the note of the Qureshi et al. 2014 chapters; the
+    tense of the News On Air note). A PubMed connector now gives the
+    publication types: no retraction type for the 5 papers with a PMID.
+  - **Next:** the next batches of the reference check (about 157 entries),
     then the rest of task 21.5 and the site part of task 21.6, in one
     render, then STEP 18.2.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
@@ -852,7 +859,12 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
 2000, not 1999), Savary et al. 2022, Sharma et al. 2009 and 2011,
 Johnsingh et al. 2004, the transboundary TAL report (Yadav et al. 2014),
 Sarkar et al. 2021, the 2026 bioRxiv preprint (Sagar et al.), Brandes
-2001, Brooks 2003, Carroll et al. 2012 and Freeman 1977.
+2001, Brooks 2003, Carroll et al. 2012 and Freeman 1977. Batch 3 verified
+Jhala et al. 2015 (TR2015/021), Johnsingh et al. 2009 (authors corrected;
+the proceedings not found), Singh et al. 2015, the two chapter links of
+Qureshi et al. 2014 (the full entry is still open), Carter et al. 2020,
+Cushman et al. 2013, McRae 2012 (through two citations; the user guide not
+read), Pariwakam et al. 2018 and WHCWG 2013.
 The notes in `references.md` are now the
 record; this list stays until the check is complete.)*
 
