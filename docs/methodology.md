@@ -14,8 +14,8 @@ Task 20.8: the commit of the docs, by the author (done: `ebd5f24`,
 2026-11-29).** **Week 21, task 21.1 done (2026-12-01): the process choices
 before the text — or2, lp1, hd1, tc2, nw1, dn1, wk1 (the change log,
 2026-12-01). Task 21.5 in progress: pd1, uv1, rf1, rg1, li1; the policy
-sentence deleted; the reference check, batches 1–7 (138 of the entries
-verified, 15 corrected, 1 not verified); rc1. Next: the next batches of the
+sentence deleted; the reference check, batches 1–8 (159 of the entries
+verified, 19 corrected, 2 not verified); rc1. Next: the next batches of the
 check.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
@@ -4980,7 +4980,8 @@ complete):**
      cell centres in EPSG:7755.
    - **Redundancy (descriptive).** For each pair: the path cost divided by
      the effective resistance (1 or more; a higher value shows more
-     parallel routes; McRae et al. 2008).
+     parallel routes; Dickson et al. 2019; *the citation corrected from
+     McRae et al. 2008 on 2026-12-02, task 21.5*).
 5. **Tool and checks (t1; reading R1).**
    - Own R code: a sparse graph Laplacian (`Matrix`), one solve for each
      pair; `igraph` for the paths. No new package and no Julia.
@@ -5423,8 +5424,10 @@ TRUE`, run on the project machine; console text of STEP 17.5 sent on
   with telemetry, circuit theory predicted dispersal paths better, and
   cost-distance predicted migration paths a little better (McClure et al.
   2016). The ratio of the least-cost distance to the effective resistance
-  is a measure of redundancy (McRae et al. 2008, as a review of the
-  circuit-theory literature gives it).
+  is a measure of redundancy (Dickson et al. 2019; *the citation corrected
+  on 2026-12-02, task 21.5: the text said "McRae et al. 2008, as a review
+  of the circuit-theory literature gives it"; the review cites no source
+  for the ratio*).
 - **Zero current in the two reserves of a pair (Z1).** Each of the two is
   one node with the full 1 A, so its cells would show a high current by
   construction. Circuitscape has the same option.
@@ -6273,11 +6276,11 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 
 *(Records as-built changes to data, code, or scope during execution.)*
 
-### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–7; rc1
+### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–8; rc1
 
 - **No Decision, no data layer, no table, no script and no site file
   changed; no run.** Changed: `docs/sensitive-data-policy.md` (pd1) and
-  `docs/references.md` (batches 1–7 of the check).
+  `docs/references.md` (batches 1–8 of the check).
 - **The reading of the author's message (2026-12-01):** "Start 12.5" is
   read as task 21.5, and "List all entries in references.md" as the answer
   to the question of the scope: the Data page lists all entries of
@@ -6563,6 +6566,53 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   2013.
 - **Count after batch 7:** 15 of the 29 sections; 138 entries verified, 15
   of them corrected; 1 not verified; about 74 entries to go.
+- **The check of the references, batch 8 (2026-12-02)** (the sections
+  "Figures (task 16.4)", "SDM-based resistance and circuit theory
+  (Decision 27)" and "Story site (Decision 28) and the open items of Week
+  18": 22 entries). 21 entries are verified, 4 of them with errors, now
+  corrected:
+  1. Dickson et al. 2019 (the entry "Review: Circuit-theory applications
+     to connectivity science and conservation"): the note said that the
+     review gives the redundancy ratio (the least-cost distance divided by
+     the effective resistance) after McRae et al. 2008. The review gives
+     the ratio with no source (page 3) and refers to Koen et al. 2012 and
+     Marrotte & Bowman 2017 for the topic. The entry now has the 17
+     authors, the journal, 33(2), 239–249, and the DOI, and it is in its
+     place under the first author;
+  2. McRae et al. 2008: the note said that the review cites this paper for
+     the ratio. It does not; the note is corrected;
+  3. `circuitscaper`: the entry gave version 0.1.0 from a CRAN mirror that
+     was out of date. CRAN gives version 0.2.0 (2026-11-06), which needs
+     Julia 1.10 or later. The package is not used (Decision 27 t1);
+  4. The Posit forum thread: the title lacked the word "I".
+
+  Decision 27 cited McRae et al. 2008 for the ratio in two places (point
+  4, "Redundancy", and the reason d3). Both now cite Dickson et al. 2019,
+  with a dated mark. The value, its formula and its use do not change.
+
+  Not verified: the USDA Forest Service record 60335. Its page refuses
+  fetch tools and four searches did not find it, so the title, the authors
+  and the year are still not known. The reason of Decision 27 b3 also
+  cites Wright et al. 2021, which gives the same form R = 100 − 99 × (1 −
+  exp(−c × h)) / (1 − exp(−c)) (verified), so the reason stands. The
+  record is not to be cited on the site until it is verified.
+
+  Also: Wright et al. 2021 states that the negative linear transforms had
+  the poorest fit, and the formula in the entry (a reconstruction) is
+  correct; the volume and the pages are added. Added: the five authors,
+  the volume and the article number (e01125) of Carroll et al. 2020; the
+  DOIs of Machado et al. 2009, Chandra et al. 1996 and Fouss et al. 2007.
+  `viridisLite` 0.4.3 and `gdistance` 1.6.5 are still the current CRAN
+  versions. The Circuitscape.jl pages were built again on 2026-11-21; the
+  facts of the note are the same.
+- **Records read in batch 8:** the PubMed connector (3 records and one ID
+  conversion); the handle records of doi.org for 3 DOIs; page fetches of
+  14 web pages, documentation pages and PDFs; search snippets of records
+  and of CRAN pages (the CRAN host and the Treesearch host refuse the fetch
+  tool; they were not tried by another route). PubMed shows no retraction
+  type for Dickson et al. 2019, McRae et al. 2008 and Machado et al. 2009.
+- **Count after batch 8:** 18 of the 29 sections; 159 entries verified, 19
+  of them corrected; 2 not verified; about 52 entries to go.
 - **Errors of the chat:** none found.
 - **AI-word check:** the new text of this entry, the dated notes and the
   new text of `references.md` and `sensitive-data-policy.md` have no hit of

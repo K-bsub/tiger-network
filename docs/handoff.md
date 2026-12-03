@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–7: 15 of the 29 sections; rc1); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
+## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–8: 18 of the 29 sections; rc1); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
 
 ### Where the project is
 
@@ -173,7 +173,13 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     six DOIs added. Batch 7 (Decisions 25–26, 2026-12-02): 22 entries
     verified, 2 corrected (the address of the Bivand 2024 message; the
     source of the words on a negative MESS value in Elith et al. 2010).
-  - **Next:** the next batches of the reference check (about 74 entries),
+    Batch 8 (task 16.4 and Decisions 27–28, 2026-12-02): 21 entries
+    verified, 4 corrected (the source of the redundancy ratio in the review,
+    now Dickson et al. 2019, and in McRae et al. 2008, with the two places
+    in Decision 27; the version of `circuitscaper`; the title of the Posit
+    thread); the USDA record 60335 not verified (its page refuses fetch
+    tools).
+  - **Next:** the next batches of the reference check (about 52 entries),
     then the rest of task 21.5 and the site part of task 21.6, in one
     render, then STEP 18.2.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
@@ -896,6 +902,16 @@ Singer 2006 and Benjamini & Yekutieli 2001 (records; the papers not read),
 Benjamini & Hochberg 1995 (series, issue and DOI added), Anselin & Li 2019,
 Anselin 2023, the Esri page, the R-sig-Geo message (address corrected)
 and the `sfdep` manual.
+Batch 8 verified the entries of the sections of task 16.4 and Decisions 27
+and 28: Machado et al. 2009 (DOI added), `viridisLite`, Carroll et al. 2020
+(authors, volume and article number added), Chandra et al. 1996 and Fouss
+et al. 2007 (DOIs added), Dickson et al. 2019 (was "Review"; corrected),
+McClure et al. 2016, McRae et al. 2008 (note corrected), Wright et al. 2021
+(volume and pages added), the "Materials and Methods" chapter of Qureshi et
+al. 2014, the Circuitscape.jl pages, `circuitscaper` (version corrected),
+`gdistance`, the Posit thread (title corrected), four Quarto pages, the
+`readr` NEWS and the `quarto-actions` README. The USDA record 60335 is not
+verified.
 The notes in `references.md` are now the
 record; this list stays until the check is complete.)*
 

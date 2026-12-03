@@ -1878,16 +1878,24 @@ https://doi.org/10.32614/CRAN.package.viridisLite · *(The palette of
 `fig_04` and `fig_05` (`FIG_STAGE3_PALETTE` = "viridis"). The project uses
 version 0.4.2 (`renv.lock`); the CRAN page read on 2026-11-07 gives
 version 0.4.3 (2026-02-04) and this author list.)*
+*(Verified 2026-12-02: the CRAN index page and reference manual, through
+search snippets of CRAN and its mirrors (the CRAN host refuses the fetch
+tool): version 0.4.3, published 2026-02-04, is still the current version;
+the six authors and the DOI are as above.)*
 
 Machado, G. M., Oliveira, M. M., & Fernandes, L. A. F. (2009). A
 physiologically-based model for simulation of color vision deficiency.
 *IEEE Transactions on Visualization and Computer Graphics*, 15(6),
-1291–1298. https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html
+1291–1298. https://doi.org/10.1109/TVCG.2009.113 ·
+https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html
 · *(Table 1 of the page gives a matrix for each type and severity;
 severity 1.0 "represents the highest severity or a case of dichromacy".
 The chat used the matrices of severity 1.0 for the three types on the
 colours of `fig_06` and the state fill (`FIG_GISTAR_COLOURS`, task 16.4).)*
 *(The DOI is not in the page text that was read.)*
+*(Verified 2026-12-02: according to PubMed (PMID 19834201), the three
+authors, the title, 15(6), 1291–1298, and the DOI, now added. PubMed shows
+no retraction type.)*
 
 ## SDM-based resistance and circuit theory (Decision 27)
 
@@ -1900,9 +1908,10 @@ al. (2014) (the full report) and Dutta et al. (2016) are in the section
 "Tiger movement and landscape resistance (Decision 14)"; Savary et al.
 (2022) is in "Path comparison (Decision 18)".*
 
-Carroll, K.A., et al. (2020). Testing landscape resistance layers and
-modeling connectivity for wolverines in the western United States. *Global
-Ecology and Conservation*.
+Carroll, K.A., Hansen, A.J., Inman, R.M., Lawrence, R.L., & Hoegh, A.B.
+(2020). Testing landscape resistance layers and modeling connectivity for
+wolverines in the western United States. *Global Ecology and
+Conservation*, 23, e01125. https://doi.org/10.1016/j.gecco.2020.e01125 ·
 https://www.sciencedirect.com/science/article/pii/S2351989419308935 ·
 *(Six circuit-theory maps from a resource selection function, with the
 negative exponential transform at c = 0.25, 1, 4, 8, 16 and 32; c = 8 had
@@ -1910,13 +1919,25 @@ the best fit to wolverine dispersal on three validation metrics. Decision
 27 b2: the value c = 8.)* *(Abstract and extracts through a search tool.
 The first author is from a citing paper ("Carroll et al. 2020"); the full
 author list, the volume and the article number were not checked.)*
+*(Verified 2026-12-02: the five authors, volume 23 and the date (September
+2020) from two library records; the DOI from an X-MOL record, now added;
+the doi.org handle record sends it to the same ScienceDirect item
+(S2351989419308935); c = 8 as the best fit from the DOAJ abstract (through
+a fetch tool, a summary). The other five values of c were not seen
+again.)*
 
 Chandra, A.K., Raghavan, P., Ruzzo, W.L., Smolensky, R., & Tiwari, P.
 (1996). The electrical resistance of a graph captures its commute and cover
-times. *Computational Complexity*, 6(4), 312–340. · *(The link between the
+times. *Computational Complexity*, 6(4), 312–340.
+https://doi.org/10.1007/BF01270385 · *(The link between the
 commute time of a random walk and the effective resistance. Decision 27
 point 5, check (ii).)* *(Not read; as the help page of
 `gdistance::commuteDistance` gives it.)*
+*(Verified 2026-12-02: a Crossref record, seen through a search tool: the
+title, the five authors, volume 6, pages 312–340, the print date December
+1996 and the DOI, now added; the doi.org handle record resolves it. A
+library record gives issue 4 (with the year 1997). The paper was not
+read.)*
 
 Circuitscape.jl documentation: "Options and Flags" and "How Circuitscape
 Works". https://docs.circuitscape.org/Circuitscape.jl/latest/options/ ·
@@ -1928,16 +1949,49 @@ focal nodes zero current in the current maps; a GeoTIFF needs ArchGDAL.
 Decision 27 point 4 (the focal regions; Z1) and the reason for t1.)*
 *(Through a search tool; read 2026-11-14. The version of the "latest" page
 was not recorded; a v5.15 page also exists.)*
+*(Verified 2026-12-02: both pages open (fetch tool, summaries). "Options
+and Flags" is the main heading of the page "Inputs, Outputs and Options";
+"How Circuitscape Works" is the main heading of the page "User Guide". The
+options page gives the default `False`, the "burned in" rule and the need
+for ArchGDAL; the user guide describes pairwise mode. The pages were built
+again on 2026-11-21, show no version number and link to "Upgrading to
+6.0".)*
+
+Dickson, B.G., Albano, C.M., Anantharaman, R., Beier, P., Fargione, J.,
+Graves, T.A., Gray, M.E., Hall, K.R., Lawler, J.J., Leonard, P.B.,
+Littlefield, C.E., McClure, M.L., Novembre, J., Schloss, C.A., Schumaker,
+N.H., Shah, V.B., & Theobald, D.M. (2019). Circuit-theory applications to
+connectivity science and conservation. *Conservation Biology*, 33(2),
+239–249. https://doi.org/10.1111/cobi.13230 ·
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6727660 · *(A review of 459
+studies. Current density and effective resistance as the two most commonly
+used metrics; redundancy as the ratio of the least-cost distance to the
+effective resistance, with no source cited for the ratio (the review
+refers to Koen et al. 2012 and Marrotte & Bowman 2017 for the topic; not
+read). Decision 27 point 4.)*
+*(Verified 2026-12-02: according to PubMed (PMID 30311266), the 17
+authors, the title, the journal, 33(2), 239–249, the DOI and the type
+"Review"; PubMed shows no retraction type. The two statements are on page
+3 of the copy on circuitscape.org (through a fetch tool, a summary).
+Corrected: the entry had no authors, journal or year, and its note gave
+the ratio "after McRae et al. 2008"; the review cites no source for it.
+The entry was "Review: Circuit-theory applications …" and is now under
+the first author.)*
 
 Fouss, F., Pirotte, A., Renders, J.-M., & Saerens, M. (2007). Random-walk
 computation of similarities between nodes of a graph with application to
 collaborative recommendation. *IEEE Transactions on Knowledge and Data
-Engineering*, 19(3), 355–369. · *(The algorithm of
+Engineering*, 19(3), 355–369. https://doi.org/10.1109/TKDE.2007.46 ·
+*(The algorithm of
 `gdistance::commuteDistance`. Decision 27 point 5, check (ii).)* *(Not
 read; as the help page of `gdistance::commuteDistance` gives it.)*
+*(Verified 2026-12-02: the dblp record (through a search tool): the four
+authors, the title, 19(3), 355–369, and the DOI, now added; the doi.org
+handle record resolves it. The paper was not read.)*
 
 Kling, M. *circuitscaper: 'Circuitscape' and 'Omniscape' Connectivity
-Analysis via 'Julia'*. R package version 0.1.0.
+Analysis via 'Julia'*. R package version 0.2.0.
+https://doi.org/10.32614/CRAN.package.circuitscaper ·
 https://brieger.esalq.usp.br/CRAN/web/packages/circuitscaper/refman/circuitscaper.html
 · *(An R interface to Circuitscape.jl and Omniscape.jl; system
 requirements Julia (≥ 1.9), Circuitscape.jl and Omniscape.jl; `cs_pairwise()`
@@ -1945,6 +1999,12 @@ takes a raster of focal nodes and a raster of short-circuit regions and
 gives a matrix of effective resistances. Decision 27: the reason for t1 (a
 tool outside `renv`); not used.)* *(A CRAN mirror page and the rdrr.io page
 of `cs_pairwise()`, through a search tool.)*
+*(Verified 2026-12-02: the CRAN index page, through a search tool (the
+CRAN host refuses the fetch tool): version 0.2.0, published 2026-11-06,
+author Matthew Kling, SystemRequirements Julia (>= 1.10), Circuitscape.jl
+and Omniscape.jl; the four Circuitscape modes. Corrected: the entry gave
+version 0.1.0 (2026-04-09), from a mirror page that was out of date. The
+note above is from the pages of 0.1.0 (Julia ≥ 1.9).)*
 
 McClure, M.L., Hansen, A.J., & Inman, R.M. (2016). Connecting models to
 movements: testing connectivity model predictions against empirical
@@ -1955,6 +2015,10 @@ theory predicted wolverine dispersal paths better; cost-distance predicted
 elk migration paths only a little better than circuit theory. Decision 27
 d3.)* *(The abstract, through a library record and the first page of an
 author copy.)*
+*(Verified 2026-12-02: the first page of the author copy on the site of
+the Hansen lab and the record of the WCS library (through a search tool):
+the three authors, the title, 31(7), 1419–1432 and the DOI; the abstract
+agrees with the note.)*
 
 McRae, B.H., Dickson, B.G., Keitt, T.H., & Shah, V.B. (2008). Using circuit
 theory to model connectivity in ecology, evolution, and conservation.
@@ -1963,8 +2027,13 @@ effective resistance between two nodes is the resistance of one resistor
 that conducts the same current per unit voltage (R = V/I); the link of
 circuits with random walks. Decision 27 point 4.)* *(The first pages,
 through a search tool. The use of the ratio of the least-cost distance to
-the effective resistance as a measure of redundancy is taken from the
-review below, which cites this paper.)*
+the effective resistance as a measure of redundancy is taken from
+Dickson et al. (2019), which cites no source for it; this paper was not
+checked for the ratio.)*
+*(Verified 2026-12-02: according to PubMed (PMID 18959309), the four
+authors, the title, 89(10), 2712–2724, and the DOI; PubMed shows no
+retraction type. Corrected: the note said that the review (now Dickson et
+al. 2019) cites this paper for the ratio; it does not.)*
 
 Qureshi, Q., Saini, S., Basu, P., Gopal, R., Raza, R., & Jhala, Y. (2014).
 "Materials and Methods". In *Connecting Tiger Populations for Long-term
@@ -1978,13 +2047,11 @@ sources. The chapter does not state the scaling of the cost, the values for
 non-forest, the cell size or the Circuitscape mode, and it describes no
 validation of the corridors. Decision 27, "Aim" and "Reason".)* *(Through a
 fetch tool (a summary); the page numbers were not recorded.)*
-
-Review: "Circuit-theory applications to connectivity science and
-conservation". https://pmc.ncbi.nlm.nih.gov/articles/PMC6727660 · *(Current
-density and effective resistance as the two main metrics; redundancy as
-the ratio of the least-cost distance to the effective resistance, after
-McRae et al. 2008. Decision 27 point 4.)* *(Through a search tool. The
-authors, the journal and the year were not recorded.)*
+*(Verified 2026-12-02: the PDF opens (fetch tool, a summary). The chapter
+states each fact of the note (its text extraction gives "Y" for Ψ). It
+states none of the five items that the note lists as absent; the
+least-cost paths were laid over Google Earth images, with no other check.
+The facts are on about pages 10–12; the exact pages were not seen.)*
 
 USDA Forest Service, Treesearch record 60335 (a puma connectivity study).
 https://research.fs.usda.gov/download/treesearch/60335.pdf · *(Three
@@ -1993,6 +2060,11 @@ the function R = 100 − 99 × ((1 − exp(−c × h)) / (1 − exp(−c))), "pr
 by Keeley et al. (2016)", with c = 4 and c = 8. Decision 27 b2: the
 form.)* *(A search snippet only; the title, the authors and the year were
 not recorded.)*
+*(Not verified, 2026-12-02: the record page refuses fetch tools (a robots
+rule), and four searches did not find the record. The title, the authors
+and the year are still not known. Decision 27 b3 cites this record with
+Wright et al. (2021), which gives the same form (verified). Not to be
+cited on the site until it is verified.)*
 
 van Etten, J. *gdistance: Distances and Routes on Geographical Grids*. R
 package version 1.6.5. https://cran.r-project.org/package=gdistance ·
@@ -2007,17 +2079,30 @@ help page, through a search tool. The project uses 1.6.5, as `renv.lock`.)*
 `sum(transitionMatrix(x))`, and it grounds the last cell of the grid, so
 that cell cannot be a point node. The chat's test used 1.6.4 from GitHub
 (CRAN is not open from the chat's workspace).)*
+*(Verified 2026-12-02: the CRAN index pages and reference manual, through
+search snippets of CRAN and its mirrors: version 1.6.5, published
+2025-09-27, is still the current version; authors Jacob van Etten [aut],
+Kauê de Sousa [ctb] and Andrew Marx [cre, ctb]; DOI
+10.32614/CRAN.package.gdistance. The help text of `commuteDistance()` was
+not read again.)*
 
 Wright, P.G.R., Bellamy, C., Hamilton, P.B., Schofield, H., Finch, D., &
 Mathews, F. (2021). Characterising the relationship between suitable
 habitat and gene flow for *Myotis bechsteinii* and *Eptesicus serotinus*
-in Britain. *Landscape Ecology*. https://doi.org/10.1007/s10980-021-01317-4
+in Britain. *Landscape Ecology*, 36, 3419–3428.
+https://doi.org/10.1007/s10980-021-01317-4
 · *(The negative exponential transform R = 100 − 99 × (1 − exp(−c × H)) /
 (1 − exp(−c)) with c = 1, 2, 4, 8, 16 and 32, after Trainor et al. (2013),
 Mateo-Sánchez et al. (2015) and Keeley et al. (2016); the negative linear
 transforms fit the genetic data worst for both species. Decision 27 b2.)*
 *(Through a fetch tool; the formula text was garbled in the extraction and
 is a reconstruction; the volume and the pages were not checked.)*
+*(Verified 2026-12-02: the volume and the pages from the record of the
+University of Sussex repository (through a search tool), now added; the
+formula and the six values of c from the publisher page (through a fetch
+tool), so the reconstruction above is correct; "The negative linear
+transformations had the poorest fit" (the author copy on the site of the
+Vincent Wildlife Trust, with Table 2).)*
 
 Yumnam, B., Jhala, Y.V., Qureshi, Q., Maldonado, J.E., Gopal, R., Saini,
 S., Srinivas, Y., & Fleischer, R.C. (2014). Prioritizing tiger conservation
@@ -2030,6 +2115,10 @@ sources; the genetic distances (FST) were better explained by the modelled
 linkage costs (r > 0.5, p < 0.05) than by straight-line distance. Decision
 27, "Reason".)* *(Through a fetch tool (a summary of the first part of the
 PMC page) and the repository abstract.)*
+*(Verified 2026-12-02: the same paper as the entry in the section "Tiger
+ranging and connectivity (Decision 11)", verified on 2026-12-01 from the
+record of PubMed Central (the eight authors, the title, 9(11), e111207,
+the DOI). The statements of this note were not checked again.)*
 
 ## Story site (Decision 28) and the open items of Week 18
 
@@ -2037,13 +2126,17 @@ PMC page) and the repository abstract.)*
 tool (snippets) or a fetch tool (summaries of the page). No entry was read
 in full. Verify each entry before it is cited on the site.*
 
-Posit Community forum (2024). "Can change the Quarto working directory in
+Posit Community forum (2024). "Can I change the Quarto working directory in
 one line?"
 https://forum.posit.co/t/can-change-the-quarto-working-directory-in-one-line/188311
 · *(A user reports that an image path `../image.png` does not work in a
 Quarto project. Decision 28 c1, a fact for the fork.)* *(Through a search
 tool (a snippet). Users, not staff; the year is not checked. Not to be
 cited on the site.)*
+*(Verified 2026-12-02: the thread opens (fetch tool, a summary): the first
+post is of 18 June 2024 and reports that `../image.png` does not work in a
+Quarto project; the page marks no poster as staff. Corrected: the title
+lacked the word "I".)*
 
 Quarto documentation. "Includes".
 https://quarto.org/docs/authoring/includes.html · *(The `include`
@@ -2051,6 +2144,8 @@ shortcode is the same as a copy of the text of the file into the page; it
 must be alone on its line, with empty lines around it; an included file
 has an underscore prefix, so that `quarto render` ignores it. Decision 28
 point 6.)* *(Through a fetch tool (a summary).)*
+*(Verified 2026-12-02: the page opens (fetch tool, a summary) and states
+the three points of the note.)*
 
 Quarto documentation. "Publishing — GitHub Pages".
 https://quarto.org/docs/publishing/github-pages.html · *(With `freeze:
@@ -2059,12 +2154,16 @@ auto` the code runs only on the local machine; the `_freeze` directory
 renders the project again before it publishes it (`render: false` stops
 this); a `path` input for a project in a subdirectory. Decision 28 c1 and
 d1.)* *(Through a fetch tool (a summary).)*
+*(Verified 2026-12-02: the page opens (fetch tool, a summary) and states
+the four points of the note.)*
 
 Quarto documentation. "Variables".
 https://quarto.org/docs/authoring/variables.html · *(A `_variables.yml`
 file next to `_quarto.yml`; `{{< var email.info >}}` reads a nested key.
 The page does not name website projects. Decision 28 n2.)* *(Through a
 fetch tool (a summary).)*
+*(Verified 2026-12-02: the page opens (fetch tool, a summary) and states
+the two points of the note; it names only a "Quarto project".)*
 
 Quarto documentation. "Website Tools", section "Site Resources".
 https://quarto.org/docs/websites/website-tools.html · *(Quarto copies
@@ -2072,6 +2171,9 @@ each file that a page references into the output directory; the option
 `resources` for a file that auto-detection does not find. The section
 says nothing about a file outside the project directory. Decision 28
 c1.)* *(Through a fetch tool (a summary).)*
+*(Verified 2026-12-02: the page opens (fetch tool, a summary) and states
+the two points of the note; its only words on a place are "within the
+project directory", in the example of `resources`.)*
 
 readr NEWS, version 2.2.0 (2026-02-19).
 https://cloud.r-project.org/web/packages/readr/news/news.html ·
@@ -2079,6 +2181,10 @@ https://tidyverse.r-universe.dev/readr/NEWS.txt · *(`read_csv()` and the
 other read functions give a deprecation warning when literal data is not
 in `I()` (#1611). Task 18.1 (b) and 18.2.)* *(Through a search tool
 (snippets).)*
+*(Verified 2026-12-02: the NEWS file on r-universe (fetch tool, a
+summary): version 2.2.0 of 2026-02-19 and the statement with #1611; a
+development version 2.2.0.9000 has no date. The CRAN copy was not opened
+(the CRAN host refuses the fetch tool).)*
 
 quarto-dev/quarto-actions. "setup" action, README.
 https://github.com/quarto-dev/quarto-actions/blob/main/setup/README.md ·
@@ -2086,6 +2192,9 @@ https://github.com/quarto-dev/quarto-actions/blob/main/setup/README.md ·
 Quarto; the input `version:` under `with:` pins a version. Task 18.6 v1:
 `publish.yml` pins 1.10.18.)* *(Through a fetch tool (a summary); read on
 2026-11-21.)*
+*(Verified 2026-12-02: the README opens (fetch tool, a summary): with no
+`version` input the action uses the latest released Quarto; `version:`
+under `with:` installs a given version.)*
 
 ## Published layers (Decision 29)
 
