@@ -14,8 +14,8 @@ Task 20.8: the commit of the docs, by the author (done: `ebd5f24`,
 2026-11-29).** **Week 21, task 21.1 done (2026-12-01): the process choices
 before the text — or2, lp1, hd1, tc2, nw1, dn1, wk1 (the change log,
 2026-12-01). Task 21.5 in progress: pd1, uv1, rf1, rg1, li1; the policy
-sentence deleted; the reference check, batch 1 (16 of the entries
-verified, 4 corrected). Next: the next batches of the check.**
+sentence deleted; the reference check, batches 1–2 (39 of the entries
+verified, 8 corrected). Next: the next batches of the check.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -1624,7 +1624,8 @@ the baseline only, for the same pairs.
   ratio would mostly show that scale change.
 
 **Rejected:**
-- *Normalised Path Deviation Index* (Jan et al. 1999) — needs common path
+- *Normalised Path Deviation Index* (Jan et al. 2000; *the year corrected
+  from 1999 on 2026-12-01, task 21.5*) — needs common path
   ends; `leastcostpath` moves the ends of one path to those of the other when
   they differ (Lewis 2025).
 - *Hausdorff distance* — one local detour sets the value.
@@ -6271,11 +6272,11 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 
 *(Records as-built changes to data, code, or scope during execution.)*
 
-### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batch 1
+### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–2
 
 - **No Decision, no data layer, no table, no script and no site file
   changed; no run.** Changed: `docs/sensitive-data-policy.md` (pd1) and
-  `docs/references.md` (batch 1 of the check).
+  `docs/references.md` (batches 1–2 of the check).
 - **The reading of the author's message (2026-12-01):** "Start 12.5" is
   read as task 21.5, and "List all entries in references.md" as the answer
   to the question of the scope: the Data page lists all entries of
@@ -6367,6 +6368,43 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   site. The census reports are also named in `docs/data-sources.md` and on
   the Data page ("All India Tiger Estimation reports, 2006–2022"); the
   check of the data sources (task 21.5) uses the corrected entries.
+- **The check of the references, batch 2 (2026-12-01)** (the sections
+  "Week-10 path extremes — literature check (2026-10-03)", "Path comparison
+  (Decision 18)" and "Reserve network (Decision 19)": 23 entries). Each
+  entry is verified, and four had errors, now corrected:
+  1. Sharma et al. 2009: the pages are 909–914 (the entry gave 909–912);
+  2. the transboundary TAL report: the authors are Yadav, Jhala, Qureshi,
+     Vattakaven and Borah (2014), as the citation line of the report gives
+     them; the entry gave the two agencies (NTCA and the Nepal department)
+     as the authors, WII as the publisher and no year. The report names
+     the Global Tiger Forum as the publisher;
+  3. Down To Earth: the author (Moushumi Basu) and the date (3 March 2020)
+     are on the page; the entry gave "n.d.";
+  4. Jan et al.: the year is 2000 (Transportation Research Record 1725);
+     the entry gave 1999. The citation in Decision 18 ("Rejected") is
+     corrected, with a dated mark.
+
+  Also added: the full author lists of Sharma et al. 2009 and 2011,
+  Johnsingh et al. 2004 (eight authors; the report number RR-04/001) and
+  Sarkar et al. 2021; the six authors of the 2026 bioRxiv preprint (Sagar
+  et al.); eight DOIs (Sarkar et al. 2021, Goodchild & Hunter 1997, Jan et
+  al. 2000, Rayfield et al. 2010, Savary et al. 2022, Brandes 2001, Brooks
+  2003, Freeman 1977); the issues of four entries and the volume and pages
+  of Savary et al. 2022; two PMIDs (Carroll et al. 2012, Joshi et al.
+  2013). The seven web pages (two NTCA brief notes, the Down To Earth item,
+  the India Environment Portal clipping, the `grainscape`, `igraph` and
+  NetworkX pages) open, and their titles and the statements of the notes
+  agree. Brooks 2003: the record shows no author name, and the statement of
+  the note is still from the `grainscape` page only. Carroll et al. 2012
+  and Urban & Keitt 2001: no DOI was seen in a record.
+- **No check for a retraction or a correction notice.** Such a check reads
+  the notices at Crossref or PubMed. Both refuse the chat's tools: Crossref
+  (batch 1) and the PubMed E-utilities (`robots_disallowed`, one request,
+  2026-12-01). The chat did not try another route. No record that was read
+  shows a notice. A note under the title of `references.md` says this for
+  all entries.
+- **Count after batch 2:** 6 of the 29 sections; 39 entries verified, 8 of
+  them corrected (4 of 23 in batch 2); about 173 entries to go.
 - **Errors of the chat:** none found.
 - **AI-word check:** the new text of this entry, the dated notes and the
   new text of `references.md` and `sensitive-data-policy.md` have no hit of

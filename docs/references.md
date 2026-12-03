@@ -6,6 +6,11 @@ through a search tool (the snippets of the record page) unless the note
 names a PDF file of the project. The story site lists the verified entries
 only (uv1).)*
 
+*(2026-12-01, batch 2 of task 21.5: no note includes a check for a
+retraction or a correction notice at a registry. Crossref and the PubMed
+E-utilities refuse the tools of this chat. No record that was read shows
+such a notice.)*
+
 ## Tiger population and landscape
 
 Qureshi, Q., Jhala, Y.V., Yadav, S.P., & Mallick, A. (Eds.). (2023). *Status
@@ -153,34 +158,55 @@ of the software.)*
 *Context for the least-cost-path extremes of task 10.6 (`tbl_12_lcp_qa.csv`).
 Not used for any value. Grey literature is marked.*
 
-Sharma, R., et al. (2009). mtDNA indicates profound population structure in
-Indian tiger (*Panthera tigris tigris*). *Conservation Genetics*, 10,
-909–912. https://doi.org/10.1007/s10592-008-9568-3 · *(Northern populations
+Sharma, R., Stuckas, H., Bhaskar, R., Rajput, S., Khan, I., Goyal, S.P., &
+Tiedemann, R. (2009). mtDNA indicates profound population structure in
+Indian tiger (*Panthera tigris tigris*). *Conservation Genetics*, 10(4),
+909–914. https://doi.org/10.1007/s10592-008-9568-3 · *(Northern populations
 carry unique haplotypes (genetic isolation); Sariska and Ranthambore are
 genetically similar. Agrees with the high Sariska–Corbett / Sariska–Rajaji
-costs.)* *(Author list and pages not verified — complete from the DOI.)*
+costs.)* *(Verified 2026-12-01: the record of the publisher (Springer), the
+Crossref record (as a search tool shows it) and a library record: the seven
+authors, the title, Conservation Genetics 10(4), 909–914, the DOI; online
+25 March 2008. Corrected: the entry gave the pages 909–912. The author list
+is complete now.)*
 
-Sharma, R., et al. (2011). Genetically distinct population of Bengal tiger
-(*Panthera tigris tigris*) in Terai Arc Landscape (TAL) of India.
-*Mammalian Biology*, 76, 484–490. https://doi.org/10.1016/j.mambio.2010.10.005
-· *(A TAL/Buxa haplotype absent elsewhere; Chitwan distinct from TAL. Agrees
-with the Sariska–Terai costs.)* *(Author list not verified.)*
+Sharma, R., Stuckas, H., Bhaskar, R., Khan, I., Goyal, S.P., & Tiedemann, R.
+(2011). Genetically distinct population of Bengal tiger (*Panthera tigris
+tigris*) in Terai Arc Landscape (TAL) of India. *Mammalian Biology*, 76(4),
+484–490. https://doi.org/10.1016/j.mambio.2010.10.005 · *(A TAL/Buxa
+haplotype absent elsewhere; Chitwan distinct from TAL. Agrees with the
+Sariska–Terai costs.)* *(Verified 2026-12-01: a library record and the
+record of the publisher (Springer): the six authors, the title, Mammalian
+Biology 76(4), 484–490, the DOI. The author list is complete now.)*
 
-Johnsingh, A.J.T., et al. (2004). *Conservation status of tiger and
-associated species in the Terai Arc Landscape, India*. Wildlife Institute of
-India, Dehradun. https://digitalrepository.wii.gov.in/handle/123456789/1334 ·
+Johnsingh, A.J.T., Ramesh, K., Qureshi, Q., David, A., Goyal, S.P., Rawat,
+G.S., Rajapandian, K., & Prasad, S. (2004). *Conservation status of tiger
+and associated species in the Terai Arc Landscape, India*. RR-04/001.
+Wildlife Institute of India, Dehradun. viii + 110 pp.
+https://digitalrepository.wii.gov.in/handle/123456789/1334 ·
 *(Indian TAL highly fragmented; tiger habitat in nine blocks. Agrees with the
-high Valmiki–Dudhwa cost.)* *(Author list and year not verified.)*
+high Valmiki–Dudhwa cost.)* *(Verified 2026-12-01: the record of the WII
+digital repository (2004, WII, Dehradun), the title page of the report PDF
+in the same repository (RR-04/001, March 2004, viii + 110 pp.) and the
+publication list of WII (eight authors). The author list is complete
+now.)*
 
-National Tiger Conservation Authority & Department of National Parks and
-Wildlife Conservation, Nepal. *Tigers of the Transboundary Terai Arc
-Landscape: Status, distribution and movement in the Terai of India and
-Nepal*. Wildlife Institute of India.
+Yadav, H., Jhala, Y.V., Qureshi, Q., Vattakaven, J., & Borah, J. (2014).
+*Tigers of the Transboundary Terai Arc Landscape: Status, distribution and
+movement in the Terai of India and Nepal*. National Tiger Conservation
+Authority, Government of India, and Department of National Parks and
+Wildlife Conservation, Government of Nepal. Global Tiger Forum.
 https://digitalrepository.wii.gov.in/handle/123456789/1048 · *(Valmiki
 connected with Chitwan; Pilibhit with Shuklaphanta; movement on the Khata and
 Shuklaphanta–Tatarjanj–Pilibhit corridors. The Valmiki and Dudhwa links run
-through Nepal, outside our India-only surface.)* *(Authors and year not
-verified.)*
+through Nepal, outside our India-only surface.)* *(Verified 2026-12-01: the
+title page and the citation line of the report PDF (WWF file store), the
+record of the WII digital repository (2014) and the record of the India
+Environment Portal (16 September 2014, Global Tiger Forum). Corrected: the
+entry gave the two agencies as the authors, WII as the publisher and no
+year. The citation line of the report names five authors and the two
+agencies; the report names the Global Tiger Forum as the publisher (the WII
+record gives WII).)*
 
 National Tiger Conservation Authority. *Panna Tiger Reserve* (brief note).
 https://ntca.gov.in/assets/uploads/briefnote/panna.pdf (accessed
@@ -188,97 +214,140 @@ https://ntca.gov.in/assets/uploads/briefnote/panna.pdf (accessed
 Chitrakoot forests of Satna; a ~30 km gap between Panna and Bandhavgarh along
 the Ken and Midhassan needs restoration. Does not support the Bandhavgarh–
 Panna detour.)*
+*(Verified 2026-12-01: the PDF opens; its title is "Panna Tiger Reserve";
+it names the corridor links and the gap of about 30 km of the note.)*
 
-Sarkar, M.S., Niyogi, R., et al. (2021). Long-distance dispersal and home
-range establishment by a female sub-adult tiger (*Panthera tigris*) in the
-Panna landscape, central India. *European Journal of Wildlife Research*,
-67(3), 54. · *(A 99 km dispersal; a major corridor links Panna and Ranipur.
-Agrees with the Panna–Ranipur part of the Bandhavgarh–Panna route.)* *(Author
-list not verified — complete from the paper.)*
+Sarkar, M.S., Niyogi, R., Masih, R.L., Hazra, P., Maiorano, L., & John, R.
+(2021). Long-distance dispersal and home range establishment by a female
+sub-adult tiger (*Panthera tigris*) in the Panna landscape, central India.
+*European Journal of Wildlife Research*, 67(3), 54.
+https://doi.org/10.1007/s10344-021-01494-2 · *(A 99 km dispersal; a major
+corridor links Panna and Ranipur. Agrees with the Panna–Ranipur part of the
+Bandhavgarh–Panna route.)* *(Verified 2026-12-01: two library records (one
+gives the DOI and the date online, 12 May 2021): the six authors, the
+title, European Journal of Wildlife Research 67(3), 54, the DOI (added).
+The author list is complete now.)*
 
 National Tiger Conservation Authority. *Kaziranga Tiger Reserve* (brief
 note). https://ntca.gov.in/assets/uploads/briefnote/kaziranga.pdf (accessed
 2026-10-03) · *(Corridor connectivity through the Brahmaputra island systems
 with Orang and Nameri. Does not support the Nameri–Kaziranga and
 Kaziranga–Orang detours.)*
+*(Verified 2026-12-01: the PDF opens; its title is "Kaziranga Tiger
+Reserve"; it names the connectivity through the Brahmaputra island systems
+with Orang and Nameri.)*
 
-*Demographic history, geographic distance, and landscape features shape the
-genetic divergence of wild tigers in northeast India.* bioRxiv preprint
-(2026). https://www.biorxiv.org/content/10.64898/2026.06.02.729668.full.pdf ·
+Sagar, V., Ghosh, T., Vadar, K., Mayekar, V.K., Harihar, A., & Ramakrishnan,
+U. (2026). Demographic history, geographic distance, and landscape features
+shape the genetic divergence of wild tigers in northeast India. *bioRxiv*
+(preprint, version 1, posted 6 June 2026). DOI 10.64898/2026.06.02.729668.
+https://www.biorxiv.org/content/10.64898/2026.06.02.729668.full.pdf ·
 *(Three genetic clusters: Kaziranga-Nameri, Manas, Orang; Nameri linked to
-Kaziranga by riverine corridors. Preprint, not peer-reviewed.)* *(Authors not
-verified.)*
+Kaziranga by riverine corridors. Preprint, not peer-reviewed.)*
+*(Verified 2026-12-01: the Sciety record of the preprint: the six authors,
+the title, bioRxiv, version 1, posted 6 June 2026, the DOI. The authors are
+added.)*
 
-Down To Earth. (n.d.). How Maharashtra's dam on 'Human' river threatens
-tigers.
+Basu, M. (2020, March 3). How Maharashtra's dam on 'Human' river threatens
+tigers. *Down To Earth*.
 https://www.downtoearth.org.in/news/wildlife-and-biodiversity/how-maharashtra-s-dam-on-human-river-threatens-tigers-69554
 · *(News: Tadoba tigers move to Umred-Karhandla, Nagzira and Navegaon, over
 100–120 km. Grey literature; partly supports the Tadoba–Pench (MH)
-detour.)*
+detour.)* *(Verified 2026-12-01: the page opens; the headline, the author
+(Moushumi Basu) and the date (3 March 2020) are on the page; the page gives
+the movement of 100–120 km. Corrected: the entry gave no author and no
+date ("n.d.").)*
 
 Times of India (Nagpur). (2015, November 1). NH6, NH7 cut tiger corridors with
 highest movement: Study. Via India Environment Portal.
 https://www.indiaenvironmentportal.org.in/news-clippings/nh6-nh7-cut-tiger-corridors-with-highest-movement-study
 · *(News report of Dutta et al. 2016: highest current flow includes
 Nagzira–Pench. Grey literature; check the claim in the paper.)*
+*(Verified 2026-12-01: the clipping page opens; the headline, the source
+(Times of India, Nagpur) and the date 01/11/2015 are on the page; no author
+is named. The page names Nagzira–Pench among the highest flows.)*
 
 ## Path comparison (Decision 18)
 
 Goodchild, M.F., & Hunter, G.J. (1997). A simple positional accuracy measure
 for linear features. *International Journal of Geographical Information
-Science*, 11(3), 299–306. · *(The buffer method. Decision 18: route overlap.)*
+Science*, 11(3), 299–306. https://doi.org/10.1080/136588197242419 · *(The
+buffer method. Decision 18: route overlap.)* *(Verified 2026-12-01: two
+citation index records: the authors, the title, the journal, 11(3),
+299–306, the DOI (added).)*
 
-Jan, O., Horowitz, A.J., & Peng, Z.-R. (1999). Using global positioning system
+Jan, O., Horowitz, A.J., & Peng, Z.-R. (2000). Using global positioning system
 data to understand variations in path choice. *Transportation Research
-Record*, 1725, 37–44. · *(The Path Deviation Index. Decision 18: considered
-and rejected.)* *(Year and pages not verified — complete from the paper.)*
+Record*, 1725, 37–44. https://doi.org/10.3141/1725-06 · *(The Path Deviation
+Index. Decision 18: considered and rejected.)* *(Verified 2026-12-01: a
+university research portal (Pure; the pages 37–44), a citation index record
+(the DOI) and a reference list of the US Federal Highway Administration: the
+authors, the title, Transportation Research Record 1725, 37–44, the year
+2000, the DOI (added). Corrected: the entry gave the year 1999.)*
 
 Rayfield, B., Fortin, M.-J., & Fall, A. (2010). The sensitivity of
 least-cost habitat graphs to relative cost surface values. *Landscape
-Ecology*, 25, 519–532. · *(Route position is more sensitive in fragmented
-landscapes and less where the matrix is easy to cross. Decision 18: report
-per pair.)*
+Ecology*, 25(4), 519–532. https://doi.org/10.1007/s10980-009-9436-7 · *(Route
+position is more sensitive in fragmented landscapes and less where the matrix
+is easy to cross. Decision 18: report per pair.)* *(Verified 2026-12-01: the
+record of AGRIS (FAO) and a citation index record: the authors, the title,
+Landscape Ecology 25(4), 519–532, the DOI (added).)*
 
 Savary, P., Foltête, J.-C., & Garnier, S. (2022). Cost distances and least
 cost paths respond differently to cost scenario variations: a sensitivity
 analysis of ecological connectivity modeling. *International Journal of
-Geographical Information Science*. · *(Path overlap changed more than cost
-distance across cost scenarios; very different scenarios gave highly
-correlated cost-distance matrices. Decision 18: route and cost measured
-separately.)* *(Year, volume and pages not verified — complete from the
-paper; the author version is on HAL, hal-03508121.)*
+Geographical Information Science*, 36(8), 1652–1676.
+https://doi.org/10.1080/13658816.2021.2014852 · *(Path overlap changed more
+than cost distance across cost scenarios; very different scenarios gave
+highly correlated cost-distance matrices. Decision 18: route and cost
+measured separately.)* *(Verified 2026-12-01: the HAL record and a library
+record: the authors, the title, the journal, 36(8), 1652–1676, the year
+2022 (online 2021), the DOI (added). The author version is on HAL,
+hal-03508121.)*
 
 ## Reserve network (Decision 19)
 
 Brandes, U. (2001). A faster algorithm for betweenness centrality. *Journal of
-Mathematical Sociology*, 25(2), 163–177. · *(The algorithm that
-`igraph::betweenness()` cites. Decision 19 point 5.)* *(Volume and pages not
-verified.)*
+Mathematical Sociology*, 25(2), 163–177.
+https://doi.org/10.1080/0022250X.2001.9990249 · *(The algorithm that
+`igraph::betweenness()` cites. Decision 19 point 5.)* *(Verified 2026-12-01:
+a citation index record and two library records: the author, the title, the
+journal, 25(2), 163–177 (June 2001), the DOI (added).)*
 
 Brooks, C.P. (2003). A scalar analysis of landscape connectivity. *Oikos*,
-102, 433–439. · *(Graph built at a series of link thresholds; components
-become fewer as the threshold goes up. Decision 19 point 8, the threshold
-scan.)* *(Read through the `grainscape` documentation only; volume and pages
-not verified.)*
+102(2), 433–439. https://doi.org/10.1034/j.1600-0579.2003.11511.x · *(Graph
+built at a series of link thresholds; components become fewer as the
+threshold goes up. Decision 19 point 8, the threshold scan.)* *(The statement
+was read through the `grainscape` documentation only.)*
+*(Verified 2026-12-01: a citation index record: the title, Oikos 102(2),
+433–439, 4 July 2003, the DOI (added). The record shows no author; the
+`grainscape` page and other papers cite the paper as Brooks 2003.)*
 
 Carroll, C., McRae, B.H., & Brookes, A. (2012). Use of linkage mapping and
 centrality analysis across habitat gradients to conserve connectivity of gray
 wolf populations in western North America. *Conservation Biology*, 26(1),
-78–87. · *(Shortest-path betweenness identified a minimal network like
-least-cost-path mapping; current-flow betweenness identified a diffuse network
-with alternative linkages. Decision 19: shortest-path betweenness goes with
-least-cost paths; current-flow centrality not built.)* *(Volume and pages not
-verified.)*
+78–87. PMID 22010832. · *(Shortest-path betweenness identified a minimal
+network like least-cost-path mapping; current-flow betweenness identified a
+diffuse network with alternative linkages. Decision 19: shortest-path
+betweenness goes with least-cost paths; current-flow centrality not built.)*
+*(Verified 2026-12-01: a library record and the PubMed abstract: the three
+authors, the title, Conservation Biology 26(1), 78–87 (online 2011); the
+PMID (added). No DOI was seen in a record.)*
 
 Freeman, L.C. (1977). A set of measures of centrality based on betweenness.
-*Sociometry*, 40(1), 35–41. · *(Definition of betweenness. Decision 19 point
-5.)* *(Volume and pages not verified.)*
+*Sociometry*, 40(1), 35–41. https://doi.org/10.2307/3033543 · *(Definition of
+betweenness. Decision 19 point 5.)* *(Verified 2026-12-01: two library
+records and a ScienceOpen record: the author, the title, Sociometry 40(1),
+35–41 (March 1977), the DOI (added).)*
 
 Galpern, P., & Chubaty, A. `grainscape`: `threshold()` — produce a minimum
 planar graph at multiple scales (package documentation).
 https://rdrr.io/github/achubaty/grainscape/man/threshold.html (accessed
 2026-10-03) · *(The threshold scan as a method; source of the Brooks 2003
 statement.)*
+*(Verified 2026-12-01: the page opens; its title is "Produce a minimum
+planar graph (MPG) at multiple scales"; it names Paul Galpern and Alex
+Chubaty and cites Brooks (2003).)*
 
 igraph R package. `betweenness()` reference page.
 https://r.igraph.org/reference/betweenness.html (accessed 2026-10-03) ·
@@ -286,6 +355,9 @@ https://r.igraph.org/reference/betweenness.html (accessed 2026-10-03) ·
 (n − 1)(n − 2) / 2 with n = all vertices of the graph. Decision 19 points 2
 and 5. Tested in `igraph` 1.6.0 on 2026-10-03: a zero weight stops the
 call.)*
+*(Verified 2026-12-01: the page opens; it requires positive weights and
+reads them as distances; for an undirected graph, `normalized = TRUE` gives
+2B / ((n − 1)(n − 2)); it cites Brandes (2001).)*
 
 Joshi, A., Vaidyanathan, S., Mondol, S., Edgaonkar, A., & Ramakrishnan, U.
 (2013). Connectivity of tiger (*Panthera tigris*) populations in the
@@ -295,16 +367,25 @@ tigers: connectivity affected by human settlements, road density and
 host-population tiger density, not by distance between populations; dispersal
 on the order of 650 km from assignment tests. Decision 19 point 1: no
 threshold. Read from the abstract.)*
+*(Verified 2026-12-01: the record of PubMed Central and two library
+records: the five authors, the title, PLoS ONE 8(11), e77980, the DOI;
+PMID 24223132.)*
 
 NetworkX. `edge_betweenness_centrality` (documentation, version 1.9.1).
 https://networkx.org/documentation/networkx-1.9.1/reference/generated/networkx.algorithms.centrality.edge_betweenness_centrality.html
 (accessed 2026-10-03) · *(Zero edge weights can give an unlimited number of
 equal-length paths. Decision 19 point 2: the reason for no zero weight.)*
+*(Verified 2026-12-01: the page opens; its title is
+"edge_betweenness_centrality (NetworkX 1.9.1 documentation)"; its notes
+require edge weights greater than zero, because a zero weight can give an
+infinite number of equal-length paths.)*
 
 Urban, D., & Keitt, T. (2001). Landscape connectivity: a graph-theoretic
 perspective. *Ecology*, 82(5), 1205–1218. · *(The minimum spanning tree as a
 guide to the relative importance of patches for connectivity. Decision 19
 point 8. Read from the abstract.)*
+*(Verified 2026-12-01: the record of Duke Scholars: the authors, the title,
+Ecology 82(5), 1205–1218. No DOI was seen in a record.)*
 
 *See also:* Dutta, T., et al. (2016), under "Tiger movement and landscape
 resistance" — current flow centrality for 16 central-Indian protected areas,

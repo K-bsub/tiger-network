@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batch 1 of the 29 sections); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
+## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–2: 6 of the 29 sections); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
 
 ### Where the project is
 
@@ -151,7 +151,12 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     reference check, batch 1 (3 of the 29 sections): 16 entries verified,
     4 corrected (the 2022 census report; one entry for four rounds, now
     four; Singh & Sen 2015; two wrong co-authors of Harihar et al. 2017).
-  - **Next:** the next batches of the reference check (about 196 entries),
+    Batch 2 (3 more sections, 2026-12-01): 23 entries verified, 4
+    corrected (the pages of Sharma et al. 2009; the authors of the
+    transboundary TAL report; the author and the date of the Down To Earth
+    item; the year of Jan et al., 2000, also in Decision 18). No registry
+    was open for a check of retraction notices (Crossref, PubMed).
+  - **Next:** the next batches of the reference check (about 173 entries),
     then the rest of task 21.5 and the site part of task 21.6, in one
     render, then STEP 18.2.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
@@ -843,7 +848,12 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
 *(2026-12-01, task 21.5 (uv1): the chat checks each entry of
 `references.md`, one section after the other, and marks it "Verified" or
 "Not verified". Batch 1 verified Hussain et al. 2022, WHCWG 2010 and McRae
-& Kavanagh 2011 of the list below. The notes in `references.md` are now the
+& Kavanagh 2011 of the list below. Batch 2 verified Jan et al. (the year is
+2000, not 1999), Savary et al. 2022, Sharma et al. 2009 and 2011,
+Johnsingh et al. 2004, the transboundary TAL report (Yadav et al. 2014),
+Sarkar et al. 2021, the 2026 bioRxiv preprint (Sagar et al.), Brandes
+2001, Brooks 2003, Carroll et al. 2012 and Freeman 1977.
+The notes in `references.md` are now the
 record; this list stays until the check is complete.)*
 
 Entries marked in `references.md`. Sarkar et al. 2016, Jhala et al. 2021,
