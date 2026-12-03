@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–8: 18 of the 29 sections; rc1); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
+## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–9: 23 of the 29 sections; rc1); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
 
 ### Where the project is
 
@@ -179,7 +179,10 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     in Decision 27; the version of `circuitscaper`; the title of the Posit
     thread); the USDA record 60335 not verified (its page refuses fetch
     tools).
-  - **Next:** the next batches of the reference check (about 52 entries),
+    Batch 9 (Decision 29 and tasks 19.2–21.1, 2026-12-02): 21 entries
+    verified, 1 corrected (the address of the Leaflet API reference: the
+    page without a version is now Leaflet 2.0 beta).
+  - **Next:** the next batches of the reference check (32 entries),
     then the rest of task 21.5 and the site part of task 21.6, in one
     render, then STEP 18.2.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
@@ -912,6 +915,12 @@ al. 2014, the Circuitscape.jl pages, `circuitscaper` (version corrected),
 `gdistance`, the Posit thread (title corrected), four Quarto pages, the
 `readr` NEWS and the `quarto-actions` README. The USDA record 60335 is not
 verified.
+Batch 9 verified the entries of the sections of Decision 29 and tasks
+19.2, 20.1, 20.5–20.6 and 21.1: the `leaflet` articles and source, the
+`htmlwidgets` source, vignette and NEWS, the Leaflet API reference
+(address corrected to version 1.9.4), the tile providers, the zoom table,
+`ggiraph`, Sievert 2020, the forum threads (not to be cited on the site),
+the GitHub Pages limits, the Quarto pages and the W3C page.
 The notes in `references.md` are now the
 record; this list stays until the check is complete.)*
 

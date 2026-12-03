@@ -2202,19 +2202,26 @@ under `with:` installs a given version.)*
 (a summary of the page) or a search tool (snippets). No entry was read in
 full. Verify each entry before it is cited on the site.*
 
-RStudio (Posit). leaflet for R, article "projections".
+RStudio (Posit). leaflet for R, article "projections" ("Working with
+projections in Leaflet").
 https://rstudio.github.io/leaflet/articles/projections.html · *(Leaflet
 "expects all point, line, and shape data to be specified in latitude and
 longitude using WGS 84", and shows the data in EPSG:3857. Decision 29,
 facts.)* *(Through a fetch tool (a summary). The title of the page is not
 recorded.)*
+*(Verified 2026-12-02: the page opens (fetch tool, a summary); its title
+is "Working with projections in Leaflet", now added; the quoted words and
+EPSG:3857 as the default are on the page.)*
 
-RStudio (Posit). leaflet for R, article "raster".
+RStudio (Posit). leaflet for R, article "raster" ("Raster Images").
 https://rstudio.github.io/leaflet/articles/raster.html ·
 *(`addRasterImage()` projects the raster to EPSG:3857 and encodes each
 cell to an RGBA colour, to produce a PNG image; it stops when the PNG is
 larger than `maxBytes`, 4 MB by default. Decision 29 Sf1.)* *(Through a
 fetch tool (a summary).)*
+*(Verified 2026-12-02: the page "Raster Images" opens (fetch tool, a
+summary) and states each point of the note, with the error when the PNG
+is larger than `maxBytes`.)*
 
 htmlwidgets, source file `R/htmlwidgets.R`, version 1.3 (Debian source
 mirror).
@@ -2222,6 +2229,11 @@ https://sources.debian.org/src/r-cran-htmlwidgets/1.3%2Bdfsg-1/R/htmlwidgets.R
 · *(`widget_data()` "Generates a <script type="application/json"> tag with
 the JSON-encoded data". Decision 29, facts.)* *(Through a search tool (a
 snippet). An old version; the current source is not checked.)*
+*(Verified 2026-12-02: the Debian page now shows only a browser check (no
+source text). The current source on GitHub (master,
+https://raw.githubusercontent.com/ramnathv/htmlwidgets/master/R/htmlwidgets.R,
+fetch tool) has the same comment above `widget_data()`, which writes the
+tag with `tags$script(type = "application/json", ...)`.)*
 
 htmlwidgets, vignette "HTML Widgets: Advanced Topics" (CRAN).
 https://cran.r-project.org/web/packages/htmlwidgets/vignettes/develop_advanced.html
@@ -2230,6 +2242,13 @@ wrapper of `jsonlite::toJSON()`; the serializer in the text has `digits =
 getOption("shiny.json.digits", 16)` and `use_signif = TRUE`. Decision 29,
 facts.)* *(Through a search tool (snippets of CRAN mirrors). The title is
 not checked.)*
+*(Verified 2026-12-02: the title "HTML Widgets: Advanced Topics" and the
+words on `htmlwidgets:::toJSON()` and `jsonlite::toJSON()` are in the
+source of the vignette (GitHub, master; fetch tool). The source prints the
+serializer only when the vignette is built; the defaults `digits =
+getOption("shiny.json.digits", 16)` and `use_signif = TRUE` are in
+`toJSON2()` in `R/utils.R` (GitHub, master; fetch tool). The CRAN copy was
+not opened (the CRAN host refuses the fetch tool).)*
 
 MariaDB documentation. "ST_Simplify".
 https://mariadb.com/docs/server/reference/sql-statements/geometry-constructors/miscellaneous-gis-functions/st_simplify
@@ -2237,6 +2256,9 @@ https://mariadb.com/docs/server/reference/sql-statements/geometry-constructors/m
 but uses only a subset of points". Decision 29 P3.)* *(Through a search
 tool (a snippet). A database manual, not the GEOS documentation that
 `sf::st_simplify()` uses; the property is one of the algorithm.)*
+*(Verified 2026-12-02: the page "ST_Simplify" opens (fetch tool, a
+summary); it names the Douglas–Peucker algorithm and has the quoted
+words.)*
 
 Stack Overflow answer (an offline mirror).
 https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/a/34575951 · *(An
@@ -2244,6 +2266,10 @@ example of the element `<script type="application/json"
 data-for="htmlwidget-…">` in a file of `saveWidget()`. Decision 29,
 facts.)* *(Through a search tool (a snippet). Users, not staff. Not to be
 cited on the site.)*
+*(Verified 2026-12-02: the mirror page opens (fetch tool, a summary): the
+answer shows such an element (`data-for="htmlwidget-2956"`) in a file of
+`saveWidget()` with `selfcontained = FALSE`. The question title is not on
+the page that was read.)*
 
 ## Maps and chart (task 19.2)
 
@@ -2260,6 +2286,9 @@ maximum zoom 16, credit "Esri, DeLorme, NAVTEQ"; `WorldTerrain` and
 `WorldShadedRelief`, maximum zoom 13. Choices bm1 and zm1 of task 19.2.)*
 *(Through a fetch tool (a summary). The master branch, not the version in
 the R package `leaflet.providers` of the project.)*
+*(Verified 2026-12-02: the file opens (fetch tool, a summary): the
+address, the credit and the three variants with their paths, maximum
+zooms and credits are as in the note.)*
 
 OpenStreetMap Wiki. "Zoom levels".
 https://wiki.openstreetmap.org/wiki/Zoom_levels · *(Metres per pixel at
@@ -2267,6 +2296,8 @@ the equator for 256 px tiles, for example 611.496 at zoom 8, 305.748 at
 zoom 9 and 152.874 at zoom 10; multiply by the cosine of the latitude.
 Choice zm1 of task 19.2.)* *(Through a fetch tool (a summary). A wiki
 page.)*
+*(Verified 2026-12-02: the page opens (fetch tool, a summary): the three
+values and the cosine rule are as in the note.)*
 
 CRAN. Package `ggiraph` (index pages of CRAN mirrors; r-universe API).
 https://ftp.fau.de/cran/web/packages/ggiraph/index.html ·
@@ -2280,14 +2311,23 @@ and r-universe (0.5.0); not checked.)*
 *(2026-11-26, the run of task 19.3: the project machine installed
 `ggiraph` 0.9.7 from CRAN, with `gdtools` 0.6.0 and `systemfonts` 1.3.4
 (`renv.lock`), not 0.9.6.)*
+*(Verified 2026-12-02: the r-universe API (fetch tool): CRAN now has
+version 0.9.8 (2026-12-01), `NeedsCompilation: yes`, and it imports
+`ggplot2` (≥ 4.0.0), `gdtools` (≥ 0.5.0), `htmlwidgets` (≥ 1.5) and
+`systemfonts` (≥ 1.3.1). The value 0.4.4 of the mirror page was not seen
+again. The `gdtools` 0.6.0 of the project is above both values.)*
 
 r-pkg.org. "Make 'ggplot2' Graphics Interactive" (the README of
 `ggiraph`). https://r-pkg.org/pkg/ggiraph · *(`ggiraph` is an htmlwidget
 and a `ggplot2` extension; it exports the graphics as SVG documents.
 Choice ch1 of task 19.2.)* *(Through a search tool (a snippet).)*
+*(Verified 2026-12-02: the page opens (fetch tool, a summary): the README
+calls `ggiraph` an htmlwidget and a `ggplot2` extension that exports the
+graphics as SVG documents. The page now shows version 0.9.8.)*
 
-Sievert, C. *Interactive web-based data visualization with R, plotly, and
-shiny*, chapter "Saving and embedding HTML" (the online book).
+Sievert, C. (2020). *Interactive web-based data visualization with R,
+plotly, and shiny*. Chapman and Hall/CRC. Chapter 10, "Saving and
+embedding HTML" (the online book).
 https://plotly-book.netlify.app/saving ·
 https://www.taylorfrancis.com/chapters/mono/10.1201/9780429447273-12/saving-embedding-html-carson-sievert
 · *(A self-contained file of a simple `plotly` chart: 3.495 MB, and 1.068
@@ -2295,12 +2335,21 @@ MB with `partial_bundle()`; with many self-contained widgets in frames the
 browser parses the same libraries again. Choices mt1 and ch1 of task
 19.2.)* *(Through a search tool (snippets). The year and the edition are
 not recorded.)*
+*(Verified 2026-12-02: the online chapter opens (fetch tool, a summary):
+chapter 10, the two sizes and the repeated parsing of the same libraries
+are as in the note. The year (2020), the publisher (Chapman and Hall/CRC)
+and the ISBN 9781138331457 are from the publisher page and the CRAN
+citation of `plotly` (through a search tool), now added.)*
 
 htmlwidgets NEWS (CRAN).
 https://cran.r-project.org/web/packages/htmlwidgets/news/news.html ·
 *(`saveWidget(selfcontained=TRUE)` uses the `rmarkdown` package to find
 and call pandoc. Choices mt1 and rv1 of task 19.2.)* *(Through a search
 tool (a snippet). The version of this NEWS item is not recorded.)*
+*(Verified 2026-12-02: the NEWS file on GitHub (master; fetch tool): the
+item is in version 1.6.0. The development version moves `rmarkdown` to
+Suggests; it is needed only for `saveWidget(selfcontained = TRUE)`. The
+CRAN copy was not opened (the CRAN host refuses the fetch tool).)*
 
 ## Maps of `fig_03`–`fig_08` (task 20.1)
 
@@ -2319,13 +2368,24 @@ writes each colour as the CSS `background` of an `<i>` element.
 `R/mapPane.R`: `addMapPane()` writes the call `createMapPane`. Choices
 kp1, pn1 and lg2 of task 20.1.)* *(The files in full, from a clone of the
 tag. The project uses `leaflet` 2.2.3.)*
+*(Verified 2026-12-02: `javascript/src/methods.js` at the tag v2.2.3
+(GitHub, fetch tool, a summary): the code for mouse-over and mouse-out is
+as in the note. The `<i>` element with a CSS background is for a legend
+of classes; a numeric legend is a gradient on a `<span>`. `R/layers.R` and
+`R/mapPane.R` were not read again.)*
 
 Leaflet. "Leaflet API reference" (Leaflet 1.9.4).
-https://leafletjs.com/reference.html · *(The map option `preferCanvas`:
+https://leafletjs.com/reference-1.9.4.html · *(The map option `preferCanvas`:
 the paths on a Canvas renderer; by default all paths on an SVG renderer.
 No speed figure. Choice rn1 of task 20.1.)* *(Through a search tool (a
 snippet). The Leaflet version inside `leaflet` 2.2.3 is not recorded
 here.)*
+*(Verified 2026-12-02: the page of version 1.9.4 (fetch tool, a summary):
+`preferCanvas`, Boolean, default `false`; by default all paths are on an
+SVG renderer; no speed figure. Corrected: the address without a version
+now shows the reference of the prerelease Leaflet 2.0.0-beta.5, which has
+the option `renderer` and not `preferCanvas` in the part that was read;
+the address is now the page of version 1.9.4.)*
 
 Posit Community. "Quarto: Adding `include-in-header` for _quarto.yml to
 Populate Script on All Website Pages".
@@ -2334,6 +2394,11 @@ https://forum.posit.co/t/quarto-adding-include-in-header-for-quarto-yml-to-popul
 options of each document of the project. Choice fh1 of task 20.1.)*
 *(Through a search tool (a snippet). A forum answer; not to be cited on
 the site. The render of task 20.2 checks it.)*
+*(Verified 2026-12-02: the thread opens (fetch tool, a summary): first
+post of 15 August 2023; a reply says that the option in `_quarto.yml`
+should be merged with the options of each document, and the user who
+asked confirms that it works. No answer is marked as the solution, and the
+page marks no poster as staff.)*
 
 ## The checks across the map files and the layout (tasks 20.5–20.6)
 
@@ -2347,6 +2412,8 @@ repository has a recommended limit of 1 GB; a soft bandwidth limit of 100
 GB per month; a deployment times out after 10 minutes. Choice pz1 of task
 20.5: `SITE_QA_MAX_SITE_BYTES`.)* *(Through a search tool (snippets of the
 page).)*
+*(Verified 2026-12-02: the page opens (fetch tool, a summary) and gives
+the four limits of the note.)*
 
 Hugo Discourse. "Serve SVGZ images with hugo server" (a thread, January
 2023). https://discourse.gohugo.io/t/serve-svgz-images-with-hugo-server-ignore-browser-support-is-not-there-yet-1-2023/42266
@@ -2355,9 +2422,17 @@ Hugo Discourse. "Serve SVGZ images with hugo server" (a thread, January
 20.5 gives a gzip size as an estimate of the download.)* *(Through a
 search tool (a snippet). A forum thread; not to be cited on the site. The
 chat did not read the headers of the live site of this project.)*
+*(Verified 2026-12-02: the thread opens (fetch tool, a summary); title
+"Serve SVGZ images with hugo server (IGNORE, browser support is not there
+yet 1/2023)", first post of 5 January 2023. The two blocks of GitHub Pages
+headers have `content-encoding: gzip`; the files are SVG images
+(`image/svg+xml`, a text format).)*
 
 The option `grid: body-width` of Quarto (ly1 of task 20.6): no page read.
 Its effect was measured in the chat's render with Quarto 1.10.18.
+*(Verified 2026-12-02: the Quarto page "Page Layout" (in the section
+"Process choices of Week 21") gives the option `grid` with `body-width`
+under `format: html:`, default 800px.)*
 
 ## Process choices of Week 21 (task 21.1)
 
@@ -2369,12 +2444,18 @@ https://quarto.org/docs/output-formats/page-layout.html · *(The default
 widths of the grid: `sidebar-width` 250px, `body-width` 800px,
 `margin-width` 250px. Choice tc1 of task 21.1, not chosen.)* *(Through a
 search tool (a snippet).)*
+*(Verified 2026-12-02: the page opens (fetch tool, a summary): the table
+of default widths gives the three values of the note, and `gutter-width`
+1.5em.)*
 
 Quarto documentation. "HTML Options".
 https://quarto.org/docs/reference/formats/html · *(`page-layout` (article,
 full or custom) and `grid` are options of the HTML format of a document.
 Choice tc1 of task 21.1, not chosen.)* *(Through a search tool (a
 snippet).)*
+*(Verified 2026-12-02: the page "HTML Options" opens (fetch tool, a
+summary): `page-layout` with the values `article`, `full` and `custom`,
+and `grid`, "Properties of the grid system".)*
 
 W3C. "Understanding SC 1.4.8: Visual Presentation (Level AAA)", WCAG 2.2.
 https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation · *(For
@@ -2384,6 +2465,10 @@ Technique C20, https://www.w3.org/WAI/WCAG21/Techniques/css/C20, does not
 ask for a limit of the line length in the default view; it asks for
 relative widths, so that a reader can get lines of 80 characters or
 fewer. Choice tc2 of task 21.1.)* *(Through a search tool (snippets).)*
+*(Verified 2026-12-02: the page opens (fetch tool, a summary); its full
+title is "Understanding Success Criterion 1.4.8: Visual Presentation", and
+the heading gives Level AAA. The page of technique C20 (fetch tool) says
+that it does not require a limit of the line width by CSS.)*
 
 ## Tiger movement and landscape resistance (Decision 14)
 

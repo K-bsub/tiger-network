@@ -14,8 +14,8 @@ Task 20.8: the commit of the docs, by the author (done: `ebd5f24`,
 2026-11-29).** **Week 21, task 21.1 done (2026-12-01): the process choices
 before the text — or2, lp1, hd1, tc2, nw1, dn1, wk1 (the change log,
 2026-12-01). Task 21.5 in progress: pd1, uv1, rf1, rg1, li1; the policy
-sentence deleted; the reference check, batches 1–8 (159 of the entries
-verified, 19 corrected, 2 not verified); rc1. Next: the next batches of the
+sentence deleted; the reference check, batches 1–9 (180 of the entries
+verified, 20 corrected, 2 not verified); rc1. Next: the next batches of the
 check.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
@@ -6276,11 +6276,11 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 
 *(Records as-built changes to data, code, or scope during execution.)*
 
-### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–8; rc1
+### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–9; rc1
 
 - **No Decision, no data layer, no table, no script and no site file
   changed; no run.** Changed: `docs/sensitive-data-policy.md` (pd1) and
-  `docs/references.md` (batches 1–8 of the check).
+  `docs/references.md` (batches 1–9 of the check).
 - **The reading of the author's message (2026-12-01):** "Start 12.5" is
   read as task 21.5, and "List all entries in references.md" as the answer
   to the question of the scope: the Data page lists all entries of
@@ -6613,6 +6613,35 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   type for Dickson et al. 2019, McRae et al. 2008 and Machado et al. 2009.
 - **Count after batch 8:** 18 of the 29 sections; 159 entries verified, 19
   of them corrected; 2 not verified; about 52 entries to go.
+- **The check of the references, batch 9 (2026-12-02)** (the sections of
+  Decision 29, task 19.2, task 20.1, tasks 20.5–20.6 and task 21.1: 21
+  entries). Each entry is verified. One had an error, now corrected:
+  1. The Leaflet API reference: the address without a version
+     (`reference.html`) now shows the reference of the prerelease Leaflet
+     2.0.0-beta.5, which has the option `renderer` in place of
+     `preferCanvas`. The address is now the page of version 1.9.4, where
+     the statement of the note is. Choice rn1 of task 20.1 does not
+     change; the Leaflet version inside `leaflet` 2.2.3 is still not
+     recorded.
+
+  Also: the titles of the two `leaflet` articles are added; the year, the
+  publisher and the chapter number of Sievert 2020; the version of the
+  `htmlwidgets` NEWS item (1.6.0). The Debian page of the `htmlwidgets`
+  source now shows only a browser check; the current source on GitHub
+  has the same comment. The defaults of the serializer are in `toJSON2()`,
+  not in the text of the vignette source. `ggiraph` 0.9.8 is now on CRAN
+  (2026-12-01); it imports `gdtools` 0.5.0 or later, and the project has
+  0.6.0. The note of the `leaflet` 2.2.3 source is made exact: the `<i>`
+  swatch is for a legend of classes. The Hugo thread shows the gzip header
+  for SVG files. The option `grid: body-width` now has a source, the
+  Quarto page "Page Layout".
+- **Records read in batch 9:** page fetches of 25 web pages, source files
+  and documentation pages (two of them twice: after a rate limit, and for
+  a second question); search snippets for the book record and the
+  `leaflet` NEWS. These sections have no paper and no DOI, so no PubMed or
+  doi.org record.
+- **Count after batch 9:** 23 of the 29 sections; 180 entries verified, 20
+  of them corrected; 2 not verified; 32 entries to go.
 - **Errors of the chat:** none found.
 - **AI-word check:** the new text of this entry, the dated notes and the
   new text of `references.md` and `sensitive-data-policy.md` have no hit of
