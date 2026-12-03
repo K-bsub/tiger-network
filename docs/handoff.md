@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–4: 9 of the 29 sections; rc1); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
+## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–5: 11 of the 29 sections; rc1); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
 
 ### Where the project is
 
@@ -166,8 +166,10 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     Batch 4 (the Week-12 section, 2026-12-02): 21 entries verified, 2
     corrected (the note of Kulkarni 2023, Deccan Herald; the date of
     Variyar 2023); Saxena & Habib 2022 not verified (the title and the
-    volume were not seen; rc1 gives them).
-  - **Next:** the next batches of the reference check (about 135 entries),
+    volume were not seen; rc1 gives them). Batch 5 (Decisions 21–22,
+    2026-12-02): 23 entries verified, no error; the `maxnet` note is
+    updated (0.1.4 is in `renv.lock`, with the same default classes).
+  - **Next:** the next batches of the reference check (about 112 entries),
     then the rest of task 21.5 and the site part of task 21.6, in one
     render, then STEP 18.2.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
@@ -870,7 +872,10 @@ Qureshi et al. 2014 (the full entry is still open), Carter et al. 2020,
 Cushman et al. 2013, McRae 2012 (through two citations; the user guide not
 read), Pariwakam et al. 2018 and WHCWG 2013. Batch 4 verified the news and
 grey sources of "Week-12 pinch points"; Saxena & Habib 2022 is not verified
-(the title and the volume were not seen; rc1).
+(the title and the volume were not seen; rc1). Batch 5 verified the
+entries of the sections of Decisions 21 and 22: Phillips et al. 2009, van
+Proosdij et al. 2016, the three iNaturalist forum posts, the GBIF technical
+pages (now read through a page fetch), Barber et al. 2022 and the others.
 The notes in `references.md` are now the
 record; this list stays until the check is complete.)*
 

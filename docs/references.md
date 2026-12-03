@@ -1014,6 +1014,9 @@ copy the sampling effort, but it sometimes corrected too much; the authors
 tell users to check that a model is ecologically plausible. Decision 5.)*
 *(From the repository page and the abstract, read 2026-10-17. Added
 2026-10-17: Decision 5 cited it and this file had no entry.)*
+*(Verified 2026-12-02: the record and the article PDF in the repository of
+the University of Nottingham: the four authors, the title, Diversity and
+Distributions 28(1), 128–141, the DOI; online 19 November 2021.)*
 
 Gábor, L., Jetz, W., Lu, M., Rocchini, D., Cord, A., Malavasi, M.,
 Zarzo-Arias, A., Barták, V., & Moudrý, V. (2022). Positional errors in
@@ -1026,6 +1029,10 @@ position error and with a coarser grain; a coarser grain did not make up for
 the error. Decision 21: the 1,000 m limit; the caution for a coarse-grain
 model.)* *(From the abstract. Volume, issue, pages and the article DOI
 verified 2026-10-17 from a university repository record.)*
+*(Verified 2026-12-02: the records of three university repositories and
+the first page of the article PDF (University of Bologna): the nine
+authors, the title, Methods in Ecology and Evolution 13(10), 2289–2302, the
+DOI; the Dryad page of the data opens.)*
 
 GBIF.org. *Bengal Tiger (Panthera tigris) Sighting based on Photographs from
 Facebook in India*. Occurrence dataset, key
@@ -1036,6 +1043,10 @@ clean set: 20 of 45 records in the 1 km set, 273 of 300 in the 5 km set
 (corrected 2026-10-17: said 253). The
 entry does not say how a position was given to a photograph. Decision 21,
 pending Week-14 item.)* *(Registry entry, read 2026-10-11 and 2026-10-17.)*
+*(Verified 2026-12-02: the GBIF registry API: the title, the type
+(occurrence), the licence (CC0 1.0) and the contacts (Nature Mates-Nature
+Club). The publisher name is not in the record (a key only). The
+description does not say how a position was given to a photograph.)*
 
 GBIF.org. *Mammal occurrence in rainforest fragments of the Valparai Plateau
 and Anamalai Tiger Reserve, Western Ghats, India (2005-06)*. Occurrence
@@ -1045,15 +1056,23 @@ https://api.gbif.org/v1/dataset/3732112e-848c-4fcc-b62d-e5acb9d12099 ·
 from the name of a place, with a coordinate uncertainty in metres. Decision
 21, outcome of the dataset check: kept (k1).)* *(Registry entry, read
 2026-10-17.)*
+*(Verified 2026-12-02: the GBIF registry API: the title, the type
+(sampling event), the licence (CC BY 4.0) and the text on positions of the
+note.)*
 
 GBIF.org. *Camera trap database of Tiger from Rajaji National Park,
-Uttarakhand*. Occurrence dataset, key `e61455a4-352d-4c55-83ea-dbca254e3b29`.
+Uttarakhand*. Occurrence dataset, key `e61455a4-352d-4c55-83ea-dbca254e3b29`
+(CC BY-NC 4.0).
 https://api.gbif.org/v1/dataset/e61455a4-352d-4c55-83ea-dbca254e3b29 ·
 *(305 tiger records, camera traps; the description says that the positions
 of the images were degraded for security, and that exact positions are
 available on request. Decision 21, Amendment 2.)* *(Registry entry, read
 2026-10-11. The publisher name is not in the entry; the contacts are from
 the Wildlife Institute of India.)*
+*(Verified 2026-12-02: the GBIF registry API: the title, the type
+(occurrence), the licence (CC BY-NC 4.0; added), the contacts (Wildlife
+Institute of India), the about 305 records, and the text on degraded
+positions of the note.)*
 
 GBIF Secretariat. *Date and time interpretation*. GBIF technical
 documentation.
@@ -1064,6 +1083,10 @@ of the page the year stays. A date that GBIF cannot process gets
 `RECORDED_DATE_INVALID`. Decision 21, Amendment 1: no rule for the date
 flags.)* *(Web page, read 2026-10-11 through a summary. The page has no
 example of a conflict in the year.)*
+*(Verified 2026-12-02: the page opens (title "Date and time
+interpretation"); it gives the two flags and the rule of the note; its
+examples of a mismatch are for the month, the day and the day of the year,
+and none is for the year.)*
 
 GBIF Secretariat. *Occurrence download formats*. GBIF technical
 documentation. https://techdocs.gbif.org/en/data-use/download-formats ·
@@ -1071,12 +1094,19 @@ documentation. https://techdocs.gbif.org/en/data-use/download-formats ·
 `establishmentMeans`, `coordinatePrecision`, `datasetKey`, `order`, `family`
 and `speciesKey`; `informationWithheld` and `dataGeneralizations` are in the
 Darwin Core Archive format only. Decision 21 point 1.)* *(Web page.)*
+*(Verified 2026-12-02: the page opens (title "Occurrence download
+formats"); the simple format has the eight fields of the note, and
+`informationWithheld` and `dataGeneralizations` are in the Darwin Core
+Archive only. The page was read up to about half of its length.)*
 
 GBIF Secretariat. *Occurrence issues and flags*. GBIF technical
 documentation.
 https://techdocs.gbif.org/en/data-use/occurrence-issues-and-flags · *(The
 names and meanings of the coordinate flags. Decision 21 step 4. The page
 does not say which flags `hasGeospatialIssue` uses.)* *(Web page.)*
+*(Verified 2026-12-02: the page opens (title "Occurrence issues and
+flags"); it lists the coordinate flags with their meanings; it does not
+name `hasGeospatialIssue`.)*
 
 iNaturalist community forum. "Obscured polygons and rgbif?"
 https://forum.inaturalist.org/t/obscured-polygons-and-rgbif/47092 ; "Common
@@ -1091,20 +1121,33 @@ Threatened or worse; a curator can change it. One post says that all living
 *Panthera* species are obscured. Decision 21 point 4.)* *(Forum posts, not
 the official help page. The geoprivacy state of the tiger taxon was not
 checked on iNaturalist.)*
+*(Verified 2026-12-02: the three topics open. "Obscured polygons and
+rgbif?" (first post 27 November 2023): a reply by the user pisum gives the
+random point in a 0.2° cell, the diagonal as the accuracy and the example
+of 29,458 m. "Common birds being newly set to 'obscured' recently" (first
+post 27 January 2020): a post of 28 January 2020 by the user bobby23 gives
+the rule for Near Threatened or worse; the Curator Guide, quoted in a reply,
+lets a curator change it. The third topic (first post 24 November 2020,
+bobby23) says that all living *Panthera* species are obscured. Forum posts
+of users; rf1 group.)*
 
 iNaturalist contributors, iNaturalist. (2026). *iNaturalist Research-grade
 Observations*. iNaturalist.org. Occurrence dataset.
 https://doi.org/10.15468/ab3s5x · *(GBIF dataset key
 `50c9509d-22c7-4a22-a47d-8c48425ef4a7`, read from the GBIF registry on
 2026-10-11. Decision 21: `OCC_INAT_DATASET_KEY`.)*
+*(Verified 2026-12-02: the GBIF registry API: the title, the DOI and the
+citation text of the entry. The licence list in the record is blank.)*
 
 Phillips, S.J. *maxnet: Fitting 'Maxent' Species Distribution Models with
 'glmnet'*. R package. Source file `R/maxnet.formula.R`,
 https://github.com/mrmaxent/maxnet · *(The default feature classes by the
 number of presences: `l` below 10, `lq` below 15, `lqh` below 80, `lqph`
 from 80. Decision 21 point 8: the value 80.)* *(Source file of the master
-branch; the package is not in `renv.lock` yet, so the locked version can
-differ.)*
+branch, read 2026-10-11.)*
+*(Verified 2026-12-02: the source file of the master branch and of version
+0.1.4 (the CRAN mirror on GitHub) give the same four default classes. The
+note said that the package was not in `renv.lock`; it is now (0.1.4).)*
 
 Phillips, S.J., Dudík, M., Elith, J., Graham, C.H., Lehmann, A., Leathwick,
 J., & Ferrier, S. (2009). Sample selection bias and presence-only
@@ -1114,6 +1157,10 @@ https://doi.org/10.1890/07-2153.1 · *(A background with the same bias as the
 occurrence data; all occurrences of a target group "observed by similar
 methods" as that background; 226 species. Decision 5; Decision 21 point
 7.)* *(From the abstract.)*
+*(Verified 2026-12-02: the PubMed record (PMID 19323182): the seven
+authors, the title, Ecological Applications 19(1), 181–197, the DOI; the 226
+species and the words of the note are in the abstract. PubMed shows no
+retraction type.)*
 
 van Proosdij, A.S.J., Sosef, M.S.M., Wieringa, J.J., & Raes, N. (2016).
 Minimum required number of specimen records to develop accurate species
@@ -1122,6 +1169,10 @@ https://doi.org/10.1111/ecog.01509 · *(Simulated species. Minimum sample
 sizes of 3 (narrow-ranged) and 13 (widespread) in a virtual study area, and
 of 14 and 25 in a real African study area. Decision 21 point 8: the value
 25.)* *(From the abstract of the data record.)*
+*(Verified 2026-12-02: the Dryad record of the data (with the DOI of the
+article) and two citation index records: the four authors, the title,
+Ecography 39(6), 542–552, the DOI; online 30 May 2015. The four minimum
+sizes of the note are in the abstract.)*
 
 Zizka, A., Silvestro, D., Andermann, T., Azevedo, J., Duarte Ritter, C.,
 Edler, D., Farooq, H., Herdean, A., Ariza, M., Scharn, R., Svantesson, S.,
@@ -1134,6 +1185,9 @@ institution such as a zoo or a museum. Decision 21: the ideas of steps 7 and
 8; the package is not used.)* *(From the package manual, version 3.0.1.
 Title, authors, volume, issue and pages verified 2026-10-17 from two
 university repository records.)*
+*(Verified 2026-12-02: the record and the author version (University of
+Technology Sydney) and a library record: the fourteen authors, the title,
+Methods in Ecology and Evolution 10(5), 744–751, the DOI.)*
 
 ## Effort surfaces (Decision 22)
 
@@ -1150,6 +1204,11 @@ correction divides by the kernel mass inside the window (Diggle 1985).
 Decision 22 points 5 and 7.)* *(Help page. The support radius of the
 quartic kernel (√8 × `sigma`) was checked in a chat R session with
 `spatstat.explore` 3.2.5; it is not in the help page.)*
+*(Verified 2026-12-02: the help page of version 3.5-2 opens (the page
+points to version 3.8-3 as the current one): `sigma` is the standard
+deviation of the kernel; the default edge correction divides by the
+convolution of the kernel with the window, the method of Diggle (1985).
+The page gives no support radius for the quartic kernel.)*
 
 Census of India 2011, as given in: Central Bureau of Health Intelligence
 (2018). *National Health Profile 2018*. Ministry of Health and Family
@@ -1159,12 +1218,20 @@ https://cbhidghs.mohfw.gov.in/Ebook/National%20Health%20Profile-2018%20(e-Book)/
 including census towns. Decision 22 point 4: the coverage of the
 OpenStreetMap settlement layer.)* *(Secondary source; the Census tables
 were not read.)*
+*(Verified 2026-12-02: the page opens (table 1.1.6, "State/UT wise
+distribution of Districts, Sub-Districts, Towns and Villages in India,
+2011"); the India row gives the two counts of the note, with Census 2011
+as the source.)*
 
 Diggle, P. (1985). A kernel method for smoothing point process data.
 *Journal of the Royal Statistical Society, Series C (Applied Statistics)*,
 34(2), 138–147. https://doi.org/10.2307/2347366 · *(A kernel estimate of
 intensity with a correction for edge effects. Decision 22 point 7.)* *(From
 the abstract page.)*
+*(Verified 2026-12-02: the RePEc record and a university research portal:
+the author, the title, the journal, 34(2), 138–147, June 1985. The DOI
+exists (the handle record of doi.org) and resolves to the JSTOR page
+2347366.)*
 
 Esri. *How Kernel Density works*. ArcGIS Desktop 10.7 documentation.
 https://desktop.arcgis.com/en/arcmap/10.7/tools/spatial-analyst-toolbox/how-kernel-density-works.htm
@@ -1173,6 +1240,10 @@ https://desktop.arcgis.com/en/arcmap/10.7/tools/spatial-analyst-toolbox/how-kern
 that its integral is the number of points; the page gives no edge
 correction. Phase 1 used this tool. Decision 22 points 5 and 7.)* *(Web
 page.)*
+*(Verified 2026-12-02: the page opens (title "How Kernel Density works");
+it cites Silverman (1986, p. 76, equation 4.5) for the quartic kernel and
+scales the output so that its integral is the number of points; it does
+not name an edge correction.)*
 
 Fourcade, Y., Engler, J.O., Rödder, D., & Secondi, J. (2014). Mapping
 species distributions with MAXENT using a geographically biased sample of
@@ -1183,6 +1254,10 @@ one virtual and two real species, four types of bias. Systematic sampling
 of the records was the most consistent method. Decision 22, reason for
 a2.)* *(From the abstract. The names of the other four methods are not in
 the abstract and were not verified.)*
+*(Verified 2026-12-02: the PubMed record (PMID 24818607): the four
+authors, the title, PLoS ONE 9(5), e97122, the DOI; online 12 May 2014. The
+abstract gives systematic sampling of the records as the most consistent
+method. PubMed shows no retraction type.)*
 
 Kramer-Schadt, S., Niedballa, J., Pilgrim, J.D., Schröder, B., Lindenborn,
 J., Reinfelder, V., Stillfried, M., Heckmann, I., Scharf, A.K., Augeri,
@@ -1195,19 +1270,31 @@ bias in MaxEnt species distribution models. *Diversity and Distributions*,
 and background manipulation compared on two virtual species and 504 Malay
 civet records; spatial filtering gave the best results. Decision 22,
 reason for a2.)* *(From the repository record and the abstract.)*
+*(Verified 2026-12-02: the records of the University of Konstanz, the
+Technical University of Munich and the British Library: the title,
+Diversity and Distributions 19(11), 1366–1379, the DOI. The names in the
+records that were read agree with the author list; no record showed the
+full list in one place.)*
 
 Ranc, N., Santini, L., Rondinini, C., Boitani, L., Poitevin, F.,
 Angerbjörn, A., & Maiorano, L. (2017). Performance tradeoffs in
 target-group bias correction for species distribution models.
-*Ecography*. https://doi.org/10.1111/ecog.02414 · *(92 terrestrial mammal
+*Ecography*, 40(9), 1076–1087. https://doi.org/10.1111/ecog.02414 · *(92 terrestrial mammal
 species, Mediterranean basin. A bias correction can replace an
 underestimate with an overestimate, mostly where the sampling is low.
-Decision 22, reason for a2.)* *(From the repository record. Volume and
-pages not verified.)*
+Decision 22, reason for a2.)* *(From the repository record.)*
+*(Verified 2026-12-02: the records of Sapienza University of Rome and the
+first page of the author version (Harvard): the seven authors, the title,
+Ecography 40(9), 1076–1087, the DOI. The volume, the issue and the pages
+are added.)*
 
 Silverman, B.W. (1986). *Density Estimation for Statistics and Data
-Analysis*. Chapman and Hall. · *(The quartic kernel, p. 76, equation 4.5,
+Analysis*. Chapman and Hall, London. Monographs on Statistics and Applied
+Probability 26. · *(The quartic kernel, p. 76, equation 4.5,
 as the Esri page cites it. Decision 22 point 5.)* *(Not read.)*
+*(Verified 2026-12-02: library records: the author, the title, Chapman
+and Hall, London, 1986, the series and its number 26, ix + 175 pages. The
+book was not read; page 76 is as the Esri page cites it.)*
 
 Warton, D.I., Renner, I.W., & Ramp, D. (2013). Model-based control of
 observer bias for the analysis of presence-only data in ecology. *PLoS
@@ -1217,6 +1304,10 @@ with the environmental variables; the prediction is made at one common
 level of bias. Decision 22: a candidate use of the settlement surface,
 decided in Week 14.)* *(From the repository record. Which bias value is
 used at prediction was not verified.)*
+*(Verified 2026-12-02: the PubMed record (PMID 24260167): the three
+authors, the title, PLoS ONE 8(11), e79168, the DOI; online 18 November
+2013. The abstract says that the prediction is made at a common level of
+bias; which value was not verified. PubMed shows no retraction type.)*
 
 ## Model at a coarser grain (Decision 23)
 

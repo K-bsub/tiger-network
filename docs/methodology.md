@@ -14,7 +14,7 @@ Task 20.8: the commit of the docs, by the author (done: `ebd5f24`,
 2026-11-29).** **Week 21, task 21.1 done (2026-12-01): the process choices
 before the text — or2, lp1, hd1, tc2, nw1, dn1, wk1 (the change log,
 2026-12-01). Task 21.5 in progress: pd1, uv1, rf1, rg1, li1; the policy
-sentence deleted; the reference check, batches 1–4 (77 of the entries
+sentence deleted; the reference check, batches 1–5 (100 of the entries
 verified, 13 corrected, 1 not verified); rc1. Next: the next batches of the
 check.**
 **Week 19 complete
@@ -6273,11 +6273,11 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 
 *(Records as-built changes to data, code, or scope during execution.)*
 
-### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–4; rc1
+### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–5; rc1
 
 - **No Decision, no data layer, no table, no script and no site file
   changed; no run.** Changed: `docs/sensitive-data-policy.md` (pd1) and
-  `docs/references.md` (batches 1–4 of the check).
+  `docs/references.md` (batches 1–5 of the check).
 - **The reading of the author's message (2026-12-01):** "Start 12.5" is
   read as task 21.5, and "List all entries in references.md" as the answer
   to the question of the scope: the Data page lists all entries of
@@ -6488,6 +6488,27 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   2004–2007 study were not seen again. The note of the entry says this.
 - **Count after batch 4:** 9 of the 29 sections; 77 entries verified, 13
   of them corrected; 1 not verified; about 135 entries to go.
+- **The check of the references, batch 5 (2026-12-02)** (the sections
+  "Occurrence cleaning (Decision 21)" and "Effort surfaces (Decision 22)":
+  23 entries). Each entry is verified. No entry had an error.
+  Added: the volume, the issue and the pages of Ranc et al. 2017 (40(9),
+  1076–1087); the place, the series and its number for Silverman 1986
+  (Monographs on Statistics and Applied Probability 26); the licence of the
+  Rajaji dataset (CC BY-NC 4.0); three PMIDs (Phillips et al. 2009,
+  Fourcade et al. 2014, Warton et al. 2013); the users and the dates of the
+  three forum posts. Updated: the note of the `maxnet` source file said
+  that the package was not in `renv.lock`; it is now (0.1.4), and the
+  source file of version 0.1.4 (the CRAN mirror on GitHub) gives the same
+  default feature classes (`l` below 10, `lq` below 15, `lqh` below 80,
+  `lqph` from 80), so the value 80 of Decision 21 point 8 holds for the
+  locked version.
+- **Records read in batch 5:** the PubMed connector (3 records); the GBIF
+  registry API (4 datasets); page fetches of 11 web pages, documentation
+  pages and source files; the handle record of doi.org for Diggle 1985;
+  search snippets of repository records for the other papers. PubMed
+  shows no retraction type for the three papers with a PMID.
+- **Count after batch 5:** 11 of the 29 sections; 100 entries verified, 13
+  of them corrected; 1 not verified; about 112 entries to go.
 - **Errors of the chat:** none found.
 - **AI-word check:** the new text of this entry, the dated notes and the
   new text of `references.md` and `sensitive-data-policy.md` have no hit of
