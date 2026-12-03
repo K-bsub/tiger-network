@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–5: 11 of the 29 sections; rc1); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
+## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–6: 13 of the 29 sections; rc1); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
 
 ### Where the project is
 
@@ -169,7 +169,9 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     volume were not seen; rc1 gives them). Batch 5 (Decisions 21–22,
     2026-12-02): 23 entries verified, no error; the `maxnet` note is
     updated (0.1.4 is in `renv.lock`, with the same default classes).
-  - **Next:** the next batches of the reference check (about 112 entries),
+    Batch 6 (Decisions 23–24, 2026-12-02): 16 entries verified, no error;
+    six DOIs added.
+  - **Next:** the next batches of the reference check (about 96 entries),
     then the rest of task 21.5 and the site part of task 21.6, in one
     render, then STEP 18.2.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
@@ -876,6 +878,13 @@ grey sources of "Week-12 pinch points"; Saxena & Habib 2022 is not verified
 entries of the sections of Decisions 21 and 22: Phillips et al. 2009, van
 Proosdij et al. 2016, the three iNaturalist forum posts, the GBIF technical
 pages (now read through a page fetch), Barber et al. 2022 and the others.
+Batch 6 verified the entries of the sections of Decisions 23 and 24:
+Botella et al. 2020 and Guisan et al. 2007 (DOIs added), the iNaturalist
+help page and source file, the forum thread, the `maxnet` files (at
+version 0.1.4), Radosavljevic & Anderson 2014 and Warren & Seifert 2011
+(records verified; the papers not read), Dormann et al. 2013, Roberts et
+al. 2017 (DOI added), Hirzel et al. 2006, Valavi et al. 2019 and the
+`ecospat.boyce` page.
 The notes in `references.md` are now the
 record; this list stays until the check is complete.)*
 

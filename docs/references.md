@@ -1319,13 +1319,17 @@ Barber et al. (2022) and Ranc et al. (2017) are in the sections above.*
 Botella, C., Joly, A., Monestiez, P., Bonnet, P., & Munoz, F. (2020). Bias
 in presence-only niche models related to sampling effort and species
 niches: Lessons for background point selection. *PLoS ONE*, 15(5),
-e0232078. https://agritrop.cirad.fr/595825 · *(A target-group background is
+e0232078. https://doi.org/10.1371/journal.pone.0232078 ·
+https://agritrop.cirad.fr/595825 · *(A target-group background is
 not affected by an uneven sampling effort, and has no bias if the summed
 density of the target-group species is constant. The user must select the
 group so that its species are "jointly abundant over the broadest
 environmental sub-area". Decision 23, reason for r2.)* *(From the
-repository record and the abstract. The DOI was not on the record and is
-not given here.)*
+repository record and the abstract.)*
+*(Verified 2026-12-02: the PubMed record (PMID 32433677): the five
+authors, the title, PLoS ONE 15(5), e0232078, the DOI (added); online 20
+May 2020; the two statements of the note are in the abstract. PubMed shows
+no retraction type.)*
 
 Guisan, A., Graham, C.H., Elith, J., Huettmann, F., Dudík, M., Ferrier, S.,
 Hijmans, R., Lehmann, A., Li, J., Lohmann, L.G., Loiselle, B., Manion, G.,
@@ -1334,11 +1338,18 @@ Phillips, S.J., Richardson, K., Scachetti-Pereira, R., Schapire, R.E.,
 Williams, S.E., Wisz, M.S., & Zimmermann, N.E. (2007). Sensitivity of
 predictive species distribution models to change in grain size.
 *Diversity and Distributions*, 13(3), 332–340.
+https://doi.org/10.1111/j.1472-4642.2007.00342.x ·
 https://researchonline.jcu.edu.au/2333/ · *(Presence-only data of 50
 species in five regions, 10 methods. A grain 10 times coarser "does not
 severely affect predictions"; performance fell in general, and some models
 were better. Decision 23, reason for b3.)* *(From the repository record and
 the abstract. The two grains of the test are not in the abstract.)*
+*(Verified 2026-12-02: the records of James Cook University, the
+University of Lausanne and two other universities: the title, Diversity and
+Distributions 13(3), 332–340, May 2007, the names of the author list (in
+parts), the 50 species, the five regions, the 10 methods and the words of
+the note. The DOI (added) exists (the handle record of doi.org) and
+resolves to the page of the publisher.)*
 
 iNaturalist. *How does iNaturalist protect the locations of sensitive
 species?* Help page.
@@ -1348,6 +1359,9 @@ rectangle that includes the true location; species that location disclosure
 puts at risk are obscured automatically. The page gives no IUCN rule and
 does not say whether the grid is fixed. Decision 23 b3.)* *(Web page, read
 through a summary.)*
+*(Verified 2026-12-02: the page opens (the title of the entry); it gives
+the random point in a 0.2 × 0.2 degree rectangle and the automatic
+obscuring; no IUCN rule; it does not say whether the grid is fixed.)*
 
 iNaturalist. *app/models/observation.rb*. Source code of the iNaturalist web
 application. https://github.com/inaturalist/inaturalist (branch `main`,
@@ -1361,12 +1375,22 @@ of the cell. So the public point is in the same fixed cell as the true
 point. Decision 23 b3; it confirms the cell rule of Decision 21 point 4.)*
 *(Source file of the current branch. The code of earlier years was not
 checked.)*
+*(Verified 2026-12-02: the file at the commit of the entry: the constant
+0.2, the cell centre, the random offset of up to half a cell on each axis
+and the diagonal of the cell, as in the note. A comment in the code calls
+the result the south-west corner; the code gives the centre. About three
+quarters of the file was read.)*
 
 iNaturalist community forum. "Replicating geoprivacy polygons in GIS."
 https://forum.inaturalist.org/t/replicating-geoprivacy-polygons-in-gis/36905
 · *(A user writes that obscuration uses the 0.2 × 0.2 degree grid rectangle
-that contains the true location, and that the public point is a random
-point inside it. Decision 23 b3.)* *(Forum posts by users, not staff.)*
+that contains the true location; in a reply the same user writes "I
+believe" before the statement that the public point is a random point
+inside it. Decision 23 b3.)* *(Forum posts by users, not staff.)*
+*(Verified 2026-12-02: the topic opens (first post 1 November 2022); the
+user is jdmore, not marked as staff; the reply of 2 November 2022 gives the
+random point as a belief. The note now says this. Forum posts of users;
+rf1 group. The source code of the entry above confirms the rule.)*
 
 Phillips, S.J. *maxnet: Fitting 'Maxent' Species Distribution Models with
 'glmnet'*. Version 0.1.4. Reference manual, CRAN.
@@ -1374,8 +1398,11 @@ https://cran.r-project.org/web/packages/maxnet/refman/maxnet.html ·
 *(Usage: `maxnet(p, data, f = maxnet.formula(p, data), regmult = 1, regfun
 = maxnet.default.regularization, addsamplestobackground = T, ...)`; with
 `T`, each presence sample that is not already in the background is added
-to it. Decision 23 points 5 and 6.)* *(Web page. The version in `renv.lock`
-is set in task 14.2.)*
+to it. Decision 23 points 5 and 6.)* *(Web page.)*
+*(Verified 2026-12-02: the page opens (version 0.1.4, the version in
+`renv.lock`); the usage line and the text on `addsamplestobackground` are
+as in the note. The note said that the locked version was still to be set
+(task 14.2); it is 0.1.4.)*
 
 ## Model settings (Decision 24)
 
@@ -1394,6 +1421,9 @@ deal with it and a simulation study evaluating their performance.
 threshold-based pre-selection; |r| > 0.7 "was an appropriate indicator for
 when collinearity begins to severely distort model estimation". Decision 24
 k1.)* *(From the repository record and the abstract.)*
+*(Verified 2026-12-02: the records of the University of Southampton,
+Macquarie University and the University of Twente: the eighteen authors,
+the title, Ecography 36(1), 27–46, the DOI.)*
 
 ecospat (R package), version 3.4. Help page `ecospat.boyce`: "Calculate
 Boyce Index". https://rdocumentation.org/packages/ecospat/versions/3.4/topics/ecospat.boyce
@@ -1405,6 +1435,9 @@ are used to compute the correlation". Task 14.5: implementation point 3 of
 Decision 24 keeps the repeated values, so a Boyce value of this project is
 not the value of `ecospat.boyce()` at its default. The package is not
 used.)* *(Help page, read 2026-10-25 through a summary of the fetch tool.)*
+*(Verified 2026-12-02: the help page of version 3.4 opens (the page points
+to version 4.1.3 as the current one); the usage line and the text on
+`rm.duplicate` are as in the note.)*
 
 ENMeval (R package). Help page `aic.maxent`: "Calculate AICc from Maxent
 model prediction". https://rdrr.io/cran/ENMeval/man/aic.maxent.html · *(The
@@ -1412,6 +1445,9 @@ raw predictions are scaled so that all cells of the study extent sum to 1;
 LL = the sum of the logs of the predictions at the occurrences; K = the
 non-zero coefficients, "an estimate of the true degrees of freedom"; no
 value if K exceeds n. Decision 24 f3.)* *(Help page.)*
+*(Verified 2026-12-02: the page opens; it gives the scaling (when a raster
+of the study extent is given), LL, K and the result `NA` when K exceeds n.
+The page shows no version number.)*
 
 ENMeval (R package), version 0.1.0. Help page `ENMevaluate`.
 https://rdocumentation.org/packages/ENMeval/versions/0.1.0/topics/ENMevaluate
@@ -1419,15 +1455,25 @@ https://rdocumentation.org/packages/ENMeval/versions/0.1.0/topics/ENMevaluate
 with equal numbers of occurrences; OR10 and ORmin; the reference entries of
 Radosavljevic & Anderson (2014) and Warren & Seifert (2011). Decision 24 v1
 and f3.)* *(Help page, read through a summary.)*
+*(Verified 2026-12-02: the help page of version 0.1.0 opens (the page
+points to version 2.0.6 as the current one); it gives the "block"
+partition, OR10 and ORmin, and the two references with journal, volume and
+pages.)*
 
 Hirzel, A.H., Le Lay, G., Helfer, V., Randin, C., & Guisan, A. (2006).
 Evaluating the ability of habitat suitability models to predict species
-presences. *Ecological Modelling*, 199, 142–152.
+presences. *Ecological Modelling*, 199(2), 142–152.
+https://doi.org/10.1016/j.ecolmodel.2006.05.017 · PDF:
 https://www.unil.ch/biomapper/Download/Hirzel-EcoMod-2006.pdf · *(The
 continuous Boyce index: a predicted-to-expected ratio in a moving window
 (width 0.1 recommended); values near 0 mean that the model does not differ
 from a chance model; the most accurate presence-only evaluator of the
 study. Decision 24 v1 and g2.)* *(Paper, read through a summary.)*
+*(Verified 2026-12-02: the first page of the PDF at the link, the record
+of the University of Basel and a CiNii record from Crossref data: the five
+authors, the title, Ecological Modelling 199, 142–152, 2006, the DOI
+(added). The issue is 2 in the Basel and Crossref records and 1 in the
+record of the University of Lausanne; the entry gives 2.)*
 
 Phillips, S.J. *maxnet*. Source files `R/maxnet.R`, `R/maxnet.formula.R`,
 `R/maxnet.default.regularization.R`, `R/predict.maxnet.R`, master branch.
@@ -1447,26 +1493,36 @@ and the presences added to it); `predict()` clamps the covariates, then the
 features; link = features × coefficients + `alpha`; cloglog = 1 −
 exp(−exp(`entropy` + link)). The same as on the master branch. Decision 25
 points 1 and 2.)*
+*(Verified 2026-12-02: `R/maxnet.R` and `R/maxnet.formula.R` of version
+0.1.4 (the CRAN mirror on GitHub): the presence rows that are not in the
+background are added to it; `weights <- p+(1-p)*100` (background rows 100,
+presence rows 1); the object holds `betas`, `alpha`, `entropy`,
+`penalty.factor`, `featuremins` and `featuremaxs`, `varmin` and `varmax`,
+`samplemeans` and `levels`. The same as the note.)*
 
 Radosavljevic, A., & Anderson, R.P. (2014). Making better Maxent models of
 species distributions: complexity, overfitting and evaluation. *Journal of
-Biogeography*, 41, 629–643. · *(Decision 24, reason for f3: the default
+Biogeography*, 41(4), 629–643. https://doi.org/10.1111/jbi.12227 · *(Decision 24, reason for f3: the default
 regularisation can overfit, and a spatially independent evaluation shows
-it.)* *(Not read: the entry is as the ENMeval help page gives it, and the
-claim is from the title and its use in ENMeval. Verify before it is cited
-on the site.)*
+it.)* *(Not read: the claim is from the title and its use in ENMeval.)*
+*(Verified 2026-12-02: a ScienceOpen record and two citation index
+records: the two authors, the title, Journal of Biogeography 41(4),
+629–643, April 2014 (online 6 December 2013), the DOI. The issue and the
+DOI are added.)*
 
 Roberts, D.R., Bahn, V., Ciuti, S., Boyce, M.S., Elith, J.,
 Guillera-Arroita, G., Hauenstein, S., Lahoz-Monfort, J.J., Schröder, B.,
 Thuiller, W., Warton, D.I., Wintle, B.A., Hartig, F., & Dormann, C.F.
 (2017). Cross-validation strategies for data with temporal, spatial,
-hierarchical, or phylogenetic structure. *Ecography*, 40(8), 913–929.
+hierarchical, or phylogenetic structure. *Ecography*, 40(8), 913–929. https://doi.org/10.1111/ecog.02881 ·
 https://pred.uni-regensburg.de/id/eprint/1455/ · *(Random cross-validation
 of structured data can cause "serious underestimation of predictive
 error"; block cross-validation is "nearly universally more appropriate";
 blocks can restrict the predictor ranges of the training data. Decision 24
-v1.)* *(From the repository record and the abstract; the DOI is not on the
-record.)*
+v1.)* *(From the repository record and the abstract.)*
+*(Verified 2026-12-02: the first page of the article PDF (University of
+Freiburg), the Regensburg record and two library records: the fourteen
+authors, the title, Ecography 40(8), 913–929, the DOI (added).)*
 
 Valavi, R., Elith, J., Lahoz-Monfort, J.J., & Guillera-Arroita, G. (2019).
 blockCV: An R package for generating spatially or environmentally separated
@@ -1476,12 +1532,19 @@ https://doi.org/10.1111/2041-210X.13107 · *(Blocks of a set size are
 assigned to the folds at random, systematically or in a checkerboard; a
 block size can come from the range of spatial autocorrelation. Decision 24
 v1; the package is not used.)* *(From the package manual.)*
+*(Verified 2026-12-02: the citation in the vignette of the package, the
+record of the University of Melbourne and a British Library record: the
+four authors, the title, Methods in Ecology and Evolution 10(2), 225–232,
+the DOI.)*
 
 Warren, D.L., & Seifert, S.N. (2011). Ecological niche modeling in Maxent:
 the importance of model complexity and the performance of model selection
-criteria. *Ecological Applications*, 21, 335–342. · *(The basis of the AICc
-method of ENMeval. Decision 24 f3.)* *(Not read: the entry is as the
-ENMeval help pages give it.)*
+criteria. *Ecological Applications*, 21(2), 335–342.
+https://doi.org/10.1890/10-1171.1 · *(The basis of the AICc
+method of ENMeval. Decision 24 f3.)* *(Not read.)*
+*(Verified 2026-12-02: the PubMed record (PMID 21563566): the two
+authors, the title, Ecological Applications 21(2), 335–342, March 2011, the
+DOI. The issue and the DOI are added. PubMed shows no retraction type.)*
 
 ## Prediction and publication (Decision 25)
 

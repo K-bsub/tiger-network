@@ -14,7 +14,7 @@ Task 20.8: the commit of the docs, by the author (done: `ebd5f24`,
 2026-11-29).** **Week 21, task 21.1 done (2026-12-01): the process choices
 before the text — or2, lp1, hd1, tc2, nw1, dn1, wk1 (the change log,
 2026-12-01). Task 21.5 in progress: pd1, uv1, rf1, rg1, li1; the policy
-sentence deleted; the reference check, batches 1–5 (100 of the entries
+sentence deleted; the reference check, batches 1–6 (116 of the entries
 verified, 13 corrected, 1 not verified); rc1. Next: the next batches of the
 check.**
 **Week 19 complete
@@ -6273,11 +6273,11 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 
 *(Records as-built changes to data, code, or scope during execution.)*
 
-### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–5; rc1
+### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–6; rc1
 
 - **No Decision, no data layer, no table, no script and no site file
   changed; no run.** Changed: `docs/sensitive-data-policy.md` (pd1) and
-  `docs/references.md` (batches 1–5 of the check).
+  `docs/references.md` (batches 1–6 of the check).
 - **The reading of the author's message (2026-12-01):** "Start 12.5" is
   read as task 21.5, and "List all entries in references.md" as the answer
   to the question of the scope: the Data page lists all entries of
@@ -6509,6 +6509,28 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   shows no retraction type for the three papers with a PMID.
 - **Count after batch 5:** 11 of the 29 sections; 100 entries verified, 13
   of them corrected; 1 not verified; about 112 entries to go.
+- **The check of the references, batch 6 (2026-12-02)** (the sections
+  "Model at a coarser grain (Decision 23)" and "Model settings (Decision
+  24)": 16 entries). Each entry is verified. No entry had an error in its
+  record. Added: five DOIs (Botella et al. 2020, Guisan et al. 2007, Hirzel
+  et al. 2006, Radosavljevic & Anderson 2014, Roberts et al. 2017; the
+  entries of Botella et al. and Roberts et al. said that the DOI was not on
+  the record that was read), the DOI of Warren & Seifert 2011, three issue
+  numbers, two PMIDs. Updated: the note of the `maxnet` 0.1.4 manual said
+  that the locked version was still to be set; it is 0.1.4. The note of the
+  forum thread "Replicating geoprivacy polygons in GIS" now says that the
+  user gives the random point as a belief; the iNaturalist source file
+  (the entry before it) gives the rule. The `maxnet` source files of
+  version 0.1.4 agree with the note of Decision 24 (background weight 100;
+  the fields of the object). Radosavljevic & Anderson 2014 and Warren &
+  Seifert 2011 are still "not read"; their records are verified.
+- **Records read in batch 6:** the PubMed connector (2 records and one
+  ID conversion); the handle record of doi.org for Guisan et al. 2007;
+  page fetches of 9 help pages, web pages, forum posts and source files;
+  search snippets of repository records for the other papers. PubMed shows
+  no retraction type for Botella et al. 2020 and Warren & Seifert 2011.
+- **Count after batch 6:** 13 of the 29 sections; 116 entries verified, 13
+  of them corrected; 1 not verified; about 96 entries to go.
 - **Errors of the chat:** none found.
 - **AI-word check:** the new text of this entry, the dated notes and the
   new text of `references.md` and `sensitive-data-policy.md` have no hit of
