@@ -188,7 +188,8 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     2026-12-03): 19 entries verified, 2 corrected (the title of Pebesma
     2018; the year of the DataMeet entry). The check is complete: 212
     verified, 23 corrected, 2 not verified.
-  - **Next:** rc1 (the Crossref script; the author runs it),
+  - **Next:** rc1: run `Rscript scripts/check_dois.R` (cr1, 2026-12-03)
+    and give the output to the chat;
     then the rest of task 21.5 and the site part of task 21.6, in one
     render, then STEP 18.2.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full

@@ -16,7 +16,8 @@ before the text — or2, lp1, hd1, tc2, nw1, dn1, wk1 (the change log,
 2026-12-01). Task 21.5 in progress: pd1, uv1, rf1, rg1, li1; the policy
 sentence deleted; the reference check, batches 1–11, all 29 sections
 (212 of the entries verified, 23 corrected, 2 not verified). Next: rc1,
-the Crossref check of the DOIs.**
+the Crossref check of the DOIs (`scripts/check_dois.R`, cr1; the author
+runs it).**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -6703,11 +6704,28 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   sections; 212 entries verified, 23 of them corrected; 2 not verified
   (Saxena & Habib 2022 in *Transportation Research Part D*, which rc1
   checks; the USDA Treesearch record 60335). Next: rc1.
+- **rc1, the script (cr1, the author's answer, 2026-12-03):**
+  `scripts/check_dois.R`, not a pipeline stage. It reads
+  `docs/references.md` only and writes no file. For each DOI (89 found; a
+  match inside a URL that only extends a DOI found elsewhere, such as
+  `.full.pdf`, is dropped) it asks Crossref, then DataCite, then the
+  doi.org handle service, and prints one line: the lines in
+  `references.md`, the registry, the year, the first author, the title,
+  the journal or publisher, volume(issue) and pages, the type and each
+  notice (`updated-by`, `update-to`, a relation that names a retraction,
+  correction, expression of concern or withdrawal, `is-preprint-of`, or a
+  title that starts with such a word). Packages: `here`, `curl` and
+  `jsonlite` (all in `renv.lock`); 0.5 s between requests; an optional
+  `CROSSREF_MAILTO`. The chat tested the parsing and the output with mock
+  answers in its own workspace (no network to the registries there); the
+  real run is the author's. (Other option: cr2, the same script outside
+  the repository.)
 - **Errors of the chat:** none found.
 - **AI-word check:** the new text of this entry, the dated notes and the
   new text of `references.md` and `sensitive-data-policy.md` have no hit of
   the fallback pattern of 60 common AI words and phrases of task 21.1.
-- **Next:** rc1 (a Crossref script for the DOIs; the author runs it once);
+- **Next:** rc1: the author runs `scripts/check_dois.R` once and gives
+  the output to the chat;
   then the other parts of task 21.5 (the table of the
   Decisions, the Limitations of li1, the data sources, the list of rg1) and
   the site part of task 21.6, in one render.
