@@ -15,9 +15,8 @@ Task 20.8: the commit of the docs, by the author (done: `ebd5f24`,
 before the text — or2, lp1, hd1, tc2, nw1, dn1, wk1 (the change log,
 2026-12-01). Task 21.5 in progress: pd1, uv1, rf1, rg1, li1; the policy
 sentence deleted; the reference check, batches 1–11, all 29 sections
-(212 of the entries verified, 23 corrected, 2 not verified). Next: rc1,
-the Crossref check of the DOIs (`scripts/check_dois.R`, cr1; the author
-runs it).**
+(213 of the entries verified, 24 corrected, 1 not verified); rc1 done
+(2026-12-03). Next: the other parts of task 21.5.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -6280,7 +6279,7 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 
 *(Records as-built changes to data, code, or scope during execution.)*
 
-### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–11 (complete); rc1
+### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–11 (complete); rc1 (done)
 
 - **No Decision, no data layer, no table, no script and no site file
   changed; no run.** Changed: `docs/sensitive-data-policy.md` (pd1) and
@@ -6720,13 +6719,38 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   answers in its own workspace (no network to the registries there); the
   real run is the author's. (Other option: cr2, the same script outside
   the repository.)
-- **Errors of the chat:** none found.
+- **rc1, the run (the author, 2026-12-03) and sc1:** the author ran
+  `main()` of `scripts/check_dois.R` and gave the output to the chat. 89
+  DOIs: 79 at Crossref, 8 at DataCite, 2 not found. For each of the 87,
+  the title and the first author agree with the entry; in 14 entries the
+  year of the record is one year before the year of the entry (online
+  before the issue; the entries give the year of the issue). Results:
+  1. Saxena & Habib 2022 (*Transportation Research Part D*) is now
+     verified: the title, the two authors, volume 109, article 103380;
+  2. two correction notices, both for figures only: Singh et al. 2015
+     (Figs. 1–4 replaced on 28 May 2015) and Theobald et al. 2025 (Fig. 2;
+     10.1038/s41597-025-05710-5). No retraction and no expression of
+     concern;
+  3. not found: 10.2307/2346101, which the note of Benjamini & Hochberg
+     1995 called a JSTOR DOI (the note is corrected), and a Taylor &
+     Francis address in the Sievert entry that is not a DOI;
+  4. Lei et al. 2023 (arXiv) has a published version, IEEE TVCG 30(2),
+     1592–1607 (2024); the note says to cite it on the site. Wright et al.
+     2021: the issue 12 is added.
+
+  sc1 (the author's answer, 2026-12-03): `source()` now also starts the
+  check, and the script stops with a clear message when
+  `docs/references.md` is not found. The author's e-mail address is not
+  in the script; `CROSSREF_MAILTO` goes in the user `~/.Renviron`.
+- **Count after rc1:** 213 entries verified, 24 of them corrected; 1 not
+  verified (the USDA Treesearch record 60335).
+- **Errors of the chat:** the first version of `scripts/check_dois.R`
+  started the check only under `Rscript`; with `source()` it printed
+  nothing. sc1 corrects it.
 - **AI-word check:** the new text of this entry, the dated notes and the
   new text of `references.md` and `sensitive-data-policy.md` have no hit of
   the fallback pattern of 60 common AI words and phrases of task 21.1.
-- **Next:** rc1: the author runs `scripts/check_dois.R` once and gives
-  the output to the chat;
-  then the other parts of task 21.5 (the table of the
+- **Next:** the other parts of task 21.5 (the table of the
   Decisions, the Limitations of li1, the data sources, the list of rg1) and
   the site part of task 21.6, in one render.
 

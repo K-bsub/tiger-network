@@ -17,6 +17,16 @@ retraction type" comes from it; the connector does not show the links to
 errata. rc1: a check of all DOIs at Crossref at the end of the reference
 check, run by the author.)*
 
+*(2026-12-03, rc1 of task 21.5: `scripts/check_dois.R` asked Crossref,
+DataCite and the doi.org handle service about the 89 DOIs of this file (run
+by the author). 87 resolve; for each, the title and the first author agree
+with the entry. In 14 entries the year of the record is one year before the
+year of the entry: the paper was online before its issue, and the entry
+gives the year of the issue. Notices: a correction to Singh et al. 2015 and
+a correction to Theobald et al. 2025, both for figures only. Not found:
+10.2307/2346101 (named in a note) and a Taylor & Francis address that is
+not a DOI. No retraction and no expression of concern.)*
+
 ## Tiger population and landscape
 
 Qureshi, Q., Jhala, Y.V., Yadav, S.P., & Mallick, A. (Eds.). (2023). *Status
@@ -552,6 +562,10 @@ the molecular data support migration with the mainland until recent times.)*
 authors, the title, PLoS ONE 10(4), e0118846, the DOI (added); online 28
 April 2015 (PubMed gives the issue year as 2014). PubMed shows no
 retraction type. The author list is complete now.)*
+*(rc1, 2026-12-03: Crossref lists a correction, 10.1371/journal.pone.0131135.
+According to PubMed (PMID 26106892), the notice says that the article was
+republished on 28 May 2015 to replace Figs. 1–4, which were from a different
+article. The note above does not use the figures.)*
 
 Tamil Nadu Forest Department. *Tiger reserves* (web page).
 https://forests.tn.gov.in/pages/view/TigerReserve (accessed 2026-10-04) ·
@@ -933,13 +947,16 @@ https://doi.org/10.1016/j.trd.2022.103380 · *(Read through Mongabay India,
 https://india.mongabay.com/2022/07/monitoring-crossing-structures-in-tiger-reserves-offers-insights-into-species-movement-behaviour/
 — nine structures on NH-44, two years, 21 mammal species. The paper was not
 read.)*
-*(Not verified, 2026-12-02: the title and the volume were not seen on a
-record. The DOI exists (the handle record of doi.org) and resolves to a
+*(2026-12-02, not verified then: the title and the volume were not seen on
+a record. The DOI exists (the handle record of doi.org) and resolves to a
 page of Elsevier with an identifier of Transportation Research Part D
 (S1361-9209); the article number 103380 is part of the DOI. The two authors
 and the study (nine structures on NH-44, two years, 21 mammal species) are
 in the Mongabay India report. The rc1 run (Crossref) will give the title and
 the volume.)*
+*(Verified 2026-12-03 (rc1): the Crossref record gives the title, the two
+authors, Transportation Research Part D: Transport and Environment, volume
+109 (August 2022), article 103380. The paper was not read.)*
 
 Srivastava, K. (2019, May 7). Indo-Nepal border road rides roughshod on Uttar
 Pradesh wildlife habitat. *Mongabay India*.
@@ -1645,6 +1662,9 @@ Gilmartin & Shelton 1990) do not agree.)*
 submitted 5 October 2023. The page gives a DOI of a published version,
 10.1109/TVCG.2023.3322372; the record of that DOI was not read. The author
 list is complete now.)*
+*(rc1, 2026-12-03: Crossref gives the published version of the DOI: IEEE
+Transactions on Visualization and Computer Graphics, 30(2), 1592–1607
+(2024), four authors, the same title. Cite that version on the site.)*
 
 Maxent user group (Google group "Maxent"). A thread on how to read the
 cloglog output. https://groups.google.com/g/maxent/c/f8t5VvHtzII ·
@@ -1763,8 +1783,9 @@ rate." Decision 26 m1.)* *(From a repository record and the abstract.)*
 *(Verified 2026-12-02: the record of Tel Aviv University and two data
 repository citations: the two authors, the title, Journal of the Royal
 Statistical Society Series B 57(1), 289–300, the DOI. The series, the issue
-and the DOI are added. Older citations give the JSTOR DOI
-10.2307/2346101.)*
+and the DOI are added. Older citations give 10.2307/2346101 as a JSTOR
+DOI; corrected by rc1 (2026-12-03): no DOI agency knows it, so it is not a
+DOI.)*
 
 Benjamini, Y., & Yekutieli, D. (2001). The control of the false discovery
 rate in multiple testing under dependency. *The Annals of Statistics*,
@@ -2089,7 +2110,7 @@ not read again.)*
 Wright, P.G.R., Bellamy, C., Hamilton, P.B., Schofield, H., Finch, D., &
 Mathews, F. (2021). Characterising the relationship between suitable
 habitat and gene flow for *Myotis bechsteinii* and *Eptesicus serotinus*
-in Britain. *Landscape Ecology*, 36, 3419–3428.
+in Britain. *Landscape Ecology*, 36(12), 3419–3428.
 https://doi.org/10.1007/s10980-021-01317-4
 · *(The negative exponential transform R = 100 − 99 × (1 − exp(−c × H)) /
 (1 − exp(−c)) with c = 1, 2, 4, 8, 16 and 32, after Trainor et al. (2013),
@@ -2103,6 +2124,7 @@ formula and the six values of c from the publisher page (through a fetch
 tool), so the reconstruction above is correct; "The negative linear
 transformations had the poorest fit" (the author copy on the site of the
 Vincent Wildlife Trust, with Table 2).)*
+*(rc1, 2026-12-03: Crossref gives the issue 12, now added.)*
 
 Yumnam, B., Jhala, Y.V., Qureshi, Q., Maldonado, J.E., Gopal, R., Saini,
 S., Srinivas, Y., & Fleischer, R.C. (2014). Prioritizing tiger conservation
@@ -2680,6 +2702,8 @@ duplicate of Fig. 3; it concerns only that figure. The data record:
 "Global human modification datasets of terrestrial ecosystems for 2022"
 (Zenodo, v1, 16 December 2024, CC BY 4.0), with the 2022 all-threats
 layer at 300 m.)*
+*(rc1, 2026-12-03: Crossref lists the correction as
+10.1038/s41597-025-05710-5.)*
 
 NASA SRTM. (2013). *Shuttle Radar Topography Mission (SRTM) Global*.
 Distributed by OpenTopography.

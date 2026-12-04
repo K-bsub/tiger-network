@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–11: all 29 sections; rc1 next); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
+## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–11: all 29 sections; rc1 done); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
 
 ### Where the project is
 
@@ -187,10 +187,12 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     species in Decision 15 made exact. Batch 11 (data and packages,
     2026-12-03): 19 entries verified, 2 corrected (the title of Pebesma
     2018; the year of the DataMeet entry). The check is complete: 212
-    verified, 23 corrected, 2 not verified.
-  - **Next:** rc1: run `Rscript scripts/check_dois.R` (cr1, 2026-12-03)
-    and give the output to the chat;
-    then the rest of task 21.5 and the site part of task 21.6, in one
+    verified, 23 corrected, 2 not verified. rc1 (2026-12-03,
+    `scripts/check_dois.R`, cr1 and sc1): 87 of 89 DOIs resolve and agree
+    with their entries; Saxena & Habib 2022 (*TRD*) verified; two
+    correction notices (figures only); no retraction. Total: 213 verified,
+    24 corrected, 1 not verified (USDA record 60335).
+  - **Next:** the rest of task 21.5 and the site part of task 21.6, in one
     render, then STEP 18.2.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
   record: the change log in `methodology.md`):**
@@ -939,7 +941,8 @@ Batch 11 verified the entries of the sections "Forest and environment",
 "Spatial data" and "Methods (R)" (the title of Pebesma 2018 and the year
 of DataMeet corrected). The check of all 29 sections is complete; Saxena &
 Habib 2022 (*Transportation Research Part D*) and the USDA record 60335
-are not verified.
+are not verified. rc1 (2026-12-03) verified Saxena & Habib 2022 (*TRD*);
+only the USDA record 60335 is not verified.
 The notes in `references.md` are now the
 record; this list stays until the check is complete.)*
 
