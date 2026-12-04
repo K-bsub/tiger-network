@@ -14,9 +14,9 @@ Task 20.8: the commit of the docs, by the author (done: `ebd5f24`,
 2026-11-29).** **Week 21, task 21.1 done (2026-12-01): the process choices
 before the text — or2, lp1, hd1, tc2, nw1, dn1, wk1 (the change log,
 2026-12-01). Task 21.5 in progress: pd1, uv1, rf1, rg1, li1; the policy
-sentence deleted; the reference check, batches 1–9 (180 of the entries
-verified, 20 corrected, 2 not verified); rc1. Next: the next batches of the
-check.**
+sentence deleted; the reference check, batches 1–11, all 29 sections
+(212 of the entries verified, 23 corrected, 2 not verified). Next: rc1,
+the Crossref check of the DOIs.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -1246,7 +1246,10 @@ STEP 9.6 applies them.
 - **Mortality and structures (context).** An RTI record counts 26 tiger deaths
   on roads and railways between January 2010 and January 2021 (news report);
   camera traps at the NH-44 structures in Pench recorded tigers among 21 mammal
-  species using them (Habib et al. 2020; Saxena & Habib 2022).
+  species using them over two years (the study of Saxena and Habib that the
+  news report describes: Saxena & Habib 2022, *Transportation Research Part
+  D*; Habib et al. 2020 gives 18 species for March–December 2019; *the
+  attribution corrected on 2026-12-03, task 21.5*).
 
 **Data check (2026-09-26; `FLT4S` stack, `build_tag` d13f):** OSM major roads
 rasterised onto the 1 km grid with `touches = TRUE`:
@@ -6276,11 +6279,11 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 
 *(Records as-built changes to data, code, or scope during execution.)*
 
-### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–9; rc1
+### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–11 (complete); rc1
 
 - **No Decision, no data layer, no table, no script and no site file
   changed; no run.** Changed: `docs/sensitive-data-policy.md` (pd1) and
-  `docs/references.md` (batches 1–9 of the check).
+  `docs/references.md` (batches 1–11 of the check).
 - **The reading of the author's message (2026-12-01):** "Start 12.5" is
   read as task 21.5, and "List all entries in references.md" as the answer
   to the question of the scope: the Data page lists all entries of
@@ -6642,12 +6645,70 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   doi.org record.
 - **Count after batch 9:** 23 of the 29 sections; 180 entries verified, 20
   of them corrected; 2 not verified; 32 entries to go.
+- **The check of the references, batch 10 (2026-12-03)** (the sections
+  "Tiger movement and landscape resistance (Decision 14)", "Roads
+  (Decision 15)" and "Policy (Decision 11)": 13 entries). Each entry is
+  verified. One had an error, now corrected:
+  1. Dutta T. et al. 2016: the issue is Supplement 1 of volume 16, not
+     issue 1.
+
+  Decision 15 ("Mortality and structures") gave the 21 mammal species with
+  Habib et al. 2020 and Saxena & Habib 2022. The 2020 report gives 18
+  species of wild animals for March–December 2019; the 21 species are from
+  the two-year study of Saxena and Habib that the news report describes
+  (the entry in *Transportation Research Part D*, not yet verified). The
+  text now says this, with a dated mark. No value and no rule change.
+
+  Also: the fourth author (Rajvanshi) and the report number of Habib et
+  al. 2020; the author (byline Gana Kedlaya) and the day of the
+  Mongabay-India report, which now starts with the author; the word
+  "eco-fragile" of the Wildlife Conservation Strategy 2002 and its
+  address; the reference number of the ESZ guidelines of 2011 and the
+  address of a copy. The note of Dutta & Krishnamurthy 2024 now says
+  VHF/GPS collars. The c values of Keeley et al. 2016 are still not read.
+- **Records read in batch 10:** the PubMed connector (one citation lookup
+  and one record); page fetches of 8 pages (publisher pages, the report,
+  the news report, two wiki pages, a PDF of a paper); search snippets of
+  library records, the WII preface, the Ministry copy of the strategy, Lok
+  Sabha answers, an affidavit and news reports. PubMed shows no retraction
+  type for Dutta & Krishnamurthy 2024.
+- **Count after batch 10:** 26 of the 29 sections; 193 entries verified,
+  21 of them corrected; 2 not verified; 19 entries to go.
+- **The check of the references, batch 11 (2026-12-03)** (the sections
+  "Forest and environment", "Spatial data" and "Methods (R)": 19
+  entries). Each entry is verified. Two had errors, now corrected:
+  1. Pebesma 2018: the title is "Simple Features for R: Standardized
+     Support for Spatial Vector Data", not "Simple Features for R: sf";
+     the DOI is added;
+  2. DataMeet: the entry gave 2011 as the year of publication; 2011 is the
+     census year of the districts, so the year is now "n.d.".
+
+  Also: the title of Chapter 4 of ISFR 2021; a correction notice to
+  Theobald et al. 2025 (Fig. 2 replaced; it concerns only that figure);
+  the date, the counts, the licence (CC BY-NC 4.0) and the filters of the
+  two GBIF downloads (a bounding box, no country filter); the exact title
+  of the SRTM entry; the versions of `terra`, `osmextract` and `elevatr`
+  from `renv.lock`; the issue and the DOI of Phillips et al. 2006. The
+  pipeline does not use SRTM (AWS Terrain Tiles replaced it in Phase 1)
+  or the KBA layer (assessed, not selected), and no Decision cites
+  Phillips et al. 2006. These entries stay in `references.md`.
+- **Records read in batch 11:** the PubMed connector (one ID conversion,
+  two records and one full text); the handle records of doi.org for 6
+  DOIs; page fetches of 16 pages (Zenodo, OpenTopography, the GBIF API,
+  the AWS registry, the KBA, Geofabrik, Natural Earth and OSM sites, the
+  DataMeet README, the r-universe API, package sites); search snippets of
+  records and citation files. PubMed shows no retraction type for
+  Theobald et al. 2025.
+- **Count after batch 11 (the check is complete):** 29 of the 29
+  sections; 212 entries verified, 23 of them corrected; 2 not verified
+  (Saxena & Habib 2022 in *Transportation Research Part D*, which rc1
+  checks; the USDA Treesearch record 60335). Next: rc1.
 - **Errors of the chat:** none found.
 - **AI-word check:** the new text of this entry, the dated notes and the
   new text of `references.md` and `sensitive-data-policy.md` have no hit of
   the fallback pattern of 60 common AI words and phrases of task 21.1.
-- **Next:** the next batches of the check of the references, one section
-  after the other; then the other parts of task 21.5 (the table of the
+- **Next:** rc1 (a Crossref script for the DOIs; the author runs it once);
+  then the other parts of task 21.5 (the table of the
   Decisions, the Limitations of li1, the data sources, the list of rg1) and
   the site part of task 21.6, in one render.
 

@@ -2474,16 +2474,27 @@ that it does not require a limit of the line width by CSS.)*
 
 Dutta, S., & Krishnamurthy, R. (2024). Multiphasic movement and step-selection
 patterns of dispersed tigers in the central Indian landscape. *PLOS ONE*,
-19(10), e0309517. https://doi.org/10.1371/journal.pone.0309517 · *(Five GPS
-dispersers: avoided the human-dominated landscape, stayed mostly in forest,
-moved faster through non-forest. Decision 14: tree cover, cropland, built-up.)*
+19(10), e0309517. https://doi.org/10.1371/journal.pone.0309517 · *(Five
+dispersers with VHF/GPS collars: avoided the human-dominated landscape,
+stayed mostly in forest, moved faster through non-forest. Decision 14: tree
+cover, cropland, built-up.)*
+*(Verified 2026-12-03: according to PubMed (PMID 39441854), the two
+authors, the title, 19(10), e0309517, and the DOI; the abstract gives five
+dispersers with VHF/GPS collars (the note said GPS), the avoidance of the
+human-dominated landscape, the use of forest and the faster movement in
+non-forest areas. PubMed shows no retraction type.)*
 
 Dutta, T., Sharma, S., McRae, B.H., Roy, P.S., & DeFries, R. (2016). Connecting
 the dots: mapping habitat connectivity for tigers in central India. *Regional
-Environmental Change*, 16(1), 53–67.
+Environmental Change*, 16(Suppl. 1), 53–67.
 https://doi.org/10.1007/s10113-015-0877-z · *(Connectivity between 16 central-
 Indian PAs from land cover, human population density and transport networks.
 Context for Stage 2; not used for a specific value.)*
+*(Verified 2026-12-03: the publisher page (fetch tool, a summary): the
+five authors in this order, the title, volume 16, Supplement 1, pages
+53–67, the 16 protected areas and the three data sources; online in
+October 2015 (a library record). Corrected: the entry gave the issue 1;
+it is Supplement 1.)*
 
 Jhala, Y., Gopal, R., Mathur, V., Ghosh, P., Negi, H.S., Narain, S., Yadav,
 S.P., Malik, A., Garawad, R., & Qureshi, Q. (2021). Recovery of tigers in
@@ -2498,6 +2509,9 @@ modelled with habitat, prey and human-footprint covariates; the corridors
 between the tiger reserves were modelled by circuit theory in Circuitscape
 (the paper cites McRae et al. 2013). The paper itself gives no grain and no
 scaling.)*
+*(Verified 2026-12-03: the ten authors, 3(2), 281–293 and the DOI from a
+library record and the DOAJ record (through a search tool); the note of
+2026-11-14 is not changed.)*
 
 Keeley, A.T.H., Beier, P., & Gagnon, J.W. (2016). Estimating landscape resistance
 from habitat suitability: effects of data source and nonlinearities.
@@ -2509,6 +2523,10 @@ exp(−c × h)) / (1 − exp(−c)), with h from 0 to 1, is the form that citing
 studies give for this paper (see "SDM-based resistance and circuit theory
 (Decision 27)"). The c values that the paper tested, and the one that it
 found best, were not read.)*
+*(Verified 2026-12-03: the three authors, 31(9), 2151–2162 and the DOI
+from two publication records (through a search tool); the abstract says
+that a negative exponential function described the relation best for
+desert bighorn sheep. The c values of the paper are still not read.)*
 
 Krishnamurthy, R., Cushman, S.A., Sarkar, M.S., Malviya, M., Naveen, M.,
 Johnson, J.A., & Sen, S. (2016). Multi-scale prediction of landscape resistance
@@ -2516,12 +2534,20 @@ for tiger dispersal in central India. *Landscape Ecology*, 31(6), 1355–1368.
 https://doi.org/10.1007/s10980-016-0363-0 · *(Six GPS dispersal paths: forest on
 rugged ridges preferred at broad scale; agriculture–village matrix avoided at
 fine scale. Decision 14: tree cover, cropland.)*
+*(Verified 2026-12-03: the publisher page (fetch tool, a summary): the
+seven authors in this order, 31(6), 1355–1368; six dispersal paths;
+forest on rugged ridges at the broad scale and the avoidance of the
+agriculture–village matrix at the fine scale.)*
 
 Qureshi, Q., Saini, S., Basu, P., Gopal, R., Raza, R., & Jhala, Y. (2014).
 *Connecting Tiger Populations for Long-term Conservation* (TR2014-02). National
 Tiger Conservation Authority & Wildlife Institute of India, Dehradun. · *(The
 national corridor delineation; source of the NTCA corridor polygons' method.
 Decision 14: the post-Stage-3 check.)*
+*(Verified 2026-12-03: the citation in the preface of the report (WII
+site, through a search tool) gives the six authors, the year, the title,
+NTCA & WII, Dehradun, and TR2014-02. The method of the NTCA corridor
+polygons was not checked here.)*
 
 Thatte, P., Joshi, A., Vaidyanathan, S., Landguth, E., & Ramakrishnan, U. (2018).
 Maintaining tiger connectivity and minimizing extinction into the next century:
@@ -2531,55 +2557,112 @@ https://doi.org/10.1016/j.biocon.2017.12.022 · *(Genetics-inferred resistance:
 dense settlements and high-traffic roads highest; degraded forest and
 plantations negligible; agriculture–village matrix low. Decision 14: shrubland,
 cropland, built-up, the gHM multiplier.)*
+*(Verified 2026-12-03: the five authors, 218, 181–191 and the DOI from
+two library records; the three statements of the note are in section 4.1
+of the paper (a copy on conservewildcats.org, fetch tool). Section 3.2
+adds that roads with low and moderate traffic offer negligible
+resistance.)*
 
 ## Roads (Decision 15)
 
-Habib, B., Saxena, A., Jhala, Y., et al. (2020). *Monitoring of
+Habib, B., Saxena, A., Jhala, Y.V., & Rajvanshi, A. (2020). *Monitoring of
 animal underpasses on National Highway 44 (earlier 7) passing through Pench
-Tiger Reserve, Maharashtra, India*. Wildlife Institute of India & National
-Tiger Conservation Authority. https://ntca.gov.in/assets/uploads/Reports/WII/NH%207%20Underpass%20Monitoring%20Report%202020.pdf
+Tiger Reserve, Maharashtra, India* (Technical Report No.
+2020/09). Wildlife Institute of India, Dehradun (funded by the National
+Tiger Conservation Authority). https://ntca.gov.in/assets/uploads/Reports/WII/NH%207%20Underpass%20Monitoring%20Report%202020.pdf
 · *(Nine crossing structures on a 16.1 km section of NH-44 monitored by camera
 trap. Decision 15: crossing structures as a limitation.)* *(Author list after
 the third name not verified — complete from the report.)*
+*(Verified 2026-12-03: the report (fetch tool, a summary): its citation
+line gives four authors (the fourth, Rajvanshi, A., now added) and
+Technical Report No. 2020/09; the report names no publisher, it gives the
+contacts of WII, and NTCA funded the project; nine structures (four minor
+bridges and five underpasses) on 16.1 km of NH-44, with camera traps. The
+WII repository record gives 18 species of wild animals for March–December
+2019.)*
 
-Mongabay-India. (2022, July). Monitoring crossing structures in tiger reserves
-offers insights into species movement, behaviour.
+Kedlaya, G. (2022, July 25). Monitoring crossing structures in tiger
+reserves offers insights into species movement, behaviour. *Mongabay-India*.
 https://india.mongabay.com/2022/07/monitoring-crossing-structures-in-tiger-reserves-offers-insights-into-species-movement-behaviour/
 · *(News report: 21 mammal species incl. tigers used the NH-44 structures; an
 RTI record of 26 tiger deaths on roads and railways, Jan 2010–Jan 2021.
 Grey literature; context only.)*
+*(Verified 2026-12-03: the AMP page of the article opens (fetch tool, a
+summary): byline Gana Kedlaya (the page metadata names Aditi Tandon), 25
+July 2022; 21 mammal species, tigers among them; the RTI record of 26
+tiger deaths in road and rail accidents, January 2010 to January 2021. The
+author and the day are added, and the entry starts with the author, as the
+other news items.)*
 
 OpenStreetMap Wiki. *India/Tags/Highway* and *Talk:Tagging Roads in India*.
 https://wiki.openstreetmap.org/wiki/India/Tags/Highway ·
 https://wiki.openstreetmap.org/wiki/Talk:Tagging_Roads_in_India · *(National
 highways tagged `trunk`; Indian road classification not uniform across
 authorities. Decision 15: OSM class as an approximate traffic proxy.)*
+*(Verified 2026-12-03: both pages open (fetch tool, summaries). The first
+gives `highway=trunk` for National Highways (and `highway=primary` for
+State Highways); the talk page says that India has no strict, uniform
+road classification, because many authorities maintain the roads.)*
 
 Saxena, A., & Habib, B. (2022). Safe passage or hunting ground? A test of the
 prey-trap hypothesis at wildlife crossing structures on NH 44, Pench Tiger
 Reserve, Maharashtra, India. *Diversity*, 14(5), 312.
 https://doi.org/10.3390/d14050312 · *(Crossing-structure use by predators and
 prey on NH-44. Decision 15: crossing structures as a limitation.)*
+*(Verified 2026-12-03: the publisher page and the DOAJ record (fetch and
+search tools): the two authors, the title, 14(5), 312 and the DOI; nine
+crossing structures; the abstract finds that the structures do not act as
+prey traps now.)*
 
 ## Policy (Decision 11)
 
 Ministry of Environment and Forests. (2002). *Wildlife Conservation Strategy
-2002*. Government of India, New Delhi. · *(Recommends lands within 10 km of
-protected-area boundaries as eco-sensitive zones.)*
+2002*. Government of India, New Delhi.
+https://moef.gov.in/uploads/2018/03/WILDLIFE%20CONSERVATION%20STRATEGY%202002.pdf
+· *(Recommends that lands within 10 km of the boundaries of National Parks
+and Sanctuaries are notified as eco-fragile zones.)*
+*(Verified 2026-12-03: the copy on the site of the Ministry (through a
+search tool) and Lok Sabha answers of 2002 and 2008: the Indian Board for
+Wildlife adopted the strategy on 21 January 2002; point 9 asks that lands
+within 10 km of the boundaries of National Parks and Sanctuaries are
+notified as eco-fragile zones under the Environment (Protection) Act. The
+note now uses the word of the text ("eco-fragile"); the address is
+added.)*
 
 Ministry of Environment and Forests (Wildlife Division). (2011, February 9).
 *Guidelines for Declaration of Eco-Sensitive Zones around National Parks and
-Wildlife Sanctuaries*. Government of India, New Delhi. · *(ESZ width "could go
+Wildlife Sanctuaries*. Government of India, New Delhi. Office
+Memorandum F. No. 1-9/2007 WL-I (pt).
+https://indiaenvironmentportal.org.in/reports-and-documents/guidelines-for-declaration-of-eco-senstive-zones-around-national-parks-and-wildlife-sanctuaries
+· *(ESZ width "could go
 up to 10 kms" as a general principle; connectivity areas are included. Decision
 11: buffer width.)*
+*(Verified 2026-12-03: an affidavit to the National Green Tribunal quotes
+clauses 3 and 4 of the guidelines of 9 February 2011 (F. No. 1-9/2007
+WL-I (pt)): as a general principle the width could go up to 10 km, and
+corridors and connectivity areas beyond 10 km are to be included; news
+reports of February 2011 and a Lok Sabha answer agree. The guidelines
+were not read from a Ministry page. The reference number and the address
+of a copy are added.)*
 
 ## Forest and environment
 
-Forest Survey of India. (2022). *India State of Forest Report 2021, Chapter 4*.
-Ministry of Environment, Forest and Climate Change, Government of India.
+Forest Survey of India. (2022). *India State of Forest Report 2021*, Chapter 4:
+"Assessment of Forest Cover in Tiger Reserves and Lion Conservation Areas in
+India". Ministry of Environment, Forest and Climate Change, Government of India.
+*(Verified 2026-12-03: the list of the 13 chapters of the report (a
+library page of PARI, through a search tool): Chapter 4 is "Assessment of
+Forest Cover in Tiger Reserves and Lion Conservation Areas in India"; the
+chapter title is added. A press release of the Ministry (January 2022)
+names the assessment of forest cover in tiger reserves. The chapter was
+read for the area cross-check (`methodology.md`, 52 reserves); it was not
+read again.)*
 
 Zanaga, D., et al. (2022). *ESA WorldCover 10 m 2021 v200*.
 https://doi.org/10.5281/zenodo.7254221
+*(Verified 2026-12-03: the Zenodo record (fetch tool, a summary; the DOI
+resolves to it): title "ESA WorldCover 10 m 2021 v200", 16 creators with
+Zanaga, D. first, 28 October 2022, version v200, CC BY 4.0.)*
 
 Theobald, D.M., Oakleaf, J.R., Moncrieff, G., Voigt, M., Kiesecker, J., &
 Kennedy, C.M. (2025). Global extent and change in human modification of
@@ -2588,62 +2671,147 @@ https://doi.org/10.1038/s41597-025-04892-2 · Data: 2022 static all-threats
 layer, https://doi.org/10.5281/zenodo.14502573 · *(Its transportation class
 includes roads and railways. Decision 15: double counting with the road
 barrier; railways covered through gHM.)*
+*(Verified 2026-12-03: according to PubMed (PMID 40210896), the six
+authors, the title, 12(1), 606, and the DOI; PubMed shows no retraction
+type. The full text (PubMed Central) gives the threat "Roads & railways"
+(4.1) in the transportation class, from OSM road and railway features. A
+correction (PubMed Central, PMC12332184) replaces Fig. 2, which was a
+duplicate of Fig. 3; it concerns only that figure. The data record:
+"Global human modification datasets of terrestrial ecosystems for 2022"
+(Zenodo, v1, 16 December 2024, CC BY 4.0), with the 2022 all-threats
+layer at 300 m.)*
 
-NASA SRTM. (2013). *Shuttle Radar Topography Mission Global*. OpenTopography.
+NASA SRTM. (2013). *Shuttle Radar Topography Mission (SRTM) Global*.
+Distributed by OpenTopography.
 https://doi.org/10.5069/G9445JDF
+*(Verified 2026-12-03: the DOI resolves to the OpenTopography page
+(fetch tool, a summary): title "Shuttle Radar Topography Mission (SRTM)
+Global", 1 April 2013, credited to NASA SRTM and distributed by
+OpenTopography; the title is made exact. The pipeline does not use this
+layer: `data-sources.md` records that Phase 1 used SRTM tiles and that
+AWS Terrain Tiles replaced them.)*
 
 AWS Open Data / Tilezen. *Terrain Tiles* (Mapzen synthesis DEM). Amazon Web
 Services Open Data Registry. https://registry.opendata.aws/terrain-tiles/
+*(Verified 2026-12-03: the registry page opens (fetch tool, a summary):
+title "Terrain Tiles", a global set of bare-earth heights on S3, managed
+by Mapzen (a Linux Foundation project); the sources and the licence terms
+are on the attribution page of `tilezen/joerd` (linked, not read).)*
 
 ## Spatial data
 
 BirdLife International. *World Database of Key Biodiversity Areas*.
 http://www.keybiodiversityareas.org/
+*(Verified 2026-12-03: the KBA site opens (fetch tool); its terms of use
+(version 3.0, July 2026) say that BirdLife International owns the rights
+to the site and to the WDKBA; a page of IPBES says that BirdLife manages
+the database for the KBA Partnership. The layer was assessed for the
+reserve areas (`methodology.md`, the area check) and not selected
+(`data-sources.md`).)*
 
-GBIF.org (2026). *GBIF Occurrence Download: Panthera tigris in India*.
+GBIF.org (2026, September 7). *GBIF Occurrence Download: Panthera tigris in
+India*.
 https://doi.org/10.15468/dl.npxmxx
+*(Verified 2026-12-03: the DOI resolves to GBIF download
+0006284-260903145123482; the GBIF API (fetch tool, counts and filters
+only): created 2026-09-07, 4,952 records from 30 datasets, CC BY-NC 4.0,
+simple CSV; filters: the taxon key of the tiger, with coordinates, no
+geospatial issue, a bounding box. The query has no country and no year
+filter, so "in India" is the area of the box. The date is added.)*
 
-GBIF.org (2026). *GBIF Occurrence Download: Mammalia target-group background,
-India, 2006–2022*. https://doi.org/10.15468/dl.2d523e
+GBIF.org (2026, September 7). *GBIF Occurrence Download: Mammalia
+target-group background, India, 2006–2022*. https://doi.org/10.15468/dl.2d523e
+*(Verified 2026-12-03: the DOI resolves to GBIF download
+0006291-260903145123482; the GBIF API (fetch tool, counts and filters
+only): created 2026-09-07, 51,732 records from 57 datasets, CC BY-NC 4.0;
+filters: class Mammalia, with coordinates, no geospatial issue, years
+2006–2022, a bounding box, tiger excluded. No country filter. The date is
+added.)*
 
 OpenStreetMap contributors. *OpenStreetMap Data* (ODbL). Geofabrik:
 https://download.geofabrik.de/asia/india.html
+*(Verified 2026-12-03: the Geofabrik page (fetch tool) offers the India
+extract and six zone extracts; the copyright page of OpenStreetMap gives
+the ODbL and asks for a credit to OpenStreetMap and a note of the
+licence, with a link to that page.)*
 
 Natural Earth. *1:10m Cultural and Physical Vectors*.
 https://www.naturalearthdata.com/
+*(Verified 2026-12-03: the site (fetch tool) offers the 1:10m cultural
+and physical vectors and calls Natural Earth a public domain map dataset;
+the terms of use page was not read.)*
 
-DataMeet India Community. (2011). *India District Boundaries* (CC BY 4.0).
+DataMeet India Community. (n.d.). *India District Boundaries* (Census 2011
+districts; CC BY 4.0).
 https://github.com/datameet/maps
+*(Verified 2026-12-03: the README of the repository (fetch tool, a
+summary): CC BY 4.0 for all data unless stated, and the credit "by
+DataMeet India community (CC BY 4.0)" with links; the district layer takes
+its names and extent from the Administrative Atlas of India (Census of
+India). Corrected: the entry gave 2011 as the year of publication; 2011 is
+the census year (the project's record), so the year is now "n.d.".)*
 
 ## Methods (R)
 
-Pebesma, E. (2018). Simple Features for R: sf. *The R Journal*, 10(1), 439–446.
+Pebesma, E. (2018). Simple Features for R: Standardized Support for Spatial
+Vector Data. *The R Journal*, 10(1), 439–446.
+https://doi.org/10.32614/RJ-2018-009
+*(Verified 2026-12-03: the journal page and the citation file of `sf`
+(through a search tool): the title, 10(1), 439–446 and the DOI.
+Corrected: the entry gave the title as "Simple Features for R: sf"; the
+DOI is added.)*
 
-Hijmans, R.J. *terra: Spatial Data Analysis*. R package. · *(`focal()` with
+Hijmans, R.J. *terra: Spatial Data Analysis*. R package version
+1.9-27 (`renv.lock`). · *(`focal()` with
 `na.policy = "only"` is the Decision-11 gap-fill method. `costDist()` is
 Decision-17 validation check (b).)*
+*(Verified 2026-12-03: the r-universe API (fetch tool): title "Spatial
+Data Analysis", Hijmans, R.J. as author and maintainer with four other
+authors, CRAN version 1.9-60 (2026-11-20), `costDist()` exported; the
+`focal()` page of the terra site: `na.policy = "only"` computes only for
+cells that are NA. The version of the project is added.)*
 
 Csardi, G., & Nepusz, T. (2006). The igraph software package for complex
 network research. *InterJournal, Complex Systems*, 1695. · *(Dijkstra search
 in the Decision-17 path engine; Week-11 network metrics.)*
+*(Verified 2026-12-03: the citation file of `igraph` (CRAN mirrors,
+through a search tool) gives this citation; the package now also asks for
+two more references (the package itself and Antonov et al. 2023).)*
 
 Lewis, J. (2025). *leastcostpath: Modelling Pathways and Movement Potential
 Within a Landscape*. R package version 2.0.13.
 https://CRAN.R-project.org/package=leastcostpath · *(Not used in the pipeline.
 Decision 17: origin handling of `create_lcp`; Decision 18: endpoint handling
 of `PDI_validation`.)*
+*(Verified 2026-12-03: the CRAN index page (mirrors, through a search
+tool): version 2.0.13, published 2025-06-09, author Joseph Lewis; DOI
+10.32614/CRAN.package.leastcostpath. The package is not in `renv.lock`,
+as the note says.)*
 
 van Etten, J. (2017). R package gdistance: distances and routes on
 geographical grids. *Journal of Statistical Software*, 76(13), 1–21.
 https://doi.org/10.18637/jss.v076.i13 · *(Validation reference only —
 Decision-17 check (c).)*
+*(Verified 2026-12-03: the citation file of `gdistance` and the vignette
+(through a search tool): the title, 76(13), 1–21; the doi.org handle
+record resolves the DOI to the JSS page.)*
 
 Phillips, S.J., Anderson, R.P., & Schapire, R.E. (2006). Maximum entropy
-modeling of species geographic distributions. *Ecological Modelling*, 190,
-231–259.
+modeling of species geographic distributions. *Ecological Modelling*, 190(3–4),
+231–259. https://doi.org/10.1016/j.ecolmodel.2005.03.026
+*(Verified 2026-12-03: two library records (through a search tool): the
+three authors, the title, 190(3–4), 231–259 and the DOI, now added. No
+Decision in `methodology.md` cites this paper.)*
 
 Gilardi, A., & Lovelace, R. *osmextract: Download and Import Open Street Map
-Data Extracts*. R package. https://docs.ropensci.org/osmextract/
+Data Extracts*. R package version 0.6.0 (`renv.lock`). https://docs.ropensci.org/osmextract/
+*(Verified 2026-12-03: the package site (fetch tool): the title and the
+two authors (Gilardi, A., maintainer; Lovelace, R.); the site now shows
+version 0.7.0. The version of the project is added.)*
 
-Hollister, J.W. *elevatr: Access Elevation Data from Various APIs*. R package.
-https://github.com/USEPA/elevatr
+Hollister, J.W. *elevatr: Access Elevation Data from Various APIs*. R package
+version 0.99.1 (`renv.lock`). https://github.com/USEPA/elevatr
+*(Verified 2026-12-03: the r-universe API (fetch tool): version 0.99.1
+(2025-09-10), the version of the project; author and maintainer Jeffrey
+Hollister, with five contributors and a reviewer; URL
+https://github.com/usepa/elevatr/.)*

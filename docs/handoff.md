@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–9: 23 of the 29 sections; rc1); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
+## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–11: all 29 sections; rc1 next); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
 
 ### Where the project is
 
@@ -182,7 +182,13 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     Batch 9 (Decision 29 and tasks 19.2–21.1, 2026-12-02): 21 entries
     verified, 1 corrected (the address of the Leaflet API reference: the
     page without a version is now Leaflet 2.0 beta).
-  - **Next:** the next batches of the reference check (32 entries),
+    Batch 10 (Decisions 14, 15 and 11, 2026-12-03): 13 entries verified, 1
+    corrected (the issue of Dutta T. et al. 2016); the source of the 21
+    species in Decision 15 made exact. Batch 11 (data and packages,
+    2026-12-03): 19 entries verified, 2 corrected (the title of Pebesma
+    2018; the year of the DataMeet entry). The check is complete: 212
+    verified, 23 corrected, 2 not verified.
+  - **Next:** rc1 (the Crossref script; the author runs it),
     then the rest of task 21.5 and the site part of task 21.6, in one
     render, then STEP 18.2.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
@@ -921,6 +927,18 @@ Batch 9 verified the entries of the sections of Decision 29 and tasks
 (address corrected to version 1.9.4), the tile providers, the zoom table,
 `ggiraph`, Sievert 2020, the forum threads (not to be cited on the site),
 the GitHub Pages limits, the Quarto pages and the W3C page.
+Batch 10 verified the entries of the sections of Decisions 14, 15 and
+11: Dutta & Krishnamurthy 2024, Dutta et al. 2016 (issue corrected), Jhala
+et al. 2021, Keeley et al. 2016 (record; the c values not read),
+Krishnamurthy et al. 2016, the Qureshi et al. 2014 report, Thatte et al.
+2018, Habib et al. 2020 (fourth author added), the Mongabay-India report
+(author added), the OSM wiki pages, Saxena & Habib 2022 (*Diversity*) and
+the two Ministry texts of 2002 and 2011.
+Batch 11 verified the entries of the sections "Forest and environment",
+"Spatial data" and "Methods (R)" (the title of Pebesma 2018 and the year
+of DataMeet corrected). The check of all 29 sections is complete; Saxena &
+Habib 2022 (*Transportation Research Part D*) and the USDA record 60335
+are not verified.
 The notes in `references.md` are now the
 record; this list stays until the check is complete.)*
 
