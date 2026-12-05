@@ -6279,11 +6279,12 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 
 *(Records as-built changes to data, code, or scope during execution.)*
 
-### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–11 (complete); rc1 (done)
+### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–11 (complete); rc1 (done); the check of the data sources
 
 - **No Decision, no data layer, no table, no script and no site file
-  changed; no run.** Changed: `docs/sensitive-data-policy.md` (pd1) and
-  `docs/references.md` (batches 1–11 of the check).
+  changed; no run.** Changed: `docs/sensitive-data-policy.md` (pd1),
+  `docs/references.md` (batches 1–11 of the check) and
+  `docs/data-sources.md` (the licence lines, 2026-12-03).
 - **The reading of the author's message (2026-12-01):** "Start 12.5" is
   read as task 21.5, and "List all entries in references.md" as the answer
   to the question of the scope: the Data page lists all entries of
@@ -6744,6 +6745,21 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   in the script; `CROSSREF_MAILTO` goes in the user `~/.Renviron`.
 - **Count after rc1:** 213 entries verified, 24 of them corrected; 1 not
   verified (the USDA Treesearch record 60335).
+- **The check of the data sources (2026-12-03).** The list "Data
+  sources" of `site/data.qmd` (a draft of the chat) against
+  `docs/data-sources.md` and the verified entries of `references.md`:
+  1. the two GBIF downloads: the licence of each download is CC BY-NC 4.0
+     (the GBIF API); the page and `data-sources.md` said "CC BY or CC0 for
+     each record". `data-sources.md` is corrected, with a dated note; the
+     page follows with the site edits of task 21.5;
+  2. AWS Terrain Tiles: the attribution page of the tiles asks for a
+     credit line for each source (for example "SRTM data courtesy of the
+     U.S. Geological Survey"); the page has none. Which sources the zoom-7
+     tiles of India use is not checked. `data-sources.md` has a dated note;
+  3. the page can name Chapter 4 of ISFR 2021, the DataMeet credit in the
+     form that its README asks, and the year of the gHM paper (2025);
+  4. the other lines agree with `data-sources.md` and `references.md`
+     (WorldCover, OSM, Natural Earth, the NTCA KML, the census reports).
 - **Errors of the chat:** the first version of `scripts/check_dois.R`
   started the check only under `Rscript`; with `source()` it printed
   nothing. sc1 corrects it.
@@ -6751,7 +6767,8 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   new text of `references.md` and `sensitive-data-policy.md` have no hit of
   the fallback pattern of 60 common AI words and phrases of task 21.1.
 - **Next:** the other parts of task 21.5 (the table of the
-  Decisions, the Limitations of li1, the data sources, the list of rg1) and
+  Decisions, the Limitations of li1, the page edits of the data sources,
+  the list of rg1) and
   the site part of task 21.6, in one render.
 
 ### 2026-12-01 — Week 21, task 21.1: process choices before the text (no code, no run)

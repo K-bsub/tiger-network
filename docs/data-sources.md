@@ -145,7 +145,10 @@ rejections are not re-litigated.
 - **DOI:** https://doi.org/10.15468/dl.npxmxx (accessed 2026-09-07).
 - **Citation:** GBIF.org (2026-09-07) GBIF Occurrence Download
   https://doi.org/10.15468/dl.npxmxx
-- **Licence:** CC BY / CC0 per record.
+- **Licence:** CC BY-NC 4.0, the licence of the download (GBIF API,
+  2026-12-03). *(Corrected 2026-12-03, task 21.5: the line said "CC BY /
+  CC0 per record"; the download also holds records with a non-commercial
+  licence, and GBIF gives the download the CC BY-NC 4.0 licence.)*
 - **Method:** national bbox predicate, then clipped to the India boundary on
   import (see `scripts/01`). 4,606 records inside India (93% of the bbox pull).
 - **Note (quality, for Week 13):** median coordinate uncertainty ~30 km; a large
@@ -172,7 +175,9 @@ rejections are not re-litigated.
 - **DOI:** https://doi.org/10.15468/dl.2d523e (accessed 2026-09-07).
 - **Citation:** GBIF.org (2026-09-07) GBIF Occurrence Download
   https://doi.org/10.15468/dl.2d523e
-- **Licence:** CC BY / CC0 per record.
+- **Licence:** CC BY-NC 4.0, the licence of the download (GBIF API,
+  2026-12-03). *(Corrected 2026-12-03, task 21.5: the line said "CC BY /
+  CC0 per record".)*
 - **Scope:** all Mammalia (class), tiger excluded, 2006–2022, national bbox →
   clipped to India. 39,057 points inside India (75% of pull). **Mammalia only,
   not all vertebrates** — see Decision 5 (birds/fish do not share the tiger's
@@ -220,6 +225,11 @@ rejections are not re-litigated.
 - **Source:** AWS Open Data Terrain Tiles via `elevatr::get_elev_raster`
   (Mapzen/Tilezen synthesis DEM). https://registry.opendata.aws/terrain-tiles/
 - **Licence:** Public domain / open (see AWS Terrain Tiles attribution).
+  *(2026-12-03, task 21.5: the attribution page of the tiles,
+  https://github.com/tilezen/joerd/blob/master/docs/attribution.md, calls
+  SRTM, GMTED2010, 3DEP and ETOPO1 public domain and asks for a credit line
+  for each source, for example "SRTM data courtesy of the U.S. Geological
+  Survey". Which sources the zoom-7 tiles of India use is not checked.)*
 - **Acquisition (as built, `scripts/01`):** DEM pulled at **zoom 7** (~1 km at
   India latitudes — matched to the covariate grid, no 30 m national over-pull),
   clipped to India. **Slope (degrees) and TRI derived on the native DEM** with
