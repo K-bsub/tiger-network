@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–11: all 29 sections; rc1 done); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-01
+## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–11: all 29 sections; rc1 done; lm1 and rl2: the site edits written, with the site part of task 21.6; the run is next); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-04
 
 ### Where the project is
 
@@ -195,8 +195,24 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     data sources (2026-12-03): the GBIF downloads are CC BY-NC 4.0 (page
     and `data-sources.md` said CC BY or CC0); the terrain tiles ask for
     credit lines; `data-sources.md` corrected, the page follows.
-  - **Next:** the rest of task 21.5 and the site part of task 21.6, in one
-    render, then STEP 18.2.
+  - lm1 and rl2 (the author, 2026-12-04; full record: the change log). The
+    chat wrote the site edits of task 21.5 and the site part of task 21.6;
+    no run yet. Methods: rows 28 and 29 (word for word from the table "Fixed
+    Decisions" below) and a "Draft (chat)" Limitations section of 16 items
+    (lm1). Data: the data-source lines of the check of 2026-12-03 and the
+    section "References" with the generated list. rl2: STEP 18.1 reads
+    `docs/references.md` and writes `site/tables/_references.md` (205 works
+    in the chat's test; 1 entry not verified, not listed), with 11 guards;
+    the first line of each entry is a tag `<!-- ref: <type> -->` (paper,
+    data, software, news, forum, or dup). Task 21.6, site part: tc2 and nw1
+    (i) (CSS in `_quarto.yml`), the headings of hd1 (drafts), dn1 (check o
+    of STEP 18.2, `SITE_QA_FINAL` = `FALSE`) and the mark on the Story line.
+    STEP 18.2 has a new check n (the reference list against
+    `refs.n_listed`).
+  - **Next:** the author's run: `source("scripts/11_build_site.R")`
+    (STEP 18.1), `quarto render site`, the script again (STEP 18.2); then
+    the commits (`site:` only after STEP 18.2 passes; the push deploys);
+    then tasks 21.2–21.4 (or2).
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:
@@ -1389,6 +1405,11 @@ of closed one-time work are in git history.)*
   `overflow-wrap` alone does not change it. A width in `ch` is a count of
   the "0" glyph, not of characters: at the 17 px text of the site, 60ch
   holds about 78 characters and 75ch about 97 (the chat's measure).
+- **A new entry of `references.md` needs a tag line** (2026-12-04, rl2 of
+  task 21.5): its first line is `<!-- ref: <type> -->` (paper, data,
+  software, news, forum, or dup), and it needs a note "Verified <date>" or
+  "Not verified". Else the guards of STEP 18.1 stop the run. A second entry
+  of the same document gets `dup`.
 
 ---
 

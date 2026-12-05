@@ -16,7 +16,9 @@ before the text — or2, lp1, hd1, tc2, nw1, dn1, wk1 (the change log,
 2026-12-01). Task 21.5 in progress: pd1, uv1, rf1, rg1, li1; the policy
 sentence deleted; the reference check, batches 1–11, all 29 sections
 (213 of the entries verified, 24 corrected, 1 not verified); rc1 done
-(2026-12-03). Next: the other parts of task 21.5.**
+(2026-12-03); lm1 and rl2 (2026-12-04): the site edits of task 21.5 and the
+site part of task 21.6 are written (the code and the pages). Next: the
+author's run (STEP 18.1, the render, STEP 18.2) and the commits.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -6278,6 +6280,144 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 ## Change log
 
 *(Records as-built changes to data, code, or scope during execution.)*
+
+### 2026-12-04 — Week 21, tasks 21.5 and 21.6: lm1 and rl2; the site edits of task 21.5 and the site part of task 21.6 (the code and the pages; no run)
+
+- **No Decision, no rule of a Decision, no data layer and no table changed;
+  no run on the project machine.** Changed: `R/00_config.R`,
+  `R/00_functions_site.R` and `scripts/11_build_site.R` (rl2; dn1);
+  `docs/references.md` (the tags of rl2; the citation of Lei et al. 2023);
+  the pages `index.qmd`, `growth.qmd`, `connectivity.qmd`,
+  `suitability.qmd`, `check.qmd`, `methods.qmd` and `data.qmd`, and
+  `site/_quarto.yml`.
+- **The questions, and the author's answer (2026-12-04): "lm1, rl2"** — each
+  the chat's recommendation. The other options are in the chat's message of
+  the questions; this entry does not repeat them.
+  - **lm1:** the Limitations section of li1 is a list of about 15 items in
+    words, a "Draft (chat)" section after the table of the Decisions (lp1),
+    with only the keys that `_variables.yml` has already, and a link to the
+    full list.
+  - **rl2:** `scripts/11_build_site.R` builds the list of the Data page from
+    `references.md`: the verified entries only (uv1), the citation only,
+    each work once, in the groups of rg1, from a type tag on each entry. The
+    count of the entries that are not verified is a key of `_variables.yml`.
+    Guards stop the run if an entry has no tag, or if an entry that is not
+    verified is in the list.
+- **rl2, the code.**
+  - `R/00_config.R`: a block `SITE_REFS_*` (the file, the include file
+    `_references.md`, the page, the id of the section, the form of a tag,
+    the tag `dup`, the labels of the groups, the letters of the sort);
+    `SITE_QA_NOTE_LABELS` and `SITE_QA_FINAL` (dn1).
+  - `R/00_functions_site.R`: `site_refs_parse()`, `site_refs_select()`,
+    `site_refs_sort_key()`, `site_refs_autolink()`, `site_refs_lines()`,
+    `site_vars_refs()` and `site_refs_check()` (11 guards); for STEP 18.2,
+    `site_qa_section_items()`, `site_qa_yml_value()` and
+    `site_qa_note_count()`. `site_qa_page()` gives the text of the bold
+    elements of a page. The header of `_variables.yml` names
+    `references.md`.
+  - STEP 18.1: a guard that the reference file is `docs/references.md`; the
+    list goes to `site/tables/_references.md`, an include of the Data page,
+    so the guards of the includes and the scan of `site/` know it; the keys
+    `refs.n_listed` and `refs.n_not_verified`.
+  - STEP 18.2: check n — the items of the section "References" of the
+    rendered Data page against the key `refs.n_listed`, and no note text in
+    an item (a second path: the HTML and the YAML file); check o (dn1) — the
+    notes "Placeholder" and "Draft (chat)" on each page: a count with
+    `SITE_QA_FINAL` = `FALSE`, a fail for a count above 0 with `TRUE`.
+  - The hand-made cases: three new checks in STEP 18.1 (a made-up reference
+    file: the parse, the list, the guards, and four faults that the guards
+    find) and two in STEP 18.2 (a made-up page and a made-up YAML file).
+  - An entry is a paragraph that does not start with "#" or "*(" and that
+    holds a note "Verified <date>" or "Not verified". The citation is the
+    text before the first note "*(" (and before a middle dot just before
+    it). The sort key has no marks of Markdown, the letters with a mark
+    folded (`SITE_REFS_FOLD`), lower case, ASCII only; the sort is in byte
+    order, so the order is the same in each locale. A web address becomes a
+    link of Markdown, `<address>`.
+- **The tags (rl2).** The first line of each of the 214 entries of
+  `references.md` is a tag `<!-- ref: <type> -->`; a dated legend note at
+  the top of the file gives the types. The counts: paper 109 (1 of them not
+  verified), software 51, news 25, data 13, forum 8, dup 8. The chat's
+  choices:
+  - a work is one document: the same DOI, or the same title from the same
+    source. The 8 dup entries: Jhala et al. 2015 (the entry with the address
+    of the report stays); Yumnam et al. 2014 (the entry with all the authors
+    stays); the short entry of Qureshi et al. 2014 that points to the full
+    entry; the second entries of Times of India 2015 and of Variyar 2023;
+    the `maxnet` source entry that the longer source entry covers; the
+    second entry of the `maxnet` 0.1.4 manual; and the note on the option
+    `grid: body-width` (its record is the Quarto page "Page Layout", which
+    is in the list);
+  - works of their own: the chapter "Materials and Methods" of Qureshi et
+    al. 2014 (a document of its own), the help pages, the vignette and the
+    NEWS file of one package, and each page of the Quarto documentation;
+  - two labels of rg1 are longer: "Papers, reports, books and pages of
+    organisations" (it holds the brief notes of NTCA, a page of a forest
+    department, the MEE portal of WII and a CEPF project page) and "News and
+    web articles" (it holds two articles of the Wildlife Conservation
+    Trust). The label of the forum group is the text of rf1;
+  - 6 forum entries keep their notes "not to be cited on the site" (or the
+    same words); rf1 (the author, 2026-12-01) puts the forum posts and the
+    user answers on the site as a group of their own, so the list holds
+    them;
+  - Lei et al. 2023: the note of rc1 asks to cite the published version on
+    the site. The citation now gives the arXiv preprint and the published
+    version (*IEEE Transactions on Visualization and Computer Graphics*,
+    30(2), 1592–1607, 2024), with a dated note.
+- **The pages.**
+  - Methods: rows 28 and 29 of the table are the rows of the table "Fixed
+    Decisions" of `handoff.md`, word for word (problem 2 of task 21.1; the
+    two rows have the same MD5 in the two files); the HTML comment says so.
+    A section "Limitations" (lm1): 16 items in five groups (Growth 2,
+    Connectivity 4, Habitat 4, Check 1, The site 5), with the keys
+    `fig02.not_drawn`, `fig04.n_hatch`, `fig04.n_model_cells`, `fig07.n_mat`
+    and `fig07.n_cmp`, and a link to `methodology.md`. The last item (the
+    legend on a narrow screen) stays only if nw1 (iii) gives no button that
+    closes the legend.
+  - Data: the results of the check of the data sources (2026-12-03) — the
+    GBIF licence, CC BY-NC 4.0, the licence of the download (two lines); the
+    terrain tiles: the attribution page, its example credit line, and that
+    the sources of the tiles of India are not checked; the year of the gHM
+    paper (2025); the DataMeet credit and its address; Chapter 4 of ISFR
+    2021. The section "References": a "Draft (chat)" note; a sentence with
+    `refs.n_listed` and `refs.n_not_verified` and a link to `references.md`
+    (uv1); the include.
+  - Task 21.6, the site part. tc2 and nw1 (i): three CSS rules in the style
+    block of `_quarto.yml` — `main p, main li { max-width: 60ch; }`, and the
+    test rule of task 21.1 for code and links. Check b of STEP 18.2 compares
+    the whole block with the style of each page, so the check follows the
+    change. hd1: words for the headings of the figure and table sections of
+    the Growth, Connectivity, Habitat and Check pages, from the frame titles
+    and the tables; the link line of each figure now names its file; a
+    "Draft (chat)" note on each of the four pages (the author's edit: task
+    21.3). dn1: a "Draft (chat)" note above the line of the Story page.
+  - The notes on the pages now: 8 "Placeholder" and 16 "Draft (chat)" (Story
+    1, Growth 2, Connectivity 2, Habitat 4, Check 3, Methods 2, Data 2).
+- **The test of the chat** (the cloud workspace, R 4.3.3 in a UTF-8 locale,
+  with xml2; the staged code, `references.md` and the pages; no other file
+  of the project machine): the hand-made case of STEP 18.1, 25 of 25; of
+  STEP 18.2, 15 of 15. On the tagged `references.md`: 214 entries (213
+  verified, 1 not verified), 205 works in the list (paper 108, data 13,
+  software 51, news 25, forum 8); the 11 guards pass; a tag left out and a
+  dup tag changed to `paper` each stop the guards, as they must. Pandoc
+  3.1.3 (not Quarto) on the Data page with the include: 205 items in the
+  section "References", no item with a note. Checks n and o on a made-up
+  `_site/`: n passes; o gives the counts, and fails with `SITE_QA_FINAL` =
+  `TRUE`. Quarto and the full run are the author's.
+- **Errors of the chat** (found by its own tests, before the files went to
+  the project machine): the edit tool wrote some new string literals of the
+  R code with non-ASCII characters in place of `\u` escapes; each new string
+  literal of R code is now ASCII with `\u` escapes, as in the other code.
+  The first fold list had 35 plain letters for 34 letters with a mark
+  (`chartr()` stopped).
+- **AI-word check:** the added lines of `docs/`, `site/`, `R/` and
+  `scripts/` have no hit of a fallback pattern of 62 words and stems, built
+  again by this chat ("robust" and "landscape" are not in it). The stem
+  "elevat" matches only the data term "elevation".
+- **Next:** the author's run — `source("scripts/11_build_site.R")` (STEP
+  18.1), `quarto render site`, then the script again (STEP 18.2). Then the
+  commits (`analysis:`, `docs:`, and `site:` only after STEP 18.2 passes;
+  the push deploys). Then tasks 21.2–21.4 (or2).
 
 ### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–11 (complete); rc1 (done); the check of the data sources
 

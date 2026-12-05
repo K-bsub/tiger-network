@@ -27,8 +27,20 @@ a correction to Theobald et al. 2025, both for figures only. Not found:
 10.2307/2346101 (named in a note) and a Taylor & Francis address that is
 not a DOI. No retraction and no expression of concern.)*
 
+*(2026-12-04, rl2 of task 21.5: the first line of each entry is a tag, an
+HTML comment `<!-- ref: <type> -->`. The type is the group of the entry in
+the list of the Data page: `paper` (papers, reports, books and pages of
+organisations), `data` (data sets), `software` (software and
+documentation), `news` (news and web articles) or `forum` (forum posts and
+user answers, rf1). `dup`: the list gives the work through another entry
+(the same document, so each work is in the list once). STEP 18.1 of
+`scripts/11_build_site.R` writes the list from the verified entries (uv1),
+the citation only: the text before the first note. A new entry needs a tag
+and a note "Verified <date>" or "Not verified"; else the run stops.)*
+
 ## Tiger population and landscape
 
+<!-- ref: paper -->
 Qureshi, Q., Jhala, Y.V., Yadav, S.P., & Mallick, A. (Eds.). (2023). *Status
 of tigers, co-predators and prey in India, 2022*. National Tiger Conservation
 Authority, Government of India, New Delhi, and Wildlife Institute of India,
@@ -38,22 +50,26 @@ and the summary page of WII. Corrected: the entry gave "Jhala, Y.V., Qureshi,
 Q., Nayak, A.K., et al." and the title "All India Tiger Estimation Report
 2022".)*
 
+<!-- ref: paper -->
 Jhala, Y.V., Gopal, R., & Qureshi, Q. (Eds.). (2008). *Status of tigers,
 co-predators and prey in India*. National Tiger Conservation Authority and
 Wildlife Institute of India. TR08/001. *(Verified 2026-12-01 against the
 citation page of `data/raw/ntca/Tiger_Status_2006.pdf`.)*
 
+<!-- ref: paper -->
 Jhala, Y.V., Qureshi, Q., Gopal, R., & Sinha, P.R. (Eds.). (2011). *Status of
 the tigers, co-predators, and prey in India, 2010*. National Tiger
 Conservation Authority, Government of India, New Delhi, and Wildlife
 Institute of India, Dehradun. TR 2011/003. *(Verified 2026-12-01 against the
 citation page of `data/raw/ntca/Tiger_Status_2010.pdf`.)*
 
+<!-- ref: dup -->
 Jhala, Y.V., Qureshi, Q., & Gopal, R. (Eds.). (2015). *The status of tigers,
 copredators & prey in India 2014*. National Tiger Conservation Authority, New
 Delhi, and Wildlife Institute of India, Dehradun. TR2015/021. *(Verified
 2026-12-01 against the citation page of `data/raw/ntca/Tiger_Status_2014.pdf`.)*
 
+<!-- ref: paper -->
 Jhala, Y.V., Qureshi, Q., & Nayak, A.K. (Eds.). (2020). *Status of tigers,
 copredators and prey in India, 2018*. National Tiger Conservation Authority,
 Government of India, New Delhi, and Wildlife Institute of India, Dehradun.
@@ -64,6 +80,7 @@ in India (2006, 2010, 2014, 2018 rounds)": the editors, the titles and the
 years differ by round. A summary report of 2018 has the year 2019 (Jhala,
 Qureshi & Nayak; TR No./2019/05); the project uses the full report.)*
 
+<!-- ref: paper -->
 Singh, B.V.R., & Sen, A. (2015). Comparative analysis of tiger landscape
 complexes and reserves in India: an evaluation of the tiger population
 2006–2014. *American Research Thoughts*, 1(8), 1796–1812.
@@ -73,6 +90,7 @@ title, the journal, the volume, the issue, the pages and the DOI (figshare).
 Corrected: the subtitle was missing, the journal name was short, and the
 issue was missing. Context only, not a data source (`data-sources.md`).)*
 
+<!-- ref: paper -->
 Gopal, R., Qureshi, Q., Bhardwaj, M., Singh, R.K.J., & Jhala, Y.V. (2010).
 Evaluating the status of the Endangered tiger *Panthera tigris* and its prey in
 Panna Tiger Reserve, Madhya Pradesh, India. *Oryx*, 44(3), 383–389.
@@ -82,6 +100,7 @@ outputs/tables/tbl_04_secondary_sources_2006_2010.md.)*
 *(Verified 2026-12-01: the record and the article PDF of the publisher
 (Cambridge Core): the authors, the title, Oryx 44(3), 383–389, the DOI.)*
 
+<!-- ref: paper -->
 Jhala, Y.V., Qureshi, Q., & Gopal, R. (2011). Can the abundance of tigers be
 assessed from their signs? *Journal of Applied Ecology*, 48, 14–24.
 https://doi.org/10.1111/j.1365-2664.2010.01901.x · *(Method behind the 2010
@@ -90,6 +109,7 @@ double-sampling; source-population scale, not per-reserve.)*
 Ecological Society: the authors, the title, the journal, 48, 14–24, the
 DOI.)*
 
+<!-- ref: paper -->
 Harihar, A., Chanchani, P., Pariwakam, M., Noon, B.R., & Goodrich, J. (2017).
 Defensible inference: questioning global trends in tiger populations.
 *Conservation Letters*, 10(5), 502–505. https://doi.org/10.1111/conl.12406 ·
@@ -99,6 +119,7 @@ authors, the title, the journal, 10, 502–505, the DOI; the issue number 5 was
 not seen. Corrected: the entry gave the co-authors "Pandav, B., MacMillan,
 D.C., et al.", who are not authors of this paper; the DOI is added.)*
 
+<!-- ref: paper -->
 Wikramanayake, E., Dinerstein, E., Seidensticker, J., et al. (2011). A
 landscape-based conservation strategy to double the wild tiger population.
 *Conservation Letters*, 4(3), 219–227.
@@ -108,6 +129,7 @@ the title, the journal, 4(3), 219–227, the DOI (added).)*
 
 ## Tiger ranging and connectivity (Decision 11)
 
+<!-- ref: paper -->
 Naha, D., Jhala, Y.V., Qureshi, Q., Roy, M., Sankar, K., & Gopal, R. (2016).
 Ranging, activity and habitat use by tigers in the mangrove forests of the
 Sundarban. *PLOS ONE*, 11(4), e0152119.
@@ -120,6 +142,7 @@ Sundarban water region, mangroves. Decision 18: the 5 km route tolerance.)*
 *(Verified 2026-12-01: the record of PubMed Central: the authors, the title,
 PLOS ONE 11(4), e0152119, the DOI.)*
 
+<!-- ref: paper -->
 Sarkar, M.S., Ramesh, K., Johnson, J.A., et al. (2016). Movement and home range
 characteristics of reintroduced tiger (*Panthera tigris*) population in Panna
 Tiger Reserve, central India. *European Journal of Wildlife Research*, 62(5),
@@ -129,6 +152,7 @@ Decision 18: the 5 km route tolerance, with Naha et al. 2016.)*
 *(Verified 2026-12-01: two library records: the authors, the title, the
 journal, 62(5), 537–547, the DOI; the issue is added.)*
 
+<!-- ref: dup -->
 Yumnam, B., Jhala, Y.V., Qureshi, Q., et al. (2014). Prioritizing tiger
 conservation through landscape genetics and habitat linkages. *PLOS ONE*,
 9(11), e111207. https://doi.org/10.1371/journal.pone.0111207 · *(Least-cost
@@ -137,6 +161,7 @@ minimal corridor. Decision 11: a narrower buffer, considered and rejected.)*
 *(Verified 2026-12-01: the record of PubMed Central: the authors (eight),
 the title, PLOS ONE 9(11), e111207, the DOI.)*
 
+<!-- ref: paper -->
 Hussain, Z., Ghaskadbi, P., Panchbhai, P., Govekar, R., Nigam, P., & Habib, B.
 (2022). Long-distance
 dispersal by a male sub-adult tiger in a human-dominated landscape. *Ecology
@@ -148,6 +173,7 @@ Evolution 12(9), e9307, the DOI; the author list is complete now.)*
 
 ## Connectivity methods (Decision 17)
 
+<!-- ref: paper -->
 Washington Wildlife Habitat Connectivity Working Group (WHCWG). (2010).
 *Washington Connected Landscapes Project: Statewide Analysis*, Appendix D.
 Washington Departments of Fish and Wildlife and Transportation, Olympia, WA.
@@ -159,6 +185,7 @@ of the report (WHCWG 2010; Washington Departments of Fish and Wildlife, and
 Transportation, Olympia, WA); Appendix D is "Linkage Modeling Algorithms"
 (its file is dated 2 February 2011).)*
 
+<!-- ref: software -->
 McRae, B.H., & Kavanagh, D.M. (2011). *Linkage Mapper* (connectivity analysis
 software; an ArcGIS toolbox). The Nature Conservancy, Seattle, WA. · *(Option
 to drop corridors that cross a core area. Decision 17: point 2.)* *(Verified
@@ -174,6 +201,7 @@ of the software.)*
 *Context for the least-cost-path extremes of task 10.6 (`tbl_12_lcp_qa.csv`).
 Not used for any value. Grey literature is marked.*
 
+<!-- ref: paper -->
 Sharma, R., Stuckas, H., Bhaskar, R., Rajput, S., Khan, I., Goyal, S.P., &
 Tiedemann, R. (2009). mtDNA indicates profound population structure in
 Indian tiger (*Panthera tigris tigris*). *Conservation Genetics*, 10(4),
@@ -186,6 +214,7 @@ authors, the title, Conservation Genetics 10(4), 909–914, the DOI; online
 25 March 2008. Corrected: the entry gave the pages 909–912. The author list
 is complete now.)*
 
+<!-- ref: paper -->
 Sharma, R., Stuckas, H., Bhaskar, R., Khan, I., Goyal, S.P., & Tiedemann, R.
 (2011). Genetically distinct population of Bengal tiger (*Panthera tigris
 tigris*) in Terai Arc Landscape (TAL) of India. *Mammalian Biology*, 76(4),
@@ -195,6 +224,7 @@ Sariska–Terai costs.)* *(Verified 2026-12-01: a library record and the
 record of the publisher (Springer): the six authors, the title, Mammalian
 Biology 76(4), 484–490, the DOI. The author list is complete now.)*
 
+<!-- ref: paper -->
 Johnsingh, A.J.T., Ramesh, K., Qureshi, Q., David, A., Goyal, S.P., Rawat,
 G.S., Rajapandian, K., & Prasad, S. (2004). *Conservation status of tiger
 and associated species in the Terai Arc Landscape, India*. RR-04/001.
@@ -207,6 +237,7 @@ in the same repository (RR-04/001, March 2004, viii + 110 pp.) and the
 publication list of WII (eight authors). The author list is complete
 now.)*
 
+<!-- ref: paper -->
 Yadav, H., Jhala, Y.V., Qureshi, Q., Vattakaven, J., & Borah, J. (2014).
 *Tigers of the Transboundary Terai Arc Landscape: Status, distribution and
 movement in the Terai of India and Nepal*. National Tiger Conservation
@@ -224,6 +255,7 @@ year. The citation line of the report names five authors and the two
 agencies; the report names the Global Tiger Forum as the publisher (the WII
 record gives WII).)*
 
+<!-- ref: paper -->
 National Tiger Conservation Authority. *Panna Tiger Reserve* (brief note).
 https://ntca.gov.in/assets/uploads/briefnote/panna.pdf (accessed
 2026-10-03) · *(Corridor links with Bandhavgarh, Nauradehi and the
@@ -233,6 +265,7 @@ Panna detour.)*
 *(Verified 2026-12-01: the PDF opens; its title is "Panna Tiger Reserve";
 it names the corridor links and the gap of about 30 km of the note.)*
 
+<!-- ref: paper -->
 Sarkar, M.S., Niyogi, R., Masih, R.L., Hazra, P., Maiorano, L., & John, R.
 (2021). Long-distance dispersal and home range establishment by a female
 sub-adult tiger (*Panthera tigris*) in the Panna landscape, central India.
@@ -244,6 +277,7 @@ gives the DOI and the date online, 12 May 2021): the six authors, the
 title, European Journal of Wildlife Research 67(3), 54, the DOI (added).
 The author list is complete now.)*
 
+<!-- ref: paper -->
 National Tiger Conservation Authority. *Kaziranga Tiger Reserve* (brief
 note). https://ntca.gov.in/assets/uploads/briefnote/kaziranga.pdf (accessed
 2026-10-03) · *(Corridor connectivity through the Brahmaputra island systems
@@ -253,6 +287,7 @@ Kaziranga–Orang detours.)*
 Reserve"; it names the connectivity through the Brahmaputra island systems
 with Orang and Nameri.)*
 
+<!-- ref: paper -->
 Sagar, V., Ghosh, T., Vadar, K., Mayekar, V.K., Harihar, A., & Ramakrishnan,
 U. (2026). Demographic history, geographic distance, and landscape features
 shape the genetic divergence of wild tigers in northeast India. *bioRxiv*
@@ -264,6 +299,7 @@ Kaziranga by riverine corridors. Preprint, not peer-reviewed.)*
 the title, bioRxiv, version 1, posted 6 June 2026, the DOI. The authors are
 added.)*
 
+<!-- ref: news -->
 Basu, M. (2020, March 3). How Maharashtra's dam on 'Human' river threatens
 tigers. *Down To Earth*.
 https://www.downtoearth.org.in/news/wildlife-and-biodiversity/how-maharashtra-s-dam-on-human-river-threatens-tigers-69554
@@ -274,6 +310,7 @@ detour.)* *(Verified 2026-12-01: the page opens; the headline, the author
 the movement of 100–120 km. Corrected: the entry gave no author and no
 date ("n.d.").)*
 
+<!-- ref: news -->
 Times of India (Nagpur). (2015, November 1). NH6, NH7 cut tiger corridors with
 highest movement: Study. Via India Environment Portal.
 https://www.indiaenvironmentportal.org.in/news-clippings/nh6-nh7-cut-tiger-corridors-with-highest-movement-study
@@ -285,6 +322,7 @@ is named. The page names Nagzira–Pench among the highest flows.)*
 
 ## Path comparison (Decision 18)
 
+<!-- ref: paper -->
 Goodchild, M.F., & Hunter, G.J. (1997). A simple positional accuracy measure
 for linear features. *International Journal of Geographical Information
 Science*, 11(3), 299–306. https://doi.org/10.1080/136588197242419 · *(The
@@ -292,6 +330,7 @@ buffer method. Decision 18: route overlap.)* *(Verified 2026-12-01: two
 citation index records: the authors, the title, the journal, 11(3),
 299–306, the DOI (added).)*
 
+<!-- ref: paper -->
 Jan, O., Horowitz, A.J., & Peng, Z.-R. (2000). Using global positioning system
 data to understand variations in path choice. *Transportation Research
 Record*, 1725, 37–44. https://doi.org/10.3141/1725-06 · *(The Path Deviation
@@ -301,6 +340,7 @@ university research portal (Pure; the pages 37–44), a citation index record
 authors, the title, Transportation Research Record 1725, 37–44, the year
 2000, the DOI (added). Corrected: the entry gave the year 1999.)*
 
+<!-- ref: paper -->
 Rayfield, B., Fortin, M.-J., & Fall, A. (2010). The sensitivity of
 least-cost habitat graphs to relative cost surface values. *Landscape
 Ecology*, 25(4), 519–532. https://doi.org/10.1007/s10980-009-9436-7 · *(Route
@@ -309,6 +349,7 @@ is easy to cross. Decision 18: report per pair.)* *(Verified 2026-12-01: the
 record of AGRIS (FAO) and a citation index record: the authors, the title,
 Landscape Ecology 25(4), 519–532, the DOI (added).)*
 
+<!-- ref: paper -->
 Savary, P., Foltête, J.-C., & Garnier, S. (2022). Cost distances and least
 cost paths respond differently to cost scenario variations: a sensitivity
 analysis of ecological connectivity modeling. *International Journal of
@@ -323,6 +364,7 @@ hal-03508121.)*
 
 ## Reserve network (Decision 19)
 
+<!-- ref: paper -->
 Brandes, U. (2001). A faster algorithm for betweenness centrality. *Journal of
 Mathematical Sociology*, 25(2), 163–177.
 https://doi.org/10.1080/0022250X.2001.9990249 · *(The algorithm that
@@ -330,6 +372,7 @@ https://doi.org/10.1080/0022250X.2001.9990249 · *(The algorithm that
 a citation index record and two library records: the author, the title, the
 journal, 25(2), 163–177 (June 2001), the DOI (added).)*
 
+<!-- ref: paper -->
 Brooks, C.P. (2003). A scalar analysis of landscape connectivity. *Oikos*,
 102(2), 433–439. https://doi.org/10.1034/j.1600-0579.2003.11511.x · *(Graph
 built at a series of link thresholds; components become fewer as the
@@ -339,6 +382,7 @@ was read through the `grainscape` documentation only.)*
 433–439, 4 July 2003, the DOI (added). The record shows no author; the
 `grainscape` page and other papers cite the paper as Brooks 2003.)*
 
+<!-- ref: paper -->
 Carroll, C., McRae, B.H., & Brookes, A. (2012). Use of linkage mapping and
 centrality analysis across habitat gradients to conserve connectivity of gray
 wolf populations in western North America. *Conservation Biology*, 26(1),
@@ -352,12 +396,14 @@ authors, the title, Conservation Biology 26(1), 78–87 (online 2011); the
 PMID (added). No DOI was seen in a record.)* *(2026-12-02, batch 3: the
 PubMed record gives the DOI (added). PubMed shows no retraction type.)*
 
+<!-- ref: paper -->
 Freeman, L.C. (1977). A set of measures of centrality based on betweenness.
 *Sociometry*, 40(1), 35–41. https://doi.org/10.2307/3033543 · *(Definition of
 betweenness. Decision 19 point 5.)* *(Verified 2026-12-01: two library
 records and a ScienceOpen record: the author, the title, Sociometry 40(1),
 35–41 (March 1977), the DOI (added).)*
 
+<!-- ref: software -->
 Galpern, P., & Chubaty, A. `grainscape`: `threshold()` — produce a minimum
 planar graph at multiple scales (package documentation).
 https://rdrr.io/github/achubaty/grainscape/man/threshold.html (accessed
@@ -367,6 +413,7 @@ statement.)*
 planar graph (MPG) at multiple scales"; it names Paul Galpern and Alex
 Chubaty and cites Brooks (2003).)*
 
+<!-- ref: software -->
 igraph R package. `betweenness()` reference page.
 https://r.igraph.org/reference/betweenness.html (accessed 2026-10-03) ·
 *(Weights must be positive and are distances; `normalized = TRUE` divides by
@@ -377,6 +424,7 @@ call.)*
 reads them as distances; for an undirected graph, `normalized = TRUE` gives
 2B / ((n − 1)(n − 2)); it cites Brandes (2001).)*
 
+<!-- ref: paper -->
 Joshi, A., Vaidyanathan, S., Mondol, S., Edgaonkar, A., & Ramakrishnan, U.
 (2013). Connectivity of tiger (*Panthera tigris*) populations in the
 human-influenced forest mosaic of central India. *PLoS ONE*, 8(11), e77980.
@@ -390,6 +438,7 @@ records: the five authors, the title, PLoS ONE 8(11), e77980, the DOI;
 PMID 24223132.)*
 *(2026-12-02, batch 3: PubMed shows no retraction type.)*
 
+<!-- ref: software -->
 NetworkX. `edge_betweenness_centrality` (documentation, version 1.9.1).
 https://networkx.org/documentation/networkx-1.9.1/reference/generated/networkx.algorithms.centrality.edge_betweenness_centrality.html
 (accessed 2026-10-03) · *(Zero edge weights can give an unlimited number of
@@ -399,6 +448,7 @@ equal-length paths. Decision 19 point 2: the reason for no zero weight.)*
 require edge weights greater than zero, because a zero weight can give an
 infinite number of equal-length paths.)*
 
+<!-- ref: paper -->
 Urban, D., & Keitt, T. (2001). Landscape connectivity: a graph-theoretic
 perspective. *Ecology*, 82(5), 1205–1218. · *(The minimum spanning tree as a
 guide to the relative importance of patches for connectivity. Decision 19
@@ -452,6 +502,7 @@ so the pair is not contiguous by Decision 17 and the two are separate nodes;
 both are baseline linchpins. The same applies to BRT (10.1 km from
 Sathyamangalam). No value or rule was changed.
 
+<!-- ref: news -->
 Zumbish. (2023, April 9). Tiger Census 2022: India's tiger population
 increased by 200 in last four years. *Down To Earth*.
 https://www.downtoearth.org.in/news/wildlife-biodiversity/tiger-census-2022-india-s-tiger-population-increased-by-200-in-last-four-years-88673
@@ -465,6 +516,7 @@ literature; check the claims in the 2022 census report, Qureshi et al.
 statements of the note. The author and the day are added; the
 cross-reference "Jhala et al. 2023" is now Qureshi et al. 2023.)*
 
+<!-- ref: paper -->
 Jhala, Y.V., Qureshi, Q., & Gopal, R. (Eds.). (2015). *The status of tigers,
 copredators & prey in India 2014*. National Tiger Conservation Authority, New
 Delhi, and Wildlife Institute of India, Dehradun. TR2015/021.
@@ -484,6 +536,7 @@ WII repository record of the link gives the three editors, the title with
 the cross-reference to a "2008–2019 series entry" (that entry is now four
 entries).)*
 
+<!-- ref: paper -->
 Johnsingh, A.J.T., Pillay, R., Raghunath, R., Osuri, A.M., & Madhusudan, M.D.
 (2009). Opportunities and challenges for tiger (*Panthera tigris*)
 conservation in the southern Western Ghats, India. Conference proceedings;
@@ -499,6 +552,7 @@ the entry gave "M., Anand" for Anand M. Osuri and did not name M.D.
 Madhusudan. The name of the proceedings is not on the record and was not
 found.)*
 
+<!-- ref: news -->
 News On Air (Akashvani). (2025, March 10). Madhya Pradesh to get its 9th
 Tiger Reserve today.
 https://www.newsonair.gov.in/madhya-pradesh-to-get-its-9th-tiger-reserve-with-inauguration-of-madhav-national-park/
@@ -510,6 +564,7 @@ literature, government broadcaster.)*
 the note said that the tigers "were released"; the article is of the
 morning of the inauguration and says that they will be released.)*
 
+<!-- ref: paper -->
 National Tiger Conservation Authority. *Dampa Tiger Reserve* (brief note).
 https://ntca.gov.in/assets/uploads/briefnote/dampa.pdf (accessed
 2026-10-04) · *(Low tiger density; connected with Thorang Wildlife Sanctuary
@@ -517,6 +572,7 @@ to the south-east and with the Sazek hill range of Bangladesh.)*
 *(Verified 2026-12-02: the PDF opens; its title is "Dampa Tiger Reserve";
 it gives the low tiger density and the two connections of the note.)*
 
+<!-- ref: news -->
 Cheema, S. (2024, November 21). Chhattisgarh's Guru Ghasidas-Tamor Pingla
 declared India's 56th and 3rd largest tiger reserve. *Outlook Traveller*.
 https://www.outlooktraveller.com/whats-new/chhattisgarhs-guru-ghasidas-tamor-pingla-declared-indias-56th-and-3rd-largest-tiger-reserve
@@ -527,6 +583,7 @@ the origin is the government notification release, not read.)*
 Cheema) and the date (21 November 2024) are on the page, and the statements
 of the note. The author and the day are added.)*
 
+<!-- ref: dup -->
 Qureshi, Q., et al. (2014). *Connecting Tiger Populations for Long-term
 Conservation* — see the full entry under "Tiger movement and landscape
 resistance (Decision 14)". Regional
@@ -550,6 +607,7 @@ central-India chapter did not open with a page fetch (client error); a
 search snippet of the same address shows the title of the report and a
 section "Ranthambore-Kuno-Madhav National Park".)*
 
+<!-- ref: paper -->
 Singh, S.K., Mishra, S., Aspi, J., Kvist, L., Nigam, P., Pandey, P., Sharma,
 R., & Goyal, S.P. (2015). Tigers of Sundarbans in India: is the population a
 separate conservation unit? *PLoS ONE*, 10(4), e0118846.
@@ -567,6 +625,7 @@ According to PubMed (PMID 26106892), the notice says that the article was
 republished on 28 May 2015 to replace Figs. 1–4, which were from a different
 article. The note above does not use the figures.)*
 
+<!-- ref: paper -->
 Tamil Nadu Forest Department. *Tiger reserves* (web page).
 https://forests.tn.gov.in/pages/view/TigerReserve (accessed 2026-10-04) ·
 *(The Periyar and Agasthyamalai parts were once contiguous and are now
@@ -577,6 +636,7 @@ literature, government page.)*
 the tiger reserves) and gives the Shencottah gap of 450 km² and the three
 barriers of the note.)*
 
+<!-- ref: news -->
 Mithawala, R. (2021, April 8). *Securing the Sahyadri-Konkan corridor*
 (web article). Wildlife Conservation Trust.
 https://www.wildlifeconservationtrust.org/securing-the-sahyadri-konkan-corridor/
@@ -591,6 +651,7 @@ entry with no author and no date; the note now follows the words of the
 article (it said "the one remaining connection from Sahyadri to the
 nearest tiger source population").)*
 
+<!-- ref: news -->
 Variyar, P. (2023, August 20). *Piecing together a threatened corridor and
 fates of large carnivores* (web article). Wildlife Conservation Trust.
 https://www.wildlifeconservationtrust.org/piecing-together-a-threatened-corridor-and-fates-of-large-carnivores/
@@ -601,6 +662,7 @@ the page opens; the title, the author (Purva Variyar) and the date (20
 August 2023) are on the page; the address is the canonical address of the
 page.)*
 
+<!-- ref: paper -->
 Wildlife Institute of India. *Management Effectiveness Evaluation of Tiger
 Reserves — reserve pages* (web portal, accessed 2026-10-04). Grey literature,
 government portal. *(Verified 2026-12-02: the five pages open; each
@@ -634,6 +696,7 @@ and Pench–Satpura.
 *All entries in this section were read from abstracts, web pages and search
 extracts on 2026-10-10. None was read in full.*
 
+<!-- ref: paper -->
 Carter, N., Killion, A., Easter, T., Brandt, J., & Ford, A. (2020). Road
 development in Asia: Assessing the range-wide risks to tigers. *Science
 Advances*, 6(18), eaaz9619. https://doi.org/10.1126/sciadv.aaz9619 · *(134,000
@@ -645,6 +708,7 @@ authors, the title, Science Advances 6(18), eaaz9619, the DOI; online 29
 April 2020; the figures of the note are in the abstract. PubMed shows no
 retraction type.)*
 
+<!-- ref: paper -->
 Cushman, S.A., Lewis, J.S., & Landguth, E.L. (2013). Evaluating the
 intersection of a regional wildlife connectivity network with highways.
 *Movement Ecology*, 1(1), 12. https://doi.org/10.1186/2051-3933-1-12 ·
@@ -656,6 +720,7 @@ Decision 20: path × highway as a method; `shared`.)* *(From the abstract.)*
 authors, the title, Movement Ecology 1(1), 12, the DOI; online 22 November
 2013. PubMed shows no retraction type. The issue is added.)*
 
+<!-- ref: software -->
 McRae, B.H. (2012). *Pinchpoint Mapper Connectivity Analysis Software*. The
 Nature Conservancy, Seattle, WA. Available at:
 www.circuitscape.org/linkagemapper · *(The tool that maps pinch points with
@@ -667,6 +732,7 @@ climate-gradient addendum of 2014, "McRae 2012a"): the author, the year,
 the title, the publisher and the web address (not opened). The user guide
 and the version were not read.)*
 
+<!-- ref: paper -->
 Pariwakam, M., Joshi, A., Navgire, S., & Vaidyanathan, S. (2018). *A Policy
 Framework for Connectivity Conservation and Smart Green Linear Infrastructure
 Development in the Central Indian and Eastern Ghats Tiger Landscape*
@@ -682,6 +748,7 @@ title, Volume 1, WCT, Mumbai. The year is from the address of the file
 (2018/11); the text that was read shows no year. The author list is
 complete now.)*
 
+<!-- ref: paper -->
 Washington Wildlife Habitat Connectivity Working Group (WHCWG). (2013).
 *Columbia Plateau Ecoregion Connectivity Analysis Addendum: Habitat
 Connectivity Centrality, Pinch-Points, and Barriers/Restoration Analyses*.
@@ -780,6 +847,7 @@ used in a search.
   the result (Bandipur); a documented crossing place can be a crossing that
   is not a pinch point (NH-44, Nagpur district).
 
+<!-- ref: news -->
 Bhardwaj, M. (2021, August 5). NH-169 highway widening will destroy the
 lion-tailed macaque habitat inside Kudremukh NP. *Green Minute*.
 https://greenminute.in/2021/08/05/nh-169-highway-widening-will-destroy-the-lion-tailed-macaque-habitat-inside-kudremukh-np/
@@ -789,6 +857,7 @@ ha of Kudremukh National Park. No mention of tigers. Grey literature.)*
 Bhardwaj) and the date (5 August 2021) are on the page, and the figures of
 the note (km 654 to 671; 10.42 ha); no mention of tigers.)*
 
+<!-- ref: paper -->
 Critical Ecosystem Partnership Fund (CEPF). (2013–2015). *Overcoming
 Barriers: Restoring Ecological Connectivity Across Linear Intrusions in the
 Shencottah Gap* (grant page; grantee: Foundation for Ecological Research,
@@ -801,6 +870,7 @@ project report was not read.)*
 dates (May 2013 to December 2015) are on the page; it gives the aim of the
 note and no highway number, district or species.)*
 
+<!-- ref: news -->
 Deccan Herald. (2021, January 7). Goa projects to hit Kali Tiger Reserve:
 study.
 https://www.deccanherald.com/india/goa-projects-to-hit-kali-tiger-reserve-study-936420.html
@@ -810,6 +880,7 @@ line. The study and its authors were not on the page. Grey literature.)*
 the date (7 January 2021) are on the page; the subtitle names the three
 projects of the note. The body text and the study were not on the page.)*
 
+<!-- ref: news -->
 Kulkarni, C. (2023, January 8). Greens worried over tunnel plan in Shiradi
 Ghat. *Deccan Herald*.
 https://www.deccanherald.com/amp/story/india/greens-worried-over-tunnel-plan-in-shiradi-ghat-1179105.html
@@ -822,6 +893,7 @@ an MP, not as the place of the road. Grey literature.)*
 that no district is named and that the 26 km stretch is widened to four
 lanes.)*
 
+<!-- ref: news -->
 Karmakar, S. (2026, January 18). Kaziranga corridor to ensure safe wildlife
 movement in national park, enhance connectivity. *Deccan Herald*.
 https://www.deccanherald.com/amp/story/india%2Fassam%2Fkaziranga-corridor-to-ensure-safe-wildlife-movement-in-national-park-enhance-connectivity-3866166
@@ -833,6 +905,7 @@ page opens; the headline, the author (Sumir Karmakar) and the date (18
 January 2026) are on the page, and the statements of the note. The author
 is added.)*
 
+<!-- ref: news -->
 Chandra, A. (2019, January 27). Uttarakhand elephant corridor: tuskers'
 troubles. *India Legal*.
 https://indialegallive.com/environment/uttarakhand-elephant-corridor-tuskers-troubles/
@@ -843,6 +916,7 @@ author (Atul Chandra) and the date (27 January 2019) are on the page, and
 the statements of the note. The title was taken from the URL before; it is
 now from the page. The author is added.)*
 
+<!-- ref: news -->
 KP IAS Academy. (2025, December 3). Eco-Bridges to Come Up in Asifabad to
 Prevent Wildlife Casualties.
 https://kpiasacademy.com/eco-bridges-to-come-up-in-asifabad-to-prevent-wildlife-casualties/
@@ -854,6 +928,7 @@ and the date (3 December 2025) are on the page, and the statements of the
 note: Goleti and Goyagaon on NH-363, tiger routes from Tadoba towards Kawal,
 three bridges proposed on the Rebena–Sirpur (T) railway line.)*
 
+<!-- ref: news -->
 Jain, A. (2019, June 21). SC Stays U'khand Govt's 'Illegal' Road
 Construction Work Inside Rajaji Tiger Reserve. *LiveLaw*.
 https://www.livelaw.in/amp/top-stories/sc-stays-illegal-road-construction-rajaji-tiger-reserve-145824
@@ -864,6 +939,7 @@ opens; the headline, the author (Akanksha Jain) and the date (21 June 2019)
 are on the page, and the statements of the note. The author and the day are
 added.)*
 
+<!-- ref: news -->
 James, S. (2022, February 8). Madras High Court Directs Implementation Of
 'Night Travel Ban' In Sathyamangalam Tiger Reserve To Prevent Roadkills.
 *LiveLaw*.
@@ -876,6 +952,7 @@ page.)* *(Verified 2026-12-02: the page opens; the headline, the author
 (Sebin James) and the date (8 February 2022) are on the page, and the
 statements of the note. The author and the day are added.)*
 
+<!-- ref: news -->
 Menon, A. (2019, November 8). Bandipur: Much ado about a highway. *Mongabay
 India*.
 https://india.mongabay.com/2019/11/bandipur-much-ado-about-a-highway/
@@ -889,6 +966,7 @@ in the core of the reserve. The author's name is from a reprint of the same
 text and photographs (The Bastion, Arathi Menon). The day, the night-ban
 hours and the figures of the 2004–2007 study were not seen again.)*
 
+<!-- ref: news -->
 NBM&CW. (2025, December 16). NHAI Implements India's First Red Marking Safety
 Zone on Highway Through Tiger Reserve.
 https://www.nbmcw.com/news/nhai-implements-indias-first-red-marking-safety-zone-on-highway-through-tiger-reserve.html
@@ -899,6 +977,7 @@ December 2025) are on the page, and the 25 underpasses on 11.96 km in
 Veerangana Durgavati Tiger Reserve; no author, no highway number and no
 district are on the page. The highway number is from The Aarch News.)*
 
+<!-- ref: news -->
 Pandey, K. (2019, February 14). Tadoba reserve: Tourism is good news, but
 infra projects bad. *Down To Earth*.
 https://www.downtoearth.org.in/wildlife-biodiversity/tadoba-reserve-tourism-is-good-news-but-infra-projects-bad-63238
@@ -909,6 +988,7 @@ literature.)*
 Pandey) and the date (14 February 2019) are on the page, and the two roads
 of the note; no highway numbers.)*
 
+<!-- ref: news -->
 Patil, N. (2020, July 30). The two tigers that make the case for India to
 protect its wildlife corridors. *The Wire Science*.
 https://science.thewire.in/environment/karnataka-tiger-dispersal-wildlife-corridors-western-ghats-hubballi-ankola-railway-line-fragment/
@@ -919,6 +999,7 @@ Patil) and the date (30 July 2020) are on the page, and the two tigers of
 the note.
 The title is added; the entry had a description in brackets.)*
 
+<!-- ref: news -->
 PTI. (2024a, August 5). Unchecked traffic seriously affecting wildlife in
 Sariska Tiger Reserve: Report. *ThePrint*.
 https://theprint.in/india/unchecked-traffic-seriously-affecting-wildlife-in-sariska-tiger-reserve-report/2208486/
@@ -930,6 +1011,7 @@ ThePrint names Gaurav Saini) and the date (5 August 2024) are on the page,
 and the statements of the note (the report of 22 July; the three roads to
 the Pandupole temple; a ban on private vehicles).)*
 
+<!-- ref: news -->
 PTI. (2024b, March 28). Centre gives green signal to road project in Andhra
 Pradesh tiger corridor. *The Week*.
 https://www.theweek.in/wire-updates/national/2024/03/28/des21-env-tiger-corridor.html
@@ -939,6 +1021,7 @@ corridor; three tunnels and seven viaducts. No district. Grey literature.)*
 the date (28 March 2024) are on the page, and the statements of the note;
 no district.)*
 
+<!-- ref: paper -->
 Saxena, A., & Habib, B. (2022). Crossing structure use in a tiger landscape,
 and implications for multi-species mitigation. *Transportation Research Part
 D: Transport and Environment*, 109, 103380.
@@ -958,6 +1041,7 @@ the volume.)*
 authors, Transportation Research Part D: Transport and Environment, volume
 109 (August 2022), article 103380. The paper was not read.)*
 
+<!-- ref: news -->
 Srivastava, K. (2019, May 7). Indo-Nepal border road rides roughshod on Uttar
 Pradesh wildlife habitat. *Mongabay India*.
 https://india.mongabay.com/2019/05/indo-nepal-border-road-rides-roughshod-on-uttar-pradesh-wildlife-habitat/
@@ -969,6 +1053,7 @@ Mongabay India: the title, the author (Kanchan Srivastava), the date (7 May
 2019), 1,715 km, 574 km in Uttar Pradesh with 302 km on forest land, and
 the seven districts. A page fetch goes to a redirect loop.)*
 
+<!-- ref: news -->
 The Aarch News. (2025, December 13). Madhya Pradesh Unveils Red-Chequered
 Highway to Enhance Connectivity and Protect Wildlife.
 https://theaarchnews.com/infrastructure-news/madhya-pradesh-red-chequered-highway/
@@ -977,6 +1062,7 @@ https://theaarchnews.com/infrastructure-news/madhya-pradesh-red-chequered-highwa
 and the date (13 December 2025) are on the page, and the 11.96 km
 Hiran–Sindoor section of NH 45, Bhopal–Jabalpur.)*
 
+<!-- ref: news -->
 The Telegraph (North East). (2010, August 21). Road work threat to wildlife.
 Through India Environment Portal:
 https://indiaenvironmentportal.org.in/news-clippings/road-work-threat-to-wildlife
@@ -986,6 +1072,7 @@ https://indiaenvironmentportal.org.in/news-clippings/road-work-threat-to-wildlif
 and the date (21/08/2010) are on the page; no author; the road, the
 elephant reserve and the buffer of Nameri are named, and no species.)*
 
+<!-- ref: dup -->
 Times of India (Nagpur). (2015, November 1). NH6, NH7 cut tiger corridors with
 highest movement: Study. Through India Environment Portal:
 https://www.indiaenvironmentportal.org.in/news-clippings/nh6-nh7-cut-tiger-corridors-with-highest-movement-study
@@ -997,6 +1084,7 @@ paper.)*
 *(Verified 2026-12-01 in batch 2, under "Week-10 path extremes": the same
 clipping; the site lists it one time (rg1).)*
 
+<!-- ref: dup -->
 Variyar, P. (2023, August 20). Piecing together a threatened corridor and
 fates of large carnivores. Wildlife Conservation Trust.
 https://www.wildlifeconservationtrust.org/piecing-together-a-threatened-corridor-and-fates-of-large-carnivores/
@@ -1006,6 +1094,7 @@ under "Week-11 network". Corrected: the entry gave "n.d." and "no date on
 the page"; the page gives 20 August 2023. The address is now the canonical
 address of the page (was .../?p=9067).)*
 
+<!-- ref: paper -->
 WWF-India. (2014). *Monitoring of tiger and associated species — Kosi river
 corridor, Uttarakhand, India*. Through India Environment Portal:
 https://indiaenvironmentportal.org.in/reports-and-documents/monitoring-of-tiger-and-associated-species-kosi-river-corridor-uttarakhand-india
@@ -1021,6 +1110,7 @@ note.)*
 file and search extracts on 2026-10-11, except where an entry gives another
 date. No paper was read in full.*
 
+<!-- ref: paper -->
 Barber, R.A., Ball, S.G., Morris, R.K.A., & Gilbert, F. (2022). Target-group
 backgrounds prove effective at correcting sampling bias in Maxent models.
 *Diversity and Distributions*, 28(1), 128–141.
@@ -1035,6 +1125,7 @@ tell users to check that a model is ecologically plausible. Decision 5.)*
 the University of Nottingham: the four authors, the title, Diversity and
 Distributions 28(1), 128–141, the DOI; online 19 November 2021.)*
 
+<!-- ref: paper -->
 Gábor, L., Jetz, W., Lu, M., Rocchini, D., Cord, A., Malavasi, M.,
 Zarzo-Arias, A., Barták, V., & Moudrý, V. (2022). Positional errors in
 species distribution modelling are not overcome by the coarser grains of
@@ -1051,6 +1142,7 @@ the first page of the article PDF (University of Bologna): the nine
 authors, the title, Methods in Ecology and Evolution 13(10), 2289–2302, the
 DOI; the Dryad page of the data opens.)*
 
+<!-- ref: data -->
 GBIF.org. *Bengal Tiger (Panthera tigris) Sighting based on Photographs from
 Facebook in India*. Occurrence dataset, key
 `ff8a7785-27c8-4162-907e-658e28a09ba1` (Nature Mates-Nature Club; CC0).
@@ -1065,6 +1157,7 @@ pending Week-14 item.)* *(Registry entry, read 2026-10-11 and 2026-10-17.)*
 Club). The publisher name is not in the record (a key only). The
 description does not say how a position was given to a photograph.)*
 
+<!-- ref: data -->
 GBIF.org. *Mammal occurrence in rainforest fragments of the Valparai Plateau
 and Anamalai Tiger Reserve, Western Ghats, India (2005-06)*. Occurrence
 dataset, key `3732112e-848c-4fcc-b62d-e5acb9d12099` (CC BY 4.0).
@@ -1077,6 +1170,7 @@ from the name of a place, with a coordinate uncertainty in metres. Decision
 (sampling event), the licence (CC BY 4.0) and the text on positions of the
 note.)*
 
+<!-- ref: data -->
 GBIF.org. *Camera trap database of Tiger from Rajaji National Park,
 Uttarakhand*. Occurrence dataset, key `e61455a4-352d-4c55-83ea-dbca254e3b29`
 (CC BY-NC 4.0).
@@ -1091,6 +1185,7 @@ the Wildlife Institute of India.)*
 Institute of India), the about 305 records, and the text on degraded
 positions of the note.)*
 
+<!-- ref: software -->
 GBIF Secretariat. *Date and time interpretation*. GBIF technical
 documentation.
 https://techdocs.gbif.org/en/data-processing/temporal-interpretation · *(If
@@ -1105,6 +1200,7 @@ interpretation"); it gives the two flags and the rule of the note; its
 examples of a mismatch are for the month, the day and the day of the year,
 and none is for the year.)*
 
+<!-- ref: software -->
 GBIF Secretariat. *Occurrence download formats*. GBIF technical
 documentation. https://techdocs.gbif.org/en/data-use/download-formats ·
 *(The field list of the simple format: it has `issue`, `occurrenceStatus`,
@@ -1116,6 +1212,7 @@ formats"); the simple format has the eight fields of the note, and
 `informationWithheld` and `dataGeneralizations` are in the Darwin Core
 Archive only. The page was read up to about half of its length.)*
 
+<!-- ref: software -->
 GBIF Secretariat. *Occurrence issues and flags*. GBIF technical
 documentation.
 https://techdocs.gbif.org/en/data-use/occurrence-issues-and-flags · *(The
@@ -1125,6 +1222,7 @@ does not say which flags `hasGeospatialIssue` uses.)* *(Web page.)*
 flags"); it lists the coordinate flags with their meanings; it does not
 name `hasGeospatialIssue`.)*
 
+<!-- ref: forum -->
 iNaturalist community forum. "Obscured polygons and rgbif?"
 https://forum.inaturalist.org/t/obscured-polygons-and-rgbif/47092 ; "Common
 birds being newly set to 'obscured' recently"
@@ -1148,6 +1246,7 @@ lets a curator change it. The third topic (first post 24 November 2020,
 bobby23) says that all living *Panthera* species are obscured. Forum posts
 of users; rf1 group.)*
 
+<!-- ref: data -->
 iNaturalist contributors, iNaturalist. (2026). *iNaturalist Research-grade
 Observations*. iNaturalist.org. Occurrence dataset.
 https://doi.org/10.15468/ab3s5x · *(GBIF dataset key
@@ -1156,6 +1255,7 @@ https://doi.org/10.15468/ab3s5x · *(GBIF dataset key
 *(Verified 2026-12-02: the GBIF registry API: the title, the DOI and the
 citation text of the entry. The licence list in the record is blank.)*
 
+<!-- ref: dup -->
 Phillips, S.J. *maxnet: Fitting 'Maxent' Species Distribution Models with
 'glmnet'*. R package. Source file `R/maxnet.formula.R`,
 https://github.com/mrmaxent/maxnet · *(The default feature classes by the
@@ -1166,6 +1266,7 @@ branch, read 2026-10-11.)*
 0.1.4 (the CRAN mirror on GitHub) give the same four default classes. The
 note said that the package was not in `renv.lock`; it is now (0.1.4).)*
 
+<!-- ref: paper -->
 Phillips, S.J., Dudík, M., Elith, J., Graham, C.H., Lehmann, A., Leathwick,
 J., & Ferrier, S. (2009). Sample selection bias and presence-only
 distribution models: implications for background and pseudo-absence data.
@@ -1179,6 +1280,7 @@ authors, the title, Ecological Applications 19(1), 181–197, the DOI; the 226
 species and the words of the note are in the abstract. PubMed shows no
 retraction type.)*
 
+<!-- ref: paper -->
 van Proosdij, A.S.J., Sosef, M.S.M., Wieringa, J.J., & Raes, N. (2016).
 Minimum required number of specimen records to develop accurate species
 distribution models. *Ecography*, 39(6), 542–552.
@@ -1191,6 +1293,7 @@ article) and two citation index records: the four authors, the title,
 Ecography 39(6), 542–552, the DOI; online 30 May 2015. The four minimum
 sizes of the note are in the abstract.)*
 
+<!-- ref: paper -->
 Zizka, A., Silvestro, D., Andermann, T., Azevedo, J., Duarte Ritter, C.,
 Edler, D., Farooq, H., Herdean, A., Ariza, M., Scharn, R., Svantesson, S.,
 Wengström, N., Zizka, V., & Antonelli, A. (2019). CoordinateCleaner:
@@ -1212,6 +1315,7 @@ Methods in Ecology and Evolution 10(5), 744–751, the DOI.)*
 and documentation pages on 2026-10-17. No paper was read in full. Barber et
 al. (2022) and Phillips et al. (2009) are in the section above.*
 
+<!-- ref: software -->
 Baddeley, A., Turner, R., and contributors. *spatstat.explore: Exploratory
 Data Analysis for the 'spatstat' Family*. R package. Help page
 `density.ppp`.
@@ -1227,6 +1331,7 @@ deviation of the kernel; the default edge correction divides by the
 convolution of the kernel with the window, the method of Diggle (1985).
 The page gives no support radius for the quartic kernel.)*
 
+<!-- ref: paper -->
 Census of India 2011, as given in: Central Bureau of Health Intelligence
 (2018). *National Health Profile 2018*. Ministry of Health and Family
 Welfare, Government of India.
@@ -1240,6 +1345,7 @@ distribution of Districts, Sub-Districts, Towns and Villages in India,
 2011"); the India row gives the two counts of the note, with Census 2011
 as the source.)*
 
+<!-- ref: paper -->
 Diggle, P. (1985). A kernel method for smoothing point process data.
 *Journal of the Royal Statistical Society, Series C (Applied Statistics)*,
 34(2), 138–147. https://doi.org/10.2307/2347366 · *(A kernel estimate of
@@ -1250,6 +1356,7 @@ the author, the title, the journal, 34(2), 138–147, June 1985. The DOI
 exists (the handle record of doi.org) and resolves to the JSTOR page
 2347366.)*
 
+<!-- ref: software -->
 Esri. *How Kernel Density works*. ArcGIS Desktop 10.7 documentation.
 https://desktop.arcgis.com/en/arcmap/10.7/tools/spatial-analyst-toolbox/how-kernel-density-works.htm
 · *(The tool uses the quartic kernel of Silverman (1986, p. 76, equation
@@ -1262,6 +1369,7 @@ it cites Silverman (1986, p. 76, equation 4.5) for the quartic kernel and
 scales the output so that its integral is the number of points; it does
 not name an edge correction.)*
 
+<!-- ref: paper -->
 Fourcade, Y., Engler, J.O., Rödder, D., & Secondi, J. (2014). Mapping
 species distributions with MAXENT using a geographically biased sample of
 presence data: a performance assessment of methods for correcting sampling
@@ -1276,6 +1384,7 @@ authors, the title, PLoS ONE 9(5), e97122, the DOI; online 12 May 2014. The
 abstract gives systematic sampling of the records as the most consistent
 method. PubMed shows no retraction type.)*
 
+<!-- ref: paper -->
 Kramer-Schadt, S., Niedballa, J., Pilgrim, J.D., Schröder, B., Lindenborn,
 J., Reinfelder, V., Stillfried, M., Heckmann, I., Scharf, A.K., Augeri,
 D.M., Cheyne, S.M., Hearn, A.J., Ross, J., Macdonald, D.W., Mathai, J.,
@@ -1293,6 +1402,7 @@ Diversity and Distributions 19(11), 1366–1379, the DOI. The names in the
 records that were read agree with the author list; no record showed the
 full list in one place.)*
 
+<!-- ref: paper -->
 Ranc, N., Santini, L., Rondinini, C., Boitani, L., Poitevin, F.,
 Angerbjörn, A., & Maiorano, L. (2017). Performance tradeoffs in
 target-group bias correction for species distribution models.
@@ -1305,6 +1415,7 @@ first page of the author version (Harvard): the seven authors, the title,
 Ecography 40(9), 1076–1087, the DOI. The volume, the issue and the pages
 are added.)*
 
+<!-- ref: paper -->
 Silverman, B.W. (1986). *Density Estimation for Statistics and Data
 Analysis*. Chapman and Hall, London. Monographs on Statistics and Applied
 Probability 26. · *(The quartic kernel, p. 76, equation 4.5,
@@ -1313,6 +1424,7 @@ as the Esri page cites it. Decision 22 point 5.)* *(Not read.)*
 and Hall, London, 1986, the series and its number 26, ix + 175 pages. The
 book was not read; page 76 is as the Esri page cites it.)*
 
+<!-- ref: paper -->
 Warton, D.I., Renner, I.W., & Ramp, D. (2013). Model-based control of
 observer bias for the analysis of presence-only data in ecology. *PLoS
 ONE*, 8(11), e79168. https://doi.org/10.1371/journal.pone.0079168 ·
@@ -1333,6 +1445,7 @@ records, abstracts, documentation pages, forum posts and one source file.
 No paper was read in full. Gábor et al. (2022), Phillips et al. (2009),
 Barber et al. (2022) and Ranc et al. (2017) are in the sections above.*
 
+<!-- ref: paper -->
 Botella, C., Joly, A., Monestiez, P., Bonnet, P., & Munoz, F. (2020). Bias
 in presence-only niche models related to sampling effort and species
 niches: Lessons for background point selection. *PLoS ONE*, 15(5),
@@ -1348,6 +1461,7 @@ authors, the title, PLoS ONE 15(5), e0232078, the DOI (added); online 20
 May 2020; the two statements of the note are in the abstract. PubMed shows
 no retraction type.)*
 
+<!-- ref: paper -->
 Guisan, A., Graham, C.H., Elith, J., Huettmann, F., Dudík, M., Ferrier, S.,
 Hijmans, R., Lehmann, A., Li, J., Lohmann, L.G., Loiselle, B., Manion, G.,
 Moritz, C., Nakamura, M., Nakazawa, Y., Overton, J.McC., Peterson, A.T.,
@@ -1368,6 +1482,7 @@ parts), the 50 species, the five regions, the 10 methods and the words of
 the note. The DOI (added) exists (the handle record of doi.org) and
 resolves to the page of the publisher.)*
 
+<!-- ref: software -->
 iNaturalist. *How does iNaturalist protect the locations of sensitive
 species?* Help page.
 https://help.inaturalist.org/en/support/solutions/articles/151000233080-how-does-inaturalist-protect-the-locations-of-sensitive-species-
@@ -1380,6 +1495,7 @@ through a summary.)*
 the random point in a 0.2 × 0.2 degree rectangle and the automatic
 obscuring; no IUCN rule; it does not say whether the grid is fixed.)*
 
+<!-- ref: software -->
 iNaturalist. *app/models/observation.rb*. Source code of the iNaturalist web
 application. https://github.com/inaturalist/inaturalist (branch `main`,
 commit `0e15a4a4bd64b914672be1e4e6492c272a79fa9a`) · *(The constant
@@ -1398,6 +1514,7 @@ and the diagonal of the cell, as in the note. A comment in the code calls
 the result the south-west corner; the code gives the centre. About three
 quarters of the file was read.)*
 
+<!-- ref: forum -->
 iNaturalist community forum. "Replicating geoprivacy polygons in GIS."
 https://forum.inaturalist.org/t/replicating-geoprivacy-polygons-in-gis/36905
 · *(A user writes that obscuration uses the 0.2 × 0.2 degree grid rectangle
@@ -1409,6 +1526,7 @@ user is jdmore, not marked as staff; the reply of 2 November 2022 gives the
 random point as a belief. The note now says this. Forum posts of users;
 rf1 group. The source code of the entry above confirms the rule.)*
 
+<!-- ref: software -->
 Phillips, S.J. *maxnet: Fitting 'Maxent' Species Distribution Models with
 'glmnet'*. Version 0.1.4. Reference manual, CRAN.
 https://cran.r-project.org/web/packages/maxnet/refman/maxnet.html ·
@@ -1428,6 +1546,7 @@ records, abstracts, package help pages and source files, or are given as
 another source cites them (marked). No paper was read in full. Phillips et
 al. (2009) and Warton et al. (2013) are in the sections above.*
 
+<!-- ref: paper -->
 Dormann, C.F., Elith, J., Bacher, S., Buchmann, C., Carl, G., Carré, G.,
 Marquéz, J.R.G., Gruber, B., Lafourcade, B., Leitão, P.J., Münkemüller, T.,
 McClean, C., Osborne, P.E., Reineking, B., Schröder, B., Skidmore, A.K.,
@@ -1442,6 +1561,7 @@ k1.)* *(From the repository record and the abstract.)*
 Macquarie University and the University of Twente: the eighteen authors,
 the title, Ecography 36(1), 27–46, the DOI.)*
 
+<!-- ref: software -->
 ecospat (R package), version 3.4. Help page `ecospat.boyce`: "Calculate
 Boyce Index". https://rdocumentation.org/packages/ecospat/versions/3.4/topics/ecospat.boyce
 and https://rdrr.io/pkg/ecospat/man/ecospat.boyce.html · *(Usage
@@ -1456,6 +1576,7 @@ used.)* *(Help page, read 2026-10-25 through a summary of the fetch tool.)*
 to version 4.1.3 as the current one); the usage line and the text on
 `rm.duplicate` are as in the note.)*
 
+<!-- ref: software -->
 ENMeval (R package). Help page `aic.maxent`: "Calculate AICc from Maxent
 model prediction". https://rdrr.io/cran/ENMeval/man/aic.maxent.html · *(The
 raw predictions are scaled so that all cells of the study extent sum to 1;
@@ -1466,6 +1587,7 @@ value if K exceeds n. Decision 24 f3.)* *(Help page.)*
 of the study extent is given), LL, K and the result `NA` when K exceeds n.
 The page shows no version number.)*
 
+<!-- ref: software -->
 ENMeval (R package), version 0.1.0. Help page `ENMevaluate`.
 https://rdocumentation.org/packages/ENMeval/versions/0.1.0/topics/ENMevaluate
 · *(The "block" partition: four bins cut by lines of latitude and longitude
@@ -1477,6 +1599,7 @@ points to version 2.0.6 as the current one); it gives the "block"
 partition, OR10 and ORmin, and the two references with journal, volume and
 pages.)*
 
+<!-- ref: paper -->
 Hirzel, A.H., Le Lay, G., Helfer, V., Randin, C., & Guisan, A. (2006).
 Evaluating the ability of habitat suitability models to predict species
 presences. *Ecological Modelling*, 199(2), 142–152.
@@ -1492,6 +1615,7 @@ authors, the title, Ecological Modelling 199, 142–152, 2006, the DOI
 (added). The issue is 2 in the Basel and Crossref records and 1 in the
 record of the University of Lausanne; the entry gives 2.)*
 
+<!-- ref: software -->
 Phillips, S.J. *maxnet*. Source files `R/maxnet.R`, `R/maxnet.formula.R`,
 `R/maxnet.default.regularization.R`, `R/predict.maxnet.R`, master branch.
 https://github.com/mrmaxent/maxnet · *(`addsamplestobackground = T` adds
@@ -1517,6 +1641,7 @@ presence rows 1); the object holds `betas`, `alpha`, `entropy`,
 `penalty.factor`, `featuremins` and `featuremaxs`, `varmin` and `varmax`,
 `samplemeans` and `levels`. The same as the note.)*
 
+<!-- ref: paper -->
 Radosavljevic, A., & Anderson, R.P. (2014). Making better Maxent models of
 species distributions: complexity, overfitting and evaluation. *Journal of
 Biogeography*, 41(4), 629–643. https://doi.org/10.1111/jbi.12227 · *(Decision 24, reason for f3: the default
@@ -1527,6 +1652,7 @@ records: the two authors, the title, Journal of Biogeography 41(4),
 629–643, April 2014 (online 6 December 2013), the DOI. The issue and the
 DOI are added.)*
 
+<!-- ref: paper -->
 Roberts, D.R., Bahn, V., Ciuti, S., Boyce, M.S., Elith, J.,
 Guillera-Arroita, G., Hauenstein, S., Lahoz-Monfort, J.J., Schröder, B.,
 Thuiller, W., Warton, D.I., Wintle, B.A., Hartig, F., & Dormann, C.F.
@@ -1541,6 +1667,7 @@ v1.)* *(From the repository record and the abstract.)*
 Freiburg), the Regensburg record and two library records: the fourteen
 authors, the title, Ecography 40(8), 913–929, the DOI (added).)*
 
+<!-- ref: paper -->
 Valavi, R., Elith, J., Lahoz-Monfort, J.J., & Guillera-Arroita, G. (2019).
 blockCV: An R package for generating spatially or environmentally separated
 folds for k-fold cross-validation of species distribution models. *Methods
@@ -1554,6 +1681,7 @@ record of the University of Melbourne and a British Library record: the
 four authors, the title, Methods in Ecology and Evolution 10(2), 225–232,
 the DOI.)*
 
+<!-- ref: paper -->
 Warren, D.L., & Seifert, S.N. (2011). Ecological niche modeling in Maxent:
 the importance of model complexity and the performance of model selection
 criteria. *Ecological Applications*, 21(2), 335–342.
@@ -1573,6 +1701,7 @@ al. (2006) and the `maxnet` source files are in the section "Model settings
 (Decision 24)"; the `maxnet` reference manual is in the section "Model at a
 coarser grain (Decision 23)".*
 
+<!-- ref: paper -->
 Brewer, C.A., & Pickle, L. (2002). Evaluation of methods for classifying
 epidemiological data on choropleth maps in series. *Annals of the
 Association of American Geographers*, 92(4), 662–681.
@@ -1591,6 +1720,7 @@ Association of American Geographers 92(4), 662–681, December 2002, the
 DOI; seven methods, 56 subjects and the result for quantiles are in the
 abstract.)*
 
+<!-- ref: paper -->
 Elith, J., Kearney, M., & Phillips, S. (2010). The art of modelling
 range-shifting species. *Methods in Ecology and Evolution*, 1(4), 330–342.
 https://doi.org/10.1111/j.2041-210X.2010.00036.x · *(The multivariate
@@ -1610,6 +1740,7 @@ record: the three authors, the title, Methods in Ecology and Evolution
 1(4), 330–342, the DOI. Corrected: the note gave the reading of a negative
 value as words of the paper; they are words of the GRASS page.)*
 
+<!-- ref: paper -->
 Gilmartin, P., & Shelton, E. (1990). Choropleth maps on high resolution
 CRTs: the effects of number of classes and hue on communication.
 *Cartographica*, 26(2), 40–52. https://core.ac.uk/download/149235946.pdf ·
@@ -1625,6 +1756,7 @@ not read; Lei et al. (2023) cite Evans differently, see below.)*
 authors and the citation line "Cartographica, v. 26(2): 40-52" are on the
 first page.)*
 
+<!-- ref: paper -->
 Hastie, T., & Fithian, W. (2013). Inference from presence-only data; the
 ongoing controversy. *Ecography*, 36(8), 864–867.
 https://doi.org/10.1111/j.1600-0587.2013.00321.x · *(From presence-only
@@ -1636,6 +1768,7 @@ extract of the PMC author manuscript, PMC4258395.)*
 the title, Ecography 36(8), 864–867, the DOI; the quoted sentence is in the
 abstract. PubMed shows no retraction type.)*
 
+<!-- ref: paper -->
 Hirzel, A.H., Le Lay, G., Helfer, V., Randin, C., & Guisan, A. (2007).
 *Evaluating presence-only habitat-suitability models.* Poster, ECEM 2007.
 https://www.unil.ch/biomapper/Download/Hirzel-PresenceOnlyEvaluation-ECEM-2007.pdf
@@ -1649,8 +1782,11 @@ al. (2006), section "Model settings (Decision 24)".)*
 and the five authors. The year and the meeting (ECEM 2007) are from the
 name of the file only.)*
 
+<!-- ref: paper -->
 Lei, F., Fan, A., MacEachren, A.M., & Maciejewski, R. (2023). GeoLinter: a
-linting framework for choropleth maps. arXiv:2310.13707. https://arxiv.org/pdf/2310.13707 · *(For simple
+linting framework for choropleth maps. arXiv:2310.13707. https://arxiv.org/pdf/2310.13707 ·
+Published version: *IEEE Transactions on Visualization and Computer
+Graphics*, 30(2), 1592–1607 (2024). https://doi.org/10.1109/TVCG.2023.3322372 · *(For simple
 maps, "cartographers generally recommend that the number of classes is
 confined between three (3) to seven (7)", citing the textbook of Slocum et
 al.; in line with Miller's 7 ± 2; "Evans [20] recommends that five or
@@ -1665,7 +1801,10 @@ list is complete now.)*
 *(rc1, 2026-12-03: Crossref gives the published version of the DOI: IEEE
 Transactions on Visualization and Computer Graphics, 30(2), 1592–1607
 (2024), four authors, the same title. Cite that version on the site.)*
+*(2026-12-04, rl2 of task 21.5: the published version is added to the
+citation, so that the list of the site gives it.)*
 
+<!-- ref: forum -->
 Maxent user group (Google group "Maxent"). A thread on how to read the
 cloglog output. https://groups.google.com/g/maxent/c/f8t5VvHtzII ·
 *(Users ask how to read cloglog output. One answer: "refer to cloglog or logistic transformations
@@ -1677,6 +1816,7 @@ label.)* *(User-group posts. Not a source to cite on the site.)*
 output" (first post 18 September 2017); the answer is by Jamie M. Kass, 25
 May 2019, and gives the advice of the note. rf1 group.)*
 
+<!-- ref: software -->
 Phillips, S.J. (2017). *A Brief Tutorial on Maxent.*
 https://biodiversityinformatics.amnh.org/open_source/maxent/Maxent_tutorial2017.pdf
 · *(The four output formats "are all monotonically related, but they are
@@ -1693,6 +1833,7 @@ tutorial.)*
 Steven J. Phillips); the four statements of the note, the one on 0.63
 included, are in the text.)*
 
+<!-- ref: paper -->
 Phillips, S.J., Anderson, R.P., Dudík, M., Schapire, R.E., & Blair, M.E.
 (2017). Opening the black box: an open-source release of Maxent.
 *Ecography*, 40(7), 887–893. https://doi.org/10.1111/ecog.03049 · *(The
@@ -1704,6 +1845,7 @@ Decision 25 a1.)* *(From the repository record and the abstract.)*
 NSF public access repository, and the appendix page of Ecography: the five
 authors, the title, Ecography 40(7), 887–893, July 2017, the DOI.)*
 
+<!-- ref: paper -->
 Phillips, S.J., & Elith, J. (2013). On estimating probability of presence
 from use–availability or presence–background data. *Ecology*, 94(6),
 1409–1419. https://doi.org/10.1890/12-1520.1 · *(A simulation with seven
@@ -1717,6 +1859,7 @@ authors, the title, Ecology 94(6), 1409–1419, June 2013, the DOI; the
 seven species and the quoted words are in the abstract. PubMed shows no
 retraction type.)*
 
+<!-- ref: dup -->
 Phillips, S.J. *maxnet*, version 0.1.4. Reference manual: `predict.maxnet`
 and the model object. https://stat.ethz.ch/CRAN/web/packages/maxnet/refman/maxnet.html
 and https://atsa-es.r-universe.dev/maxnet/maxnet.pdf · *(`predict(object,
@@ -1740,6 +1883,7 @@ repository record, and the reference list of the PySAL `esda` package
 on the site. Phillips et al. (2009) is in the section "Occurrence cleaning
 (Decision 21)".*
 
+<!-- ref: paper -->
 Anselin, L. (2023). *An Introduction to Spatial Data Science with GeoDa*
 (online book, volume 1), §16.5 "Significance and interpretation".
 https://lanselin.github.io/introbook_vol1/sigandinterpretation.html ·
@@ -1757,6 +1901,7 @@ Interpretation" of the book); the four quoted sentences are on the page.
 The limit for n > 1000 is for α = 0.01 and the largest number of
 permutations of GeoDa, 99,999.)*
 
+<!-- ref: paper -->
 Anselin, L., & Li, X. (2019). Operational local join count statistics for
 cluster detection. *Journal of Geographical Systems*, 21(2), 189–210.
 https://doi.org/10.1007/s10109-019-00299-x ·
@@ -1773,6 +1918,7 @@ was not read.)*
 the title, Journal of Geographical Systems 21(2), 189–210, the DOI; online
 2 May 2019. PubMed shows no retraction type.)*
 
+<!-- ref: paper -->
 Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery
 rate: a practical and powerful approach to multiple testing. *Journal of
 the Royal Statistical Society, Series B (Methodological)*, 57(1), 289–300.
@@ -1787,6 +1933,7 @@ and the DOI are added. Older citations give 10.2307/2346101 as a JSTOR
 DOI; corrected by rc1 (2026-12-03): no DOI agency knows it, so it is not a
 DOI.)*
 
+<!-- ref: paper -->
 Benjamini, Y., & Yekutieli, D. (2001). The control of the false discovery
 rate in multiple testing under dependency. *The Annals of Statistics*,
 29(4), 1165–1188. https://doi.org/10.1214/aos/1013699998 ·
@@ -1800,6 +1947,7 @@ article PDF: the two authors, the title, The Annals of Statistics 29(4),
 Benjamini–Hochberg procedure controls the false discovery rate under
 positive regression dependency on the true null hypotheses.)*
 
+<!-- ref: forum -->
 Bivand, R. (2024, 4 July). Re: Seeking guidance for best application of
 spdep localG_perm. R-sig-Geo mailing list.
 https://stat.ethz.ch/pipermail/r-sig-geo/2024-July/029449.html · *(For a
@@ -1815,6 +1963,7 @@ the address 029450 and said that it was the message that starts the
 thread; 029450 is a reply of 8 July 2024 by the user who started the thread
 that quotes the message of Bivand, and the thread starts at 029447. rf1 group.)*
 
+<!-- ref: paper -->
 Caldas de Castro, M., & Singer, B.H. (2006). Controlling the false
 discovery rate: a new application to account for multiple and dependent
 tests in local statistics of spatial association. *Geographical Analysis*,
@@ -1827,6 +1976,7 @@ documentation (Geographical Analysis 38(2), 180–208, April 2006). The DOI
 exists (the handle record of doi.org) and resolves to the page of the
 publisher.)*
 
+<!-- ref: paper -->
 Clopper, C. J., & Pearson, E. S. (1934). The use of confidence or fiducial
 limits illustrated in the case of the binomial. *Biometrika*, 26(4),
 404–413. https://doi.org/10.2307/2331986 · *(The help page of
@@ -1841,6 +1991,7 @@ read.)*
 the two authors, the title, Biometrika 26(4), 404–413, December 1934, the
 DOI.)*
 
+<!-- ref: software -->
 Esri. How Hot Spot Analysis (Getis-Ord Gi\*) works. ArcGIS Pro
 documentation.
 https://pro.arcgis.com/en/pro-app/tool-reference/spatial-statistics/h-how-hot-spot-analysis-getis-ord-gi-spatial-stati.htm
@@ -1853,6 +2004,7 @@ software version of the page was not recorded.)*
 *(Verified 2026-12-02: the page opens (the title of the entry); the three
 quoted sentences are on the page. The page shows no software version.)*
 
+<!-- ref: paper -->
 Getis, A., & Ord, J.K. (1992). The analysis of spatial association by use
 of distance statistics. *Geographical Analysis*, 24(3), 189–206.
 https://doi.org/10.1111/j.1538-4632.1992.tb00261.x · *(The G statistics,
@@ -1863,6 +2015,7 @@ list only; the paper was not read.)*
 of the PySAL `esda` documentation (pages 189–206, the DOI). The DOI exists
 (the handle record of doi.org).)*
 
+<!-- ref: paper -->
 Ord, J.K., & Getis, A. (1995). Local spatial autocorrelation statistics:
 distributional issues and an application. *Geographical Analysis*, 27(4),
 286–306. https://doi.org/10.1111/j.1538-4632.1995.tb00912.x · *(The
@@ -1876,6 +2029,7 @@ replacement.)*
 Analysis 27, 286–306) and an abstract record. The DOI exists (the handle
 record of doi.org). The issue (4) was not seen on a record.)*
 
+<!-- ref: software -->
 *sfdep*, version 0.2.4. Reference manual: `local_gstar`,
 `local_gstar_perm`.
 https://search.r-project.org/CRAN/refmans/sfdep/html/local_gstar.html ·
@@ -1893,6 +2047,7 @@ the text on `p_folded_sim` are as in the note; no author on the page.)*
 (through a fetch tool) and the CRAN page of the package. The paper was not
 read in full. Verify each entry before it is cited on the site.*
 
+<!-- ref: software -->
 Garnier, S., Ross, N., Rudis, B., Sciaini, M., Camargo, A. P., & Scherer,
 C. *viridisLite: Colorblind-Friendly Color Maps (Lite Version)*. R package.
 https://doi.org/10.32614/CRAN.package.viridisLite · *(The palette of
@@ -1904,6 +2059,7 @@ search snippets of CRAN and its mirrors (the CRAN host refuses the fetch
 tool): version 0.4.3, published 2026-02-04, is still the current version;
 the six authors and the DOI are as above.)*
 
+<!-- ref: paper -->
 Machado, G. M., Oliveira, M. M., & Fernandes, L. A. F. (2009). A
 physiologically-based model for simulation of color vision deficiency.
 *IEEE Transactions on Visualization and Computer Graphics*, 15(6),
@@ -1929,6 +2085,7 @@ al. (2014) (the full report) and Dutta et al. (2016) are in the section
 "Tiger movement and landscape resistance (Decision 14)"; Savary et al.
 (2022) is in "Path comparison (Decision 18)".*
 
+<!-- ref: paper -->
 Carroll, K.A., Hansen, A.J., Inman, R.M., Lawrence, R.L., & Hoegh, A.B.
 (2020). Testing landscape resistance layers and modeling connectivity for
 wolverines in the western United States. *Global Ecology and
@@ -1947,6 +2104,7 @@ the doi.org handle record sends it to the same ScienceDirect item
 a fetch tool, a summary). The other five values of c were not seen
 again.)*
 
+<!-- ref: paper -->
 Chandra, A.K., Raghavan, P., Ruzzo, W.L., Smolensky, R., & Tiwari, P.
 (1996). The electrical resistance of a graph captures its commute and cover
 times. *Computational Complexity*, 6(4), 312–340.
@@ -1960,6 +2118,7 @@ title, the five authors, volume 6, pages 312–340, the print date December
 library record gives issue 4 (with the year 1997). The paper was not
 read.)*
 
+<!-- ref: software -->
 Circuitscape.jl documentation: "Options and Flags" and "How Circuitscape
 Works". https://docs.circuitscape.org/Circuitscape.jl/latest/options/ ·
 https://docs.circuitscape.org/Circuitscape.jl/latest/usage/ · *(Pairwise
@@ -1978,6 +2137,7 @@ for ArchGDAL; the user guide describes pairwise mode. The pages were built
 again on 2026-11-21, show no version number and link to "Upgrading to
 6.0".)*
 
+<!-- ref: paper -->
 Dickson, B.G., Albano, C.M., Anantharaman, R., Beier, P., Fargione, J.,
 Graves, T.A., Gray, M.E., Hall, K.R., Lawler, J.J., Leonard, P.B.,
 Littlefield, C.E., McClure, M.L., Novembre, J., Schloss, C.A., Schumaker,
@@ -1999,6 +2159,7 @@ the ratio "after McRae et al. 2008"; the review cites no source for it.
 The entry was "Review: Circuit-theory applications …" and is now under
 the first author.)*
 
+<!-- ref: paper -->
 Fouss, F., Pirotte, A., Renders, J.-M., & Saerens, M. (2007). Random-walk
 computation of similarities between nodes of a graph with application to
 collaborative recommendation. *IEEE Transactions on Knowledge and Data
@@ -2010,6 +2171,7 @@ read; as the help page of `gdistance::commuteDistance` gives it.)*
 authors, the title, 19(3), 355–369, and the DOI, now added; the doi.org
 handle record resolves it. The paper was not read.)*
 
+<!-- ref: software -->
 Kling, M. *circuitscaper: 'Circuitscape' and 'Omniscape' Connectivity
 Analysis via 'Julia'*. R package version 0.2.0.
 https://doi.org/10.32614/CRAN.package.circuitscaper ·
@@ -2027,6 +2189,7 @@ and Omniscape.jl; the four Circuitscape modes. Corrected: the entry gave
 version 0.1.0 (2026-04-09), from a mirror page that was out of date. The
 note above is from the pages of 0.1.0 (Julia ≥ 1.9).)*
 
+<!-- ref: paper -->
 McClure, M.L., Hansen, A.J., & Inman, R.M. (2016). Connecting models to
 movements: testing connectivity model predictions against empirical
 migration and dispersal data. *Landscape Ecology*, 31(7), 1419–1432.
@@ -2041,6 +2204,7 @@ the Hansen lab and the record of the WCS library (through a search tool):
 the three authors, the title, 31(7), 1419–1432 and the DOI; the abstract
 agrees with the note.)*
 
+<!-- ref: paper -->
 McRae, B.H., Dickson, B.G., Keitt, T.H., & Shah, V.B. (2008). Using circuit
 theory to model connectivity in ecology, evolution, and conservation.
 *Ecology*, 89(10), 2712–2724. https://doi.org/10.1890/07-1861.1 · *(The
@@ -2056,6 +2220,7 @@ authors, the title, 89(10), 2712–2724, and the DOI; PubMed shows no
 retraction type. Corrected: the note said that the review (now Dickson et
 al. 2019) cites this paper for the ratio; it does not.)*
 
+<!-- ref: paper -->
 Qureshi, Q., Saini, S., Basu, P., Gopal, R., Raza, R., & Jhala, Y. (2014).
 "Materials and Methods". In *Connecting Tiger Populations for Long-term
 Conservation* (TR2014-02). NTCA & WII, Dehradun.
@@ -2074,6 +2239,7 @@ states none of the five items that the note lists as absent; the
 least-cost paths were laid over Google Earth images, with no other check.
 The facts are on about pages 10–12; the exact pages were not seen.)*
 
+<!-- ref: paper -->
 USDA Forest Service, Treesearch record 60335 (a puma connectivity study).
 https://research.fs.usda.gov/download/treesearch/60335.pdf · *(Three
 transforms of habitat suitability to resistance: a negative linear one and
@@ -2087,6 +2253,7 @@ and the year are still not known. Decision 27 b3 cites this record with
 Wright et al. (2021), which gives the same form (verified). Not to be
 cited on the site until it is verified.)*
 
+<!-- ref: software -->
 van Etten, J. *gdistance: Distances and Routes on Geographical Grids*. R
 package version 1.6.5. https://cran.r-project.org/package=gdistance ·
 *(`commuteDistance()`: the expected random-walk commute time between
@@ -2107,6 +2274,7 @@ Kauê de Sousa [ctb] and Andrew Marx [cre, ctb]; DOI
 10.32614/CRAN.package.gdistance. The help text of `commuteDistance()` was
 not read again.)*
 
+<!-- ref: paper -->
 Wright, P.G.R., Bellamy, C., Hamilton, P.B., Schofield, H., Finch, D., &
 Mathews, F. (2021). Characterising the relationship between suitable
 habitat and gene flow for *Myotis bechsteinii* and *Eptesicus serotinus*
@@ -2126,6 +2294,7 @@ transformations had the poorest fit" (the author copy on the site of the
 Vincent Wildlife Trust, with Table 2).)*
 *(rc1, 2026-12-03: Crossref gives the issue 12, now added.)*
 
+<!-- ref: paper -->
 Yumnam, B., Jhala, Y.V., Qureshi, Q., Maldonado, J.E., Gopal, R., Saini,
 S., Srinivas, Y., & Fleischer, R.C. (2014). Prioritizing tiger conservation
 through landscape genetics and habitat linkages. *PLoS ONE*, 9(11),
@@ -2148,6 +2317,7 @@ the DOI). The statements of this note were not checked again.)*
 tool (snippets) or a fetch tool (summaries of the page). No entry was read
 in full. Verify each entry before it is cited on the site.*
 
+<!-- ref: forum -->
 Posit Community forum (2024). "Can I change the Quarto working directory in
 one line?"
 https://forum.posit.co/t/can-change-the-quarto-working-directory-in-one-line/188311
@@ -2160,6 +2330,7 @@ post is of 18 June 2024 and reports that `../image.png` does not work in a
 Quarto project; the page marks no poster as staff. Corrected: the title
 lacked the word "I".)*
 
+<!-- ref: software -->
 Quarto documentation. "Includes".
 https://quarto.org/docs/authoring/includes.html · *(The `include`
 shortcode is the same as a copy of the text of the file into the page; it
@@ -2169,6 +2340,7 @@ point 6.)* *(Through a fetch tool (a summary).)*
 *(Verified 2026-12-02: the page opens (fetch tool, a summary) and states
 the three points of the note.)*
 
+<!-- ref: software -->
 Quarto documentation. "Publishing — GitHub Pages".
 https://quarto.org/docs/publishing/github-pages.html · *(With `freeze:
 auto` the code runs only on the local machine; the `_freeze` directory
@@ -2179,6 +2351,7 @@ d1.)* *(Through a fetch tool (a summary).)*
 *(Verified 2026-12-02: the page opens (fetch tool, a summary) and states
 the four points of the note.)*
 
+<!-- ref: software -->
 Quarto documentation. "Variables".
 https://quarto.org/docs/authoring/variables.html · *(A `_variables.yml`
 file next to `_quarto.yml`; `{{< var email.info >}}` reads a nested key.
@@ -2187,6 +2360,7 @@ fetch tool (a summary).)*
 *(Verified 2026-12-02: the page opens (fetch tool, a summary) and states
 the two points of the note; it names only a "Quarto project".)*
 
+<!-- ref: software -->
 Quarto documentation. "Website Tools", section "Site Resources".
 https://quarto.org/docs/websites/website-tools.html · *(Quarto copies
 each file that a page references into the output directory; the option
@@ -2197,6 +2371,7 @@ c1.)* *(Through a fetch tool (a summary).)*
 the two points of the note; its only words on a place are "within the
 project directory", in the example of `resources`.)*
 
+<!-- ref: software -->
 readr NEWS, version 2.2.0 (2026-02-19).
 https://cloud.r-project.org/web/packages/readr/news/news.html ·
 https://tidyverse.r-universe.dev/readr/NEWS.txt · *(`read_csv()` and the
@@ -2208,6 +2383,7 @@ summary): version 2.2.0 of 2026-02-19 and the statement with #1611; a
 development version 2.2.0.9000 has no date. The CRAN copy was not opened
 (the CRAN host refuses the fetch tool).)*
 
+<!-- ref: software -->
 quarto-dev/quarto-actions. "setup" action, README.
 https://github.com/quarto-dev/quarto-actions/blob/main/setup/README.md ·
 *(With no `version` input, the action installs the latest released
@@ -2224,6 +2400,7 @@ under `with:` installs a given version.)*
 (a summary of the page) or a search tool (snippets). No entry was read in
 full. Verify each entry before it is cited on the site.*
 
+<!-- ref: software -->
 RStudio (Posit). leaflet for R, article "projections" ("Working with
 projections in Leaflet").
 https://rstudio.github.io/leaflet/articles/projections.html · *(Leaflet
@@ -2235,6 +2412,7 @@ recorded.)*
 is "Working with projections in Leaflet", now added; the quoted words and
 EPSG:3857 as the default are on the page.)*
 
+<!-- ref: software -->
 RStudio (Posit). leaflet for R, article "raster" ("Raster Images").
 https://rstudio.github.io/leaflet/articles/raster.html ·
 *(`addRasterImage()` projects the raster to EPSG:3857 and encodes each
@@ -2245,6 +2423,7 @@ fetch tool (a summary).)*
 summary) and states each point of the note, with the error when the PNG
 is larger than `maxBytes`.)*
 
+<!-- ref: software -->
 htmlwidgets, source file `R/htmlwidgets.R`, version 1.3 (Debian source
 mirror).
 https://sources.debian.org/src/r-cran-htmlwidgets/1.3%2Bdfsg-1/R/htmlwidgets.R
@@ -2257,6 +2436,7 @@ https://raw.githubusercontent.com/ramnathv/htmlwidgets/master/R/htmlwidgets.R,
 fetch tool) has the same comment above `widget_data()`, which writes the
 tag with `tags$script(type = "application/json", ...)`.)*
 
+<!-- ref: software -->
 htmlwidgets, vignette "HTML Widgets: Advanced Topics" (CRAN).
 https://cran.r-project.org/web/packages/htmlwidgets/vignettes/develop_advanced.html
 · *(The data of a widget goes to JSON through `htmlwidgets:::toJSON()`, a
@@ -2272,6 +2452,7 @@ getOption("shiny.json.digits", 16)` and `use_signif = TRUE` are in
 `toJSON2()` in `R/utils.R` (GitHub, master; fetch tool). The CRAN copy was
 not opened (the CRAN host refuses the fetch tool).)*
 
+<!-- ref: software -->
 MariaDB documentation. "ST_Simplify".
 https://mariadb.com/docs/server/reference/sql-statements/geometry-constructors/miscellaneous-gis-functions/st_simplify
 · *(The Douglas–Peucker algorithm returns "a geometry that is similar to g
@@ -2282,6 +2463,7 @@ tool (a snippet). A database manual, not the GEOS documentation that
 summary); it names the Douglas–Peucker algorithm and has the quoted
 words.)*
 
+<!-- ref: forum -->
 Stack Overflow answer (an offline mirror).
 https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/a/34575951 · *(An
 example of the element `<script type="application/json"
@@ -2299,6 +2481,7 @@ the page that was read.)*
 (a summary of the page) or a search tool (snippets). No entry was read in
 full. Verify each entry before it is cited on the site.*
 
+<!-- ref: software -->
 leaflet-extras. `leaflet-providers.js` (GitHub, branch master).
 https://github.com/leaflet-extras/leaflet-providers/blob/master/leaflet-providers.js
 · *(The Esri tile address
@@ -2312,6 +2495,7 @@ the R package `leaflet.providers` of the project.)*
 address, the credit and the three variants with their paths, maximum
 zooms and credits are as in the note.)*
 
+<!-- ref: software -->
 OpenStreetMap Wiki. "Zoom levels".
 https://wiki.openstreetmap.org/wiki/Zoom_levels · *(Metres per pixel at
 the equator for 256 px tiles, for example 611.496 at zoom 8, 305.748 at
@@ -2321,6 +2505,7 @@ page.)*
 *(Verified 2026-12-02: the page opens (fetch tool, a summary): the three
 values and the cosine rule are as in the note.)*
 
+<!-- ref: software -->
 CRAN. Package `ggiraph` (index pages of CRAN mirrors; r-universe API).
 https://ftp.fau.de/cran/web/packages/ggiraph/index.html ·
 https://cran.dcc.uchile.cl/web/packages/ggiraph/index.html ·
@@ -2339,6 +2524,7 @@ version 0.9.8 (2026-12-01), `NeedsCompilation: yes`, and it imports
 `systemfonts` (≥ 1.3.1). The value 0.4.4 of the mirror page was not seen
 again. The `gdtools` 0.6.0 of the project is above both values.)*
 
+<!-- ref: software -->
 r-pkg.org. "Make 'ggplot2' Graphics Interactive" (the README of
 `ggiraph`). https://r-pkg.org/pkg/ggiraph · *(`ggiraph` is an htmlwidget
 and a `ggplot2` extension; it exports the graphics as SVG documents.
@@ -2347,6 +2533,7 @@ Choice ch1 of task 19.2.)* *(Through a search tool (a snippet).)*
 calls `ggiraph` an htmlwidget and a `ggplot2` extension that exports the
 graphics as SVG documents. The page now shows version 0.9.8.)*
 
+<!-- ref: paper -->
 Sievert, C. (2020). *Interactive web-based data visualization with R,
 plotly, and shiny*. Chapman and Hall/CRC. Chapter 10, "Saving and
 embedding HTML" (the online book).
@@ -2363,6 +2550,7 @@ are as in the note. The year (2020), the publisher (Chapman and Hall/CRC)
 and the ISBN 9781138331457 are from the publisher page and the CRAN
 citation of `plotly` (through a search tool), now added.)*
 
+<!-- ref: software -->
 htmlwidgets NEWS (CRAN).
 https://cran.r-project.org/web/packages/htmlwidgets/news/news.html ·
 *(`saveWidget(selfcontained=TRUE)` uses the `rmarkdown` package to find
@@ -2379,6 +2567,7 @@ CRAN copy was not opened (the CRAN host refuses the fetch tool).)*
 the tag v2.2.3; the other entries through a search tool (snippets). Verify
 each entry before it is cited on the site.*
 
+<!-- ref: software -->
 Posit (RStudio). `leaflet` for R, version 2.2.3 (GitHub, the tag v2.2.3).
 https://github.com/rstudio/leaflet/tree/v2.2.3 · *(`R/layers.R`:
 `addCircleMarkers()` calls `invokeMethod()` with `pts$lat` and `pts$lng`
@@ -2396,6 +2585,7 @@ as in the note. The `<i>` element with a CSS background is for a legend
 of classes; a numeric legend is a gradient on a `<span>`. `R/layers.R` and
 `R/mapPane.R` were not read again.)*
 
+<!-- ref: software -->
 Leaflet. "Leaflet API reference" (Leaflet 1.9.4).
 https://leafletjs.com/reference-1.9.4.html · *(The map option `preferCanvas`:
 the paths on a Canvas renderer; by default all paths on an SVG renderer.
@@ -2409,6 +2599,7 @@ now shows the reference of the prerelease Leaflet 2.0.0-beta.5, which has
 the option `renderer` and not `preferCanvas` in the part that was read;
 the address is now the page of version 1.9.4.)*
 
+<!-- ref: forum -->
 Posit Community. "Quarto: Adding `include-in-header` for _quarto.yml to
 Populate Script on All Website Pages".
 https://forum.posit.co/t/quarto-adding-include-in-header-for-quarto-yml-to-populate-script-on-all-website-pages/171755
@@ -2427,6 +2618,7 @@ page marks no poster as staff.)*
 *Read on 2026-11-29 through a search tool (snippets). Verify each entry
 before it is cited on the site.*
 
+<!-- ref: software -->
 GitHub Docs. "GitHub Pages limits".
 https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
 · *(A published GitHub Pages site may be no larger than 1 GB; a source
@@ -2437,6 +2629,7 @@ page).)*
 *(Verified 2026-12-02: the page opens (fetch tool, a summary) and gives
 the four limits of the note.)*
 
+<!-- ref: forum -->
 Hugo Discourse. "Serve SVGZ images with hugo server" (a thread, January
 2023). https://discourse.gohugo.io/t/serve-svgz-images-with-hugo-server-ignore-browser-support-is-not-there-yet-1-2023/42266
 · *(The response headers of a GitHub Pages server in the thread show
@@ -2450,6 +2643,7 @@ yet 1/2023)", first post of 5 January 2023. The two blocks of GitHub Pages
 headers have `content-encoding: gzip`; the files are SVG images
 (`image/svg+xml`, a text format).)*
 
+<!-- ref: dup -->
 The option `grid: body-width` of Quarto (ly1 of task 20.6): no page read.
 Its effect was measured in the chat's render with Quarto 1.10.18.
 *(Verified 2026-12-02: the Quarto page "Page Layout" (in the section
@@ -2461,6 +2655,7 @@ under `format: html:`, default 800px.)*
 *Read on 2026-12-01 through a search tool (snippets). Verify each entry
 before it is cited on the site.*
 
+<!-- ref: software -->
 Quarto documentation. "Page Layout", section "Grid Customization".
 https://quarto.org/docs/output-formats/page-layout.html · *(The default
 widths of the grid: `sidebar-width` 250px, `body-width` 800px,
@@ -2470,6 +2665,7 @@ search tool (a snippet).)*
 of default widths gives the three values of the note, and `gutter-width`
 1.5em.)*
 
+<!-- ref: software -->
 Quarto documentation. "HTML Options".
 https://quarto.org/docs/reference/formats/html · *(`page-layout` (article,
 full or custom) and `grid` are options of the HTML format of a document.
@@ -2479,6 +2675,7 @@ snippet).)*
 summary): `page-layout` with the values `article`, `full` and `custom`,
 and `grid`, "Properties of the grid system".)*
 
+<!-- ref: software -->
 W3C. "Understanding SC 1.4.8: Visual Presentation (Level AAA)", WCAG 2.2.
 https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation · *(For
 the visual presentation of blocks of text, a mechanism is available so
@@ -2494,6 +2691,7 @@ that it does not require a limit of the line width by CSS.)*
 
 ## Tiger movement and landscape resistance (Decision 14)
 
+<!-- ref: paper -->
 Dutta, S., & Krishnamurthy, R. (2024). Multiphasic movement and step-selection
 patterns of dispersed tigers in the central Indian landscape. *PLOS ONE*,
 19(10), e0309517. https://doi.org/10.1371/journal.pone.0309517 · *(Five
@@ -2506,6 +2704,7 @@ dispersers with VHF/GPS collars (the note said GPS), the avoidance of the
 human-dominated landscape, the use of forest and the faster movement in
 non-forest areas. PubMed shows no retraction type.)*
 
+<!-- ref: paper -->
 Dutta, T., Sharma, S., McRae, B.H., Roy, P.S., & DeFries, R. (2016). Connecting
 the dots: mapping habitat connectivity for tigers in central India. *Regional
 Environmental Change*, 16(Suppl. 1), 53–67.
@@ -2518,6 +2717,7 @@ five authors in this order, the title, volume 16, Supplement 1, pages
 October 2015 (a library record). Corrected: the entry gave the issue 1;
 it is Supplement 1.)*
 
+<!-- ref: paper -->
 Jhala, Y., Gopal, R., Mathur, V., Ghosh, P., Negi, H.S., Narain, S., Yadav,
 S.P., Malik, A., Garawad, R., & Qureshi, Q. (2021). Recovery of tigers in
 India: critical introspection and potential lessons. *People and Nature*,
@@ -2535,6 +2735,7 @@ scaling.)*
 library record and the DOAJ record (through a search tool); the note of
 2026-11-14 is not changed.)*
 
+<!-- ref: paper -->
 Keeley, A.T.H., Beier, P., & Gagnon, J.W. (2016). Estimating landscape resistance
 from habitat suitability: effects of data source and nonlinearities.
 *Landscape Ecology*, 31(9), 2151–2162. https://doi.org/10.1007/s10980-016-0387-5
@@ -2550,6 +2751,7 @@ from two publication records (through a search tool); the abstract says
 that a negative exponential function described the relation best for
 desert bighorn sheep. The c values of the paper are still not read.)*
 
+<!-- ref: paper -->
 Krishnamurthy, R., Cushman, S.A., Sarkar, M.S., Malviya, M., Naveen, M.,
 Johnson, J.A., & Sen, S. (2016). Multi-scale prediction of landscape resistance
 for tiger dispersal in central India. *Landscape Ecology*, 31(6), 1355–1368.
@@ -2561,6 +2763,7 @@ seven authors in this order, 31(6), 1355–1368; six dispersal paths;
 forest on rugged ridges at the broad scale and the avoidance of the
 agriculture–village matrix at the fine scale.)*
 
+<!-- ref: paper -->
 Qureshi, Q., Saini, S., Basu, P., Gopal, R., Raza, R., & Jhala, Y. (2014).
 *Connecting Tiger Populations for Long-term Conservation* (TR2014-02). National
 Tiger Conservation Authority & Wildlife Institute of India, Dehradun. · *(The
@@ -2571,6 +2774,7 @@ site, through a search tool) gives the six authors, the year, the title,
 NTCA & WII, Dehradun, and TR2014-02. The method of the NTCA corridor
 polygons was not checked here.)*
 
+<!-- ref: paper -->
 Thatte, P., Joshi, A., Vaidyanathan, S., Landguth, E., & Ramakrishnan, U. (2018).
 Maintaining tiger connectivity and minimizing extinction into the next century:
 insights from landscape genetics and spatially-explicit simulations.
@@ -2587,6 +2791,7 @@ resistance.)*
 
 ## Roads (Decision 15)
 
+<!-- ref: paper -->
 Habib, B., Saxena, A., Jhala, Y.V., & Rajvanshi, A. (2020). *Monitoring of
 animal underpasses on National Highway 44 (earlier 7) passing through Pench
 Tiger Reserve, Maharashtra, India* (Technical Report No.
@@ -2603,6 +2808,7 @@ bridges and five underpasses) on 16.1 km of NH-44, with camera traps. The
 WII repository record gives 18 species of wild animals for March–December
 2019.)*
 
+<!-- ref: news -->
 Kedlaya, G. (2022, July 25). Monitoring crossing structures in tiger
 reserves offers insights into species movement, behaviour. *Mongabay-India*.
 https://india.mongabay.com/2022/07/monitoring-crossing-structures-in-tiger-reserves-offers-insights-into-species-movement-behaviour/
@@ -2616,6 +2822,7 @@ tiger deaths in road and rail accidents, January 2010 to January 2021. The
 author and the day are added, and the entry starts with the author, as the
 other news items.)*
 
+<!-- ref: software -->
 OpenStreetMap Wiki. *India/Tags/Highway* and *Talk:Tagging Roads in India*.
 https://wiki.openstreetmap.org/wiki/India/Tags/Highway ·
 https://wiki.openstreetmap.org/wiki/Talk:Tagging_Roads_in_India · *(National
@@ -2626,6 +2833,7 @@ gives `highway=trunk` for National Highways (and `highway=primary` for
 State Highways); the talk page says that India has no strict, uniform
 road classification, because many authorities maintain the roads.)*
 
+<!-- ref: paper -->
 Saxena, A., & Habib, B. (2022). Safe passage or hunting ground? A test of the
 prey-trap hypothesis at wildlife crossing structures on NH 44, Pench Tiger
 Reserve, Maharashtra, India. *Diversity*, 14(5), 312.
@@ -2638,6 +2846,7 @@ prey traps now.)*
 
 ## Policy (Decision 11)
 
+<!-- ref: paper -->
 Ministry of Environment and Forests. (2002). *Wildlife Conservation Strategy
 2002*. Government of India, New Delhi.
 https://moef.gov.in/uploads/2018/03/WILDLIFE%20CONSERVATION%20STRATEGY%202002.pdf
@@ -2651,6 +2860,7 @@ notified as eco-fragile zones under the Environment (Protection) Act. The
 note now uses the word of the text ("eco-fragile"); the address is
 added.)*
 
+<!-- ref: paper -->
 Ministry of Environment and Forests (Wildlife Division). (2011, February 9).
 *Guidelines for Declaration of Eco-Sensitive Zones around National Parks and
 Wildlife Sanctuaries*. Government of India, New Delhi. Office
@@ -2669,6 +2879,7 @@ of a copy are added.)*
 
 ## Forest and environment
 
+<!-- ref: paper -->
 Forest Survey of India. (2022). *India State of Forest Report 2021*, Chapter 4:
 "Assessment of Forest Cover in Tiger Reserves and Lion Conservation Areas in
 India". Ministry of Environment, Forest and Climate Change, Government of India.
@@ -2680,12 +2891,14 @@ names the assessment of forest cover in tiger reserves. The chapter was
 read for the area cross-check (`methodology.md`, 52 reserves); it was not
 read again.)*
 
+<!-- ref: data -->
 Zanaga, D., et al. (2022). *ESA WorldCover 10 m 2021 v200*.
 https://doi.org/10.5281/zenodo.7254221
 *(Verified 2026-12-03: the Zenodo record (fetch tool, a summary; the DOI
 resolves to it): title "ESA WorldCover 10 m 2021 v200", 16 creators with
 Zanaga, D. first, 28 October 2022, version v200, CC BY 4.0.)*
 
+<!-- ref: paper -->
 Theobald, D.M., Oakleaf, J.R., Moncrieff, G., Voigt, M., Kiesecker, J., &
 Kennedy, C.M. (2025). Global extent and change in human modification of
 terrestrial ecosystems from 1990 to 2022. *Scientific Data*, 12, 606.
@@ -2705,6 +2918,7 @@ layer at 300 m.)*
 *(rc1, 2026-12-03: Crossref lists the correction as
 10.1038/s41597-025-05710-5.)*
 
+<!-- ref: data -->
 NASA SRTM. (2013). *Shuttle Radar Topography Mission (SRTM) Global*.
 Distributed by OpenTopography.
 https://doi.org/10.5069/G9445JDF
@@ -2715,6 +2929,7 @@ OpenTopography; the title is made exact. The pipeline does not use this
 layer: `data-sources.md` records that Phase 1 used SRTM tiles and that
 AWS Terrain Tiles replaced them.)*
 
+<!-- ref: data -->
 AWS Open Data / Tilezen. *Terrain Tiles* (Mapzen synthesis DEM). Amazon Web
 Services Open Data Registry. https://registry.opendata.aws/terrain-tiles/
 *(Verified 2026-12-03: the registry page opens (fetch tool, a summary):
@@ -2724,6 +2939,7 @@ are on the attribution page of `tilezen/joerd` (linked, not read).)*
 
 ## Spatial data
 
+<!-- ref: data -->
 BirdLife International. *World Database of Key Biodiversity Areas*.
 http://www.keybiodiversityareas.org/
 *(Verified 2026-12-03: the KBA site opens (fetch tool); its terms of use
@@ -2733,6 +2949,7 @@ the database for the KBA Partnership. The layer was assessed for the
 reserve areas (`methodology.md`, the area check) and not selected
 (`data-sources.md`).)*
 
+<!-- ref: data -->
 GBIF.org (2026, September 7). *GBIF Occurrence Download: Panthera tigris in
 India*.
 https://doi.org/10.15468/dl.npxmxx
@@ -2743,6 +2960,7 @@ simple CSV; filters: the taxon key of the tiger, with coordinates, no
 geospatial issue, a bounding box. The query has no country and no year
 filter, so "in India" is the area of the box. The date is added.)*
 
+<!-- ref: data -->
 GBIF.org (2026, September 7). *GBIF Occurrence Download: Mammalia
 target-group background, India, 2006–2022*. https://doi.org/10.15468/dl.2d523e
 *(Verified 2026-12-03: the DOI resolves to GBIF download
@@ -2752,6 +2970,7 @@ filters: class Mammalia, with coordinates, no geospatial issue, years
 2006–2022, a bounding box, tiger excluded. No country filter. The date is
 added.)*
 
+<!-- ref: data -->
 OpenStreetMap contributors. *OpenStreetMap Data* (ODbL). Geofabrik:
 https://download.geofabrik.de/asia/india.html
 *(Verified 2026-12-03: the Geofabrik page (fetch tool) offers the India
@@ -2759,12 +2978,14 @@ extract and six zone extracts; the copyright page of OpenStreetMap gives
 the ODbL and asks for a credit to OpenStreetMap and a note of the
 licence, with a link to that page.)*
 
+<!-- ref: data -->
 Natural Earth. *1:10m Cultural and Physical Vectors*.
 https://www.naturalearthdata.com/
 *(Verified 2026-12-03: the site (fetch tool) offers the 1:10m cultural
 and physical vectors and calls Natural Earth a public domain map dataset;
 the terms of use page was not read.)*
 
+<!-- ref: data -->
 DataMeet India Community. (n.d.). *India District Boundaries* (Census 2011
 districts; CC BY 4.0).
 https://github.com/datameet/maps
@@ -2777,6 +2998,7 @@ the census year (the project's record), so the year is now "n.d.".)*
 
 ## Methods (R)
 
+<!-- ref: paper -->
 Pebesma, E. (2018). Simple Features for R: Standardized Support for Spatial
 Vector Data. *The R Journal*, 10(1), 439–446.
 https://doi.org/10.32614/RJ-2018-009
@@ -2785,6 +3007,7 @@ https://doi.org/10.32614/RJ-2018-009
 Corrected: the entry gave the title as "Simple Features for R: sf"; the
 DOI is added.)*
 
+<!-- ref: software -->
 Hijmans, R.J. *terra: Spatial Data Analysis*. R package version
 1.9-27 (`renv.lock`). · *(`focal()` with
 `na.policy = "only"` is the Decision-11 gap-fill method. `costDist()` is
@@ -2795,6 +3018,7 @@ authors, CRAN version 1.9-60 (2026-11-20), `costDist()` exported; the
 `focal()` page of the terra site: `na.policy = "only"` computes only for
 cells that are NA. The version of the project is added.)*
 
+<!-- ref: paper -->
 Csardi, G., & Nepusz, T. (2006). The igraph software package for complex
 network research. *InterJournal, Complex Systems*, 1695. · *(Dijkstra search
 in the Decision-17 path engine; Week-11 network metrics.)*
@@ -2802,6 +3026,7 @@ in the Decision-17 path engine; Week-11 network metrics.)*
 through a search tool) gives this citation; the package now also asks for
 two more references (the package itself and Antonov et al. 2023).)*
 
+<!-- ref: software -->
 Lewis, J. (2025). *leastcostpath: Modelling Pathways and Movement Potential
 Within a Landscape*. R package version 2.0.13.
 https://CRAN.R-project.org/package=leastcostpath · *(Not used in the pipeline.
@@ -2812,6 +3037,7 @@ tool): version 2.0.13, published 2025-06-09, author Joseph Lewis; DOI
 10.32614/CRAN.package.leastcostpath. The package is not in `renv.lock`,
 as the note says.)*
 
+<!-- ref: paper -->
 van Etten, J. (2017). R package gdistance: distances and routes on
 geographical grids. *Journal of Statistical Software*, 76(13), 1–21.
 https://doi.org/10.18637/jss.v076.i13 · *(Validation reference only —
@@ -2820,6 +3046,7 @@ Decision-17 check (c).)*
 (through a search tool): the title, 76(13), 1–21; the doi.org handle
 record resolves the DOI to the JSS page.)*
 
+<!-- ref: paper -->
 Phillips, S.J., Anderson, R.P., & Schapire, R.E. (2006). Maximum entropy
 modeling of species geographic distributions. *Ecological Modelling*, 190(3–4),
 231–259. https://doi.org/10.1016/j.ecolmodel.2005.03.026
@@ -2827,12 +3054,14 @@ modeling of species geographic distributions. *Ecological Modelling*, 190(3–4)
 three authors, the title, 190(3–4), 231–259 and the DOI, now added. No
 Decision in `methodology.md` cites this paper.)*
 
+<!-- ref: software -->
 Gilardi, A., & Lovelace, R. *osmextract: Download and Import Open Street Map
 Data Extracts*. R package version 0.6.0 (`renv.lock`). https://docs.ropensci.org/osmextract/
 *(Verified 2026-12-03: the package site (fetch tool): the title and the
 two authors (Gilardi, A., maintainer; Lovelace, R.); the site now shows
 version 0.7.0. The version of the project is added.)*
 
+<!-- ref: software -->
 Hollister, J.W. *elevatr: Access Elevation Data from Various APIs*. R package
 version 0.99.1 (`renv.lock`). https://github.com/USEPA/elevatr
 *(Verified 2026-12-03: the r-universe API (fetch tool): version 0.99.1
