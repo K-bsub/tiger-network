@@ -76,6 +76,9 @@ ul.task-list li input[type="checkbox"] {
 <style>
 .tn-map { border: 0; width: 100%; height: 620px; }
 @media (max-width: 767.98px) { .tn-map { height: 780px; } }
+main p, main li { max-width: 60ch; }
+main code { white-space: pre-wrap; overflow-wrap: anywhere; }
+main a { overflow-wrap: anywhere; }
 </style>
 
 
@@ -142,9 +145,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#fig_03_reserve_network" id="toc-fig_03_reserve_network" class="nav-link active" data-scroll-target="#fig_03_reserve_network"><code>fig_03_reserve_network</code></a></li>
-  <li><a href="#tbl_03_reserve_network" id="toc-tbl_03_reserve_network" class="nav-link" data-scroll-target="#tbl_03_reserve_network"><code>tbl_03_reserve_network</code></a></li>
-  <li><a href="#tbl_03_notes" id="toc-tbl_03_notes" class="nav-link" data-scroll-target="#tbl_03_notes"><code>tbl_03_notes</code></a>
+  <li><a href="#the-network-of-the-reserves-and-the-road-pinch-points" id="toc-the-network-of-the-reserves-and-the-road-pinch-points" class="nav-link active" data-scroll-target="#the-network-of-the-reserves-and-the-road-pinch-points">The network of the reserves and the road pinch points</a></li>
+  <li><a href="#table-the-network-values-of-each-reserve" id="toc-table-the-network-values-of-each-reserve" class="nav-link" data-scroll-target="#table-the-network-values-of-each-reserve">Table: the network values of each reserve</a></li>
+  <li><a href="#notes-on-the-network-table" id="toc-notes-on-the-network-table" class="nav-link" data-scroll-target="#notes-on-the-network-table">Notes on the network table</a>
   <ul class="collapse">
   <li><a href="#notes-for-tbl_03_reserve_network.csv-and-tbl_03b_pinch_points.csv" id="toc-notes-for-tbl_03_reserve_network.csv-and-tbl_03b_pinch_points.csv" class="nav-link" data-scroll-target="#notes-for-tbl_03_reserve_network.csv-and-tbl_03b_pinch_points.csv">Notes for tbl_03_reserve_network.csv and tbl_03b_pinch_points.csv</a></li>
   </ul></li>
@@ -193,8 +196,18 @@ edit the files in tables/ by hand. -->
 </div>
 </div>
 </div>
-<section id="fig_03_reserve_network" class="level2">
-<h2 class="anchored" data-anchor-id="fig_03_reserve_network"><code>fig_03_reserve_network</code></h2>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Draft (chat)</strong> — the headings of the figure and table sections (hd1 of task 21.1), and the link texts of the figure files. The author’s edit is in task 21.3.</p>
+</div>
+</div>
+</div>
+<section id="the-network-of-the-reserves-and-the-road-pinch-points" class="level2">
+<h2 class="anchored" data-anchor-id="the-network-of-the-reserves-and-the-road-pinch-points">The network of the reserves and the road pinch points</h2>
 <iframe class="tn-map" src="widgets/fig_03_reserve_network.html" aria-describedby="desc-fig_03_reserve_network" title="Interactive map: the network of the tiger reserves of India, with the modelled least-cost paths, the nodes and the road pinch points" loading="lazy"></iframe>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
@@ -210,10 +223,10 @@ edit the files in tables/ by hand. -->
 <div id="desc-fig_03_reserve_network">
 <p><strong>Description.</strong> An interactive map of India with the network of the tiger reserves on a grey basemap. Pale green areas with a dark outline are the tiger reserves. Thin grey lines are the modelled least-cost paths between the nodes; the bridge links are thick and dark. Circles are the nodes of the network: a filled green circle is a linchpin node, and a ring marks a cut node. Small red circles, each inside the square outline of its 10 km grid cell, are the road pinch points, in three tiers. Check boxes hide the paths, the nodes or the pinch points. A label with the values shows when the pointer is on a reserve, a line, a circle or a cell, or after a tap.</p>
 </div>
-<p><a href="figures/fig_03_reserve_network.png">Static version (PNG)</a></p>
+<p><a href="figures/fig_03_reserve_network.png">Static version (PNG): <code>fig_03_reserve_network.png</code></a></p>
 </section>
-<section id="tbl_03_reserve_network" class="level2">
-<h2 class="anchored" data-anchor-id="tbl_03_reserve_network"><code>tbl_03_reserve_network</code></h2>
+<section id="table-the-network-values-of-each-reserve" class="level2">
+<h2 class="anchored" data-anchor-id="table-the-network-values-of-each-reserve">Table: the network values of each reserve</h2>
 <div class="table-responsive">
 <table class="caption-top table">
 <colgroup>
@@ -1036,8 +1049,8 @@ edit the files in tables/ by hand. -->
 </div>
 <p>Rows: 56. Columns shown: 12 of 27. Full table: <a href="https://github.com/K-bsub/tiger-network/blob/main/outputs/tables/tbl_03_reserve_network.csv"><code>tbl_03_reserve_network.csv</code></a>.</p>
 </section>
-<section id="tbl_03_notes" class="level2">
-<h2 class="anchored" data-anchor-id="tbl_03_notes"><code>tbl_03_notes</code></h2>
+<section id="notes-on-the-network-table" class="level2">
+<h2 class="anchored" data-anchor-id="notes-on-the-network-table">Notes on the network table</h2>
 <section id="notes-for-tbl_03_reserve_network.csv-and-tbl_03b_pinch_points.csv" class="level3">
 <h3 class="anchored" data-anchor-id="notes-for-tbl_03_reserve_network.csv-and-tbl_03b_pinch_points.csv">Notes for tbl_03_reserve_network.csv and tbl_03b_pinch_points.csv</h3>
 <p>Written by scripts/07_connectivity.R STEP 12.6. The script writes this file again on each run: do not edit it by hand. The field list is in docs/data-dictionary.md. The rules are in docs/methodology.md, Decisions 19 and 20.</p>

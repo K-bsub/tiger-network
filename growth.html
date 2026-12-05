@@ -76,6 +76,9 @@ ul.task-list li input[type="checkbox"] {
 <style>
 .tn-map { border: 0; width: 100%; height: 620px; }
 @media (max-width: 767.98px) { .tn-map { height: 780px; } }
+main p, main li { max-width: 60ch; }
+main code { white-space: pre-wrap; overflow-wrap: anywhere; }
+main a { overflow-wrap: anywhere; }
 </style>
 
 
@@ -142,10 +145,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#fig_01_growth_ranking" id="toc-fig_01_growth_ranking" class="nav-link active" data-scroll-target="#fig_01_growth_ranking"><code>fig_01_growth_ranking</code></a></li>
-  <li><a href="#fig_02_growth_animation" id="toc-fig_02_growth_animation" class="nav-link" data-scroll-target="#fig_02_growth_animation"><code>fig_02_growth_animation</code></a></li>
-  <li><a href="#tbl_01_reserve_growth" id="toc-tbl_01_reserve_growth" class="nav-link" data-scroll-target="#tbl_01_reserve_growth"><code>tbl_01_reserve_growth</code></a></li>
-  <li><a href="#tbl_02_regional_rollup" id="toc-tbl_02_regional_rollup" class="nav-link" data-scroll-target="#tbl_02_regional_rollup"><code>tbl_02_regional_rollup</code></a></li>
+  <li><a href="#the-change-in-the-tiger-estimate-of-each-reserve" id="toc-the-change-in-the-tiger-estimate-of-each-reserve" class="nav-link active" data-scroll-target="#the-change-in-the-tiger-estimate-of-each-reserve">The change in the tiger estimate of each reserve</a></li>
+  <li><a href="#the-tiger-estimate-of-each-reserve-in-each-census-round" id="toc-the-tiger-estimate-of-each-reserve-in-each-census-round" class="nav-link" data-scroll-target="#the-tiger-estimate-of-each-reserve-in-each-census-round">The tiger estimate of each reserve in each census round</a></li>
+  <li><a href="#table-the-growth-of-each-reserve" id="toc-table-the-growth-of-each-reserve" class="nav-link" data-scroll-target="#table-the-growth-of-each-reserve">Table: the growth of each reserve</a></li>
+  <li><a href="#table-the-totals-by-landscape-complex-and-by-state" id="toc-table-the-totals-by-landscape-complex-and-by-state" class="nav-link" data-scroll-target="#table-the-totals-by-landscape-complex-and-by-state">Table: the totals by landscape complex and by state</a></li>
   </ul>
 </nav>
     </div>
@@ -192,8 +195,18 @@ scripts/11_build_site.R: do not edit the files in tables/ by hand. -->
 </div>
 </div>
 </div>
-<section id="fig_01_growth_ranking" class="level2">
-<h2 class="anchored" data-anchor-id="fig_01_growth_ranking"><code>fig_01_growth_ranking</code></h2>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Draft (chat)</strong> — the headings of the figure and table sections (hd1 of task 21.1), and the link texts of the figure files. The author’s edit is in task 21.3.</p>
+</div>
+</div>
+</div>
+<section id="the-change-in-the-tiger-estimate-of-each-reserve" class="level2">
+<h2 class="anchored" data-anchor-id="the-change-in-the-tiger-estimate-of-each-reserve">The change in the tiger estimate of each reserve</h2>
 <iframe src="widgets/fig_01_growth_ranking.html" aria-describedby="desc-fig_01_growth_ranking" title="Interactive chart: the tiger reserves of India ranked by the change of the within-reserve tiger estimate" loading="lazy" style="border:0;width:100%;max-width:900px;aspect-ratio:0.75;"></iframe>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
@@ -209,19 +222,19 @@ scripts/11_build_site.R: do not edit the files in tables/ by hand. -->
 <div id="desc-fig_01_growth_ranking">
 <p><strong>Description.</strong> An interactive bar chart of the tiger reserves of India, in panels by landscape complex. The length of each bar is the change in the within-reserve tiger estimate, in percent, from the first census round of the reserve to 2022; the colour shows growth, no change or decline. A label with the values of the reserve shows when the pointer is on a bar or after a tap.</p>
 </div>
-<p><a href="figures/fig_01_growth_ranking.png">Static version (PNG)</a></p>
+<p><a href="figures/fig_01_growth_ranking.png">Static version (PNG): <code>fig_01_growth_ranking.png</code></a></p>
 </section>
-<section id="fig_02_growth_animation" class="level2">
-<h2 class="anchored" data-anchor-id="fig_02_growth_animation"><code>fig_02_growth_animation</code></h2>
+<section id="the-tiger-estimate-of-each-reserve-in-each-census-round" class="level2">
+<h2 class="anchored" data-anchor-id="the-tiger-estimate-of-each-reserve-in-each-census-round">The tiger estimate of each reserve in each census round</h2>
 <iframe class="tn-map" src="widgets/fig_02_growth_animation.html" aria-describedby="desc-fig_02_growth_animation" title="Interactive map: the within-reserve tiger estimate of each tiger reserve of India in 2014, 2018 and 2022" loading="lazy"></iframe>
 <p><strong>Caption.</strong> The within-reserve tiger estimate of each tiger reserve in each census round (2014, 2018 and 2022). The buttons of the map select the round; 2022 shows first. The colour classes are the same in each round. Grey: no estimate in that round (Decision 7). The lightest class is a real estimate of 0 (Decision 9). The totals of the reserves with an estimate: 1,586 tigers in 45 reserves (2014), 1,958 in 50 reserves (2018) and 2,257 in 52 reserves (2022); the set of reserves is not the same in each round. The outlines are the core protected-area polygons of the NTCA DSS (Decision 4), not the notified reserve area. Reserves with no polygon, not drawn (2): Dholpur-Karauli, Pilibhit. Caveat: as for <code>fig_01_growth_ranking</code>. Sources: NTCA and WII, All India Tiger Estimation 2014, 2018 and 2022; NTCA DSS (2022); Natural Earth; basemap © Esri.</p>
 <div id="desc-fig_02_growth_animation">
 <p><strong>Description.</strong> An interactive map of India with the outlines of the tiger reserves on a grey basemap. Buttons select the census round: 2014, 2018 or 2022. The colour of each reserve is its within-reserve tiger estimate in that round, in six fixed classes; grey is no estimate. The legend gives the title of the map and the classes. A label with the name, the state, the round, the estimate and the class shows when the pointer is on a reserve or after a tap.</p>
 </div>
-<p><a href="figures/fig_02_growth_animation.gif">Animated version (GIF)</a></p>
+<p><a href="figures/fig_02_growth_animation.gif">Animated version (GIF): <code>fig_02_growth_animation.gif</code></a></p>
 </section>
-<section id="tbl_01_reserve_growth" class="level2">
-<h2 class="anchored" data-anchor-id="tbl_01_reserve_growth"><code>tbl_01_reserve_growth</code></h2>
+<section id="table-the-growth-of-each-reserve" class="level2">
+<h2 class="anchored" data-anchor-id="table-the-growth-of-each-reserve">Table: the growth of each reserve</h2>
 <div class="table-responsive">
 <table class="caption-top table">
 <colgroup>
@@ -952,8 +965,8 @@ scripts/11_build_site.R: do not edit the files in tables/ by hand. -->
 </div>
 <p>Rows: 58. Columns shown: 10 of 13. Full table: <a href="https://github.com/K-bsub/tiger-network/blob/main/outputs/tables/tbl_01_reserve_growth.csv"><code>tbl_01_reserve_growth.csv</code></a>.</p>
 </section>
-<section id="tbl_02_regional_rollup" class="level2">
-<h2 class="anchored" data-anchor-id="tbl_02_regional_rollup"><code>tbl_02_regional_rollup</code></h2>
+<section id="table-the-totals-by-landscape-complex-and-by-state" class="level2">
+<h2 class="anchored" data-anchor-id="table-the-totals-by-landscape-complex-and-by-state">Table: the totals by landscape complex and by state</h2>
 <div class="table-responsive">
 <table class="caption-top table">
 <colgroup>

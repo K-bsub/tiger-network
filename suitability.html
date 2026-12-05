@@ -76,6 +76,9 @@ ul.task-list li input[type="checkbox"] {
 <style>
 .tn-map { border: 0; width: 100%; height: 620px; }
 @media (max-width: 767.98px) { .tn-map { height: 780px; } }
+main p, main li { max-width: 60ch; }
+main code { white-space: pre-wrap; overflow-wrap: anywhere; }
+main a { overflow-wrap: anywhere; }
 </style>
 
 
@@ -142,13 +145,13 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#fig_04_suitability_classes" id="toc-fig_04_suitability_classes" class="nav-link active" data-scroll-target="#fig_04_suitability_classes"><code>fig_04_suitability_classes</code></a></li>
-  <li><a href="#fig_05_suitability_value" id="toc-fig_05_suitability_value" class="nav-link" data-scroll-target="#fig_05_suitability_value"><code>fig_05_suitability_value</code></a></li>
-  <li><a href="#tbl_17_reserve_suitability" id="toc-tbl_17_reserve_suitability" class="nav-link" data-scroll-target="#tbl_17_reserve_suitability"><code>tbl_17_reserve_suitability</code></a></li>
+  <li><a href="#relative-habitat-suitability-in-five-classes" id="toc-relative-habitat-suitability-in-five-classes" class="nav-link active" data-scroll-target="#relative-habitat-suitability-in-five-classes">Relative habitat suitability in five classes</a></li>
+  <li><a href="#relative-habitat-suitability-the-model-output" id="toc-relative-habitat-suitability-the-model-output" class="nav-link" data-scroll-target="#relative-habitat-suitability-the-model-output">Relative habitat suitability: the model output</a></li>
+  <li><a href="#table-the-suitability-of-each-reserve" id="toc-table-the-suitability-of-each-reserve" class="nav-link" data-scroll-target="#table-the-suitability-of-each-reserve">Table: the suitability of each reserve</a></li>
   <li><a href="#effort" id="toc-effort" class="nav-link" data-scroll-target="#effort">Effort</a>
   <ul class="collapse">
-  <li><a href="#fig_06_effort_gistar" id="toc-fig_06_effort_gistar" class="nav-link" data-scroll-target="#fig_06_effort_gistar"><code>fig_06_effort_gistar</code></a></li>
-  <li><a href="#tbl_15_occ_by_reserve" id="toc-tbl_15_occ_by_reserve" class="nav-link" data-scroll-target="#tbl_15_occ_by_reserve"><code>tbl_15_occ_by_reserve</code></a></li>
+  <li><a href="#clusters-of-the-records-of-other-mammals" id="toc-clusters-of-the-records-of-other-mammals" class="nav-link" data-scroll-target="#clusters-of-the-records-of-other-mammals">Clusters of the records of other mammals</a></li>
+  <li><a href="#table-the-records-in-each-reserve" id="toc-table-the-records-in-each-reserve" class="nav-link" data-scroll-target="#table-the-records-in-each-reserve">Table: the records in each reserve</a></li>
   <li><a href="#long-tables-links" id="toc-long-tables-links" class="nav-link" data-scroll-target="#long-tables-links">Long tables (links)</a></li>
   </ul></li>
   </ul>
@@ -197,8 +200,18 @@ not add a total of a table with "<3" values (Decision 22 point 9). -->
 </div>
 </div>
 </div>
-<section id="fig_04_suitability_classes" class="level2">
-<h2 class="anchored" data-anchor-id="fig_04_suitability_classes"><code>fig_04_suitability_classes</code></h2>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Draft (chat)</strong> — the headings of the figure and table sections (hd1 of task 21.1), and the link texts of the figure files. The author’s edit is in task 21.3.</p>
+</div>
+</div>
+</div>
+<section id="relative-habitat-suitability-in-five-classes" class="level2">
+<h2 class="anchored" data-anchor-id="relative-habitat-suitability-in-five-classes">Relative habitat suitability in five classes</h2>
 <iframe class="tn-map" src="widgets/fig_04_suitability_classes.html" aria-describedby="desc-fig_04_suitability_classes" title="Interactive map: the modelled relative habitat suitability for tigers in India, in five classes by rank, in cells of 0.2 degrees" loading="lazy"></iframe>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
@@ -214,10 +227,10 @@ not add a total of a table with "<3" values (Decision 22 point 9). -->
 <div id="desc-fig_04_suitability_classes">
 <p><strong>Description.</strong> An interactive map of India in cells of 0.2 degrees (about 20 km) on a grey basemap. Each model cell has one of five colours, from the lowest 20 percent (dark purple) to the highest 20 percent (yellow) of the modelled relative habitat suitability by rank. The suitability is relative; it is not a probability of presence. Dark lines are the reserve outlines and pale lines are the state lines. A cell with a heavy outline and hatch lines is outside the training range of the model. A label with the class and the value shows when the pointer is on a cell, or after a tap; the label of a reserve shows on its outline.</p>
 </div>
-<p><a href="figures/fig_04_suitability_classes.png">Static version (PNG)</a></p>
+<p><a href="figures/fig_04_suitability_classes.png">Static version (PNG): <code>fig_04_suitability_classes.png</code></a></p>
 </section>
-<section id="fig_05_suitability_value" class="level2">
-<h2 class="anchored" data-anchor-id="fig_05_suitability_value"><code>fig_05_suitability_value</code></h2>
+<section id="relative-habitat-suitability-the-model-output" class="level2">
+<h2 class="anchored" data-anchor-id="relative-habitat-suitability-the-model-output">Relative habitat suitability: the model output</h2>
 <iframe class="tn-map" src="widgets/fig_05_suitability_value.html" aria-describedby="desc-fig_05_suitability_value" title="Interactive map: the modelled relative habitat suitability for tigers in India, the model output on a continuous scale, in cells of 0.2 degrees" loading="lazy"></iframe>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
@@ -233,10 +246,10 @@ not add a total of a table with "<3" values (Decision 22 point 9). -->
 <div id="desc-fig_05_suitability_value">
 <p><strong>Description.</strong> An interactive map of India in cells of 0.2 degrees (about 20 km) on a grey basemap. The colour of each model cell is the model output (cloglog) on a continuous scale from 0 (dark purple) to 1 (yellow). The value is relative; it is not a probability of presence. Dark lines are the reserve outlines and pale lines are the state lines. A cell with a heavy outline and hatch lines is outside the training range of the model. A label with the value and the class shows when the pointer is on a cell, or after a tap; the label of a reserve shows on its outline.</p>
 </div>
-<p><a href="figures/fig_05_suitability_value.png">Static version (PNG)</a></p>
+<p><a href="figures/fig_05_suitability_value.png">Static version (PNG): <code>fig_05_suitability_value.png</code></a></p>
 </section>
-<section id="tbl_17_reserve_suitability" class="level2">
-<h2 class="anchored" data-anchor-id="tbl_17_reserve_suitability"><code>tbl_17_reserve_suitability</code></h2>
+<section id="table-the-suitability-of-each-reserve" class="level2">
+<h2 class="anchored" data-anchor-id="table-the-suitability-of-each-reserve">Table: the suitability of each reserve</h2>
 <div class="table-responsive">
 <table class="caption-top table">
 <colgroup>
@@ -859,8 +872,8 @@ not add a total of a table with "<3" values (Decision 22 point 9). -->
 </div>
 </div>
 </div>
-<section id="fig_06_effort_gistar" class="level3">
-<h3 class="anchored" data-anchor-id="fig_06_effort_gistar"><code>fig_06_effort_gistar</code></h3>
+<section id="clusters-of-the-records-of-other-mammals" class="level3">
+<h3 class="anchored" data-anchor-id="clusters-of-the-records-of-other-mammals">Clusters of the records of other mammals</h3>
 <iframe class="tn-map" src="widgets/fig_06_effort_gistar.html" aria-describedby="desc-fig_06_effort_gistar" title="Interactive map: clusters of the iNaturalist records of mammals other than the tiger (Getis-Ord Gi*), in cells of 0.2 degrees" loading="lazy"></iframe>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
@@ -876,10 +889,10 @@ not add a total of a table with "<3" values (Decision 22 point 9). -->
 <div id="desc-fig_06_effort_gistar">
 <p><strong>Description.</strong> An interactive map of India in cells of 0.2 degrees (about 20 km) on a grey basemap. The colour of each model cell is its class in the Getis-Ord Gi* statistic of the iNaturalist records of mammals other than the tiger, with a band of 50 km: red for hot, blue for cold, light grey for not significant, and dark grey for fewer than 8 neighbours. The legend gives the count of each class. The map holds no tiger record. Dark lines are the reserve outlines and pale lines are the state lines. A label with the class shows when the pointer is on a cell, or after a tap; the label of a reserve shows on its outline.</p>
 </div>
-<p><a href="figures/fig_06_effort_gistar.png">Static version (PNG)</a></p>
+<p><a href="figures/fig_06_effort_gistar.png">Static version (PNG): <code>fig_06_effort_gistar.png</code></a></p>
 </section>
-<section id="tbl_15_occ_by_reserve" class="level3">
-<h3 class="anchored" data-anchor-id="tbl_15_occ_by_reserve"><code>tbl_15_occ_by_reserve</code></h3>
+<section id="table-the-records-in-each-reserve" class="level3">
+<h3 class="anchored" data-anchor-id="table-the-records-in-each-reserve">Table: the records in each reserve</h3>
 <div class="table-responsive">
 <table class="caption-top table">
 <colgroup>

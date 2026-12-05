@@ -76,6 +76,9 @@ ul.task-list li input[type="checkbox"] {
 <style>
 .tn-map { border: 0; width: 100%; height: 620px; }
 @media (max-width: 767.98px) { .tn-map { height: 780px; } }
+main p, main li { max-width: 60ch; }
+main code { white-space: pre-wrap; overflow-wrap: anywhere; }
+main a { overflow-wrap: anywhere; }
 </style>
 
 
@@ -143,6 +146,14 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#decisions" id="toc-decisions" class="nav-link active" data-scroll-target="#decisions">Decisions</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a>
+  <ul class="collapse">
+  <li><a href="#growth" id="toc-growth" class="nav-link" data-scroll-target="#growth">Growth</a></li>
+  <li><a href="#connectivity" id="toc-connectivity" class="nav-link" data-scroll-target="#connectivity">Connectivity</a></li>
+  <li><a href="#habitat" id="toc-habitat" class="nav-link" data-scroll-target="#habitat">Habitat</a></li>
+  <li><a href="#check" id="toc-check" class="nav-link" data-scroll-target="#check">Check</a></li>
+  <li><a href="#the-site" id="toc-the-site" class="nav-link" data-scroll-target="#the-site">The site</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -170,8 +181,11 @@ ul.task-list li input[type="checkbox"] {
 
 <!-- Skeleton of Week 18 (Decision 28 m1; t1 of task 18.4). The table below
 is a draft of the chat: rows 1-27 are the table "Fixed Decisions" of
-docs/handoff.md (2026-11-21), word for word; row 28 is new. The author's edit
-is in Week 21. -->
+docs/handoff.md (2026-11-21), word for word; rows 28 and 29 are the rows of
+that table on 2026-12-04, word for word (task 21.5). The section
+"Limitations" is a draft of the chat (lp1, li1 and lm1 of task 21.5); the
+numbers in it come from _variables.yml (vy1). The author's edit is in Week
+21. -->
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -308,12 +322,71 @@ is in Week 21. -->
 </tr>
 <tr class="even">
 <td>28</td>
-<td>Story site: seven pages (a page of its own for the check of Decision 27); interactive maps, and an interactive <code>fig_01</code>, where the rule of “Published layers” allows, with the PNG files as the record in the repository; captions as page text with the numbers from code; no R code in the pages; deploy on each push that changes <code>site/**</code>; a publish check in code</td>
+<td>Story site: seven pages (a page “Check” for Decision 27); interactive maps, and an interactive <code>fig_01</code>, where the rule of “Published layers” allows, with the PNG files as the record in the repository and as the stand-ins of the skeleton; tables of 60 rows or fewer on a page, longer tables as links; captions as page text with the numbers from <code>site/_variables.yml</code>; no R code in the pages (<code>scripts/11_build_site.R</code> copies the figures and writes the tables); deploy on each push of <code>site/**</code>; a publish check in code (STEPs 18.1–18.2); draft alt text</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>Published layers: a map holds only the layers of its figure (A1); the reserve outlines and state lines as built (B1); the Stage-2 paths as built (1 km) with a maximum zoom — a reader can find a modelled crossing to about 1 km; the tables and hover texts stay at 10 km; policy §3 amended (P4a); <code>fig_03</code> nodes at the centroid, pinch points at the 10 km cell centre with the cell outline (N1; R13); the 0.2° cells from their corners — the suitability class and value (S3, Sf1), the effort Gi* class (G2), the current class (C2); the SDM-based paths at 0.2° (Q2); the hatch as an outline and lines (H3; R11); labels and attribution in the map file, the caption items as page text (T2); a maximum zoom, a limit of the display only (Z2); no download (D1); a check of each coordinate of a map file, on the object and on the file (K1); the tiger Gi* in no map file (Decision 26 point 7)</td>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Draft (chat)</strong> — a short list for a reader of the site (lp1, li1). The full list, with the reasons and the numbers, is the section “Limitations” of <a href="https://github.com/K-bsub/tiger-network/blob/main/docs/methodology.md"><code>docs/methodology.md</code></a>. The author’s edit is in Week 21.</p>
+</div>
+</div>
+</div>
+<section id="growth" class="level3">
+<h3 class="anchored" data-anchor-id="growth">Growth</h3>
+<ul>
+<li><strong>The census figures are estimates.</strong> NTCA and WII estimate the tigers of each reserve once in four years. This site uses the within-reserve estimate of 2014, 2018 and 2022 only (Decision 6). A change between two rounds can come partly from the survey effort and the method.</li>
+<li><strong>The outlines are not the legal reserve area.</strong> The maps show the core protected-area polygons of the NTCA DSS (Decision 4); no open source gives the legal extent. Reserves with no polygon, not on the maps and not in the network: Dholpur-Karauli, Pilibhit.</li>
+</ul>
+</section>
+<section id="connectivity" class="level3">
+<h3 class="anchored" data-anchor-id="connectivity">Connectivity</h3>
+<ul>
+<li><strong>The resistance values are judgement calls.</strong> They come from the literature and from the reasons in <code>methodology.md</code> (Decisions 14–16). No public tiger movement data tests them. The paths are modelled; they are not observed tiger movement.</li>
+<li><strong>The network comes from geometry rules.</strong> A pair of reserves is a link by the rules of Decision 17, and the cost of the path is only the weight of the link. A modelled path can take another route than a corridor that tigers are known to use.</li>
+<li><strong>The paths stay inside India.</strong> No path can cross Nepal, Bhutan, Bangladesh or Myanmar. A reserve at the border can look more isolated than it is.</li>
+<li><strong>A pinch point is a position in the network.</strong> It is a place where a barrier road meets a modelled path that is important for the network (Decision 20). It is not a measure of the effect of the road: the rule uses no traffic, no road width and no records of animals on roads. The road classes are those of OpenStreetMap only.</li>
+</ul>
+</section>
+<section id="habitat" class="level3">
+<h3 class="anchored" data-anchor-id="habitat">Habitat</h3>
+<ul>
+<li><strong>Few clean tiger records.</strong> Few records pass the cleaning rule (Decision 21). The model uses cells of 0.2° (about 20 km) and records with obscured positions (Decision 23). A small reserve takes its value from one or two cells.</li>
+<li><strong>The records follow the observers.</strong> Records are dense near roads, towns and park gates. The background of the model is the records of other mammals: it shows where people record mammals, not the search effort (Decision 22).</li>
+<li><strong>Relative suitability, not a probability.</strong> The model output ranks the cells against each other (Decision 25). The top class is the top fifth of the model cells, not “suitable land” in an absolute sense. The cells with a covariate value outside the range of the training data are hatched (32 of 6,969 cells).</li>
+<li><strong>A hot cell is a cluster of records.</strong> A <code>hot</code> cell of the effort map is a place where the records of mammals cluster (Getis-Ord Gi*). The result changes with the distance band. The Gi* of the tiger records is not published (Decision 26).</li>
+</ul>
+</section>
+<section id="check" class="level3">
+<h3 class="anchored" data-anchor-id="check">Check</h3>
+<ul>
+<li><strong>Two models, and no movement data.</strong> The check compares two models with each other (Decision 27). “Agrees” or “differs” does not tell which model is nearer to the real movement of tigers. The SDM-based paths differ from the Stage-2 paths for 46 of 94 compared pairs, and the paths of phase 2 are not corridors.</li>
+</ul>
+</section>
+<section id="the-site" class="level3">
+<h3 class="anchored" data-anchor-id="the-site">The site</h3>
+<ul>
+<li><strong>A modelled crossing can be found to about 1 km.</strong> The map files hold each 1 km point of the modelled paths, so a reader with a road map can find where a modelled path crosses a road to about 1 km (Decision 29, P4a). The tables and the hover texts stay at the 10 km cell.</li>
+<li><strong>The maximum zoom limits the display only.</strong> It removes no detail from the map file (Decision 29, Z2).</li>
+<li><strong>The mark of a pinch point is the centre of its 10 km cell.</strong> It is not the place of the crossing (Decision 29, R13).</li>
+<li><strong>A hover value is for the whole cell.</strong> The value of a 0.2° cell that shows on hover is the model output for the whole cell, not for the point under the pointer.</li>
+<li><strong>Large map files.</strong> Some map files are large, so a page with maps can load slowly on a phone.</li>
+<li><strong>The legend on a narrow screen.</strong> On a narrow screen, the legend of a map can cover a part of the map.</li>
+</ul>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

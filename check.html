@@ -76,6 +76,9 @@ ul.task-list li input[type="checkbox"] {
 <style>
 .tn-map { border: 0; width: 100%; height: 620px; }
 @media (max-width: 767.98px) { .tn-map { height: 780px; } }
+main p, main li { max-width: 60ch; }
+main code { white-space: pre-wrap; overflow-wrap: anywhere; }
+main a { overflow-wrap: anywhere; }
 </style>
 
 
@@ -142,9 +145,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#fig_07_sdm_current" id="toc-fig_07_sdm_current" class="nav-link active" data-scroll-target="#fig_07_sdm_current"><code>fig_07_sdm_current</code></a></li>
-  <li><a href="#fig_08_sdm_paths" id="toc-fig_08_sdm_paths" class="nav-link" data-scroll-target="#fig_08_sdm_paths"><code>fig_08_sdm_paths</code></a></li>
-  <li><a href="#tbl_19_sdmres_compare_summary" id="toc-tbl_19_sdmres_compare_summary" class="nav-link" data-scroll-target="#tbl_19_sdmres_compare_summary"><code>tbl_19_sdmres_compare_summary</code></a></li>
+  <li><a href="#the-modelled-current-between-the-reserves" id="toc-the-modelled-current-between-the-reserves" class="nav-link active" data-scroll-target="#the-modelled-current-between-the-reserves">The modelled current between the reserves</a></li>
+  <li><a href="#two-sets-of-modelled-paths-between-the-reserves" id="toc-two-sets-of-modelled-paths-between-the-reserves" class="nav-link" data-scroll-target="#two-sets-of-modelled-paths-between-the-reserves">Two sets of modelled paths between the reserves</a></li>
+  <li><a href="#table-the-comparison-with-the-stage-2-paths" id="toc-table-the-comparison-with-the-stage-2-paths" class="nav-link" data-scroll-target="#table-the-comparison-with-the-stage-2-paths">Table: the comparison with the Stage-2 paths</a></li>
   <li><a href="#long-tables-links" id="toc-long-tables-links" class="nav-link" data-scroll-target="#long-tables-links">Long tables (links)</a></li>
   </ul>
 </nav>
@@ -192,8 +195,18 @@ edit the files in tables/ by hand. -->
 </div>
 </div>
 </div>
-<section id="fig_07_sdm_current" class="level2">
-<h2 class="anchored" data-anchor-id="fig_07_sdm_current"><code>fig_07_sdm_current</code></h2>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Draft (chat)</strong> — the headings of the figure and table sections (hd1 of task 21.1), and the link texts of the figure files. The author’s edit is in task 21.3.</p>
+</div>
+</div>
+</div>
+<section id="the-modelled-current-between-the-reserves" class="level2">
+<h2 class="anchored" data-anchor-id="the-modelled-current-between-the-reserves">The modelled current between the reserves</h2>
 <iframe class="tn-map" src="widgets/fig_07_sdm_current.html" aria-describedby="desc-fig_07_sdm_current" title="Interactive map: the modelled current of circuit theory between the tiger reserves on a surface from the habitat suitability, in five classes by rank, in cells of 0.2 degrees, with the Stage-2 least-cost paths" loading="lazy"></iframe>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
@@ -209,10 +222,10 @@ edit the files in tables/ by hand. -->
 <div id="desc-fig_07_sdm_current">
 <p><strong>Description.</strong> An interactive map of India in cells of 0.2 degrees (about 20 km) on a grey basemap. Each model cell has one of five colours, from the lowest 20 percent (dark purple) through red and orange to the highest 20 percent (yellow) of the total modelled current between the pairs of tiger reserves, by rank. The current is modelled on a resistance surface from the habitat suitability; it is not observed tiger movement. Cyan lines with a dark edge are the Stage-2 least-cost paths. Dark lines are the reserve outlines and pale lines are the state lines. A cell with a heavy outline and hatch lines is outside the training range of the model. A check box at the top right shows or hides the Stage-2 paths. A label shows when the pointer is on a cell, a path or a reserve outline, or after a tap: the class of a cell; the pair and the top_current_share of a path.</p>
 </div>
-<p><a href="figures/fig_07_sdm_current.png">Static version (PNG)</a></p>
+<p><a href="figures/fig_07_sdm_current.png">Static version (PNG): <code>fig_07_sdm_current.png</code></a></p>
 </section>
-<section id="fig_08_sdm_paths" class="level2">
-<h2 class="anchored" data-anchor-id="fig_08_sdm_paths"><code>fig_08_sdm_paths</code></h2>
+<section id="two-sets-of-modelled-paths-between-the-reserves" class="level2">
+<h2 class="anchored" data-anchor-id="two-sets-of-modelled-paths-between-the-reserves">Two sets of modelled paths between the reserves</h2>
 <iframe class="tn-map" src="widgets/fig_08_sdm_paths.html" aria-describedby="desc-fig_08_sdm_paths" title="Interactive map: two sets of modelled least-cost paths between the tiger reserves, on the surface from the habitat suitability (cells of 0.2 degrees) and on the Stage-2 surface (cells of 1 km)" loading="lazy"></iframe>
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
@@ -228,10 +241,10 @@ edit the files in tables/ by hand. -->
 <div id="desc-fig_08_sdm_paths">
 <p><strong>Description.</strong> An interactive map of India on a grey basemap with two sets of modelled least-cost paths between the tiger reserves. Solid purple lines are the paths on the surface from the habitat suitability, in cells of 0.2 degrees (about 20 km). Grey dashed lines are the Stage-2 paths on the surface of 1 km. Where the two sets share a route, the grey dashes are on the purple line. The paths are modelled; they are not observed tiger movement. Dark lines are the reserve outlines and pale lines are the state lines. A cell with a heavy outline and hatch lines is outside the training range of the model. Two check boxes at the top right show or hide each set of paths. A label shows when the pointer is on a path, a hatched cell or a reserve outline, or after a tap: the pair and the values of the comparison of a path.</p>
 </div>
-<p><a href="figures/fig_08_sdm_paths.png">Static version (PNG)</a></p>
+<p><a href="figures/fig_08_sdm_paths.png">Static version (PNG): <code>fig_08_sdm_paths.png</code></a></p>
 </section>
-<section id="tbl_19_sdmres_compare_summary" class="level2">
-<h2 class="anchored" data-anchor-id="tbl_19_sdmres_compare_summary"><code>tbl_19_sdmres_compare_summary</code></h2>
+<section id="table-the-comparison-with-the-stage-2-paths" class="level2">
+<h2 class="anchored" data-anchor-id="table-the-comparison-with-the-stage-2-paths">Table: the comparison with the Stage-2 paths</h2>
 <div class="table-responsive">
 <table class="caption-top table">
 <colgroup>
