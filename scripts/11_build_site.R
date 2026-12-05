@@ -62,6 +62,13 @@
 #              of scripts/12 checks it against the current file); SITE_MAPS
 #              holds fig_07 and fig_08, so the Check page shows them in
 #              frames.)
+#   (2026-12-04, task 21.5; rl2 with rg1, uv1 and rf1: STEP 18.1 also
+#              reads docs/references.md, checks the tags and the notes of
+#              its entries (site_refs_check()), and writes the reference
+#              list of the Data page -> site/tables/_references.md: the
+#              verified entries only, the citation only, each work once,
+#              in the groups of SITE_REFS_GROUPS; site/_variables.yml also
+#              holds refs.n_listed and refs.n_not_verified.)
 #   STEP 18.2 (task 18.6)  the QA of the rendered site/_site/, by a second
 #              path (the site_qa_* functions; x1: xml2): it runs only if
 #              site/_site/index.html is newer than each file of site/;
@@ -89,6 +96,12 @@
 #              .qmd files (no rule of the class there). pz1: a new check m,
 #              the bytes of the map files of each page, raw and as gzip
 #              (report only), and the bytes of _site/ (at most 1 GB).)
+#   (2026-12-04, tasks 21.5 and 21.6: check n (rl2), the items of the
+#              section "References" of the Data page against the key
+#              refs.n_listed of site/_variables.yml, and no note in an item;
+#              check o (dn1 of task 21.1), the notes "Placeholder" and "Draft
+#              (chat)" on each page: a count with SITE_QA_FINAL = FALSE, a
+#              fail for a count above 0 with TRUE.)
 #
 # RUN (r1 of task 18.4): in a NEW R session with tiger-network.Rproj open:
 #   source("scripts/11_build_site.R")
@@ -103,15 +116,16 @@
 # Commit site/ only after the QA of task 18.6 passes.
 #
 # SENSITIVE DATA (docs/sensitive-data-policy.md; Decision 28 point 8): the
-# script reads committed outputs only (outputs/figures/, outputs/tables/)
-# and the pages; it reads no file under data/. A table on a page passes
-# assert_publishable_table() before it is written. The console shows names,
+# script reads committed outputs only (outputs/figures/, outputs/tables/),
+# the pages and docs/references.md (rl2); it reads no file under data/. A
+# table on a page passes assert_publishable_table() before it is written. The console shows names,
 # counts and TRUE/FALSE only.
 #
 # INPUTS:  outputs/figures/<SITE_FIGURES$file>; outputs/tables/<name>.csv of
 #          SITE_TABLES_PAGE and SITE_TABLES_LINK; outputs/tables/
 #          tbl_03_notes.md; the file names in outputs/tables/;
-#          site/_quarto.yml and the pages of SITE_PAGES.
+#          site/_quarto.yml and the pages of SITE_PAGES; docs/references.md
+#          (rl2, 2026-12-04).
 # OUTPUTS: site/figures/* and site/tables/_*.md (committed with the site);
 #          outputs/tables/tbl_20_site_qa.csv (STEP 18.2).
 # =============================================================================
@@ -183,7 +197,8 @@ want_refs <- lapply(names(SITE_PAGES), function(k) {
               SITE_TABLES_PAGE, function(x) x$page, character(1)) == k]),
             inc_name(SITE_NOTES$name[SITE_NOTES$page == k]),
             if (k %in% link_pages) inc_name(sprintf(SITE_LINKS_PAGE_FILE, k)),
-            if (k == SITE_LINKS_ALL_PAGE) inc_name(SITE_LINKS_ALL_FILE))
+            if (k == SITE_LINKS_ALL_PAGE) inc_name(SITE_LINKS_ALL_FILE),
+            if (k == SITE_REFS_PAGE) inc_name(SITE_REFS_FILE))   # rl2
   figs <- SITE_FIGURES$file[SITE_FIGURES$page == k]
   list(figures = figs,
        images = figs[!figs %in% SITE_MAPS$figure],     # S1: the stand-ins
@@ -213,6 +228,9 @@ run_guards(list(
   "each source is under outputs/ (no file under data/)" =
     all(startsWith(norm(all_src), paste0(norm(here("outputs")), "/"))) &&
     !any(startsWith(norm(all_src), paste0(norm(here("data")), "/"))),
+  "the reference file is docs/references.md and exists (rl2)" =
+    identical(norm(SITE_REFS_SRC), norm(here("docs", "references.md"))) &&
+    file.exists(SITE_REFS_SRC),
   "site/_quarto.yml exists and its navbar holds each page of SITE_PAGES" =
     file.exists(yml_path) &&
     all(vapply(SITE_PAGES, function(p) {
@@ -311,6 +329,24 @@ cat("files in outputs/tables/ (no dot files):", length(all_tabs), "->",
                                                             SITE_REPO_URL),
                                               out), "\n")
 
+# ---- The reference list (rl2, rg1, uv1, rf1 of task 21.5; the Data page) --------------
+cat("\n--- the reference list ---\n")
+refs <- site_refs_parse(readLines(SITE_REFS_SRC, warn = FALSE,
+                                  encoding = "UTF-8"))
+refs_sel <- site_refs_select(refs)
+run_guards(site_refs_check(refs, refs_sel), "rl2 guards")
+out <- file.path(dir_tab_out, inc_name(SITE_REFS_FILE))
+refs_status <- site_write_if_changed(site_refs_lines(refs_sel), out)
+cat("entries in docs/references.md:", nrow(refs), "| verified:",
+    sum(refs$status == "verified"), "| not verified:",
+    sum(refs$status == "not verified"), "| dup:",
+    sum(refs$tag %in% SITE_REFS_DUP), "| listed:", nrow(refs_sel), "->",
+    basename(out), ":", refs_status, "\n")
+print(data.frame(group = names(SITE_REFS_GROUPS),
+                 works = as.integer(table(factor(refs_sel$tag,
+                                                 levels = names(SITE_REFS_GROUPS)))),
+                 stringsAsFactors = FALSE), row.names = FALSE)
+
 # ---- The numbers of the captions (vy1 of task 19.2; Decision 28 point 5) ----------------
 cat("\n--- the numbers of the captions ---\n")
 vt <- lapply(SITE_VARS_TABLES, function(nm) {
@@ -323,7 +359,9 @@ vars <- c(site_vars_growth(vt$t01, vt$t02, vt$t07),
           site_vars_fig04(vt$t00, vt$t16c, vt$t16v, vt$t16s, vt$t16p, vt$t16r),
           site_vars_fig06(vt$t00, vt$t18),
           # (2026-11-29, task 20.4) the captions of fig_07 and fig_08
-          site_vars_fig07(vt$t19c, vt$t19s, vt$t19p, vt$t19q))
+          site_vars_fig07(vt$t19c, vt$t19s, vt$t19p, vt$t19q),
+          # (2026-12-04, task 21.5; uv1) the counts of the reference list
+          site_vars_refs(refs, refs_sel))
 var_keys_used <- unique(unlist(lapply(have_refs, function(r) r$vars)))
 run_guards(list(
   "each {{< var >}} key of each page is a key of the file" =
@@ -354,7 +392,8 @@ banned <- site_scan_files(DIR_SITE)
 want_tab_files <- c(vapply(names(SITE_TABLES_PAGE), inc_name, character(1)),
                     inc_name(SITE_NOTES$name),
                     inc_name(sprintf(SITE_LINKS_PAGE_FILE, link_pages)),
-                    inc_name(SITE_LINKS_ALL_FILE))
+                    inc_name(SITE_LINKS_ALL_FILE),
+                    inc_name(SITE_REFS_FILE))                     # rl2
 have_fig_files <- list.files(dir_fig_out, all.files = TRUE, no.. = TRUE)
 have_tab_files <- list.files(dir_tab_out, all.files = TRUE, no.. = TRUE)
 dir_wid_out <- file.path(DIR_SITE, SITE_WIDGET_DIR)
@@ -393,9 +432,10 @@ if (length(banned) > 0) cat("refused:", paste(banned, collapse = ", "), "\n")
 
 n_written <- sum(c(vapply(tab_log, function(x) x$status, character(1)),
                    lnk$status[!duplicated(lnk$page)],
-                   v_status, fig_log$status) %in% c("written", "copied"))
+                   refs_status, v_status, fig_log$status) %in%
+                   c("written", "copied"))
 cat("\nfiles written or copied in this run (tables, link lists, the",
-    "variables, figures):", n_written, "\n")
+    "reference list, the variables, figures):", n_written, "\n")
 rule("STEP 18.1 done.")
 
 # ==============================================================================
@@ -754,6 +794,49 @@ if (!fr$fresh) {
       paste0("_site/ holds at most ", fmt_b(SITE_QA_MAX_SITE_BYTES),
              " bytes (1 GB, the limit of a published GitHub Pages site; pz1)"),
       paste(fmt_b(site_b), "bytes"), site_b <= SITE_QA_MAX_SITE_BYTES)
+
+  # n. the reference list of the Data page (rl2 of task 21.5; 2026-12-04): the
+  # items of the section "References" against the key refs.n_listed of
+  # site/_variables.yml (a second path: the rendered HTML and the YAML
+  # file), and no note text in an item
+  ref_items <- site_qa_section_items(
+    file.path(out_dir, sub("\\.qmd$", ".html", SITE_PAGES[[SITE_REFS_PAGE]])),
+    SITE_REFS_SECTION)
+  ref_n <- site_qa_yml_value(
+    readLines(file.path(DIR_SITE, SITE_VARIABLES_FILE), warn = FALSE,
+              encoding = "UTF-8"), "refs.n_listed")
+  ref_n_int <- suppressWarnings(as.integer(gsub(",", "", ref_n)))
+  ref_notes <- sum(grepl("\\*\\(|Verified|Not verified", ref_items))
+  add("n references",
+      paste0("the section \"", SITE_REFS_SECTION, "\" of the Data page lists ",
+             "refs.n_listed works (site/_variables.yml), with no note in an ",
+             "item (rl2, uv1)"),
+      if (is.null(ref_items)) "no such section" else
+        paste0(length(ref_items), " items; refs.n_listed ", ref_n, "; ",
+               ref_notes, " items with a note"),
+      !is.null(ref_items) && !is.na(ref_n_int) &&
+        length(ref_items) == ref_n_int && ref_notes == 0L)
+
+  # o. the notes "Placeholder" and "Draft (chat)" (dn1 of task 21.1; task
+  # 21.6, 2026-12-04): the count on each page; with SITE_QA_FINAL = TRUE a
+  # count above 0 fails
+  n_notes <- do.call(rbind, lapply(pages, function(p) {
+    if (is.null(p)) rep(NA_integer_, length(SITE_QA_NOTE_LABELS)) else
+      unname(site_qa_note_count(p$strong))
+  }))
+  rownames(n_notes) <- names(pages)
+  note_txt <- paste0(rownames(n_notes), " ",
+                     apply(n_notes, 1, paste, collapse = "+"),
+                     collapse = "; ")
+  add("o notes",
+      paste0("the notes ", paste0("\"", SITE_QA_NOTE_LABELS, "\"",
+                                  collapse = " and "),
+             " on each page (dn1): ",
+             if (isTRUE(SITE_QA_FINAL)) "none (SITE_QA_FINAL = TRUE)" else
+               "a count only (SITE_QA_FINAL = FALSE)"),
+      paste0(note_txt, " (", paste(SITE_QA_NOTE_LABELS, collapse = " + "),
+             ")"),
+      !anyNA(n_notes) && (!isTRUE(SITE_QA_FINAL) || all(n_notes == 0L)))
 
   # ---- The QA table (q1), then a stop if a check fails -------------------------------
   qa_file <- file.path(DIR_TABLES, sprintf("tbl_%02d_%s.csv", SITE_QA_TABLE_NN,

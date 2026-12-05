@@ -1918,5 +1918,56 @@ SITE_QA_RULE_RE        <- "\\.tn-map\\s*\\{"
 # of a published GitHub Pages site (1 GB) for _site/.
 SITE_QA_MAX_SITE_BYTES <- 1e9
 
+# ---- Stage 4: the reference list and the draft notes (2026-12-04) -----------
+# Task 21.5: rl2 (the author, 2026-12-04), with rg1, uv1 and rf1 (2026-12-01).
+# STEP 18.1 of scripts/11 reads docs/references.md (a doc of the repository,
+# not a data file) and writes the list of the Data page to
+# site/<SITE_TABLE_DIR>/_<SITE_REFS_FILE>.md:
+#   entry    = a paragraph that does not start with "#" or "*(" and that
+#              holds a note "Verified <date>" or "Not verified" (task 21.5)
+#   tag      = the first line of each entry, "<!-- ref: <type> -->"; the
+#              type is a name of SITE_REFS_GROUPS, or SITE_REFS_DUP (the
+#              list gives the work through another entry: each work once)
+#   listed   = the verified entries with a type of SITE_REFS_GROUPS (uv1:
+#              an entry that is not verified is not listed; the page gives
+#              their count, the key refs.n_not_verified)
+#   citation = the text before the first note "*(" of the entry (and before
+#              a middle dot just before it), on one line; a web address
+#              becomes a link
+#   order    = the groups in the order of SITE_REFS_GROUPS (rg1); in each
+#              group, the sort key of the citation in byte order (the marks
+#              of Markdown removed, the letters of SITE_REFS_FOLD folded,
+#              lower case)
+SITE_REFS_SRC     <- here::here("docs", "references.md")
+SITE_REFS_FILE    <- "references"       # site/tables/_references.md
+SITE_REFS_PAGE    <- "data"
+SITE_REFS_SECTION <- "references"       # the id of the section "References"
+                                        # of the page (STEP 18.2, check n)
+SITE_REFS_TAG_RE  <- "^<!-- ref: ([a-z]+) -->$"
+SITE_REFS_DUP     <- "dup"
+SITE_REFS_HEADING <- "###"              # the heading of a group
+# rg1 and rf1 (the label of the forum group is the words of rf1). The labels
+# are drafts of the chat (hd1 of task 21.1).
+SITE_REFS_GROUPS <- c(
+  paper    = "Papers, reports, books and pages of organisations",
+  data     = "Data sets",
+  software = "Software and documentation",
+  news     = "News and web articles",
+  forum    = paste("Forum posts and user answers (read for a process",
+                   "choice; not a source of a result)"))
+# The letters with a mark in the citations, and their plain letters (the sort
+# key; a guard stops the run if the first 30 characters of a listed citation
+# hold another non-ASCII character).
+SITE_REFS_FOLD <- c(
+  from = "\u00e1\u00e0\u00e2\u00e4\u00e3\u00e5\u00e9\u00e8\u00ea\u00eb\u00ed\u00ec\u00ee\u00ef\u00f3\u00f2\u00f4\u00f6\u00f5\u00f8\u00fa\u00f9\u00fb\u00fc\u00fd\u00f1\u00e7\u00c1\u00c9\u00cd\u00d3\u00d6\u00da\u00dc",
+  to   = "aaaaaaeeeeiiiioooooouuuuyncAEIOOUU")
+# dn1 of task 21.1 (task 21.6): STEP 18.2, check o, counts the notes of
+# SITE_QA_NOTE_LABELS (the bold label of a note) on each rendered page. With
+# SITE_QA_FINAL = FALSE the check gives the counts and passes; with TRUE a
+# count above 0 fails. The author sets TRUE in Week 22, before the last
+# deploy.
+SITE_QA_NOTE_LABELS <- c("Placeholder", "Draft (chat)")
+SITE_QA_FINAL       <- FALSE
+
 # ---- Convenience -----------------------------------------------------------
 `%||%` <- function(a, b) if (is.null(a) || length(a) == 0) b else a

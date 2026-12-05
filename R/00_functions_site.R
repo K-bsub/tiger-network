@@ -47,6 +47,18 @@
 #   site_vars_fig07()       the numbers of the captions of fig_07 and fig_08
 #                           (tbl_19_sdmres_compare, _compare_summary, _pairs,
 #                           _qa)
+# Task 21.5 (2026-12-04; rl2 with rg1, uv1 and rf1 of task 21.5):
+#   site_refs_parse()       the entries of docs/references.md: the tag, the
+#                           note (verified or not), the citation, the DOI
+#   site_refs_fold(), site_refs_sort_key()   the sort key of a citation
+#   site_refs_select()      the listed works: verified, not dup, in order
+#   site_refs_autolink()    a web address as a link of Markdown
+#   site_refs_lines()       the lines of site/tables/_references.md
+#   site_vars_refs()        the keys refs.n_listed and refs.n_not_verified
+#   site_refs_check()       the guards of the list
+# Tasks 21.5 and 21.6 (2026-12-04), STEP 18.2: site_qa_section_items(),
+#   site_qa_yml_value() (check n, rl2), site_qa_note_count() (check o, dn1);
+#   (changed) site_qa_page() gives the text of the bold elements
 #
 # SENSITIVE DATA (docs/sensitive-data-policy.md; Decision 28 point 8): the
 # functions read committed outputs only (outputs/figures, outputs/tables).
@@ -566,7 +578,8 @@ site_variables_lines <- function(vars) {
   key <- sub("^[^.]*\\.", "", names(vars))
   esc <- function(x) gsub("\"", "\\\\\"", gsub("\\\\", "\\\\\\\\", x))
   out <- c("# Written by scripts/11_build_site.R STEP 18.1 (vy1 of task 19.2) from",
-           "# the committed tables. Do not edit it by hand.")
+           "# the committed tables and docs/references.md (rl2 of task 21.5).",
+           "# Do not edit it by hand.")
   for (g in unique(grp)) {
     i <- which(grp == g)
     out <- c(out, paste0(g, ":"),
@@ -608,6 +621,188 @@ site_copy_if_changed <- function(src, dst) {
          " differs from its source.", call. = FALSE)
   }
   "copied"
+}
+
+# ---- The reference list (task 21.5, 2026-12-04; rl2 with rg1, uv1, rf1) -------------
+# The entries of docs/references.md. lines: the lines of the file. An entry
+# is a paragraph (the lines between blank lines) that does not start with "#"
+# or "*(" and that holds a note "Verified <date>" or "Not verified" (task
+# 21.5: each entry has one). Returns a data frame, one row for each entry:
+#   line     : the line of the file where the paragraph starts
+#   tag      : the type of the tag line (SITE_REFS_TAG_RE) if it is the
+#              first line of the paragraph, else NA
+#   n_tags   : the count of the tag lines of the paragraph
+#   status   : "verified", or "not verified" if the paragraph holds "Not
+#              verified"
+#   both     : TRUE if the paragraph holds the two kinds of note
+#   citation : the text before the first note "*(" (and before a middle dot
+#              just before it), the tag lines left out, on one line
+#   doi      : the first DOI of the citation (after "doi.org/"), in lower
+#              case, or NA
+# The attribute "stray_tags" is the count of the tag lines in the paragraphs
+# that are not entries.
+site_refs_parse <- function(lines, tag_re = SITE_REFS_TAG_RE) {
+  lines <- sub("\r$", "", lines)
+  blank <- !nzchar(trimws(lines))
+  start <- !blank & c(TRUE, blank[-length(blank)])
+  pid <- cumsum(start)
+  pid[blank] <- NA_integer_
+  is_tag <- grepl(tag_re, lines, perl = TRUE)
+  re_v <- "Verified\\s+[0-9]{4}-[0-9]{2}-[0-9]{2}"
+  re_n <- "Not\\s+verified"
+  rows <- list()
+  stray <- 0L
+  for (k in unique(pid[!is.na(pid)])) {
+    idx <- which(pid %in% k)
+    tg <- is_tag[idx]
+    body <- lines[idx][!tg]
+    txt <- paste(body, collapse = " ")
+    first <- if (length(body) > 0) trimws(body[1]) else ""
+    v <- grepl(re_v, txt, perl = TRUE)
+    nv <- grepl(re_n, txt, perl = TRUE)
+    if (!(v || nv) || startsWith(first, "#") || startsWith(first, "*(")) {
+      stray <- stray + sum(tg)
+      next
+    }
+    cut <- regexpr("\\s*(\u00b7\\s*)?\\*\\(", txt, perl = TRUE)
+    cit <- if (cut > 0) substr(txt, 1, cut - 1) else txt
+    cit <- trimws(gsub("\\s+", " ", cit, perl = TRUE))
+    d <- regmatches(cit, regexpr("doi\\.org/10\\.[0-9]{4,9}/\\S+", cit,
+                                 perl = TRUE))
+    doi <- if (length(d) == 1L) {
+      tolower(sub("[.,;)]+$", "", sub("^doi\\.org/", "", d)))
+    } else NA_character_
+    rows[[length(rows) + 1L]] <- data.frame(
+      line = idx[1],
+      tag = if (tg[1]) sub(tag_re, "\\1", lines[idx[1]], perl = TRUE) else
+        NA_character_,
+      n_tags = sum(tg), status = if (nv) "not verified" else "verified",
+      both = v && nv, citation = cit, doi = doi, stringsAsFactors = FALSE)
+  }
+  out <- if (length(rows) > 0) do.call(rbind, rows) else
+    data.frame(line = integer(0), tag = character(0), n_tags = integer(0),
+               status = character(0), both = logical(0),
+               citation = character(0), doi = character(0),
+               stringsAsFactors = FALSE)
+  attr(out, "stray_tags") <- stray
+  out
+}
+
+# The letters of fold["from"] as the letters of fold["to"] (the sort key).
+site_refs_fold <- function(x, fold = SITE_REFS_FOLD) {
+  chartr(fold[["from"]], fold[["to"]], x)
+}
+
+# The sort key of a citation: the marks of Markdown and the quotes removed,
+# the letters folded, lower case, each other character a space (ASCII only,
+# so that the order in byte order is the same in each locale).
+site_refs_sort_key <- function(x, fold = SITE_REFS_FOLD) {
+  x <- gsub("[*`\"'\\\\]", "", x, perl = TRUE)
+  x <- tolower(site_refs_fold(x, fold))
+  trimws(gsub("[^a-z0-9]+", " ", x, perl = TRUE))
+}
+
+# The listed works (uv1, rg1): the verified entries with a type of groups (a
+# tag "dup" is not listed), in the order of the groups; in each group in
+# byte order of the sort key. Adds the column key.
+site_refs_select <- function(refs, groups = SITE_REFS_GROUPS,
+                             fold = SITE_REFS_FOLD) {
+  sel <- refs[refs$status == "verified" & refs$tag %in% names(groups), ,
+              drop = FALSE]
+  sel$key <- site_refs_sort_key(sel$citation, fold)
+  sel <- sel[order(match(sel$tag, names(groups)), sel$key,
+                   method = "radix"), , drop = FALSE]
+  rownames(sel) <- NULL
+  sel
+}
+
+# Each web address of a text as an automatic link of Markdown, <address>. A
+# full stop, a comma, a semicolon or a colon at the end of an address, and a
+# ")" at the end with no "(" for it, stay outside the link.
+site_refs_autolink <- function(x) {
+  one <- function(s) {
+    m <- gregexpr("https?://[^\\s<>]+", s, perl = TRUE)
+    u <- regmatches(s, m)[[1]]
+    if (length(u) == 0) return(s)
+    fixed <- vapply(u, function(v) {
+      tail <- ""
+      repeat {
+        last <- substring(v, nchar(v))
+        n_open <- nchar(gsub("[^(]", "", v))
+        n_close <- nchar(gsub("[^)]", "", v))
+        if (last %in% c(".", ",", ";", ":") ||
+            (last == ")" && n_close > n_open)) {
+          tail <- paste0(last, tail)
+          v <- substring(v, 1, nchar(v) - 1)
+        } else break
+      }
+      paste0("<", v, ">", tail)
+    }, character(1), USE.NAMES = FALSE)
+    regmatches(s, m) <- list(fixed)
+    s
+  }
+  vapply(x, one, character(1), USE.NAMES = FALSE)
+}
+
+# The lines of the include file of the list: for each group with a listed
+# work, a heading with the label of the group, then one list item for each
+# work. sel: from site_refs_select().
+site_refs_lines <- function(sel, groups = SITE_REFS_GROUPS,
+                            heading = SITE_REFS_HEADING) {
+  out <- character(0)
+  for (g in names(groups)) {
+    i <- which(sel$tag == g)
+    if (length(i) == 0) next
+    out <- c(out, paste(heading, groups[[g]]), "",
+             paste0("- ", site_refs_autolink(sel$citation[i])), "")
+  }
+  out
+}
+
+# The keys of the Data page (uv1): the count of the listed works and the
+# count of the entries that are not verified.
+site_vars_refs <- function(refs, sel) {
+  c("refs.n_listed" = format(nrow(sel), big.mark = ","),
+    "refs.n_not_verified" = format(sum(refs$status == "not verified"),
+                                   big.mark = ","))
+}
+
+# The guards of the list (rl2, uv1, rf1). refs: site_refs_parse(); sel:
+# site_refs_select(). Returns a named list of TRUE/FALSE.
+site_refs_check <- function(refs, sel, groups = SITE_REFS_GROUPS,
+                            dup = SITE_REFS_DUP, fold = SITE_REFS_FOLD,
+                            degree_re = SITE_QA_DEGREE_RE) {
+  listed_doi <- sel$doi[!is.na(sel$doi)]
+  dup_doi <- refs$doi[refs$tag %in% dup & !is.na(refs$doi)]
+  no_url <- gsub("https?://\\S+", "", sel$citation, perl = TRUE)
+  head30 <- substr(site_refs_fold(gsub("[*`\\\\]", "", sel$citation,
+                                       perl = TRUE), fold), 1, 30)
+  list(
+    "rl2: the file holds entries, and the list holds works" =
+      nrow(refs) > 0 && nrow(sel) > 0,
+    "rl2: each entry has one tag, on its first line" =
+      all(refs$n_tags == 1L & !is.na(refs$tag)),
+    "rl2: no tag line outside an entry" =
+      identical(attr(refs, "stray_tags"), 0L),
+    "rl2: each tag is a group of SITE_REFS_GROUPS or the tag dup" =
+      all(refs$tag %in% c(names(groups), dup)),
+    "uv1: each entry holds one kind of note (Verified or Not verified)" =
+      !any(refs$both),
+    "uv1: the list holds verified entries only" =
+      all(sel$status == "verified"),
+    "rl2: each work once (no DOI and no citation twice in the list)" =
+      !anyDuplicated(listed_doi) && !anyDuplicated(sel$citation),
+    "rl2: each dup entry with a DOI has a listed entry with that DOI" =
+      all(dup_doi %in% listed_doi),
+    "rl2: each listed citation has 20 characters or more, no note and no '@' outside a web address" =
+      all(nchar(sel$citation) >= 20L) &&
+      !any(grepl("\\*\\(|Verified|Not verified", sel$citation, perl = TRUE)) &&
+      !any(grepl("@", no_url, fixed = TRUE)),
+    "rl2: no listed citation holds a decimal degree" =
+      !any(grepl(degree_re, sel$citation, perl = TRUE)),
+    "rl2: the first 30 characters of each listed citation are ASCII after the fold (the sort)" =
+      !any(grepl("[^\\x{01}-\\x{7f}]", head30, perl = TRUE))
+  )
 }
 
 # ---- The hand-made case of STEP 18.1 (h1 of task 18.4) ----------------------------
@@ -802,6 +997,45 @@ site_self_test <- function() {
   links <- site_links_block(data.frame(name = "tbl_99_b", rows = 3080),
                             "https://example.org/r")
   la <- site_links_all(c("b.csv", "a.md"), "https://example.org/r")
+  # (2026-12-04, task 21.5; rl2, uv1) The reference list of a made-up file:
+  # a legend note, headings, a paper, a dup of it, a forum post, a paper with
+  # a mark on its first letter and an address with brackets, an entry that is
+  # not verified, and a paragraph with no note.
+  rg <- c(paper = "P", forum = "F")
+  rtag <- "^<!-- ref: ([a-z]+) -->$"
+  rl <- c("# References", "",
+          "*(A legend note: an entry gets Verified 2026-12-01.)*", "",
+          "## A section", "",
+          "<!-- ref: paper -->",
+          "Zeta, A. (2020). A paper. *J*, 1, 2.",
+          "https://doi.org/10.1234/ABC. *(Verified 2026-12-01: x.)*", "",
+          "<!-- ref: dup -->",
+          "Zeta, A., et al. (2020). A paper. https://doi.org/10.1234/abc \u00b7",
+          "*(A note.)* *(Verified 2026-12-02: y.)*", "",
+          "<!-- ref: forum -->",
+          "iNat forum. \"A thread.\" https://forum.example.org/t/1 \u00b7 *(Note.)*",
+          "*(Verified 2026-12-02: z.)*", "",
+          "<!-- ref: paper -->",
+          "\u00c9cole, B. (2019). *A book* (web page, https://example.org/a_(b)). Press.",
+          "*(Verified 2026-12-03: w.)*", "",
+          "<!-- ref: paper -->",
+          "Alpha, C. (2018). Not checked. *(Not verified: no record.)*", "",
+          "A paragraph with no note.", "")
+  rr <- site_refs_parse(rl, rtag)
+  rs <- site_refs_select(rr, rg, SITE_REFS_FOLD)
+  rlines <- site_refs_lines(rs, rg, "###")
+  rv <- site_vars_refs(rr, rs)
+  rc <- site_refs_check(rr, rs, rg, "dup", SITE_REFS_FOLD, SITE_QA_DEGREE_RE)
+  rl_bad <- c(rl, "<!-- ref: paper -->", "",
+              "<!-- ref: book -->", "Beta, D. (2017). A paper with a long title.",
+              "*(Verified 2026-12-01.)*", "",
+              "Gamma, E. (2016). An entry with no tag at all.",
+              "*(Verified 2026-12-01.)*", "",
+              "<!-- ref: paper -->", "Delta, F. (2015). An entry with two notes.",
+              "*(Verified 2026-12-01.)* *(Not verified: a reason.)*", "")
+  rr_bad <- site_refs_parse(rl_bad, rtag)
+  rc_bad <- site_refs_check(rr_bad, site_refs_select(rr_bad, rg, SITE_REFS_FOLD),
+                            rg, "dup", SITE_REFS_FOLD, SITE_QA_DEGREE_RE)
   chk <- list(
     "d1: whole numbers stay; others get 3 significant digits; text, NA, <3, TRUE stay" =
       identical(v_out, v_exp),
@@ -885,10 +1119,31 @@ site_self_test <- function() {
                   "3 pairs with a Stage-2 path have no path here: the two reserves share a 0.2\u00b0 cell. 1 pair has no route through model cells.",
                   "differs", "1", "0.758", "sensitive")) && v7_bad,
     "vy1: the YAML lines: the groups and the keys in byte order, quoted values" =
-      identical(yl[-(1:2)], c("a:", "  y: \"q\\\"r\"", "b:", "  x: \"1\"")),
+      identical(yl[!startsWith(yl, "#")], c("a:", "  y: \"q\\\"r\"", "b:", "  x: \"1\"")),
     "link lists: the rows with a thousands mark; the files sorted" =
       identical(links[1], "- [`tbl_99_b.csv`](https://example.org/r/outputs/tables/tbl_99_b.csv) \u2014 3,080 rows") &&
-      identical(la[3], "- [`a.md`](https://example.org/r/outputs/tables/a.md)")
+      identical(la[3], "- [`a.md`](https://example.org/r/outputs/tables/a.md)"),
+    "rl2: 5 entries (no legend, heading or plain paragraph); the tags; 1 not verified; the citation before the note; the DOI in lower case" =
+      nrow(rr) == 5L &&
+      identical(rr$tag, c("paper", "dup", "forum", "paper", "paper")) &&
+      identical(rr$status, c(rep("verified", 4), "not verified")) &&
+      identical(rr$citation[3], "iNat forum. \"A thread.\" https://forum.example.org/t/1") &&
+      identical(rr$doi[1:2], c("10.1234/abc", "10.1234/abc")) && is.na(rr$doi[3]),
+    "rl2: the list: the groups in order, the sort (a folded first letter), the links (a bracket and a full stop outside), no dup, no entry that is not verified; the keys" =
+      identical(rlines, c(
+        "### P", "",
+        "- \u00c9cole, B. (2019). *A book* (web page, <https://example.org/a_(b)>). Press.",
+        "- Zeta, A. (2020). A paper. *J*, 1, 2. <https://doi.org/10.1234/ABC>.", "",
+        "### F", "",
+        "- iNat forum. \"A thread.\" <https://forum.example.org/t/1>", "")) &&
+      identical(unname(rv), c("3", "1")) &&
+      identical(names(rv), c("refs.n_listed", "refs.n_not_verified")),
+    "rl2: the guards pass on the made-up file; an entry with no tag, a stray tag, an unknown tag and two notes are found" =
+      all(vapply(rc, isTRUE, logical(1))) &&
+      !isTRUE(rc_bad[["rl2: each entry has one tag, on its first line"]]) &&
+      !isTRUE(rc_bad[["rl2: no tag line outside an entry"]]) &&
+      !isTRUE(rc_bad[["rl2: each tag is a group of SITE_REFS_GROUPS or the tag dup"]]) &&
+      !isTRUE(rc_bad[["uv1: each entry holds one kind of note (Verified or Not verified)"]])
   )
   data.frame(check = names(chk),
              pass = vapply(chk, function(v) isTRUE(v), logical(1)),
@@ -1005,8 +1260,10 @@ site_qa_page <- function(path) {
   n_wid <- length(xml2::xml_find_all(doc, paste0(
     "//*[contains(concat(' ', normalize-space(@class), ' '), ' html-widget ')]",
     " | //script[@data-for]")))
+  # (2026-12-04, dn1 of task 21.1; task 21.6) the text of each bold element
+  strong <- trimws(xml2::xml_text(xml2::xml_find_all(doc, "//body//strong")))
   list(img = img, frames = frames, styles = styles, widgets = n_wid,
-       tables = tabs, links = links,
+       tables = tabs, links = links, strong = strong,
        text = if (inherits(body, "xml_missing")) "" else xml2::xml_text(body),
        html = html)
 }
@@ -1062,6 +1319,41 @@ site_qa_csv <- function(path) {
                   encoding = "UTF-8")
 }
 
+# ---- The reference list and the draft notes (2026-12-04, tasks 21.5 and 21.6) ----
+# rl2 (check n): the text of each list item in the section with the id of a
+# rendered page (a level-2 section of Quarto). NULL if the page or the
+# section is not there.
+site_qa_section_items <- function(path, id) {
+  if (!file.exists(path)) return(NULL)
+  doc <- xml2::read_html(path, encoding = "UTF-8")
+  sec <- xml2::xml_find_all(doc, sprintf("//section[@id='%s']", id))
+  if (length(sec) != 1L) return(NULL)
+  trimws(xml2::xml_text(xml2::xml_find_all(sec[[1]], ".//li")))
+}
+
+# rl2 (check n): the value of a key "group.key" in the lines of
+# site/_variables.yml (the form of site_variables_lines(): "group:", then
+# '  key: "value"'). NA if the key is not there. A second path: it does not
+# call the functions of STEP 18.1.
+site_qa_yml_value <- function(lines, key) {
+  g <- sub("\\..*$", "", key)
+  k <- sub("^[^.]*\\.", "", key)
+  a <- which(lines == paste0(g, ":"))
+  if (length(a) != 1L) return(NA_character_)
+  rest <- lines[-seq_len(a)]
+  end <- which(!grepl("^\\s", rest))
+  if (length(end) > 0) rest <- rest[seq_len(end[1] - 1L)]
+  hit <- grep(paste0("^\\s+", k, ": \""), rest, value = TRUE)
+  if (length(hit) != 1L) return(NA_character_)
+  sub("\"$", "", sub(paste0("^\\s+", k, ": \""), "", hit))
+}
+
+# dn1 (check o): the count of the bold labels of labels in strong (the text
+# of the bold elements of a page, site_qa_page()).
+site_qa_note_count <- function(strong, labels = SITE_QA_NOTE_LABELS) {
+  vapply(labels, function(l) sum(strong == l), integer(1))
+}
+
 # The hand-made case of STEP 18.2. Made-up files only. Returns a data frame:
 # check, pass.
 site_qa_self_test <- function() {
@@ -1094,6 +1386,21 @@ site_qa_self_test <- function() {
              file.path(out, "map.html"))
   pg <- site_qa_page(file.path(out, "index.html"))
   pw <- site_qa_page(file.path(out, "map.html"))
+  # (2026-12-04, tasks 21.5 and 21.6) the items of a section (rl2), a key of
+  # the YAML file (rl2) and the bold labels of the notes (dn1).
+  rp <- file.path(tmp, "refs.html")
+  writeLines(c("<html><head><meta charset=\"utf-8\"></head><body><main>",
+               "<p><strong>Placeholder</strong> x</p>",
+               "<section id=\"references\" class=\"level2\"><h2>References</h2>",
+               "<p><strong>Draft (chat)</strong> y</p>",
+               "<section id=\"p\" class=\"level3\"><h3>P</h3>",
+               "<ul><li>A, 2020.</li><li>B, 2019.</li></ul></section></section>",
+               "<section id=\"all\" class=\"level2\"><ul><li>t.csv</li></ul></section>",
+               "</main></body></html>"), rp)
+  pr <- site_qa_page(rp)
+  items <- site_qa_section_items(rp, "references")
+  yv <- c("# a comment", "fig01:", "  n_ranked: \"48\"", "refs:",
+          "  n_listed: \"1,205\"", "  n_not_verified: \"1\"")
   fr1 <- site_qa_fresh(sd, "_site")
   Sys.sleep(1.1)
   writeLines("p2", file.path(sd, "page.qmd"))
@@ -1167,7 +1474,20 @@ site_qa_self_test <- function() {
     "widgets: a widget in the page itself is found; the plain page has none" =
       pw$widgets == 1L && pg$widgets == 0L,
     "version: the pinned line is found; another version is not" =
-      ver_ok && !ver_bad
+      ver_ok && !ver_bad,
+    "rl2 (check n): the items of a section with its subsections, not those of another section; NULL for no section; a key of the YAML file; NA for no key" =
+      identical(items, c("A, 2020.", "B, 2019.")) &&
+      is.null(site_qa_section_items(rp, "nothing")) &&
+      identical(site_qa_yml_value(yv, "refs.n_listed"), "1,205") &&
+      identical(site_qa_yml_value(yv, "fig01.n_ranked"), "48") &&
+      is.na(site_qa_yml_value(yv, "refs.n_other")),
+    "dn1 (check o): the bold labels of the notes are counted; another bold text is not" =
+      identical(unname(site_qa_note_count(pr$strong,
+                                          c("Placeholder", "Draft (chat)"))),
+                c(1L, 1L)) &&
+      identical(unname(site_qa_note_count(pw$strong,
+                                          c("Placeholder", "Draft (chat)"))),
+                c(0L, 0L))
   )
   data.frame(check = names(chk),
              pass = vapply(chk, function(v) isTRUE(v), logical(1)),

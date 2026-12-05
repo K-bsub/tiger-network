@@ -21,6 +21,9 @@
 "test case","STEP 18.1: vy1 (task 20.4): the values of fig_07 and fig_08 (the count of nz1 from tbl_19_sdmres_qa; the excluded pairs; the labels); a QA row with no count stops","pass",TRUE
 "test case","STEP 18.1: vy1: the YAML lines: the groups and the keys in byte order, quoted values","pass",TRUE
 "test case","STEP 18.1: link lists: the rows with a thousands mark; the files sorted","pass",TRUE
+"test case","STEP 18.1: rl2: 5 entries (no legend, heading or plain paragraph); the tags; 1 not verified; the citation before the note; the DOI in lower case","pass",TRUE
+"test case","STEP 18.1: rl2: the list: the groups in order, the sort (a folded first letter), the links (a bracket and a full stop outside), no dup, no entry that is not verified; the keys","pass",TRUE
+"test case","STEP 18.1: rl2: the guards pass on the made-up file; an entry with no tag, a stray tag, an unknown tag and two notes are found","pass",TRUE
 "test case","STEP 18.2: files: the render folders are not listed","pass",TRUE
 "test case","STEP 18.2: fresh: TRUE after the render; FALSE when a site file is newer","pass",TRUE
 "test case","STEP 18.2: page: two images; the alt text and the caption of the first; none for the second","pass",TRUE
@@ -34,6 +37,8 @@
 "test case","STEP 18.2: sizes (pz1): the bytes and the gzip bytes of a file (NA for a missing file); the bytes of a folder with its dot files","pass",TRUE
 "test case","STEP 18.2: widgets: a widget in the page itself is found; the plain page has none","pass",TRUE
 "test case","STEP 18.2: version: the pinned line is found; another version is not","pass",TRUE
+"test case","STEP 18.2: rl2 (check n): the items of a section with its subsections, not those of another section; NULL for no section; a key of the YAML file; NA for no key","pass",TRUE
+"test case","STEP 18.2: dn1 (check o): the bold labels of the notes are counted; another bold text is not","pass",TRUE
 "a pages","each page of SITE_PAGES has its HTML file in _site/","7 of 7",TRUE
 "a pages","_site/ holds no other HTML page (site_libs/ not counted)","0 other",TRUE
 "b images","each image of each page is a file in _site/; the count of the images is the count of the figures of SITE_FIGURES that are not on SITE_MAPS","0 of 0 ; expected 0",TRUE
@@ -56,9 +61,9 @@
 "d tables","tbl_17_reserve_suitability: one table on its page with the shown columns, the rows of the CSV file, the first column in the CSV order, each mark <3 in its row","58 rows, 8 columns, 0 marks",TRUE
 "d tables","tbl_15_occ_by_reserve: one table on its page with the shown columns, the rows of the CSV file, the first column in the CSV order, each mark <3 in its row","58 rows, 6 columns, 7 marks",TRUE
 "d tables","tbl_19_sdmres_compare_summary: one table on its page with the shown columns, the rows of the CSV file, the first column in the CSV order, each mark <3 in its row","2 rows, 9 columns, 0 marks",TRUE
-"e links","each link to the repository names a file of the repository","77 of 77",TRUE
+"e links","each link to the repository names a file of the repository","78 of 78",TRUE
 "f _site","_site/ holds only the pages, the listed figures, the map files of SITE_MAPS, site_libs/ and the files of Quarto","0 other files",TRUE
-"g site/","site/ holds no banned file type and no widget file that is not on SITE_MAPS (the render folders not read)","38 files read",TRUE
+"g site/","site/ holds no banned file type and no widget file that is not on SITE_MAPS (the render folders not read)","39 files read",TRUE
 "h positions","no table on a page has a column of a position","0 columns",TRUE
 "h positions","no page text holds a decimal degree with 3 or more decimals","0 pages",TRUE
 "i widgets","no page holds a widget in the page itself (each map is a frame)","0 pages",TRUE
@@ -70,4 +75,6 @@
 "m sizes","the page connectivity: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","1 frame(s); 4,565,569 bytes; gzip 1,088,908 bytes",TRUE
 "m sizes","the page habitat: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","3 frame(s); 19,930,015 bytes; gzip 3,249,534 bytes",TRUE
 "m sizes","the page check: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","2 frame(s); 10,845,046 bytes; gzip 2,291,108 bytes",TRUE
-"m sizes","_site/ holds at most 1,000,000,000 bytes (1 GB, the limit of a published GitHub Pages site; pz1)","42,083,747 bytes",TRUE
+"m sizes","_site/ holds at most 1,000,000,000 bytes (1 GB, the limit of a published GitHub Pages site; pz1)","42,222,813 bytes",TRUE
+"n references","the section ""references"" of the Data page lists refs.n_listed works (site/_variables.yml), with no note in an item (rl2, uv1)","205 items; refs.n_listed 205; 0 items with a note",TRUE
+"o notes","the notes ""Placeholder"" and ""Draft (chat)"" on each page (dn1): a count only (SITE_QA_FINAL = FALSE)","index 1+1; growth 1+2; connectivity 1+2; habitat 2+4; check 1+3; methods 1+2; data 1+2 (Placeholder + Draft (chat))",TRUE
