@@ -2,19 +2,20 @@
 title: "Methods"
 ---
 
-<!-- Skeleton of Week 18 (Decision 28 m1; t1 of task 18.4). The table below
-is a draft of the chat: rows 1-27 are the table "Fixed Decisions" of
-docs/handoff.md (2026-11-21), word for word; rows 28 and 29 are the rows of
-that table on 2026-12-04, word for word (task 21.5); the table is in a div
-of the class tn-text (dc1, 2026-12-05: a narrow first column and the width
-of the text). The section
-"Limitations" is a draft of the chat (lp1, li1 and lm1 of task 21.5); the
-numbers in it come from _variables.yml (vy1). The author's edit is in Week
-21. -->
+<!-- Numbers: the var keys of _variables.yml, written by
+scripts/11_build_site.R. Tables and lists: the files in tables/, written by
+the same script. Do not edit them by hand. -->
 
 ::: {.callout-note appearance="simple"}
-**Placeholder** — the author's text (Week 21).
+**Draft (chat)** — the text of this page (task 21.2), for the author's
+edit.
 :::
+
+This page gives the rules of the analysis in short form: one row for each
+numbered Decision. The full text of each Decision, with its reasons, its
+sources and the record of each change, is in
+[`docs/methodology.md`](https://github.com/K-bsub/tiger-network/blob/main/docs/methodology.md).
+The section "Limitations" lists what a reader must keep in mind.
 
 ## Decisions
 
@@ -141,5 +142,3 @@ The author's edit is in Week 21.
   under the pointer.
 - **Large map files.** Some map files are large, so a page with maps can
   load slowly on a phone.
-- **The legend on a narrow screen.** On a narrow screen, the legend of a map
-  can cover a part of the map.

@@ -2,16 +2,18 @@
 title: "Data & References"
 ---
 
-<!-- Skeleton of Week 18 (Decision 28 m1; t1 of task 18.4). The list of the
-data sources is a draft of the chat from docs/data-sources.md; the author's
-edit is in Week 21. The list of the tables and the reference list (rl2 of
-task 21.5, from docs/references.md) come from scripts/11_build_site.R: do not
-edit the files in tables/ by hand. The numbers of the text come from
-_variables.yml (vy1). -->
+<!-- Numbers: the var keys of _variables.yml, written by
+scripts/11_build_site.R. Tables and lists: the files in tables/, written by
+the same script. Do not edit them by hand. -->
 
 ::: {.callout-note appearance="simple"}
-**Placeholder** — the author's text (Week 21).
+**Draft (chat)** — the text of this page (task 21.2), for the author's
+edit.
 :::
+
+Each number on this site comes from a table in the repository. This page
+lists the data sources and their licences, each committed table, and the
+references that the analysis used.
 
 ## Data sources
 

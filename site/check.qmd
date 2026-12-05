@@ -2,21 +2,25 @@
 title: "A check from the suitability"
 ---
 
-<!-- Skeleton of Week 18 (Decision 28 a3, p1 of task 18.4), with the
-interactive maps of fig_07 and fig_08 of Week 20 (Decision 29 points 7, 8,
-9 and 13; task 20.4). The title, the headings, the labels, the captions and
-the descriptions are drafts of the chat; the narrative is the author's
-(Week 21). Each map is a frame of its file in widgets/ (fr1 of task 19.2;
-fh1 of task 20.1), with a link to its PNG file; its description is the div
-that its aria-describedby names (check c of STEP 18.2). The numbers of the
-captions come from _variables.yml (vy1): do not write a result by hand. The
-fixed values of a Decision (0.2°, 1 A, R = 1 + 99 × (1 − x), c = 8, the 8
-neighbours) are text. The tables come from scripts/11_build_site.R: do not
-edit the files in tables/ by hand. -->
+<!-- Numbers: the var keys of _variables.yml, written by
+scripts/11_build_site.R. Tables and lists: the files in tables/, written by
+the same script. Do not edit them by hand. -->
 
 ::: {.callout-note appearance="simple"}
-**Placeholder** — the author's text (Week 21).
+**Draft (chat)** — the text of this page (task 21.2), for the author's
+edit.
 :::
+
+The paths of the Connectivity page come from one resistance surface, set by
+the rules of this project. This page checks them with a second surface from
+another source: the habitat model of the Habitat page (Decision 27). On
+this surface, a cell with a higher suitability costs less to cross. The
+page shows the modelled current of circuit theory between the pairs of
+reserves, and a second set of least-cost paths next to the paths of the
+network.
+
+"Agrees" or "differs" compares two models. It does not tell which model is
+nearer to the real movement of tigers.
 
 ::: {.callout-note appearance="simple"}
 **Draft (chat)** — the headings of the figure and table sections (hd1 of
@@ -27,14 +31,61 @@ task 21.3.
 ## The modelled current between the reserves
 
 ```{=html}
-<iframe class="tn-map" src="widgets/fig_07_sdm_current.html" aria-describedby="desc-fig_07_sdm_current" title="Interactive map: the modelled current of circuit theory between the tiger reserves on a surface from the habitat suitability, in five classes by rank, in cells of 0.2 degrees, with the Stage-2 least-cost paths" loading="lazy"></iframe>
+<iframe class="tn-map" src="widgets/fig_07_sdm_current.html" aria-describedby="desc-fig_07_sdm_current" title="Interactive map: the modelled current between the tiger reserves on a surface from the habitat model, with the Stage-2 paths" loading="lazy"></iframe>
 ```
 
 ::: {.callout-note appearance="simple"}
 **Draft (chat)** — the caption and the description of this map. The author's edit is in Week 21.
 :::
 
-**Caption.** Colour: the total current of circuit theory on the main surface: 1 A between the two reserves of each of the {{< var fig07.n_solved >}} phase-1 pairs (Decision 17) that are not contiguous at 0.2°, summed over the pairs. The cells of the two reserves of a pair carry no current for that pair. A reserve with more pairs sends more current. Five classes of equal size by rank; each class holds 20 % of the model cells; the legend and the label of a cell give no value. {{< var fig07.n_zero >}} cells carry no current (lowest class). Lines: the {{< var fig07.n_s2 >}} Stage-2 least-cost paths on the baseline resistance surface of 1 km (Decisions 14 to 17); the label of a line gives the pair and its top_current_share. The lines and the current are modelled. They are not observed tiger movement. Resistance (Decision 27): R = 1 + 99 × (1 − x), with x the rank of the relative suitability of the model cell, from 0 (lowest) to 1 (highest). The suitability comes from a maxnet model of presence and background records. It is relative; it is not occupancy and not the occupancy probability (Ψ) of the national method. The rank gives equal steps of rank, not of suitability. Graph: the {{< var fig04.n_model_cells >}} model cells of 0.2° (cells of about 20 km; {{< var fig04.area_min >}}–{{< var fig04.area_max >}} km²), each joined to its 8 neighbours. A route narrower than a cell does not show. A blank cell is not a model cell. India only: no route goes through a neighbour country. Most presence records are in the reserves, so a low resistance in a reserve partly shows where people record tigers (proposal §7). Comparison with the Stage-2 paths (Decision 27 point 7, the rule of Decision 18): "{{< var fig07.lab_main >}}" ({{< var fig07.n_mat >}} of {{< var fig07.n_cmp >}} compared pairs differ in route or in cost rank; Spearman rho {{< var fig07.rho >}} of the path costs). The variant surface (negative exponential, c = 8) against the main surface: "{{< var fig07.lab_neg >}}". Hatch: the {{< var fig04.n_hatch >}} cells outside the training range of one or more covariates; their values are clamped and kept. Reserve outlines: the core protected-area polygons of the NTCA (Decision 4), not the notified total area. State lines: Natural Earth (approximate). Sources: GBIF occurrence downloads {{< var fig04.doi_tiger >}} (tiger) and {{< var fig04.doi_mammals >}} (mammals), iNaturalist research-grade observations; ESA WorldCover 2021; Global Human Modification 2022; terrain AWS Terrain Tiles; OpenStreetMap data © OpenStreetMap contributors (ODbL); basemap © Esri.
+**Caption.** The modelled current of circuit theory between the tiger
+reserves, on a resistance surface from the habitat model of the Habitat
+page, with the Stage-2 least-cost paths. The current and the paths are
+modelled. They are not observed tiger movement.
+
+- **Colour.** The total current: 1 A between the two reserves of each of
+  the {{< var fig07.n_solved >}} phase-1 pairs (Decision 17) that are not
+  contiguous at 0.2°, summed over the pairs. The cells of the two reserves
+  of a pair carry no current for that pair, and a reserve with more pairs
+  sends more current. Five classes of equal size by rank; each class holds
+  20 % of the model cells; the legend and the label of a cell give no
+  value. {{< var fig07.n_zero >}} cells carry no current (the lowest
+  class).
+- **Lines.** The {{< var fig07.n_s2 >}} Stage-2 least-cost paths on the
+  baseline resistance surface of 1 km (Decisions 14 to 17). The label of a
+  line gives the pair and its top_current_share: the share of the path in
+  the cells of the highest class of current.
+- **Resistance** (Decision 27). R = 1 + 99 × (1 − x), where x is the rank
+  of the relative suitability of the model cell, from 0 (lowest) to 1
+  (highest). The suitability comes from a maxnet model of presence and
+  background records. It is relative; it is not occupancy and not the
+  occupancy probability (Ψ) of the national method. The rank gives equal
+  steps of rank, not of suitability.
+- **Graph.** The {{< var fig04.n_model_cells >}} model cells of 0.2°
+  (cells of about 20 km;
+  {{< var fig04.area_min >}}–{{< var fig04.area_max >}} km²), each joined
+  to its 8 neighbours. A route narrower than a cell does not show. A blank
+  cell is not a model cell. India only: no route goes through a neighbour
+  country.
+- **Read with care.** Most presence records are in the reserves, so a low
+  resistance in a reserve partly shows where people record tigers
+  (proposal §7).
+- **Comparison with the Stage-2 paths** (Decision 27 point 7, the rule of
+  Decision 18): "{{< var fig07.lab_main >}}" ({{< var fig07.n_mat >}} of
+  {{< var fig07.n_cmp >}} compared pairs differ in route or in cost rank;
+  Spearman rho {{< var fig07.rho >}} of the path costs). The variant
+  surface (negative exponential, c = 8) against the main surface:
+  "{{< var fig07.lab_neg >}}".
+- **Hatch.** The {{< var fig04.n_hatch >}} cells outside the training
+  range of one or more covariates; their values are clamped and kept.
+- **Outlines.** Reserves: the core protected-area polygons of the NTCA
+  (Decision 4), not the notified total area. States: Natural Earth
+  (approximate).
+- **Sources.** GBIF occurrence downloads {{< var fig04.doi_tiger >}}
+  (tiger) and {{< var fig04.doi_mammals >}} (mammals), iNaturalist
+  research-grade observations; ESA WorldCover 2021; Global Human
+  Modification 2022; terrain AWS Terrain Tiles; OpenStreetMap data
+  © OpenStreetMap contributors (ODbL); basemap © Esri.
 
 ::: {#desc-fig_07_sdm_current}
 **Description.** An interactive map of India in cells of 0.2 degrees (about 20 km) on a grey basemap. Each model cell has one of five colours, from the lowest 20 percent (dark purple) through red and orange to the highest 20 percent (yellow) of the total modelled current between the pairs of tiger reserves, by rank. The current is modelled on a resistance surface from the habitat suitability; it is not observed tiger movement. Cyan lines with a dark edge are the Stage-2 least-cost paths. Dark lines are the reserve outlines and pale lines are the state lines. A cell with a heavy outline and hatch lines is outside the training range of the model. A check box at the top right shows or hides the Stage-2 paths. A label shows when the pointer is on a cell, a path or a reserve outline, or after a tap: the class of a cell; the pair and the top_current_share of a path.
@@ -45,14 +96,32 @@ task 21.3.
 ## Two sets of modelled paths between the reserves
 
 ```{=html}
-<iframe class="tn-map" src="widgets/fig_08_sdm_paths.html" aria-describedby="desc-fig_08_sdm_paths" title="Interactive map: two sets of modelled least-cost paths between the tiger reserves, on the surface from the habitat suitability (cells of 0.2 degrees) and on the Stage-2 surface (cells of 1 km)" loading="lazy"></iframe>
+<iframe class="tn-map" src="widgets/fig_08_sdm_paths.html" aria-describedby="desc-fig_08_sdm_paths" title="Interactive map: two sets of modelled paths between the tiger reserves" loading="lazy"></iframe>
 ```
 
 ::: {.callout-note appearance="simple"}
 **Draft (chat)** — the caption and the description of this map. The author's edit is in Week 21.
 :::
 
-**Caption.** Purple: the {{< var fig07.n_cmp >}} least-cost paths on the main suitability-based surface, through the centres of the 0.2° cells; the label of a line gives the pair and the values of the comparison (route_overlap, material_route, material_rank, material_pair, path_length_ratio). Grey dashes: the {{< var fig07.n_s2 >}} Stage-2 least-cost paths on the baseline resistance surface of 1 km (Decisions 14 to 17); the label of a line gives the pair and whether the pair is compared. Where the two share a route, the grey dashes are on the purple line. {{< var fig07.excluded >}} The lines are modelled. They are not observed tiger movement. Resistance, graph, records, comparison ("{{< var fig07.lab_main >}}"), hatch ({{< var fig04.n_hatch >}} cells), outlines and sources: as for the map above.
+**Caption.** Two sets of modelled least-cost paths between the tiger
+reserves: on the surface from the habitat model (purple) and on the
+Stage-2 surface (grey dashes). The paths are modelled. They are not
+observed tiger movement.
+
+- **Purple.** The {{< var fig07.n_cmp >}} paths on the main
+  suitability-based surface, through the centres of the 0.2° cells. The
+  label of a line gives the pair and the values of the comparison
+  (route_overlap, material_route, material_rank, material_pair,
+  path_length_ratio).
+- **Grey dashes.** The {{< var fig07.n_s2 >}} Stage-2 paths on the
+  baseline resistance surface of 1 km (Decisions 14 to 17). The label of a
+  line gives the pair and whether the pair is compared. Where the two sets
+  share a route, the grey dashes are on the purple line.
+- **Pairs not compared.** {{< var fig07.excluded >}}
+- **The other items.** The resistance, the graph, the records, the
+  comparison ("{{< var fig07.lab_main >}}"), the hatch
+  ({{< var fig04.n_hatch >}} cells), the outlines and the sources: as for
+  the map above.
 
 ::: {#desc-fig_08_sdm_paths}
 **Description.** An interactive map of India on a grey basemap with two sets of modelled least-cost paths between the tiger reserves. Solid purple lines are the paths on the surface from the habitat suitability, in cells of 0.2 degrees (about 20 km). Grey dashed lines are the Stage-2 paths on the surface of 1 km. Where the two sets share a route, the grey dashes are on the purple line. The paths are modelled; they are not observed tiger movement. Dark lines are the reserve outlines and pale lines are the state lines. A cell with a heavy outline and hatch lines is outside the training range of the model. Two check boxes at the top right show or hide each set of paths. A label shows when the pointer is on a path, a hatched cell or a reserve outline, or after a tap: the pair and the values of the comparison of a path.

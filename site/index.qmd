@@ -4,13 +4,65 @@ subtitle: "Growth, connectivity and habitat suitability across India's tiger res
 ---
 
 ::: {.callout-note appearance="simple"}
-**Placeholder** — the author's text (Week 21).
+**Draft (chat)** — the text of this page (task 21.2), for the author's
+edit.
 :::
 
-::: {.callout-note appearance="simple"}
-**Draft (chat)** — the line below, from the first version of this page (dn1
-of task 21.1). The author's edit is in Week 21.
-:::
+India counts its tigers once in four years, in a national census of the
+NTCA and the WII. This site asks three questions about the tiger reserves
+of India, with open data and R code:
 
-This project joins two earlier efforts: the growth analysis of seven reserves
-(ArcGIS) and the planned connectivity study, now run in R for all reserves.
+1. **Growth.** How did the tiger estimate of each reserve change from 2014
+   to 2022, and which reserves and regions carried the change?
+2. **Connectivity.** Where can tigers most likely move between reserves?
+   Which reserves hold the network together, and where do the modelled
+   routes meet major roads?
+3. **Habitat.** Where is the habitat relatively suitable for tigers, and
+   does a model from public records agree with the reserves?
+
+A fourth question runs through all three: how much of a pattern shows where
+tigers are, and how much shows where people look for them?
+
+## What the site finds
+
+- **Growth.** The within-reserve estimate went from
+  {{< var fig02.total_2014 >}} tigers in {{< var fig02.n_2014 >}} reserves
+  (2014) to {{< var fig02.total_2022 >}} tigers in
+  {{< var fig02.n_2022 >}} reserves (2022). The set of reserves is not the
+  same in each round, and an estimate partly shows the survey effort and
+  the method.
+- **Connectivity.** The {{< var fig03.n_reserves >}} reserves with an
+  outline make a network of {{< var fig03.n_nodes >}} nodes and
+  {{< var fig03.n_links >}} modelled paths.
+  {{< var fig03.n_bridges >}} paths are bridge links: without one of them,
+  its part of the network divides. {{< var fig03.n_pinch >}} places where a
+  modelled path meets a major road are road pinch points. The paths are
+  modelled; they are not observed tiger movement.
+- **Habitat.** A model at a grain of 0.2° (cells of about 20 km) ranks
+  {{< var fig04.n_model_cells >}} cells of India by relative suitability;
+  it is not a probability of presence. The check of the model against the
+  2022 census density of the reserves reads
+  "{{< var fig04.r1_reading >}}" (Spearman rho {{< var fig04.r1_rho >}}).
+- **Check.** On a second resistance surface, from the habitat model, the
+  paths differ from the paths of the network for {{< var fig07.n_mat >}}
+  of {{< var fig07.n_cmp >}} compared pairs
+  ("{{< var fig07.lab_main >}}"). Read each set of paths as the result of
+  one model, not as a fact.
+
+## How to read the site
+
+- The Growth, Connectivity, Habitat and Check pages each have interactive
+  maps. Put the pointer on a feature, or tap it, for its values. A static
+  version of each map is below it.
+- The Methods page gives the rules of the analysis (the Decisions) and the
+  limitations. The Data & References page gives the data sources, each
+  table and the references.
+- The site shows no tiger record at its point. The tiger records are a
+  count for each reserve, and a count of 1 or 2 shows as "<3". A road pinch
+  point shows as the 10 km cell that holds it.
+
+This project grew from two earlier efforts: a growth analysis of seven
+reserves in ArcGIS, and a connectivity study that was planned but not run.
+Here both run in R, for all the tiger reserves of India. The code, the
+tables and the record of each decision are in the
+[repository](https://github.com/K-bsub/tiger-network).
