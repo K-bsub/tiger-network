@@ -1525,11 +1525,23 @@ MAP_HATCH_STEP_DEG <- 0.1          # ht1: the hatch lines (Week 20)
 # the subtitle (drafts, T2); the hover fields = the columns of the page
 # table (hv1, w2 of task 18.4)
 MAP_FIG01_TABLE     <- "tbl_01_reserve_growth"
-MAP_FIG01_WIDTH_IN  <- 9
-MAP_FIG01_HEIGHT_IN <- c(min = 6, base = 1.4, per_bar = 0.19, per_facet = 0.25)
-MAP_FIG01_TITLE     <- "India's tiger reserves ranked by population change"
-MAP_FIG01_SUBTITLE  <- paste("Within-reserve %s over each reserve's own",
-                             "baseline to 2022 (SECR estimates, NTCA/WII)")
+# (2026-12-05, the author's look on a phone: the text was too small; ft1)
+# The chart is drawn at a width of 5.5 in, with larger text (MAP_FIG01_TEXT_PT,
+# points) and the panels in proportion to their bars (facet_wrap(space =
+# "free_y"), ggplot2 4.0.0 or later); its frame on the page is at most 640 px
+# wide (site/growth.qmd). The PNG of scripts/05 does not change (P1). Was:
+# 9 in; base 1.4, per_bar 0.19; the text sizes of theme_tiger.
+MAP_FIG01_WIDTH_IN  <- 5.5
+MAP_FIG01_HEIGHT_IN <- c(min = 6, base = 2.0, per_bar = 0.17, per_facet = 0.25)
+MAP_FIG01_TEXT_PT   <- c(title = 13, subtitle = 9.5, strip = 10.5, axis_y = 9,
+                         axis_x = 9, axis_title = 9.5, legend = 9.5,
+                         caption = 8.5)
+MAP_FIG01_WRAP      <- c(subtitle = 70L, caption = 80L)  # characters a line
+# (2026-12-05, task 21.4: the title and the subtitle are the drafts of
+# docs/week21-text-drafts.md, part C.)
+MAP_FIG01_TITLE     <- "The change in the tiger estimate of each reserve"
+MAP_FIG01_SUBTITLE  <- paste("Within-reserve estimate, %s from the first round",
+                             "of each reserve to 2022 (NTCA and WII)")
 MAP_FIG01_HOVER     <- SITE_TABLES_PAGE$tbl_01_reserve_growth$columns
 # FALSE: no font file in the chart file (the reader's sans font; a small
 # file). TRUE: Liberation Sans in the file (about 2 MB more; the same text
@@ -1548,11 +1560,11 @@ MAP_FIG02_LAYERS <- c(reserves = "stats_reserve_census_7755.gpkg",
 MAP_FIG02_ROUNDS <- CENSUS_SERIES_YEARS
 MAP_FIG02_FIRST  <- 2022L
 MAP_FIG02_HOVER  <- c("unit_name", "state", "round", "estimate", "class")
-MAP_FIG02_TITLE  <- "Tiger population by reserve, 2014-2022"
+MAP_FIG02_TITLE  <- "Tiger estimate of each reserve, 2014\u20132022"   # task 21.4 draft
 MAP_FIG02_SOURCES <- paste(
   "Data: NTCA and WII, All India Tiger Estimation 2014, 2018 and 2022;",
   "reserve outlines: NTCA DSS (2022); states: Natural Earth")
-MAP_FIG02_LEGEND_WIDTH_PX <- 150L
+MAP_FIG02_LEGEND_WIDTH_PX <- 300L   # 2026-12-05: was 150 (the author: x 2)
 # fs2 (task 19.4, 2026-11-26): the reserve outlines are in the file once;
 # the radio buttons change the colours and the hover texts. The weight of
 # an outline (pixels), and on hover.
@@ -1669,6 +1681,21 @@ MAP_LINE_WEIGHT <- c(state = 0.8, reserve = 0.6, reserve_hover = 2)
 # fig_03 (one value for the two maps). co1 of task 20.3: also the model
 # cells of fig_04-fig_06.
 MAP_FILL_OPACITY <- 0.9
+# (2026-12-05, the author's look on a phone: thin lines between the model
+# cells of fig_04, fig_05 and fig_07.) The cells of 0.2 degrees (fig_04-fig_07)
+# are opaque: with a fill opacity below 1, the line of a cell (MAP_CELL_WEIGHT,
+# in the colour of its fill) is drawn twice on each shared edge, and the edges
+# show as a grid where a cell is only a few pixels wide. The reserve fill of
+# fig_03 keeps MAP_FILL_OPACITY.
+MAP_CELL_OPACITY <- 1
+# nw1 (iii) of task 21.1 (the author, 2026-12-05: "turn off legend by default
+# but allow user to make it visible"): each map with a legend has a button
+# "Legend" that shows or hides it. The legend shows at the load only in a
+# frame of MAP_LEGEND_OPEN_MIN_PX or wider (a wide screen); in a narrower
+# frame (a phone) it is hidden until the reader taps the button. A large
+# value hides it at the load on each screen.
+MAP_LEGEND_OPEN_MIN_PX <- 600L
+MAP_LEGEND_BUTTON      <- "Legend"
 MAP_LEGEND_WIDTH_PX <- 230L     # lg2: the legend of fig_03-fig_08
 MAP_LEGEND_SYMBOL_PX <- c(width = 28L, height = 18L, max_radius = 7)
 
@@ -1696,8 +1723,8 @@ MAP_CONNECT_NAMES  <- c("PAL_GROW", "PAL_DECLINE", "INK", "PAPER", "fig_mix",
 # oh2 of task 20.2: the hover and the popup are on the whole reserve, as in
 # fig_02 (oh1 of task 20.1 had them on the line only).
 MAP_FIG03_RESERVE_FILL <- "FIG_RESERVE_FILL"
-MAP_FIG03_TITLE   <- paste("Tiger reserve network: modelled links, linchpin",
-                           "nodes and road pinch points")
+MAP_FIG03_TITLE   <- paste("The tiger reserve network: modelled paths,",
+                           "linchpin nodes and road pinch points")  # 21.4 draft
 # tx1: the "Sources" line of the PNG file (scripts/07 STEP 12.7), after the
 # credit of the basemap.
 MAP_FIG03_SOURCES <- paste(
@@ -1738,7 +1765,7 @@ MAP_FIG03_LABELS <- c(
   lp_s   = "Linchpin node",
   lp_sx  = "Linchpin node, only with the cross-group links (dashed)",
   lp_n   = "Linchpin node, not on all %d surfaces",
-  lp_nx  = "Linchpin node, not on all %d surfaces; only with the cross-group links (dashed)",
+  lp_nx  = "Linchpin node: not on all %d surfaces, and only with the cross-group links (dashed)",
   oth    = "Other node",
   pend   = "Pendant node (one link)",
   cut    = "Cut node (ring): without it, its set divides",
@@ -1806,8 +1833,9 @@ SDM_CELL_AREA_KM2 <- c(min = 404, max = 489)
 # records; Decision 29 point 10: the label of the suitability), and the
 # sources line of the attribution (sr1; %s: the GBIF DOIs of the DOI files).
 MAP_FIG45_TITLE <- "Modelled relative habitat suitability for tigers in India"
-MAP_FIG06_TITLE <- paste0("Clusters of iNaturalist mammal records (Getis",
-                          "–Ord Gi*, ", GISTAR_BAND_KM, " km)")
+MAP_FIG06_TITLE <- paste0("Clusters of the iNaturalist records of mammals ",
+                          "other than the tiger (Getis–Ord Gi*, ",
+                          GISTAR_BAND_KM, " km)")   # task 21.4 draft
 MAP_FIG45_CAVEAT <- paste("Caveat: the records show where people photograph",
                           "and upload animals; the background corrects this",
                           "effort bias in part, not fully.")
@@ -1906,10 +1934,10 @@ MAP_FIG08_CENTRE_TOL_DEG <- 1e-6
 # suitability model; ec1: the effort caveat of the PNG captions), the
 # headings and the labels (the PNG legends) and the groups of the check
 # boxes (lc2).
-MAP_FIG07_TITLE <- paste("Modelled current between the tiger reserves on a",
-                         "suitability-based surface")
-MAP_FIG08_TITLE <- paste("Least-cost paths between the tiger reserves:",
-                         "suitability-based surface and Stage-2 surface")
+MAP_FIG07_TITLE <- paste("Modelled current between the tiger reserves",
+                         "(a surface from the habitat model)")  # 21.4 draft
+MAP_FIG08_TITLE <- paste("Two sets of modelled paths between the tiger",
+                         "reserves")                            # 21.4 draft
 MAP_FIG07_LINE <- paste0("Paths and current: ", MAP_LABEL_MODELLED, ".")
 MAP_FIG08_LINE <- paste0("Paths: ", MAP_LABEL_MODELLED, ".")
 MAP_FIG78_T1 <- paste("The resistance comes from the suitability model; its",
@@ -1922,7 +1950,7 @@ MAP_FIG07_HEADINGS <- c(cells = "Total current, phase 1 (class by rank)",
                         paths = "Modelled route", hatch = "Hatch")
 MAP_FIG08_HEADING  <- "Modelled least-cost path"
 MAP_FIG78_PATH_LABELS <- c(
-  sdm    = "Least-cost path on the suitability-based surface (main)",
+  sdm    = "Path on the surface from the habitat model (main)",   # 21.4 draft
   stage2 = "Stage-2 least-cost path (baseline surface, 1 km)")
 MAP_FIG78_GROUPS <- c(sdm = "Paths on the suitability-based surface",
                       stage2 = "Stage-2 paths")

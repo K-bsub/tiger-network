@@ -116,7 +116,18 @@ map_check_config <- function() {
       all(MAP_R13_BANDS_KM > 0) && !is.unsorted(MAP_R13_BANDS_KM, strictly = TRUE) &&
       MAP_R13_OFF_KM %in% MAP_R13_BANDS_KM,
     "hl2 (task 21.4): MAP_HOVER_LABELS named and unique; no label holds ':' or an HTML character, or is the name of a field or a fixed hover label" =
-      map_labels_ok(MAP_HOVER_LABELS)
+      map_labels_ok(MAP_HOVER_LABELS),
+    "2026-12-05: MAP_CELL_OPACITY above 0 and at most 1; MAP_LEGEND_OPEN_MIN_PX above 0; MAP_LEGEND_BUTTON a plain word; MAP_FIG01_TEXT_PT and MAP_FIG01_WRAP named, above 0 (nw1 (iii), ft1)" =
+      is.numeric(MAP_CELL_OPACITY) && length(MAP_CELL_OPACITY) == 1L &&
+      MAP_CELL_OPACITY > 0 && MAP_CELL_OPACITY <= 1 &&
+      is.numeric(MAP_LEGEND_OPEN_MIN_PX) && MAP_LEGEND_OPEN_MIN_PX > 0 &&
+      grepl("^[A-Za-z ]+$", MAP_LEGEND_BUTTON) &&
+      setequal(names(MAP_FIG01_TEXT_PT), c("title", "subtitle", "strip",
+                                           "axis_y", "axis_x", "axis_title",
+                                           "legend", "caption")) &&
+      all(MAP_FIG01_TEXT_PT > 0) &&
+      setequal(names(MAP_FIG01_WRAP), c("subtitle", "caption")) &&
+      all(MAP_FIG01_WRAP > 0)
   )
 }
 
@@ -304,7 +315,7 @@ map_bounds <- function(gs, min_span = MAP_MIN_SPAN_DEG, digits = MAP_DIGITS) {
 map_fit_js <- function() {
   paste(
     "function(el, x, data) {",
-    "  var map = this, tries = 0, b = data.b, pad = data.pad;",
+    "  var map = this, tries = 0, b = data.b, pad = data.pad, legSet = false;",
     "  var box = L.latLngBounds([[b[1], b[0]], [b[3], b[2]]]);",
     "  function bands() {",
     "    var c = el.getBoundingClientRect(), s = {l: 0, r: 0, t: 0, b: 0, a: 0};",
@@ -324,9 +335,34 @@ map_fit_js <- function() {
     "    s.b = Math.max(s.b, s.a);",
     "    return s;",
     "  }",
+    # nw1 (iii) (2026-12-05): a button that shows or hides the legend (the
+    # control of the class legend); the legend shows at the load only in a
+    # frame of MAP_LEGEND_OPEN_MIN_PX or wider. It runs before bands(), so
+    # the fit leaves room only for a legend that shows.
+    "  function legend() {",
+    "    if (legSet) return;",
+    "    legSet = true;",
+    "    var leg = el.querySelector('.leaflet-control.legend');",
+    "    if (!leg) return;",
+    "    var box = L.DomUtil.create('div', 'leaflet-control leaflet-bar tn-legend-toggle');",
+    "    var btn = L.DomUtil.create('button', '', box);",
+    "    btn.type = 'button';",
+    paste0("    btn.textContent = '", MAP_LEGEND_BUTTON, "';"),
+    "    btn.title = 'Show or hide the legend';",
+    "    btn.style.cssText = 'font:12px/1.2 sans-serif;padding:5px 8px;border:0;background:#fff;cursor:pointer;';",
+    "    leg.parentNode.insertBefore(box, leg.nextSibling);",
+    "    L.DomEvent.disableClickPropagation(box);",
+    "    function show(on) {",
+    "      leg.style.display = on ? '' : 'none';",
+    "      btn.setAttribute('aria-expanded', on ? 'true' : 'false');",
+    "    }",
+    paste0("    show(el.clientWidth >= ", MAP_LEGEND_OPEN_MIN_PX, ");"),
+    "    L.DomEvent.on(btn, 'click', function () { show(leg.style.display === 'none'); });",
+    "  }",
     "  function fit() {",
     "    if ((el.clientHeight > 0 && el.clientWidth > 0) || tries > 120) {",
     "      map.invalidateSize();",
+    "      legend();",
     "      var s = bands();",
     "      var h = {paddingTopLeft: [s.l + pad, pad],",
     "               paddingBottomRight: [s.r + pad, s.a + pad]};",
@@ -550,18 +586,37 @@ map_fig01_chart <- function(d, k, element_id, font_file = MAP_FIG01_FONT_FILE) {
       ggplot2::aes(fill = growth_sign, tooltip = tip, data_id = bar_id),
       width = 0.72) +
     ggplot2::geom_vline(xintercept = 0, colour = k$INK, linewidth = 0.4) +
-    ggplot2::facet_wrap(ggplot2::vars(facet), ncol = 1, scales = "free_y",
-                        strip.position = "top") +
+    # ft1 (2026-12-05): the panels in proportion to their bars, so that the
+    # larger text of MAP_FIG01_TEXT_PT fits (ggplot2 4.0.0 or later).
+    do.call(ggplot2::facet_wrap,
+            c(list(ggplot2::vars(facet), ncol = 1, scales = "free_y",
+                   strip.position = "top"),
+              if ("space" %in% names(formals(ggplot2::facet_wrap)))
+                list(space = "free_y"))) +
     ggplot2::scale_fill_manual(values = k$sign_pal, drop = FALSE,
                                name = NULL) +
     ggplot2::scale_y_discrete(labels = k$y_labeller) +
     ggplot2::scale_x_continuous(limits = d$x_lim) +
     ggplot2::labs(title = MAP_FIG01_TITLE,
-                  subtitle = sprintf(MAP_FIG01_SUBTITLE, k$metric_title),
+                  subtitle = paste(strwrap(sprintf(MAP_FIG01_SUBTITLE,
+                                                   k$metric_title),
+                                           width = MAP_FIG01_WRAP[["subtitle"]]),
+                                   collapse = "\n"),
                   x = k$metric_label, y = NULL,
                   caption = paste(strwrap(paste0("Caveat: ", k$EFFORT_CAVEAT),
-                                          width = 120), collapse = "\n")) +
-    k$theme_tiger
+                                          width = MAP_FIG01_WRAP[["caption"]]),
+                                  collapse = "\n")) +
+    k$theme_tiger +
+    # ft1 (2026-12-05): the text sizes of the interactive chart (points).
+    ggplot2::theme(
+      plot.title    = ggplot2::element_text(size = MAP_FIG01_TEXT_PT[["title"]]),
+      plot.subtitle = ggplot2::element_text(size = MAP_FIG01_TEXT_PT[["subtitle"]]),
+      strip.text    = ggplot2::element_text(size = MAP_FIG01_TEXT_PT[["strip"]]),
+      axis.text.y   = ggplot2::element_text(size = MAP_FIG01_TEXT_PT[["axis_y"]]),
+      axis.text.x   = ggplot2::element_text(size = MAP_FIG01_TEXT_PT[["axis_x"]]),
+      axis.title    = ggplot2::element_text(size = MAP_FIG01_TEXT_PT[["axis_title"]]),
+      legend.text   = ggplot2::element_text(size = MAP_FIG01_TEXT_PT[["legend"]]),
+      plot.caption  = ggplot2::element_text(size = MAP_FIG01_TEXT_PT[["caption"]]))
   if (font_file) {
     p <- p + ggplot2::theme(text = ggplot2::element_text(
       family = "Liberation Sans"))
@@ -2786,9 +2841,9 @@ map_cells_map <- function(d, k5, fill, legend, sources, element_id,
   for (p in panes) m <- leaflet::addMapPane(m, p, zIndex = MAP_PANES[[p]])
   m <- m |>
     leaflet::addPolygons(data = sf::st_geometry(d$cells), fillColor = fill,
-                         fillOpacity = MAP_FILL_OPACITY, color = fill,
+                         fillOpacity = MAP_CELL_OPACITY, color = fill,
                          weight = MAP_CELL_WEIGHT[["line"]],
-                         opacity = MAP_FILL_OPACITY,
+                         opacity = MAP_CELL_OPACITY,
                          label = html(d$cells$tip), popup = d$cells$tip,
                          labelOptions = lo,
                          highlightOptions = leaflet::highlightOptions(
@@ -3197,10 +3252,10 @@ map_qa_cells <- function(rd, ex, k5) {
     sum(fc != ex$colour[kc] | (length(lc) == n_f & lc != ex$colour[kc]))
   add("cells", paste0("the colour of each cell is the colour of its ",
                       if (fig == "fig_05") "value on the continuous scale of the PNG file (ggplot2)"
-                      else "class in the PNG file", "; the fill opacity is MAP_FILL_OPACITY (cc1, co1)"),
+                      else "class in the PNG file", "; the fill opacity is MAP_CELL_OPACITY (cc1, co1; 2026-12-05)"),
       paste(col_bad, "not the colour"),
       identical(col_bad, 0L) &&
-        isTRUE(all.equal(unique(num(opt$fillOpacity)), MAP_FILL_OPACITY)))
+        isTRUE(all.equal(unique(num(opt$fillOpacity)), MAP_CELL_OPACITY)))
   ctip <- if (one) chr(cc[[1]]$args[[7]]) else character(0)
   cpop <- if (one) chr(cc[[1]]$args[[5]]) else character(0)
   f <- MAP_FIG45_HOVER
@@ -3653,9 +3708,9 @@ map_fig78_map <- function(d, k5, element_id, sources,
   if (f07) {
     m <- m |>
       leaflet::addPolygons(data = sf::st_geometry(d$cells), fillColor = d$cells$fill,
-                           fillOpacity = MAP_FILL_OPACITY, color = d$cells$fill,
+                           fillOpacity = MAP_CELL_OPACITY, color = d$cells$fill,
                            weight = MAP_CELL_WEIGHT[["line"]],
-                           opacity = MAP_FILL_OPACITY,
+                           opacity = MAP_CELL_OPACITY,
                            label = html(d$cells$tip), popup = d$cells$tip,
                            labelOptions = lo,
                            highlightOptions = leaflet::highlightOptions(
@@ -4088,10 +4143,10 @@ map_qa_fig78 <- function(rd, ex, k5) {
     opt <- if (one) cc[[1]]$args[[4]] else list()
     fc <- hexu(opt$fillColor)
     col_bad <- if (!set_ok || length(fc) != n_f) NA else sum(fc != ex$colour[kc])
-    add("cells", "the colour of each cell is the colour of its class of the current by rank in the PNG file (FC1, PL1); the fill opacity is MAP_FILL_OPACITY (cc1, co1)",
+    add("cells", "the colour of each cell is the colour of its class of the current by rank in the PNG file (FC1, PL1); the fill opacity is MAP_CELL_OPACITY (cc1, co1)",
         paste(col_bad, "not the colour"),
         identical(col_bad, 0L) &&
-          isTRUE(all.equal(unique(num(opt$fillOpacity)), MAP_FILL_OPACITY)))
+          isTRUE(all.equal(unique(num(opt$fillOpacity)), MAP_CELL_OPACITY)))
     ctip <- if (one) chr(cc[[1]]$args[[7]]) else character(0)
     cpop <- if (one) chr(cc[[1]]$args[[5]]) else character(0)
     lab <- fig_class_labels(SDMRES_FIG_N_CLASSES)
