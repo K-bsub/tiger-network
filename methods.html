@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8b629759e31db069fdf3183a121ad89d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-1c067794c128d36cb8f03f83b59b3343.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,7 +75,7 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>
 .tn-map { border: 0; width: 100%; height: 620px; }
-@media (max-width: 767.98px) { .tn-map { height: 780px; } }
+@media (max-width: 767.98px) { .tn-map { height: 560px; } }
 main p, main ul, main ol, main .callout, main h2, main h3, main h4, main .tn-text { max-width: 38rem; }
 main code { white-space: pre-wrap; overflow-wrap: anywhere; }
 main a { overflow-wrap: anywhere; }
@@ -179,25 +179,20 @@ main a { overflow-wrap: anywhere; }
 </header>
 
 
-<!-- Skeleton of Week 18 (Decision 28 m1; t1 of task 18.4). The table below
-is a draft of the chat: rows 1-27 are the table "Fixed Decisions" of
-docs/handoff.md (2026-11-21), word for word; rows 28 and 29 are the rows of
-that table on 2026-12-04, word for word (task 21.5); the table is in a div
-of the class tn-text (dc1, 2026-12-05: a narrow first column and the width
-of the text). The section
-"Limitations" is a draft of the chat (lp1, li1 and lm1 of task 21.5); the
-numbers in it come from _variables.yml (vy1). The author's edit is in Week
-21. -->
+<!-- Numbers: the var keys of _variables.yml, written by
+scripts/11_build_site.R. Tables and lists: the files in tables/, written by
+the same script. Do not edit them by hand. -->
 <div class="callout callout-style-simple callout-note">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Placeholder</strong> — the author’s text (Week 21).</p>
+<p><strong>Draft (chat)</strong> — the text of this page (task 21.2), for the author’s edit.</p>
 </div>
 </div>
 </div>
+<p>This page gives the rules of the analysis in short form: one row for each numbered Decision. The full text of each Decision, with its reasons, its sources and the record of each change, is in <a href="https://github.com/K-bsub/tiger-network/blob/main/docs/methodology.md"><code>docs/methodology.md</code></a>. The section “Limitations” lists what a reader must keep in mind.</p>
 <section id="decisions" class="level2">
 <h2 class="anchored" data-anchor-id="decisions">Decisions</h2>
 <div class="callout callout-style-simple callout-note">
@@ -386,7 +381,6 @@ numbers in it come from _variables.yml (vy1). The author's edit is in Week
 <li><strong>The mark of a pinch point is the centre of its 10 km cell.</strong> It is not the place of the crossing (Decision 29, R13).</li>
 <li><strong>A hover value is for the whole cell.</strong> The value of a 0.2° cell that shows on hover is the model output for the whole cell, not for the point under the pointer.</li>
 <li><strong>Large map files.</strong> Some map files are large, so a page with maps can load slowly on a phone.</li>
-<li><strong>The legend on a narrow screen.</strong> On a narrow screen, the legend of a map can cover a part of the map.</li>
 </ul>
 
 
