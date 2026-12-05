@@ -1,5 +1,6 @@
 # Written by scripts/11_build_site.R STEP 18.1 (vy1 of task 19.2) from
-# the committed tables. Do not edit it by hand.
+# the committed tables and docs/references.md (rl2 of task 21.5).
+# Do not edit it by hand.
 fig01:
   n_not_ranked: "10"
   n_ranked: "48"
@@ -71,3 +72,6 @@ fig07:
   n_solved: "94"
   n_zero: "13"
   rho: "0.758"
+refs:
+  n_listed: "205"
+  n_not_verified: "1"

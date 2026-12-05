@@ -18,7 +18,13 @@ not add a total of a table with "<3" values (Decision 22 point 9). -->
 **Placeholder** — the author's text (Week 21).
 :::
 
-## `fig_04_suitability_classes`
+::: {.callout-note appearance="simple"}
+**Draft (chat)** — the headings of the figure and table sections (hd1 of
+task 21.1), and the link texts of the figure files. The author's edit is in
+task 21.3.
+:::
+
+## Relative habitat suitability in five classes
 
 ```{=html}
 <iframe class="tn-map" src="widgets/fig_04_suitability_classes.html" aria-describedby="desc-fig_04_suitability_classes" title="Interactive map: the modelled relative habitat suitability for tigers in India, in five classes by rank, in cells of 0.2 degrees" loading="lazy"></iframe>
@@ -34,9 +40,9 @@ not add a total of a table with "<3" values (Decision 22 point 9). -->
 **Description.** An interactive map of India in cells of 0.2 degrees (about 20 km) on a grey basemap. Each model cell has one of five colours, from the lowest 20 percent (dark purple) to the highest 20 percent (yellow) of the modelled relative habitat suitability by rank. The suitability is relative; it is not a probability of presence. Dark lines are the reserve outlines and pale lines are the state lines. A cell with a heavy outline and hatch lines is outside the training range of the model. A label with the class and the value shows when the pointer is on a cell, or after a tap; the label of a reserve shows on its outline.
 :::
 
-[Static version (PNG)](figures/fig_04_suitability_classes.png)
+[Static version (PNG): `fig_04_suitability_classes.png`](figures/fig_04_suitability_classes.png)
 
-## `fig_05_suitability_value`
+## Relative habitat suitability: the model output
 
 ```{=html}
 <iframe class="tn-map" src="widgets/fig_05_suitability_value.html" aria-describedby="desc-fig_05_suitability_value" title="Interactive map: the modelled relative habitat suitability for tigers in India, the model output on a continuous scale, in cells of 0.2 degrees" loading="lazy"></iframe>
@@ -52,9 +58,9 @@ not add a total of a table with "<3" values (Decision 22 point 9). -->
 **Description.** An interactive map of India in cells of 0.2 degrees (about 20 km) on a grey basemap. The colour of each model cell is the model output (cloglog) on a continuous scale from 0 (dark purple) to 1 (yellow). The value is relative; it is not a probability of presence. Dark lines are the reserve outlines and pale lines are the state lines. A cell with a heavy outline and hatch lines is outside the training range of the model. A label with the value and the class shows when the pointer is on a cell, or after a tap; the label of a reserve shows on its outline.
 :::
 
-[Static version (PNG)](figures/fig_05_suitability_value.png)
+[Static version (PNG): `fig_05_suitability_value.png`](figures/fig_05_suitability_value.png)
 
-## `tbl_17_reserve_suitability`
+## Table: the suitability of each reserve
 
 {{< include tables/_tbl_17_reserve_suitability.md >}}
 
@@ -64,7 +70,7 @@ not add a total of a table with "<3" values (Decision 22 point 9). -->
 **Placeholder** — the author's text (Week 21).
 :::
 
-### `fig_06_effort_gistar`
+### Clusters of the records of other mammals
 
 ```{=html}
 <iframe class="tn-map" src="widgets/fig_06_effort_gistar.html" aria-describedby="desc-fig_06_effort_gistar" title="Interactive map: clusters of the iNaturalist records of mammals other than the tiger (Getis-Ord Gi*), in cells of 0.2 degrees" loading="lazy"></iframe>
@@ -80,9 +86,9 @@ not add a total of a table with "<3" values (Decision 22 point 9). -->
 **Description.** An interactive map of India in cells of 0.2 degrees (about 20 km) on a grey basemap. The colour of each model cell is its class in the Getis-Ord Gi* statistic of the iNaturalist records of mammals other than the tiger, with a band of {{< var fig06.band_km >}} km: red for hot, blue for cold, light grey for not significant, and dark grey for fewer than {{< var fig06.min_nb >}} neighbours. The legend gives the count of each class. The map holds no tiger record. Dark lines are the reserve outlines and pale lines are the state lines. A label with the class shows when the pointer is on a cell, or after a tap; the label of a reserve shows on its outline.
 :::
 
-[Static version (PNG)](figures/fig_06_effort_gistar.png)
+[Static version (PNG): `fig_06_effort_gistar.png`](figures/fig_06_effort_gistar.png)
 
-### `tbl_15_occ_by_reserve`
+### Table: the records in each reserve
 
 {{< include tables/_tbl_15_occ_by_reserve.md >}}
 

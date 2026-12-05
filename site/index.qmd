@@ -7,5 +7,10 @@ subtitle: "Growth, connectivity and habitat suitability across India's tiger res
 **Placeholder** — the author's text (Week 21).
 :::
 
+::: {.callout-note appearance="simple"}
+**Draft (chat)** — the line below, from the first version of this page (dn1
+of task 21.1). The author's edit is in Week 21.
+:::
+
 This project joins two earlier efforts: the growth analysis of seven reserves
 (ArcGIS) and the planned connectivity study, now run in R for all reserves.

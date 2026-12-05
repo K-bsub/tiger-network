@@ -18,7 +18,13 @@ scripts/11_build_site.R: do not edit the files in tables/ by hand. -->
 **Placeholder** — the author's text (Week 21).
 :::
 
-## `fig_01_growth_ranking`
+::: {.callout-note appearance="simple"}
+**Draft (chat)** — the headings of the figure and table sections (hd1 of
+task 21.1), and the link texts of the figure files. The author's edit is in
+task 21.3.
+:::
+
+## The change in the tiger estimate of each reserve
 
 ```{=html}
 <iframe src="widgets/fig_01_growth_ranking.html" aria-describedby="desc-fig_01_growth_ranking" title="Interactive chart: the tiger reserves of India ranked by the change of the within-reserve tiger estimate" loading="lazy" style="border:0;width:100%;max-width:900px;aspect-ratio:0.75;"></iframe>
@@ -34,9 +40,9 @@ scripts/11_build_site.R: do not edit the files in tables/ by hand. -->
 **Description.** An interactive bar chart of the tiger reserves of India, in panels by landscape complex. The length of each bar is the change in the within-reserve tiger estimate, in percent, from the first census round of the reserve to 2022; the colour shows growth, no change or decline. A label with the values of the reserve shows when the pointer is on a bar or after a tap.
 :::
 
-[Static version (PNG)](figures/fig_01_growth_ranking.png)
+[Static version (PNG): `fig_01_growth_ranking.png`](figures/fig_01_growth_ranking.png)
 
-## `fig_02_growth_animation`
+## The tiger estimate of each reserve in each census round
 
 ```{=html}
 <iframe class="tn-map" src="widgets/fig_02_growth_animation.html" aria-describedby="desc-fig_02_growth_animation" title="Interactive map: the within-reserve tiger estimate of each tiger reserve of India in 2014, 2018 and 2022" loading="lazy"></iframe>
@@ -48,12 +54,12 @@ scripts/11_build_site.R: do not edit the files in tables/ by hand. -->
 **Description.** An interactive map of India with the outlines of the tiger reserves on a grey basemap. Buttons select the census round: 2014, 2018 or 2022. The colour of each reserve is its within-reserve tiger estimate in that round, in six fixed classes; grey is no estimate. The legend gives the title of the map and the classes. A label with the name, the state, the round, the estimate and the class shows when the pointer is on a reserve or after a tap.
 :::
 
-[Animated version (GIF)](figures/fig_02_growth_animation.gif)
+[Animated version (GIF): `fig_02_growth_animation.gif`](figures/fig_02_growth_animation.gif)
 
-## `tbl_01_reserve_growth`
+## Table: the growth of each reserve
 
 {{< include tables/_tbl_01_reserve_growth.md >}}
 
-## `tbl_02_regional_rollup`
+## Table: the totals by landscape complex and by state
 
 {{< include tables/_tbl_02_regional_rollup.md >}}

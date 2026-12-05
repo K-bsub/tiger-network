@@ -16,7 +16,13 @@ edit the files in tables/ by hand. -->
 **Placeholder** — the author's text (Week 21).
 :::
 
-## `fig_03_reserve_network`
+::: {.callout-note appearance="simple"}
+**Draft (chat)** — the headings of the figure and table sections (hd1 of
+task 21.1), and the link texts of the figure files. The author's edit is in
+task 21.3.
+:::
+
+## The network of the reserves and the road pinch points
 
 ```{=html}
 <iframe class="tn-map" src="widgets/fig_03_reserve_network.html" aria-describedby="desc-fig_03_reserve_network" title="Interactive map: the network of the tiger reserves of India, with the modelled least-cost paths, the nodes and the road pinch points" loading="lazy"></iframe>
@@ -32,13 +38,13 @@ edit the files in tables/ by hand. -->
 **Description.** An interactive map of India with the network of the tiger reserves on a grey basemap. Pale green areas with a dark outline are the tiger reserves. Thin grey lines are the modelled least-cost paths between the nodes; the bridge links are thick and dark. Circles are the nodes of the network: a filled green circle is a linchpin node, and a ring marks a cut node. Small red circles, each inside the square outline of its 10 km grid cell, are the road pinch points, in three tiers. Check boxes hide the paths, the nodes or the pinch points. A label with the values shows when the pointer is on a reserve, a line, a circle or a cell, or after a tap.
 :::
 
-[Static version (PNG)](figures/fig_03_reserve_network.png)
+[Static version (PNG): `fig_03_reserve_network.png`](figures/fig_03_reserve_network.png)
 
-## `tbl_03_reserve_network`
+## Table: the network values of each reserve
 
 {{< include tables/_tbl_03_reserve_network.md >}}
 
-## `tbl_03_notes`
+## Notes on the network table
 
 {{< include tables/_tbl_03_notes.md >}}
 

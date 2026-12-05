@@ -4,8 +4,10 @@ title: "Data & References"
 
 <!-- Skeleton of Week 18 (Decision 28 m1; t1 of task 18.4). The list of the
 data sources is a draft of the chat from docs/data-sources.md; the author's
-edit is in Week 21. The list of the tables comes from scripts/11_build_site.R:
-do not edit the files in tables/ by hand. -->
+edit is in Week 21. The list of the tables and the reference list (rl2 of
+task 21.5, from docs/references.md) come from scripts/11_build_site.R: do not
+edit the files in tables/ by hand. The numbers of the text come from
+_variables.yml (vy1). -->
 
 ::: {.callout-note appearance="simple"}
 **Placeholder** — the author's text (Week 21).
@@ -28,22 +30,32 @@ do not edit the files in tables/ by hand. -->
   reserve.
 - **Reserve area.** The NTCA-notified core and buffer total of each reserve.
 - **Tiger records.** GBIF.org (2026-09-07), GBIF Occurrence Download,
-  <https://doi.org/10.15468/dl.npxmxx>. CC BY or CC0 for each record.
+  <https://doi.org/10.15468/dl.npxmxx>. CC BY-NC 4.0, the licence of the
+  download.
 - **Mammal records (the background).** GBIF.org (2026-09-07), GBIF
-  Occurrence Download, <https://doi.org/10.15468/dl.2d523e>. CC BY or CC0 for
-  each record.
+  Occurrence Download, <https://doi.org/10.15468/dl.2d523e>. CC BY-NC 4.0,
+  the licence of the download.
 - **Land cover.** ESA WorldCover 2021 v200,
   <https://doi.org/10.5281/zenodo.7254221>. CC BY 4.0.
-- **Human pressure.** Global Human Modification 2022 (Theobald et al., v3),
-  <https://doi.org/10.5281/zenodo.14502573>. CC BY 4.0.
+- **Human pressure.** Global Human Modification 2022, v3 (Theobald et al.
+  2025), <https://doi.org/10.5281/zenodo.14502573>. CC BY 4.0.
 - **Roads, settlements and zoos.** OpenStreetMap data, © OpenStreetMap
   contributors (ODbL), from the Geofabrik India extract
   (<https://download.geofabrik.de/asia/india.html>).
-- **Terrain.** AWS Terrain Tiles (<https://registry.opendata.aws/terrain-tiles/>).
+- **Terrain.** AWS Terrain Tiles
+  (<https://registry.opendata.aws/terrain-tiles/>), a mix of public-domain
+  elevation data. The attribution page of the tiles
+  (<https://github.com/tilezen/joerd/blob/master/docs/attribution.md>) asks
+  for a credit line for each source, for example "SRTM data courtesy of the
+  U.S. Geological Survey". Which sources the tiles of India use is not
+  checked.
 - **States.** Natural Earth admin-1 boundaries (public domain).
-- **Districts.** DataMeet Census-2011 districts (CC BY 4.0).
+- **Districts.** Census-2011 district boundaries, by DataMeet India
+  community (CC BY 4.0), <https://github.com/datameet/maps>.
 - **Forest (a cross-check of the reserve area only).** Forest Survey of
-  India, India State of Forest Report 2021 (<https://fsi.nic.in>).
+  India, India State of Forest Report 2021, Chapter 4, "Assessment of Forest
+  Cover in Tiger Reserves and Lion Conservation Areas in India"
+  (<https://fsi.nic.in>).
 
 ## All committed tables
 
@@ -51,5 +63,16 @@ do not edit the files in tables/ by hand. -->
 
 ## References
 
-The reference list follows in Week 21, after each entry is verified
-(Decision 28 point 3).
+::: {.callout-note appearance="simple"}
+**Draft (chat)** — this text and the labels of the groups (rl2, rg1, rf1 of
+task 21.5). The author's edit is in Week 21.
+:::
+
+The list holds the {{< var refs.n_listed >}} works of
+[`docs/references.md`](https://github.com/K-bsub/tiger-network/blob/main/docs/references.md)
+that were checked against a record of the work (Decision 28 point 3), each
+work one time. The file gives the use of each work and the record of the
+check. The entries that are not verified are not in the list
+({{< var refs.n_not_verified >}}); the file gives the reason for each.
+
+{{< include tables/_references.md >}}
