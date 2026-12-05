@@ -286,7 +286,8 @@ run_guards(list(
   "a hover text for each bar, with each field of MAP_FIG01_HOVER" =
     length(d1$ranked$tip) == d1$n_ranked &&
     all(vapply(tip_fields, function(f) {
-      all(grepl(paste0("<br>", f, ": "), d1$ranked$tip, fixed = TRUE))
+      all(grepl(paste0("<br>", map_field_label(f), ": "), d1$ranked$tip,
+                fixed = TRUE))   # hl2 (2026-12-05): the label of the field
     }, logical(1))),
   "no decimal degree in a hover text" = all(map_text_ok(d1$ranked$tip)),
   "the counts and the reserves with no panel are those of the caption (mb1)" =

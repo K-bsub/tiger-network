@@ -24,7 +24,9 @@
 #                         outward
 #   map_fit_js()          the JavaScript of the fit (the tools record); the
 #                         fit keeps the controls off the bounds (mp1)
-#   map_hover_html()      the hover text of each row (hv1)
+#   map_hover_html()      the hover text of each row (hv1); since
+#                         2026-12-05 (hl2) the label of each field
+#   map_field_label()     (hl2, task 21.4) the label of each field
 #   map_text_ok()         TRUE for a text with no decimal degree (as check h)
 #   map_check_leaflet()   K1 (i) on a leaflet widget
 #   map_save_widget()     save a widget to a temporary file, check its size,
@@ -49,7 +51,8 @@
 #   map_qa_strings()      each text of the parsed JSON
 #   map_qa_external()     the references to another place in the HTML
 #   map_qa_keys()         the allowed points of a layer (rounded keys)
-#   map_qa_unescape(), map_qa_tip_fields()   a hover text as fields
+#   map_qa_unescape(), map_qa_tip_fields()   a hover text as fields (since
+#                         2026-12-05, hl2: a label maps back to its field)
 #   map_qa_leaflet()      the checks of each map file
 #   map_qa_fig02()        the checks of the map file of fig_02 (fs2)
 #   map_qa_chart()        the checks of the chart file of fig_01
@@ -111,8 +114,36 @@ map_check_config <- function() {
       is.numeric(MAP_R13_OFF_KM) && length(MAP_R13_OFF_KM) == 1L &&
       MAP_R13_OFF_KM > 0 && is.numeric(MAP_R13_BANDS_KM) &&
       all(MAP_R13_BANDS_KM > 0) && !is.unsorted(MAP_R13_BANDS_KM, strictly = TRUE) &&
-      MAP_R13_OFF_KM %in% MAP_R13_BANDS_KM
+      MAP_R13_OFF_KM %in% MAP_R13_BANDS_KM,
+    "hl2 (task 21.4): MAP_HOVER_LABELS named and unique; no label holds ':' or an HTML character, or is the name of a field or a fixed hover label" =
+      map_labels_ok(MAP_HOVER_LABELS)
   )
+}
+
+# hl2 (task 21.4, 2026-12-05): TRUE if the labels of hover fields are named,
+# unique, with no ":" and no HTML character (< > & "), and no label is the
+# name of a field (of labels or of a hover list) or a fixed label of a cell.
+map_labels_ok <- function(labels) {
+  fields <- unique(c(names(labels), MAP_FIG01_HOVER, MAP_FIG02_HOVER,
+                     MAP_FIG03_HOVER_NODE, MAP_FIG03_HOVER_PATH,
+                     MAP_FIG03_HOVER_PINCH, MAP_FIG07_HOVER_S2,
+                     MAP_FIG08_HOVER_SDM, MAP_FIG08_HOVER_S2, "note"))
+  fixed <- c(unname(MAP_FIG45_HOVER), MAP_FIG06_HOVER, MAP_FIG07_HOVER_CELL,
+             "pinch point")
+  is.character(labels) && length(labels) > 0 && !is.null(names(labels)) &&
+    all(nzchar(names(labels))) && !anyDuplicated(names(labels)) &&
+    all(nzchar(labels)) && !anyDuplicated(labels) &&
+    !any(grepl("[:<>&\"]", labels)) &&
+    !any(labels %in% fields) && !any(labels %in% fixed)
+}
+
+# hl2 (task 21.4, 2026-12-05): the label of each field for a hover text
+# (MAP_HOVER_LABELS), or the name of the field if it has no label.
+map_field_label <- function(fields, labels = MAP_HOVER_LABELS) {
+  out <- fields
+  hit <- fields %in% names(labels)
+  out[hit] <- unname(labels[fields[hit]])
+  out
 }
 
 # ---- Constants of another script ---------------------------------------------------
@@ -323,8 +354,9 @@ map_fit_js <- function() {
 # ---- Hover text --------------------------------------------------------------------
 # One HTML text for each row of df (all columns text): the value of
 # `title_col` in bold, then one line "field: value" for each of `fields`.
-# Each value is escaped. The fields must be columns of df.
-map_hover_html <- function(df, title_col, fields) {
+# Each value is escaped. The fields must be columns of df. (2026-12-05, hl2
+# of task 21.4: a field with a label of `labels` shows the label.)
+map_hover_html <- function(df, title_col, fields, labels = MAP_HOVER_LABELS) {
   miss <- setdiff(c(title_col, fields), names(df))
   if (length(miss) > 0) {
     stop("map_hover_html(): column(s) not in the data: ",
@@ -332,8 +364,8 @@ map_hover_html <- function(df, title_col, fields) {
   }
   esc <- function(x) htmltools::htmlEscape(ifelse(is.na(x), "NA", x))
   vapply(seq_len(nrow(df)), function(i) {
-    lines <- paste0(fields, ": ", esc(unlist(df[i, fields],
-                                              use.names = FALSE)))
+    lines <- paste0(map_field_label(fields, labels), ": ",
+                    esc(unlist(df[i, fields], use.names = FALSE)))
     paste0("<b>", esc(df[[title_col]][i]), "</b><br>",
            paste(lines, collapse = "<br>"))
   }, character(1))
@@ -861,12 +893,15 @@ map_qa_unescape <- function(x) {
 }
 
 # A hover text "<b>name</b><br>field: value<br>..." as a named character
-# vector (".name" and the fields), the values unescaped.
-map_qa_tip_fields <- function(tip) {
+# vector (".name" and the fields), the values unescaped. (2026-12-05, hl2:
+# a label of `labels` (MAP_HOVER_LABELS) is named by its field.)
+map_qa_tip_fields <- function(tip, labels = MAP_HOVER_LABELS) {
   parts <- strsplit(tip, "<br>", fixed = TRUE)[[1]]
   nm <- map_qa_unescape(sub("^<b>(.*)</b>$", "\\1", parts[1]))
   kv <- parts[-1]
   key <- sub(": .*$", "", kv)
+  back <- match(key, unname(labels))
+  key[!is.na(back)] <- names(labels)[back[!is.na(back)]]
   val <- map_qa_unescape(sub("^[^:]*: ", "", kv))
   c(.name = nm, stats::setNames(val, key))
 }
@@ -1143,8 +1178,11 @@ map_qa_self_test <- function() {
     c(77.12346, 21.2), c(77.12346, 20.98765)))), crs = CRS_WGS84)
   allowed <- map_qa_keys(sq, 5L)
   bx <- c(77.12346, 20.98765, 77.3, 21.2)
+  # (2026-12-05) minZoom is MAP_MIN_ZOOM, as in the real maps: the check
+  # "zoom" of map_qa_leaflet() compares it with MAP_MIN_ZOOM (it was a
+  # literal 4, so the case failed when MAP_MIN_ZOOM became 3.5).
   w <- leaflet::leaflet(elementId = "t_map",
-                        options = leaflet::leafletOptions(minZoom = 4, maxZoom = 9)) |>
+                        options = leaflet::leafletOptions(minZoom = MAP_MIN_ZOOM, maxZoom = 9)) |>
     leaflet::addProviderTiles(MAP_BASEMAP) |>
     leaflet::addPolygons(data = sq, label = "A: 1") |>
     leaflet::fitBounds(bx[1], bx[2], bx[3], bx[4]) |>
@@ -1175,7 +1213,7 @@ map_qa_self_test <- function() {
   # points of the markers are read; a moved marker and a marker that is
   # allowed only in another pane are found.
   wm <- leaflet::leaflet(elementId = "t_map",
-                         options = leaflet::leafletOptions(minZoom = 4, maxZoom = 9)) |>
+                         options = leaflet::leafletOptions(minZoom = MAP_MIN_ZOOM, maxZoom = 9)) |>
     leaflet::addProviderTiles(MAP_BASEMAP) |>
     leaflet::addMapPane("pa", zIndex = 410) |>
     leaflet::addMapPane("pb", zIndex = 420) |>
@@ -1291,6 +1329,14 @@ map_self_test <- function() {
                                   stringsAsFactors = FALSE), "n", "v")
   no_col <- tryCatch({ map_hover_html(data.frame(n = "A"), "n", "v"); FALSE },
                      error = function(e) TRUE)
+  # (2026-12-05, hl2) a field with a label, and the label read back.
+  hl_lab <- c(cost_rkm = "path cost (resistance-km)")
+  hv_l <- map_hover_html(data.frame(n = "A", cost_rkm = "12", v = "x",
+                                    stringsAsFactors = FALSE), "n",
+                         c("cost_rkm", "v"), hl_lab)
+  hv_back <- map_qa_tip_fields(hv_l, hl_lab)
+  hl_bad <- c(map_labels_ok(c(a = "x: y")), map_labels_ok(c(a = "x", b = "x")),
+              map_labels_ok(c(a = "state")), map_labels_ok(c(a = "A & B")))
   # Classes of fig_02.
   cls <- map_bin_pop(c(NA, 0, 1, 20, 21, 250), c(0, 1, 21, 51, 101, 201, Inf),
                      c("0 (real)", "1-20", "21-50", "51-100", "101-200", ">200"))
@@ -1378,6 +1424,11 @@ map_self_test <- function() {
     "hover: the title in bold, a field line, NA, the escape" =
       identical(hv[1], "<b>A&lt;b&gt;</b><br>v: 1") &&
       identical(hv[2], "<b>B</b><br>v: NA") && no_col,
+    "hover (hl2): a field with a label shows the label; the QA reads it back as its field; a label with ':', a label twice, a field name or '&' is refused" =
+      identical(hv_l, "<b>A</b><br>path cost (resistance-km): 12<br>v: x") &&
+      identical(names(hv_back), c(".name", "cost_rkm", "v")) &&
+      identical(unname(hv_back), c("A", "12", "x")) &&
+      !any(hl_bad) && map_labels_ok(MAP_HOVER_LABELS),
     "classes: NA, a real 0, the breaks" =
       identical(as.character(cls), c("No estimate", "0 (real)", "1-20", "1-20",
                                      "21-50", ">200")),
@@ -1579,13 +1630,14 @@ map_bool <- function(x) toupper(trimws(as.character(x))) == "TRUE"
 # of each pinch point of the cell (rows: the pinch points, text).
 map_pinch_tip <- function(rows, fields = MAP_FIG03_HOVER_PINCH,
                           title = MAP_FIG03_CELL_TITLE,
-                          note = MAP_FIG03_CELL_NOTE) {
+                          note = MAP_FIG03_CELL_NOTE,
+                          labels = MAP_HOVER_LABELS) {
   esc <- function(x) htmltools::htmlEscape(ifelse(is.na(x), "NA", x))
   n <- nrow(rows)
   parts <- vapply(seq_len(n), function(i) {
     paste0("pinch point: ", i, " of ", n, "<br>",
-           paste(paste0(fields, ": ", esc(unlist(rows[i, fields],
-                                                 use.names = FALSE))),
+           paste(paste0(map_field_label(fields, labels), ": ",
+                        esc(unlist(rows[i, fields], use.names = FALSE))),
                  collapse = "<br>"))
   }, character(1))
   paste0("<b>", esc(title), "</b><br>note: ", esc(note), "<br>",
@@ -3839,9 +3891,12 @@ map_self_test_fig78 <- function() {
     "hover: the pair, the fields of tbl_19 (d1; yes/no) and the label of each path; the hatch line of fig_08 (hf1, tx1)" =
       all(grepl(paste0("note: ", MAP_LABEL_MODELLED), c(d07$stage2$tip07,
                                                        d08$stage2$tip08, d08$sdm$tip))) &&
-      grepl("top_current_share: 0.937", d07$stage2$tip07[1], fixed = TRUE) &&
-      grepl("compared: no", d08$stage2$tip08[3], fixed = TRUE) &&
-      grepl("material_pair: yes", d08$sdm$tip[2], fixed = TRUE) &&
+      grepl(paste0(map_field_label("top_current_share"), ": 0.937"),
+            d07$stage2$tip07[1], fixed = TRUE) &&
+      grepl(paste0(map_field_label("compared"), ": no"),
+            d08$stage2$tip08[3], fixed = TRUE) &&
+      grepl(paste0(map_field_label("material_pair"), ": yes"),
+            d08$sdm$tip[2], fixed = TRUE) &&
       grepl("A \u2013 B", d08$sdm$tip[1], fixed = TRUE) &&
       grepl(esc(MAP_HATCH_LABEL), d08$hatch_tip, fixed = TRUE),
     "K1 (i): both maps of made-up layers pass (each check)" =
@@ -4260,9 +4315,10 @@ map_qa_self_test_fig78 <- function() {
   r_tip <- run(plant(1, function(o) {
     i <- ci(o, "addPolylines", "tn_paths", 2L)
     for (a in c(5, 7)) {
-      o$x$calls[[i]]$args[[a]][[1]] <- sub("top_current_share: 0.937",
-                                           "top_current_share: 0.5",
-                                           o$x$calls[[i]]$args[[a]][[1]], fixed = TRUE)
+      o$x$calls[[i]]$args[[a]][[1]] <- sub(
+        paste0(map_field_label("top_current_share"), ": 0.937"),
+        paste0(map_field_label("top_current_share"), ": 0.5"),
+        o$x$calls[[i]]$args[[a]][[1]], fixed = TRUE)
     }
     o }, "p4.html"), 1)
   # 5. fig_08: the Stage-2 paths in the group of the paths of main.

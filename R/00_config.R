@@ -1507,7 +1507,9 @@ MAP_MAX_BYTES     <- 10 * 1024^2   # 10 MB for each file (judgement value)
 # tools record: zoomSnap 0.1; bounds narrower than MAP_MIN_SPAN_DEG made
 # wider; minZoom below the fit; fitBounds last, after a wait for the real
 # height of the frame (map_fit_js()).
-MAP_MIN_ZOOM <- 4L
+MAP_MIN_ZOOM <- 3.5             # 2026-12-05, nw1 (ii) of task 21.1: was 4;
+                                # India fits a frame of 320 px (the chat's
+                                # estimate); a browser check confirms it
 MAP_MAX_ZOOM <- c(fig_02_growth_animation = 10L, fig_03_reserve_network = 10L,
                   fig_04_suitability_classes = 9L,
                   fig_05_suitability_value = 9L, fig_06_effort_gistar = 9L,
@@ -1605,6 +1607,49 @@ MAP_FIG02_CAVEAT <- paste("Caveat: the estimates partly show survey effort",
 # label of each modelled path and pinch point, in the legend and in each
 # hover text.
 MAP_LABEL_MODELLED <- "modelled, not observed"
+# hl2 of task 21.4 (the author, 2026-12-05): the label of a field in a hover
+# text. map_hover_html() and map_pinch_tip() write "label: value" for each
+# field with a label here, and "field: value" for the others; the QA maps a
+# label back to its field (map_qa_tip_fields()). The labels are drafts (the
+# author's edit is in task 21.4). A label holds no ":" and no HTML character
+# (< > & "), and is not the name of a field (a guard of map_check_config()).
+MAP_HOVER_LABELS <- c(
+  # fig_01: the columns of tbl_01 on the Growth page
+  landscape_complex     = "landscape complex",
+  baseline_year         = "first census round",
+  pop_baseline          = "estimate, first round",
+  pop_2022              = "estimate, 2022",
+  change_abs            = "change (tigers)",
+  change_pct            = "change (%)",
+  aagr                  = "average annual growth (%)",
+  density_2022          = "tigers per 100 km\u00b2, 2022",
+  # fig_03: the nodes, the paths and the pinch points
+  set_id                = "set of joined nodes",
+  set_size              = "nodes in the set",
+  degree                = "links (degree)",
+  betweenness_norm      = "betweenness in its set (0 to 1)",
+  stable_linchpin       = "linchpin on all surfaces",
+  cross_group_dependent = "linchpin only with the cross-group links",
+  cut_node              = "cut node",
+  pendant               = "pendant node (one link)",
+  n_pinch_points        = "road pinch points on its links",
+  link                  = "kind of link",
+  cost_rkm              = "path cost (resistance-km)",
+  path_km               = "path length (km)",
+  gap_km                = "gap between the reserves (km)",
+  pinch_tier            = "tier",
+  road_class_top        = "highest road class",
+  n_edges               = "links of the network that use it",
+  n_bridges             = "bridge links that use it",
+  n_variants_near       = "variants with a pinch point near it (0 to 3)",
+  # fig_07 and fig_08: the columns of tbl_19_sdmres_compare
+  top_current_share     = "share in the top 20 % of the current",
+  route_overlap         = "route overlap with the Stage-2 path",
+  material_route        = "route differs",
+  material_rank         = "cost rank differs",
+  material_pair         = "pair differs (route or rank)",
+  path_length_ratio     = "length ratio to the Stage-2 path",
+  compared              = "compared with a path on the suitability surface")
 # pn1: the map panes in the draw order of the PNG files (a higher zIndex is
 # on top; the overlay pane of leaflet is 400, its shadow pane 500). Each
 # layer is in its own pane: the highlight brings a feature to the front of

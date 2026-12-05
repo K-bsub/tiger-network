@@ -5,6 +5,7 @@
 "test case","test case","STEP 19.1: keys: the vertices of the polygon and the line, each once","pass",TRUE
 "test case","test case","STEP 19.1: bounds: a narrow box gets the minimum span; rounded outward","pass",TRUE
 "test case","test case","STEP 19.1: hover: the title in bold, a field line, NA, the escape","pass",TRUE
+"test case","test case","STEP 19.1: hover (hl2): a field with a label shows the label; the QA reads it back as its field; a label with ':', a label twice, a field name or '&' is refused","pass",TRUE
 "test case","test case","STEP 19.1: classes: NA, a real 0, the breaks","pass",TRUE
 "test case","test case","STEP 19.1: widget points: the 5 polygon and 2 line vertices","pass",TRUE
 "test case","test case","STEP 19.1: K1 (i): a widget of allowed points, calls and texts passes","pass",TRUE
@@ -28,23 +29,23 @@
 "test case","test case","STEP 19.2: hover text: the name and the fields, unescaped","pass",TRUE
 "fig_01_growth_ranking.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_01_growth_ranking.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_01_growth_ranking.html","file","the size is at most MAP_MAX_BYTES (sz1)","207,062 bytes",TRUE
-"fig_01_growth_ranking.html","file","the MD5 of the file (read by check l of STEP 18.2)","5bb30e1b5fe7df2110d279eb69406531",TRUE
+"fig_01_growth_ranking.html","file","the size is at most MAP_MAX_BYTES (sz1)","209,894 bytes",TRUE
+"fig_01_growth_ranking.html","file","the MD5 of the file (read by check l of STEP 18.2)","26240e676ddc2e92c2ad3adc65e6489c",TRUE
 "fig_01_growth_ranking.html","bars","one interactive bar for each reserve of tbl_01 with a value, with its unit_id","48 bars; 48 reserves with a value",TRUE
 "fig_01_growth_ranking.html","bars","each bar has a hover text with the name of its reserve and the fields of MAP_FIG01_HOVER (hv1)","0 of 48 not as tbl_01",TRUE
 "fig_01_growth_ranking.html","coordinates","no geometry in the file: no lng/lat object (Decision 29 point 14)","0 objects",TRUE
 "fig_01_growth_ranking.html","texts","no text of the file holds a decimal degree (as check h)","0 texts",TRUE
 "fig_02_growth_animation.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_02_growth_animation.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_02_growth_animation.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,026,351 bytes",TRUE
-"fig_02_growth_animation.html","file","the MD5 of the file (read by check l of STEP 18.2)","b5ea1bc6aba0fb502c855d256b03c555",TRUE
+"fig_02_growth_animation.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,026,353 bytes",TRUE
+"fig_02_growth_animation.html","file","the MD5 of the file (read by check l of STEP 18.2)","8bccedf9f752b9c7458d3b238f8f6379",TRUE
 "fig_02_growth_animation.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, addPolygons, addLayersControl, addLegend",TRUE
 "fig_02_growth_animation.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
 "fig_02_growth_animation.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","164,389 points; 0 not allowed; 0 objects that are not pairs",TRUE
 "fig_02_growth_animation.html","coordinates","no point has more decimals than MAP_DIGITS (rd1)","0 points",TRUE
 "fig_02_growth_animation.html","bounds","fitBounds and the fit of onRender hold one box: it holds each point and is no wider than needed","the same box",TRUE
 "fig_02_growth_animation.html","bounds","the data limits of the file are the range of the points","the range",TRUE
-"fig_02_growth_animation.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","4 and 10",TRUE
+"fig_02_growth_animation.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","3.5 and 10",TRUE
 "fig_02_growth_animation.html","texts","no text of the file holds a decimal degree (as check h)","0 of 661 texts",TRUE
 "fig_02_growth_animation.html","layers","the state lines: one layer, no fill, one feature for each feature of the state layer","1 layer(s); 36 of 36 features",TRUE
 "fig_02_growth_animation.html","layers","the reserve outlines: one layer, once (fs2), one feature with its unit_id for each reserve with a polygon","1 layer(s); 56 of 56 reserves",TRUE
@@ -115,15 +116,15 @@
 "test case","test case","STEP 20.4: R13: the row of tbl_21 holds the counts, the bands and the maximum only; it passes","pass",TRUE
 "fig_03_reserve_network.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_03_reserve_network.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_03_reserve_network.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,565,569 bytes",TRUE
-"fig_03_reserve_network.html","file","the MD5 of the file (read by check l of STEP 18.2)","558fc8c9451d9a48ecd76ca3179a5a19",TRUE
+"fig_03_reserve_network.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,639,765 bytes",TRUE
+"fig_03_reserve_network.html","file","the MD5 of the file (read by check l of STEP 18.2)","752ef90b61ed711c8eace5cd88bf14cf",TRUE
 "fig_03_reserve_network.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addPolylines, addCircleMarkers, addLayersControl, addControl",TRUE
 "fig_03_reserve_network.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
 "fig_03_reserve_network.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","175,666 points; 0 not allowed; 0 objects that are not pairs",TRUE
 "fig_03_reserve_network.html","coordinates","no point has more decimals than MAP_DIGITS (rd1)","0 points",TRUE
 "fig_03_reserve_network.html","bounds","fitBounds and the fit of onRender hold one box: it holds each point and is no wider than needed","the same box",TRUE
 "fig_03_reserve_network.html","bounds","the data limits of the file are the range of the points","the range",TRUE
-"fig_03_reserve_network.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","4 and 10",TRUE
+"fig_03_reserve_network.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","3.5 and 10",TRUE
 "fig_03_reserve_network.html","texts","no text of the file holds a decimal degree (as check h)","0 of 2859 texts",TRUE
 "fig_03_reserve_network.html","layers","the panes are those of fig_03, each with its zIndex of MAP_PANES (pn1)","7 panes",TRUE
 "fig_03_reserve_network.html","layers","each call with a point is in a pane (kp1)","0 calls with no pane",TRUE
@@ -145,15 +146,15 @@
 "sources","sources","the reserve outlines of boundary_reserves_all_7755.gpkg and of stats_reserve_census_7755.gpkg have the same vertices (ro1)","56 of 56 reserves; 56 in the stats layer",TRUE
 "fig_04_suitability_classes.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_04_suitability_classes.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_04_suitability_classes.html","file","the size is at most MAP_MAX_BYTES (sz1)","7,097,501 bytes",TRUE
-"fig_04_suitability_classes.html","file","the MD5 of the file (read by check l of STEP 18.2)","e697125d8770c65e0a49323039f57792",TRUE
+"fig_04_suitability_classes.html","file","the size is at most MAP_MAX_BYTES (sz1)","7,097,503 bytes",TRUE
+"fig_04_suitability_classes.html","file","the MD5 of the file (read by check l of STEP 18.2)","60e2e9d7a6d743214c02ce1357e9664b",TRUE
 "fig_04_suitability_classes.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addPolylines, addControl",TRUE
 "fig_04_suitability_classes.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
 "fig_04_suitability_classes.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","199,778 points; 0 not allowed; 0 objects that are not pairs",TRUE
 "fig_04_suitability_classes.html","coordinates","no point has more decimals than MAP_DIGITS (rd1)","0 points",TRUE
 "fig_04_suitability_classes.html","bounds","fitBounds and the fit of onRender hold one box: it holds each point and is no wider than needed","the same box",TRUE
 "fig_04_suitability_classes.html","bounds","the data limits of the file are the range of the points","the range",TRUE
-"fig_04_suitability_classes.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","4 and 9",TRUE
+"fig_04_suitability_classes.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","3.5 and 9",TRUE
 "fig_04_suitability_classes.html","texts","no text of the file holds a decimal degree (as check h)","0 of 28058 texts",TRUE
 "fig_04_suitability_classes.html","layers","the panes of the map, each with its zIndex of MAP_PANES (pn1)","4 panes",TRUE
 "fig_04_suitability_classes.html","layers","each call with a point is in a pane (kp1)","0 calls with no pane",TRUE
@@ -167,15 +168,15 @@
 "fig_04_suitability_classes.html","layers","the legend: one control with the title, the label, the line of the obscured presences, the effort caveat, the classes or the colour bar, and the hatch with its count; no address (lg2, tx1, T1, ec1)","12 texts",TRUE
 "fig_05_suitability_value.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_05_suitability_value.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_05_suitability_value.html","file","the size is at most MAP_MAX_BYTES (sz1)","7,100,701 bytes",TRUE
-"fig_05_suitability_value.html","file","the MD5 of the file (read by check l of STEP 18.2)","dba30d080ea0bf3e49dc8bd9f8f5e55c",TRUE
+"fig_05_suitability_value.html","file","the size is at most MAP_MAX_BYTES (sz1)","7,100,703 bytes",TRUE
+"fig_05_suitability_value.html","file","the MD5 of the file (read by check l of STEP 18.2)","8ce213386a5cb940b18bcfba7fbf18c3",TRUE
 "fig_05_suitability_value.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addPolylines, addControl",TRUE
 "fig_05_suitability_value.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
 "fig_05_suitability_value.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","199,778 points; 0 not allowed; 0 objects that are not pairs",TRUE
 "fig_05_suitability_value.html","coordinates","no point has more decimals than MAP_DIGITS (rd1)","0 points",TRUE
 "fig_05_suitability_value.html","bounds","fitBounds and the fit of onRender hold one box: it holds each point and is no wider than needed","the same box",TRUE
 "fig_05_suitability_value.html","bounds","the data limits of the file are the range of the points","the range",TRUE
-"fig_05_suitability_value.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","4 and 9",TRUE
+"fig_05_suitability_value.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","3.5 and 9",TRUE
 "fig_05_suitability_value.html","texts","no text of the file holds a decimal degree (as check h)","0 of 28058 texts",TRUE
 "fig_05_suitability_value.html","layers","the panes of the map, each with its zIndex of MAP_PANES (pn1)","4 panes",TRUE
 "fig_05_suitability_value.html","layers","each call with a point is in a pane (kp1)","0 calls with no pane",TRUE
@@ -189,15 +190,15 @@
 "fig_05_suitability_value.html","layers","the legend: one control with the title, the label, the line of the obscured presences, the effort caveat, the classes or the colour bar, and the hatch with its count; no address (lg2, tx1, T1, ec1)","7 texts",TRUE
 "fig_06_effort_gistar.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_06_effort_gistar.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_06_effort_gistar.html","file","the size is at most MAP_MAX_BYTES (sz1)","5,731,813 bytes",TRUE
-"fig_06_effort_gistar.html","file","the MD5 of the file (read by check l of STEP 18.2)","cf2c3bd34aea25f6cc9453bb1cd627a7",TRUE
+"fig_06_effort_gistar.html","file","the size is at most MAP_MAX_BYTES (sz1)","5,731,815 bytes",TRUE
+"fig_06_effort_gistar.html","file","the MD5 of the file (read by check l of STEP 18.2)","1267e22a6ed56230616765b4a57a5004",TRUE
 "fig_06_effort_gistar.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addControl",TRUE
 "fig_06_effort_gistar.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
 "fig_06_effort_gistar.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","199,234 points; 0 not allowed; 0 objects that are not pairs",TRUE
 "fig_06_effort_gistar.html","coordinates","no point has more decimals than MAP_DIGITS (rd1)","0 points",TRUE
 "fig_06_effort_gistar.html","bounds","fitBounds and the fit of onRender hold one box: it holds each point and is no wider than needed","the same box",TRUE
 "fig_06_effort_gistar.html","bounds","the data limits of the file are the range of the points","the range",TRUE
-"fig_06_effort_gistar.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","4 and 9",TRUE
+"fig_06_effort_gistar.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","3.5 and 9",TRUE
 "fig_06_effort_gistar.html","texts","no text of the file holds a decimal degree (as check h)","0 of 28031 texts",TRUE
 "fig_06_effort_gistar.html","layers","the panes of the map, each with its zIndex of MAP_PANES (pn1)","3 panes",TRUE
 "fig_06_effort_gistar.html","layers","each call with a point is in a pane (kp1)","0 calls with no pane",TRUE
@@ -210,15 +211,15 @@
 "fig_06_effort_gistar.html","layers","the legend: one control with the title, the line that no tiger record is used, the effort caveat, and each class with its count; no address (lg2, tx1, ec1)","8 texts",TRUE
 "fig_07_sdm_current.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_07_sdm_current.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_07_sdm_current.html","file","the size is at most MAP_MAX_BYTES (sz1)","6,469,605 bytes",TRUE
-"fig_07_sdm_current.html","file","the MD5 of the file (read by check l of STEP 18.2)","8e23ccbc93e015140a39b68632dcdf0b",TRUE
+"fig_07_sdm_current.html","file","the size is at most MAP_MAX_BYTES (sz1)","6,473,293 bytes",TRUE
+"fig_07_sdm_current.html","file","the MD5 of the file (read by check l of STEP 18.2)","c50c9c3238c5be1ee8084b67d6614524",TRUE
 "fig_07_sdm_current.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addPolylines, addLayersControl, addControl",TRUE
 "fig_07_sdm_current.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
 "fig_07_sdm_current.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","227,250 points; 0 not allowed; 0 objects that are not pairs",TRUE
 "fig_07_sdm_current.html","coordinates","no point has more decimals than MAP_DIGITS (rd1)","0 points",TRUE
 "fig_07_sdm_current.html","bounds","fitBounds and the fit of onRender hold one box: it holds each point and is no wider than needed","the same box",TRUE
 "fig_07_sdm_current.html","bounds","the data limits of the file are the range of the points","the range",TRUE
-"fig_07_sdm_current.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","4 and 9",TRUE
+"fig_07_sdm_current.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","3.5 and 9",TRUE
 "fig_07_sdm_current.html","texts","no text of the file holds a decimal degree (as check h)","0 of 28373 texts",TRUE
 "fig_07_sdm_current.html","layers","the panes of the map, each with its zIndex of MAP_PANES (pn1)","5 panes",TRUE
 "fig_07_sdm_current.html","layers","each call with a point is in a pane (kp1)","0 calls with no pane",TRUE
@@ -235,15 +236,15 @@
 "fig_07_sdm_current.html","layers","the legend: one control with the title, the label, the line of the suitability model (T1), the effort caveat, the classes, the path symbols and the hatch with its count; no address (lg2, tx1, ec1)","14 texts",TRUE
 "fig_08_sdm_paths.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_08_sdm_paths.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_08_sdm_paths.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,375,441 bytes",TRUE
-"fig_08_sdm_paths.html","file","the MD5 of the file (read by check l of STEP 18.2)","2044f69f98b4c35746cd0ddf4756e1fe",TRUE
+"fig_08_sdm_paths.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,393,349 bytes",TRUE
+"fig_08_sdm_paths.html","file","the MD5 of the file (read by check l of STEP 18.2)","71d4cbd197453bf7ab6b7bcb758cd8aa",TRUE
 "fig_08_sdm_paths.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addPolylines, addLayersControl, addControl",TRUE
 "fig_08_sdm_paths.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
 "fig_08_sdm_paths.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","179,440 points; 0 not allowed; 0 objects that are not pairs",TRUE
 "fig_08_sdm_paths.html","coordinates","no point has more decimals than MAP_DIGITS (rd1)","0 points",TRUE
 "fig_08_sdm_paths.html","bounds","fitBounds and the fit of onRender hold one box: it holds each point and is no wider than needed","the same box",TRUE
 "fig_08_sdm_paths.html","bounds","the data limits of the file are the range of the points","the range",TRUE
-"fig_08_sdm_paths.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","4 and 9",TRUE
+"fig_08_sdm_paths.html","zoom","the minimum and the maximum zoom are MAP_MIN_ZOOM and MAP_MAX_ZOOM (Z2, zm1)","3.5 and 9",TRUE
 "fig_08_sdm_paths.html","texts","no text of the file holds a decimal degree (as check h)","0 of 838 texts",TRUE
 "fig_08_sdm_paths.html","layers","the panes of the map, each with its zIndex of MAP_PANES (pn1)","5 panes",TRUE
 "fig_08_sdm_paths.html","layers","each call with a point is in a pane (kp1)","0 calls with no pane",TRUE
