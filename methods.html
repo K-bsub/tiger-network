@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-1c067794c128d36cb8f03f83b59b3343.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8b629759e31db069fdf3183a121ad89d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -76,7 +76,7 @@ ul.task-list li input[type="checkbox"] {
 <style>
 .tn-map { border: 0; width: 100%; height: 620px; }
 @media (max-width: 767.98px) { .tn-map { height: 780px; } }
-main p, main li { max-width: 60ch; }
+main p, main ul, main ol, main .callout, main h2, main h3, main h4, main .tn-text { max-width: 38rem; }
 main code { white-space: pre-wrap; overflow-wrap: anywhere; }
 main a { overflow-wrap: anywhere; }
 </style>
@@ -182,7 +182,9 @@ main a { overflow-wrap: anywhere; }
 <!-- Skeleton of Week 18 (Decision 28 m1; t1 of task 18.4). The table below
 is a draft of the chat: rows 1-27 are the table "Fixed Decisions" of
 docs/handoff.md (2026-11-21), word for word; rows 28 and 29 are the rows of
-that table on 2026-12-04, word for word (task 21.5). The section
+that table on 2026-12-04, word for word (task 21.5); the table is in a div
+of the class tn-text (dc1, 2026-12-05: a narrow first column and the width
+of the text). The section
 "Limitations" is a draft of the chat (lp1, li1 and lm1 of task 21.5); the
 numbers in it come from _variables.yml (vy1). The author's edit is in Week
 21. -->
@@ -208,10 +210,11 @@ numbers in it come from _variables.yml (vy1). The author's edit is in Week
 </div>
 </div>
 </div>
+<div class="tn-text">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 10%">
+<col style="width: 90%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -330,6 +333,7 @@ numbers in it come from _variables.yml (vy1). The author's edit is in Week
 </tr>
 </tbody>
 </table>
+</div>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
