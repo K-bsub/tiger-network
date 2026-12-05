@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: tasks 21.1 and 21.5 done (task 21.5: the reference check, rc1, lm1 and rl2; STEP 18.2 79 of 79; `0297ca0`, `4e33b1b`, `69865d7`, pushed); the site part of task 21.6 done; next: tasks 21.2–21.4; Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-04
+## Current state  ·  **Week 21: tasks 21.1 and 21.5 done (task 21.5: the reference check, rc1, lm1 and rl2; STEP 18.2 79 of 79; `0297ca0`, `4e33b1b`, `69865d7`, pushed); the site part of task 21.6 done; 2026-12-05: dc1, tb1, hl2, `MAP_MIN_ZOOM` 3.5, the draft texts, the full run passes; next: the commits, the look on a phone, tasks 21.2–21.4; Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-05
 
 ### Where the project is
 
@@ -215,10 +215,23 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     (`analysis:`), `4e33b1b` (`docs:`) and `69865d7` (`site:`), pushed, so
     the site deploys. Task 21.5 is done. Task 21.6 stays open (nw1 (ii) in
     the run of task 21.4; the look on a phone).
-  - **Next:** the author checks that the Action is green and looks at the
-    deployed Methods and Data pages; then tasks 21.2–21.4 (or2): the
-    author's text and the edits of the drafts, with one full run of the maps
-    at the end of task 21.4 (nw1 (ii): `MAP_MIN_ZOOM` 3.5).
+  - 2026-12-05 (full record: the change log): the author's look at the
+    deployed pages found the layout wrong — the column "D" of the table of
+    the Decisions took half the width, and the text column (tc2) did not
+    align with the notes and the headings. dc1 (a narrow column "D"; the
+    table at the text width, a div `tn-text`), tb1 (one width, 38rem, for
+    the paragraphs, the lists, the notes, the headings and the text tables)
+    and hl2 (readable hover labels, `MAP_HOVER_LABELS`, with the QA reading
+    a label back as its field). `MAP_MIN_ZOOM` is 3.5 (nw1 (ii)). The draft
+    texts of tasks 21.2–21.4: `docs/week21-text-drafts.md` (not committed).
+  - The full run (the author, 2026-12-05): the first run stopped at the
+    hand-made case of STEP 19.2 (an error of the chat: a literal minimum
+    zoom of 4 in two made-up maps; fixed). The second run: STEP 19.2 57 of
+    57, STEP 20.4 201 of 201, `tbl_21` 258 of 258, STEP 18.2 79 of 79; each
+    map at the zoom 3.5, with the hover labels.
+  - **Next:** the commits of the run (the push deploys); the author's look
+    at the deployed pages, also on a phone (task 21.6); then the author's
+    texts (tasks 21.2–21.4) and one more full run.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:

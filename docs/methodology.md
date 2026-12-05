@@ -19,7 +19,11 @@ all 29 sections (213 of the entries verified, 24 corrected, 1 not
 verified); rc1 (2026-12-03); lm1 and rl2 (2026-12-04): the Limitations,
 rows 28–29, the data sources and the reference list (205 works), with the
 site part of task 21.6 (STEP 18.2: 79 of 79; `0297ca0`, `4e33b1b`,
-`69865d7`, pushed). Next: tasks 21.2–21.4 (or2).**
+`69865d7`, pushed). 2026-12-05: dc1, tb1 and hl2 (the layout of the
+text and the table of the Decisions; readable hover labels), `MAP_MIN_ZOOM`
+3.5, and the draft texts of tasks 21.2–21.4; the full run passes (STEP
+20.4 201 of 201, `tbl_21` 258 of 258, STEP 18.2 79 of 79). Next: the
+commits, the author's look (also on a phone), the author's texts.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -6281,6 +6285,100 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 ## Change log
 
 *(Records as-built changes to data, code, or scope during execution.)*
+
+### 2026-12-05 — Week 21, tasks 21.2–21.4 (preparation): the layout (dc1, tb1), the hover labels (hl2), `MAP_MIN_ZOOM` 3.5, and the draft texts
+
+- **No Decision, no rule of a Decision, no data layer and no table changed;
+  the run is the author's (below).** Changed: `site/_quarto.yml` and
+  `site/methods.qmd` (dc1, tb1);
+  `R/00_config.R`, `R/00_functions_map.R` and `scripts/12_build_maps.R`
+  (hl2; nw1 (ii)). New, not committed: the working file
+  `docs/week21-text-drafts.md`.
+- **The author's look at the deployed site (2026-12-05, two screenshots of
+  the Methods and Data pages): "Something is wrong with the formatting."**
+  The chat's reading:
+  - the column "D" of the table of the Decisions takes half the width. When
+    a row of a pipe table is longer than 72 characters, Quarto (pandoc) sets
+    the widths of the columns from the dashes of the line below the header;
+    `|---|---|` gives 50 % and 50 %. The rows were long since Week 18;
+  - tc2 (task 21.6) limits the paragraphs and the list items to 60ch, but
+    the notes (callouts), the headings with their rules and the tables keep
+    the body width of ly1 (1200 px). The text of a note is smaller, so its
+    60ch is narrower. The text column and the boxes do not align. An error
+    of the chat: the rule was written as the words of tc2, with no look at
+    the other elements (the chat has no Quarto render).
+- **The questions, and the author's answer (2026-12-05): "dc1, tb1, hl2"** —
+  each the chat's recommendation.
+  - **dc1:** the column "D" narrow (10 % and 90 %, from the dashes
+    `|-----|---…|`), and the table at the width of the text (a div of the
+    class `tn-text`). (Other options: dc2, the narrow column at the full
+    width; dc0, no change.)
+  - **tb1:** one width for each block of text — `main p, main ul, main ol,
+    main .callout, main h2, main h3, main h4, main .tn-text { max-width:
+    38rem; }` — about 60ch of the body text (about 646 px with a root size
+    of 17 px; the chat's estimate, not measured); the frames and the data
+    tables keep the width of ly1. It replaces the rule `main p, main li` of
+    tc2. (Other options: tb2, the notes and the headings at the full width
+    with long lines in the notes; tb3, the body at 800 px for each page,
+    which undoes ly1; tb0, no change.)
+  - **hl2:** readable labels in the hover texts of the maps, from a list in
+    `R/00_config.R`. (Other option: hl1, the column names.)
+- **hl2, the code.** `MAP_HOVER_LABELS` (33 labels, drafts; the author's
+  edit is in task 21.4); `map_field_label()`; `map_hover_html()` and
+  `map_pinch_tip()` write the label of a field that has one (an argument
+  `labels`); `map_qa_tip_fields()` names a label by its field, so the QA of
+  STEPs 19.2 and 20.4 keeps its checks by field (a wrong label fails them);
+  `map_labels_ok()` and a guard of `map_check_config()` (unique labels; no
+  ":" and no HTML character; no label is a field name or a fixed label of a
+  cell). Two tests of the hand-made cases of `fig_07` and `fig_08` and the
+  guard of the hover texts of `fig_01` in `scripts/12` use the labels now; a
+  new check of `map_self_test()`. The chat's test (the cloud workspace, R
+  4.3.3 with htmltools; no `leaflet` and no `sf` there, so not the full
+  hand-made cases): the 33 labels pass the guard; a label, a field with no
+  label and the escape are as expected; each hover list of `fig_01`,
+  `fig_03`, `fig_07` and `fig_08` is read back as its fields; four bad label
+  lists are refused.
+- **nw1 (ii):** `MAP_MIN_ZOOM` is 3.5 (was 4), for the full run of task 21.4
+  (the maps use `zoomSnap` 0.1). A browser check of a frame at 320 px
+  confirms the value or changes it.
+- **The draft texts** (the author's request, 2026-12-04):
+  `docs/week21-text-drafts.md` — the text of the seven pages (task 21.2),
+  the captions and the frame titles (task 21.3; each item of Decisions 20,
+  25, 26 and 27 stays), the texts of the map files (task 21.4). Each number
+  is a key of `_variables.yml` (65 keys, all in the file); six sentences
+  that need a new key are a separate list. The author: "Draft looks good for
+  now"; the author edits and pastes them.
+- **Error of the chat (found in the author's run, 2026-12-05):** the
+  hand-made case of STEP 19.2 failed ("read and check: a made-up map file
+  passes each check"). Its two made-up maps had a literal `minZoom = 4`, and
+  the check "zoom" of `map_qa_leaflet()` compares the file with
+  `MAP_MIN_ZOOM`, now 3.5. The chat did not search the tests for the old
+  value. Fix: the made-up maps use `MAP_MIN_ZOOM`. The other hand-made cases
+  build their maps with the real functions, which use `MAP_MIN_ZOOM`. STEP
+  19.1 had passed (the maps of `fig_01` and `fig_02` were written again);
+  the run stopped before the other maps.
+- **AI-word check:** the new text of the code, the pages and this entry has
+  no hit of the fallback pattern of 62 words and stems.
+- **The run (the author, 2026-12-05, after the fix; a new R session):**
+  `scripts/11` (STEP 18.1, no file written; STEP 18.2 not run, two map files
+  newer than the render), `scripts/12`, the render, `scripts/11`. STEP 19.1:
+  the hand-made case 18 of 18 (with the new check of hl2); `MAP_*` settings
+  14 of 14 (with the guard of the labels); the guards 7 of 7; `fig_01` and
+  `fig_02` the same as in the first run. STEP 19.2: 57 of 57. STEPs
+  20.1–20.3: the six other map files written. STEP 20.4: 201 of 201;
+  `tbl_21`, 258 of 258 (86 of them hand-made checks). Each map file has the
+  minimum zoom 3.5 (check "zoom"). R13 as before (170 of 200 pinch points
+  more than 0.5 km from the line; the maximum 6.52 km). STEP 18.2: 79 of 79;
+  check l, MD5 8 of 8; the notes as before (the author's texts are not in
+  yet). The map files of the frames of each page, raw: Growth 4,236,247
+  bytes, Connectivity 4,639,765, Habitat 19,930,021, Check 10,866,642 (the
+  labels add about 74 kB to `fig_03` and about 22 kB to the Check page);
+  `_site/` 42,322,056 bytes.
+- **Next:** the commits of this run (`analysis:`, `docs:`, `site:`; the push
+  deploys the layout of dc1 and tb1, the labels and the zoom). Then the
+  author's look at the deployed pages, also on a phone (task 21.6: a map
+  frame at 320 px with the zoom 3.5; the legend, nw1 (iii)). Then the
+  author's texts (tasks 21.2–21.4) and one more full run.
 
 ### 2026-12-04 — Week 21, tasks 21.5 and 21.6: lm1 and rl2; the site edits of task 21.5 and the site part of task 21.6 (the code and the pages; no run)
 
