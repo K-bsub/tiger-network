@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: tasks 21.1 and 21.5 done (task 21.5: the reference check, rc1, lm1 and rl2; STEP 18.2 79 of 79; `0297ca0`, `4e33b1b`, `69865d7`, pushed); the site part of task 21.6 done; 2026-12-05: dc1, tb1, hl2, `MAP_MIN_ZOOM` 3.5, the draft texts, the full run passes; then the look on a phone: the legend button, the chart text, opaque cells, the draft texts on the pages; next: the full run; Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-05
+## Current state  ·  **Week 21: tasks 21.1 and 21.5 done (task 21.5: the reference check, rc1, lm1 and rl2; STEP 18.2 79 of 79; `0297ca0`, `4e33b1b`, `69865d7`, pushed); the site part of task 21.6 done; 2026-12-05: dc1, tb1, hl2, `MAP_MIN_ZOOM` 3.5, the draft texts, the full run passes; then the look on a phone: the legend button, the chart text, opaque cells, the draft texts on the pages; pushed (`edd4ff8`); task 21.6 done; next: the author's edit of the published texts; Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-05
 
 ### Where the project is
 
@@ -238,9 +238,14 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     against the lines on a phone; the map texts of part C; the draft texts
     on the pages (the author reads them after publishing). The legend item
     of the Limitations is deleted.
-  - **Next:** the author's full run (`scripts/11`, `scripts/12`, the render,
-    `scripts/11`); the look on a phone; the commits; the author's edit of
-    the published text.
+  - The full run passes (STEP 20.4 201 of 201, `tbl_21` 258 of 258, STEP
+    18.2 79 of 79); the commits `1965763`, `090c28b` and `edd4ff8`, pushed.
+    The author's look on a phone and a wide screen: "Yes, looks good now".
+    Task 21.6 is done.
+  - **Next:** the author reads the published draft texts and edits them
+    (tasks 21.2–21.4; 23 "Draft (chat)" notes; the A8 sentences need new
+    keys); then tasks 21.7, 21.8 and 21.9. `SITE_QA_FINAL` = `TRUE` in Week
+    22 (dn1).
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:

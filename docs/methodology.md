@@ -26,7 +26,9 @@ text and the table of the Decisions; readable hover labels), `MAP_MIN_ZOOM`
 commits, the author's look (also on a phone), the author's texts. Then
 (2026-12-05, after the look on a phone): the legend button (nw1 (iii)), the
 larger chart text (ft1), opaque cells, the narrow frame of 560 px, the
-map texts, and the draft texts on the pages; the run is next.**
+map texts, and the draft texts on the pages; the full run passes (STEP
+18.2 79 of 79), pushed (`edd4ff8`); task 21.6 done (the author's look on a
+phone). Next: the author's edit of the published texts (tasks 21.2–21.4).**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -6360,10 +6362,28 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   free space); each page converts with pandoc (the frames, the descriptions
   and the PNG links as before). Not tested by the chat: Leaflet in a
   browser, ggiraph, and the full hand-made cases.
-- **Next:** the author's full run (`scripts/11`, `scripts/12`, the render,
-  `scripts/11`); the look on a phone (the button, the frame of 560 px, the
-  lines, the chart); the commits; then the author reads the published text
-  and edits it.
+- **The run (the author, 2026-12-05):** STEP 19.1 — the `MAP_*` settings 15
+  of 15, the guards 7 of 7, `fig_01` 6 of 6 (the SVG 5.5 x 11.16 in; 210,278
+  bytes); STEP 19.2, 57 of 57; STEPs 20.1–20.3, each map file written again;
+  STEP 20.4, 201 of 201; `tbl_21`, 258 of 258 (86 of them hand-made checks);
+  STEP 18.2, 79 of 79 (check l, MD5 8 of 8; check n, 205 items; check o: 0
+  "Placeholder" and 23 "Draft (chat)", as the count of the chat). The map
+  files of the frames of each page, raw: Growth 4,237,548 bytes,
+  Connectivity 4,640,680, Habitat 19,932,788, Check 10,868,379; `_site/`
+  42,340,677 bytes.
+- **The commits (the author, 2026-12-05):** `1965763` (`analysis:`),
+  `090c28b` (`docs:`), `edd4ff8` (`site:`), pushed (the branch `main` and
+  its remote branch are at the same commit: a read-only `git status` of the
+  chat, with no fetch).
+- **The author's look after the deploy (2026-12-05): "Yes, looks good
+  now."** — on a phone and on a wide screen, after the checks that the chat
+  named (the button "Legend", the frame of 560 px, no lines between the
+  cells, the chart text). Task 21.6 is done: tc2, nw1 (i)–(iii), dn1, the
+  mark of the Story line, the author's look on a phone, the QA.
+- **Next:** the author reads the published draft texts and edits them (tasks
+  21.2–21.4; 23 "Draft (chat)" notes); the six sentences of A8 need new
+  keys, if the author wants them. Then tasks 21.7 (accessibility and QC),
+  21.8 (docs, the Week-22 plan) and 21.9.
 
 ### 2026-12-05 — Week 21, tasks 21.2–21.4 (preparation): the layout (dc1, tb1), the hover labels (hl2), `MAP_MIN_ZOOM` 3.5, and the draft texts
 
