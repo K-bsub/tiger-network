@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: tasks 21.1 and 21.5 done (task 21.5: the reference check, rc1, lm1 and rl2; STEP 18.2 79 of 79; `0297ca0`, `4e33b1b`, `69865d7`, pushed); the site part of task 21.6 done; 2026-12-05: dc1, tb1, hl2, `MAP_MIN_ZOOM` 3.5, the draft texts, the full run passes; next: the commits, the look on a phone, tasks 21.2–21.4; Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-05
+## Current state  ·  **Week 21: tasks 21.1 and 21.5 done (task 21.5: the reference check, rc1, lm1 and rl2; STEP 18.2 79 of 79; `0297ca0`, `4e33b1b`, `69865d7`, pushed); the site part of task 21.6 done; 2026-12-05: dc1, tb1, hl2, `MAP_MIN_ZOOM` 3.5, the draft texts, the full run passes; then the look on a phone: the legend button, the chart text, opaque cells, the draft texts on the pages; next: the full run; Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-05
 
 ### Where the project is
 
@@ -229,9 +229,18 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     zoom of 4 in two made-up maps; fixed). The second run: STEP 19.2 57 of
     57, STEP 20.4 201 of 201, `tbl_21` 258 of 258, STEP 18.2 79 of 79; each
     map at the zoom 3.5, with the hover labels.
-  - **Next:** the commits of the run (the push deploys); the author's look
-    at the deployed pages, also on a phone (task 21.6); then the author's
-    texts (tasks 21.2–21.4) and one more full run.
+  - The look on a phone (the author, 2026-12-05) and the changes (full
+    record: the change log, "2026-12-05 (2)"): a button "Legend" on each
+    map, with the legend hidden at the load in a frame narrower than 600 px
+    (nw1 (iii)); the frame of a map 560 px high on a narrow screen; the
+    legend of `fig_02` 300 px wide; the chart `fig_01` at 5.5 in with larger
+    text and panels in proportion (ft1); opaque cells (`MAP_CELL_OPACITY` 1)
+    against the lines on a phone; the map texts of part C; the draft texts
+    on the pages (the author reads them after publishing). The legend item
+    of the Limitations is deleted.
+  - **Next:** the author's full run (`scripts/11`, `scripts/12`, the render,
+    `scripts/11`); the look on a phone; the commits; the author's edit of
+    the published text.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:

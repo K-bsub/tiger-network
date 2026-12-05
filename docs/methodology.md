@@ -23,7 +23,10 @@ site part of task 21.6 (STEP 18.2: 79 of 79; `0297ca0`, `4e33b1b`,
 text and the table of the Decisions; readable hover labels), `MAP_MIN_ZOOM`
 3.5, and the draft texts of tasks 21.2–21.4; the full run passes (STEP
 20.4 201 of 201, `tbl_21` 258 of 258, STEP 18.2 79 of 79). Next: the
-commits, the author's look (also on a phone), the author's texts.**
+commits, the author's look (also on a phone), the author's texts. Then
+(2026-12-05, after the look on a phone): the legend button (nw1 (iii)), the
+larger chart text (ft1), opaque cells, the narrow frame of 560 px, the
+map texts, and the draft texts on the pages; the run is next.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -6285,6 +6288,82 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 ## Change log
 
 *(Records as-built changes to data, code, or scope during execution.)*
+
+### 2026-12-05 (2) — Week 21, tasks 21.2–21.4 and 21.6: the look on a phone; the legend button (nw1 (iii)); the chart text (ft1); the cells; the draft texts on the pages
+
+- **No Decision, no rule of a Decision, no data layer and no table changed;
+  the run is the author's.** Changed: `R/00_config.R`,
+  `R/00_functions_map.R`; the seven pages and `site/_quarto.yml`;
+  `docs/week21-text-drafts.md` (not committed).
+- **The author's look (2026-12-05, a phone and a wide screen) and
+  requests:** the text of the `fig_01` chart is too small ("needs
+  significant increase in size"); the legend of `fig_02` is too narrow, so
+  the map goes out over the sea and is twice as long on a phone ("Increase
+  the legend width (by 2 seems reasonable)"; no change on a wide screen);
+  the legends of `fig_03`–`fig_08` cover about 2/3 of the map on a phone
+  (India shows); thin vertical lines like a grid on a phone in `fig_04`,
+  `fig_05` and `fig_07` (not on a wide screen); "One idea: Turn off legend
+  by default but allow user to make it visible"; "Please include the draft
+  text. I will read it as required after publishing and make changes."
+- **The changes** (the chat's choices inside the requests; each can be
+  changed by one value):
+  - nw1 (iii), the legend button: `map_fit_js()` (the hook of each Leaflet
+    map) adds a button "Legend" (`MAP_LEGEND_BUTTON`) below the legend of
+    each map (the control of the class `legend`: `fig_02`–`fig_08`). The
+    legend shows at the load only in a frame of `MAP_LEGEND_OPEN_MIN_PX`
+    (600) px or wider, so a wide screen does not change; on a phone it is
+    hidden until the reader taps the button. The button runs before the fit,
+    so the fit leaves room only for a legend that shows. A large value hides
+    the legend at the load on each screen (the author's idea in full). The
+    QA reads the data of the hook, not its code, so no check changes. The
+    last item of the Limitations (the legend on a narrow screen) is deleted,
+    as lm1 said.
+  - The frame of a map on a narrow screen is 560 px high (was 780 px;
+    `_quarto.yml`), because the legend is hidden at the load.
+  - `fig_02`: `MAP_FIG02_LEGEND_WIDTH_PX` 300 (was 150).
+  - ft1, the chart `fig_01` (the interactive chart only; the PNG of
+    `scripts/05` does not change, P1): drawn at 5.5 in wide (was 9 in), with
+    larger text (`MAP_FIG01_TEXT_PT`: the reserve names 9 pt, was 7; the
+    title 13; the legend 9.5; the caption 8.5) and the panels in proportion
+    to their bars (`facet_wrap(space = "free_y")`, ggplot2 4.0.0 or later;
+    with equal panels, the 22 bars of Central India did not fit); the
+    subtitle and the caveat wrap (`MAP_FIG01_WRAP`); the height 2.0 + 0.17
+    in for each bar + 0.25 in for each panel (11.16 in). Its frame on the
+    Growth page: at most 640 px wide, `aspect-ratio` 0.49 (was 900 px and
+    0.75). The chat's estimate of the text on a screen: the reserve names
+    about 8 px on a phone of 360 px (were about 4 px) and about 15 px in a
+    frame of 640 px (were about 10 px in 900 px). The chat's test: a PNG of
+    the same plot (ggplot2 3.4.4, with `facet_grid` for the free space) at
+    360 px and 640 px wide.
+  - The lines on a phone, the chat's reading (not seen by the chat): the
+    cells had a fill opacity of 0.9 and a line of 0.5 px in the colour of
+    the fill, also at 0.9; on each shared edge the two lines overlap, so the
+    edges are darker than the cells, and where a cell is only about 2 px
+    wide (a phone, the zoom 3.5) the edges show as a grid. The light cells
+    of `fig_06` hide it. `MAP_CELL_OPACITY` = 1 for the cells of
+    `fig_04`–`fig_07`; the QA of the cells checks it (was
+    `MAP_FILL_OPACITY`, which stays for the reserves of `fig_03`). The
+    author's look on a phone confirms it.
+  - Task 21.4, the texts of the map files: the drafts of part C of
+    `docs/week21-text-drafts.md` in `R/00_config.R` (the titles of `fig_01`,
+    `fig_02`, `fig_03`, `fig_06`, `fig_07` and `fig_08`, the subtitle of
+    `fig_01`, one legend label of `fig_03`, one path label of `fig_08`).
+  - Tasks 21.2 and 21.3, the draft texts on the pages: the Story page and
+    the text of each page (part A; each "Placeholder" note becomes a "Draft
+    (chat)" note); the captions as a short paragraph and a list, and the
+    frame titles (part B); a short HTML comment on each page (B9, with no
+    shortcode). Each number is a key of `_variables.yml` (67 keys; each used
+    key is in the file). The notes now: 0 "Placeholder", 23 "Draft (chat)".
+- **The chat's test:** the R files parse; `map_check_config()` 15 of 15
+  (with a new guard of the values above); the JavaScript of the hook parses
+  (Node 22); the ggplot of the chart builds (ggplot2 3.4.4, so without the
+  free space); each page converts with pandoc (the frames, the descriptions
+  and the PNG links as before). Not tested by the chat: Leaflet in a
+  browser, ggiraph, and the full hand-made cases.
+- **Next:** the author's full run (`scripts/11`, `scripts/12`, the render,
+  `scripts/11`); the look on a phone (the button, the frame of 560 px, the
+  lines, the chart); the commits; then the author reads the published text
+  and edits it.
 
 ### 2026-12-05 — Week 21, tasks 21.2–21.4 (preparation): the layout (dc1, tb1), the hover labels (hl2), `MAP_MIN_ZOOM` 3.5, and the draft texts
 
