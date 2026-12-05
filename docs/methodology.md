@@ -13,12 +13,13 @@ placeholder notes (task 20.6); the docs and the Week-21 plan (task 20.7).
 Task 20.8: the commit of the docs, by the author (done: `ebd5f24`,
 2026-11-29).** **Week 21, task 21.1 done (2026-12-01): the process choices
 before the text — or2, lp1, hd1, tc2, nw1, dn1, wk1 (the change log,
-2026-12-01). Task 21.5 in progress: pd1, uv1, rf1, rg1, li1; the policy
-sentence deleted; the reference check, batches 1–11, all 29 sections
-(213 of the entries verified, 24 corrected, 1 not verified); rc1 done
-(2026-12-03); lm1 and rl2 (2026-12-04): the site edits of task 21.5 and the
-site part of task 21.6 are written (the code and the pages). Next: the
-author's run (STEP 18.1, the render, STEP 18.2) and the commits.**
+2026-12-01). Task 21.5 done (2026-12-01 to 2026-12-04): pd1, uv1, rf1,
+rg1, li1; the policy sentence deleted; the reference check, batches 1–11,
+all 29 sections (213 of the entries verified, 24 corrected, 1 not
+verified); rc1 (2026-12-03); lm1 and rl2 (2026-12-04): the Limitations,
+rows 28–29, the data sources and the reference list (205 works), with the
+site part of task 21.6 (STEP 18.2: 79 of 79; `0297ca0`, `4e33b1b`,
+`69865d7`, pushed). Next: tasks 21.2–21.4 (or2).**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -6414,10 +6415,32 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   `scripts/` have no hit of a fallback pattern of 62 words and stems, built
   again by this chat ("robust" and "landscape" are not in it). The stem
   "elevat" matches only the data term "elevation".
-- **Next:** the author's run — `source("scripts/11_build_site.R")` (STEP
-  18.1), `quarto render site`, then the script again (STEP 18.2). Then the
-  commits (`analysis:`, `docs:`, and `site:` only after STEP 18.2 passes;
-  the push deploys). Then tasks 21.2–21.4 (or2).
+- **The run (the author, 2026-12-04).** STEP 18.1: the hand-made case 25 of
+  25; the `SITE_*` settings 13 of 13; the guards 11 of 11; the rl2 guards 11
+  of 11; 214 entries (213 verified, 1 not verified, 8 dup), 205 works in the
+  list (paper 108, data 13, software 51, news 25, forum 8), the same counts
+  as the chat's test; `_references.md` and `_variables.yml` written (67
+  keys, each used by a page); the scan 5 of 5. Then `quarto render site`.
+  The second run: STEP 18.1 wrote no file; STEP 18.2, 79 of 79 (40 of them
+  hand-made checks): check n, 205 items and `refs.n_listed` 205, no item
+  with a note; check o (the notes "Placeholder" + "Draft (chat)"): Story
+  1+1, Growth 1+2, Connectivity 1+2, Habitat 2+4, Check 1+3, Methods 1+2,
+  Data 1+2; check e, 78 of 78 links to the repository; `_site/` 42,222,813
+  bytes.
+
+- **The commits (the author, 2026-12-04):** `0297ca0` (`analysis:`, the code
+  and `tbl_20_site_qa.csv`), `4e33b1b` (`docs:`), `69865d7` (`site:`),
+  pushed: the branch `main` and its remote branch are at the same commit (a
+  read-only `git status` of the chat, with no fetch). The push deploys the
+  site; the chat did not see the result of the Action. Task 21.5 is done:
+  each entry on the site is verified, and the render passes. Task 21.6 stays
+  open (nw1 (ii) in the full run of task 21.4; the author's look on a
+  phone).
+
+- **Next:** the author checks that the Action is green and looks at the
+  deployed Methods and Data pages; then tasks 21.2–21.4 (or2): the author's
+  text and edits of the drafts, with one full run of the maps at the end of
+  task 21.4 (nw1 (ii), `MAP_MIN_ZOOM` 3.5).
 
 ### 2026-12-01 — Week 21, task 21.5 (in progress): the answers pd1, uv1, rf1, rg1, li1; the policy sentence; the reference check, batches 1–11 (complete); rc1 (done); the check of the data sources
 

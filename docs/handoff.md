@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: task 21.1 done; task 21.5 in progress (pd1 done; the reference check, batches 1–11: all 29 sections; rc1 done; lm1 and rl2: the site edits written, with the site part of task 21.6; the run is next); Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-04
+## Current state  ·  **Week 21: tasks 21.1 and 21.5 done (task 21.5: the reference check, rc1, lm1 and rl2; STEP 18.2 79 of 79; `0297ca0`, `4e33b1b`, `69865d7`, pushed); the site part of task 21.6 done; next: tasks 21.2–21.4; Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-04
 
 ### Where the project is
 
@@ -209,10 +209,16 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     of STEP 18.2, `SITE_QA_FINAL` = `FALSE`) and the mark on the Story line.
     STEP 18.2 has a new check n (the reference list against
     `refs.n_listed`).
-  - **Next:** the author's run: `source("scripts/11_build_site.R")`
-    (STEP 18.1), `quarto render site`, the script again (STEP 18.2); then
-    the commits (`site:` only after STEP 18.2 passes; the push deploys);
-    then tasks 21.2–21.4 (or2).
+  - The run (the author, 2026-12-04): STEP 18.1 as in the chat's test (205
+    works; 1 entry not verified); STEP 18.2, 79 of 79 (check n: 205 items;
+    check o: 8 "Placeholder" and 16 "Draft (chat)"). The commits `0297ca0`
+    (`analysis:`), `4e33b1b` (`docs:`) and `69865d7` (`site:`), pushed, so
+    the site deploys. Task 21.5 is done. Task 21.6 stays open (nw1 (ii) in
+    the run of task 21.4; the look on a phone).
+  - **Next:** the author checks that the Action is green and looks at the
+    deployed Methods and Data pages; then tasks 21.2–21.4 (or2): the
+    author's text and the edits of the drafts, with one full run of the maps
+    at the end of task 21.4 (nw1 (ii): `MAP_MIN_ZOOM` 3.5).
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:
