@@ -796,7 +796,7 @@ run_guards(list(
     d07$n$oor == d45$n$oor && d08$n$oor == d45$n$oor,
   "the DOIs are those of the maps of fig_04 and fig_05" =
     identical(c(doi_t7, doi_m7, doi_t8, doi_m8), c(doi_t, doi_m, doi_t, doi_m)),
-  "each path holds the label \"modelled, not observed\" in its hover text (tx1)" =
+  "each path holds the label \"modeled, not observed\" in its hover text (tx1)" =
     all(grepl(MAP_LABEL_MODELLED, c(d07$stage2$tip07, d08$stage2$tip08,
                                     d08$sdm$tip), fixed = TRUE)),
   "the legends hold the title, the label, T1 and the caveat (T2, tx1, ec1)" =

@@ -1456,7 +1456,18 @@ SITE_VARS_TABLES    <- c(t01 = "tbl_01_reserve_growth",
                          t19c = "tbl_19_sdmres_compare",
                          t19s = "tbl_19_sdmres_compare_summary",
                          t19p = "tbl_19_sdmres_pairs",
-                         t19q = "tbl_19_sdmres_qa")
+                         t19q = "tbl_19_sdmres_qa",
+                         # (2026-12-05, A8 of task 21.2) the sentences of
+                         # the page texts with new keys (site_vars_text())
+                         t15c  = "tbl_15_occ_cleaning",
+                         t19ps = "tbl_19_sdmres_phase2_summary")
+# A8 of task 21.2 (the author, 2026-12-05: "keep all"): the landscape
+# complexes of the text of the Growth page (the prefix of the key, and the
+# region of tbl_02_regional_rollup), and the surface of the pair rule of the
+# text of the Check page.
+SITE_VARS_REGIONS    <- c(ci = "central_india_eastern", sg = "shivalik_gangetic",
+                          wg = "western_ghats", ne = "northeast_hills")
+SITE_VARS_P2_SURFACE <- "main"
 SITE_SKIP_DIRS     <- c("_site", ".quarto", "site_libs")  # render folders
 
 # ---- Stage 4: the QA of the site (task 18.6, 2026-11-21) ---------------------
@@ -1618,7 +1629,10 @@ MAP_FIG02_CAVEAT <- paste("Caveat: the estimates partly show survey effort",
 # tx1 (Decision 29 points 3 and 10; sensitive-data policy section 3): the
 # label of each modelled path and pinch point, in the legend and in each
 # hover text.
-MAP_LABEL_MODELLED <- "modelled, not observed"
+# (2026-12-05, s3 of tasks 21.2-21.4: the author chose the US spelling
+# "modeled" for the published texts of the pages and the maps; the names in
+# the code and the comments keep "modelled".)
+MAP_LABEL_MODELLED <- "modeled, not observed"
 # hl2 of task 21.4 (the author, 2026-12-05): the label of a field in a hover
 # text. map_hover_html() and map_pinch_tip() write "label: value" for each
 # field with a label here, and "field: value" for the others; the QA maps a
@@ -1723,7 +1737,7 @@ MAP_CONNECT_NAMES  <- c("PAL_GROW", "PAL_DECLINE", "INK", "PAPER", "fig_mix",
 # oh2 of task 20.2: the hover and the popup are on the whole reserve, as in
 # fig_02 (oh1 of task 20.1 had them on the line only).
 MAP_FIG03_RESERVE_FILL <- "FIG_RESERVE_FILL"
-MAP_FIG03_TITLE   <- paste("The tiger reserve network: modelled paths,",
+MAP_FIG03_TITLE   <- paste("The tiger reserve network: modeled paths,",
                            "linchpin nodes and road pinch points")  # 21.4 draft
 # tx1: the "Sources" line of the PNG file (scripts/07 STEP 12.7), after the
 # credit of the basemap.
@@ -1731,7 +1745,7 @@ MAP_FIG03_SOURCES <- paste(
   "Data: roads © OpenStreetMap contributors (ODbL); state lines:",
   "Natural Earth (approximate); reserve outlines: NTCA DSS (2022)")
 # lc2: the check boxes (overlay groups).
-MAP_FIG03_GROUPS <- c(paths = "Modelled paths", nodes = "Nodes",
+MAP_FIG03_GROUPS <- c(paths = "Modeled paths", nodes = "Nodes",
                       pinch = "Road pinch points")
 # The paths: fill and colour name a constant of MAP_CONNECT_NAMES (cc1).
 MAP_FIG03_PATH_STYLE <- data.frame(kind = c("link", "bridge"),
@@ -1832,7 +1846,7 @@ SDM_CELL_AREA_KM2 <- c(min = 404, max = 489)
 # the legend (ec1: the effort caveat; T1: the presences are obscured
 # records; Decision 29 point 10: the label of the suitability), and the
 # sources line of the attribution (sr1; %s: the GBIF DOIs of the DOI files).
-MAP_FIG45_TITLE <- "Modelled relative habitat suitability for tigers in India"
+MAP_FIG45_TITLE <- "Modeled relative habitat suitability for tigers in India"
 MAP_FIG06_TITLE <- paste0("Clusters of the iNaturalist records of mammals ",
                           "other than the tiger (Getis–Ord Gi*, ",
                           GISTAR_BAND_KM, " km)")   # task 21.4 draft
@@ -1865,7 +1879,7 @@ MAP_FIG06_LABELS <- c(hot = "Hot", cold = "Cold",
                       not_significant = "Not significant",
                       few_neighbours = paste0("Fewer than ",
                                               GISTAR_MIN_NEIGHBOURS,
-                                              " neighbours"))
+                                              " neighbors"))
 # hf1: the hover text of a model cell: the title, then the fields (fig_04
 # and fig_05: the class, the value to MAP_VALUE_DECIMALS decimals with
 # "< 0.01" below 0.005 (rd1), the label of Decision 25 point 6, and for a
@@ -1934,9 +1948,9 @@ MAP_FIG08_CENTRE_TOL_DEG <- 1e-6
 # suitability model; ec1: the effort caveat of the PNG captions), the
 # headings and the labels (the PNG legends) and the groups of the check
 # boxes (lc2).
-MAP_FIG07_TITLE <- paste("Modelled current between the tiger reserves",
+MAP_FIG07_TITLE <- paste("Modeled current between the tiger reserves",
                          "(a surface from the habitat model)")  # 21.4 draft
-MAP_FIG08_TITLE <- paste("Two sets of modelled paths between the tiger",
+MAP_FIG08_TITLE <- paste("Two sets of modeled paths between the tiger",
                          "reserves")                            # 21.4 draft
 MAP_FIG07_LINE <- paste0("Paths and current: ", MAP_LABEL_MODELLED, ".")
 MAP_FIG08_LINE <- paste0("Paths: ", MAP_LABEL_MODELLED, ".")
@@ -1947,8 +1961,8 @@ MAP_FIG78_CAVEAT <- paste("Caveat: most presence records are in the reserves,",
                           "so a low resistance in a reserve partly shows",
                           "where people record tigers.")
 MAP_FIG07_HEADINGS <- c(cells = "Total current, phase 1 (class by rank)",
-                        paths = "Modelled route", hatch = "Hatch")
-MAP_FIG08_HEADING  <- "Modelled least-cost path"
+                        paths = "Modeled route", hatch = "Hatch")
+MAP_FIG08_HEADING  <- "Modeled least-cost path"
 MAP_FIG78_PATH_LABELS <- c(
   sdm    = "Path on the surface from the habitat model (main)",   # 21.4 draft
   stage2 = "Stage-2 least-cost path (baseline surface, 1 km)")
@@ -2022,7 +2036,7 @@ SITE_REFS_HEADING <- "###"              # the heading of a group
 # rg1 and rf1 (the label of the forum group is the words of rf1). The labels
 # are drafts of the chat (hd1 of task 21.1).
 SITE_REFS_GROUPS <- c(
-  paper    = "Papers, reports, books and pages of organisations",
+  paper    = "Papers, reports, books and pages of organizations",
   data     = "Data sets",
   software = "Software and documentation",
   news     = "News and web articles",

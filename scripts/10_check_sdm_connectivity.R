@@ -907,7 +907,7 @@ sc07 <- list(
   ggplot2::scale_colour_manual(values = pal07, guide = "none"),
   ggplot2::scale_linetype_manual(values = c(stage2 = "solid"),
                                  labels = c(stage2 = lab_s2),
-                                 name = "Modelled route",
+                                 name = "Modeled route",
                                  guide = ggplot2::guide_legend(order = 2)))
 # fig_08: the main paths of the compared pairs and the Stage-2 paths (L8a,
 # R3). The main lines first, the Stage-2 lines on top.
@@ -925,13 +925,13 @@ lay08 <- list(
 sc08 <- list(
   ggplot2::scale_colour_manual(values = SDMRES_FIG08_COLOURS, breaks = lev08,
                                labels = lab08, drop = FALSE,
-                               name = "Modelled least-cost path"),
+                               name = "Modeled least-cost path"),
   ggplot2::scale_linetype_manual(values = SDMRES_FIG08_LTY, breaks = lev08,
                                  labels = lab08, drop = FALSE,
-                                 name = "Modelled least-cost path"),
+                                 name = "Modeled least-cost path"),
   ggplot2::scale_linewidth_manual(values = SDMRES_FIG08_LWD, breaks = lev08,
                                   labels = lab08, drop = FALSE,
-                                  name = "Modelled least-cost path"))
+                                  name = "Modeled least-cost path"))
 
 # The draft captions (the narrative is the author's; Decision 27 point 10).
 fig_doi <- function(txt) {
@@ -959,7 +959,7 @@ lab_main <- sum173$label[sum173$surface == "main"]
 lab_neg  <- sum173$label[sum173$surface == "negexp8"]
 n_mat <- sum(cmp173$main$material_pair, na.rm = TRUE)
 fig_txt <- list(
-  modelled = paste0("The lines and the current are modelled. They are not ",
+  modelled = paste0("The lines and the current are modeled. They are not ",
                     "observed tiger movement."),
   surface = paste0(
     "Resistance (Decision 27): R = ", SDMRES_R_MIN, " + ",
@@ -972,8 +972,8 @@ fig_txt <- list(
   grain = paste0(
     "Graph: the ", fig_fmt_int(n_model), " model cells of 0.2", fig_deg,
     " (cells of about 20 km; ", fig_area_txt, "), each joined to its 8 ",
-    "neighbours. A route narrower than a cell does not show. A blank cell ",
-    "is not a model cell. India only: no route goes through a neighbour ",
+    "neighbors. A route narrower than a cell does not show. A blank cell ",
+    "is not a model cell. India only: no route goes through a neighbor ",
     "country."),
   effort = paste0(
     "Most presence records are in the reserves, so a low resistance in a ",
@@ -1003,7 +1003,7 @@ fig_txt <- list(
     fig_doi_b, " (mammals), iNaturalist research-grade observations; ESA ",
     "WorldCover 2021; Global Human Modification 2022; terrain AWS Terrain ",
     "Tiles; OpenStreetMap data \u00a9 OpenStreetMap contributors (ODbL)."))
-fig_title07 <- paste0("Modelled current between the tiger reserves on a ",
+fig_title07 <- paste0("Modeled current between the tiger reserves on a ",
                       "suitability-based surface")
 fig_sub07 <- paste0(
   "Circuit theory, phase 1: ", n_solved, " pairs on ",
@@ -1011,7 +1011,7 @@ fig_sub07 <- paste0(
   "equal size by rank.\nLines: ", n_s2, " Stage-2 least-cost paths. Hatch: ",
   fig_noor, " cells outside the training range.")
 fig_cap07 <- fig_wrap(list(
-  paste0("Colour: the total current of circuit theory on the main surface: ",
+  paste0("Color: the total current of circuit theory on the main surface: ",
          "1 A between the two reserves of each of the ", n_solved,
          " phase-1 pairs (Decision 17) that are not contiguous at 0.2",
          fig_deg, ", summed over the pairs. The cells of the two reserves of ",
@@ -1031,10 +1031,10 @@ fig_sub08 <- paste0(
   "\".\nHatch: ", fig_noor, " cells outside the training range.")
 fig_cap08 <- fig_wrap(list(
   paste0("Purple: the ", n_cmp, " least-cost paths on the main ",
-         "suitability-based surface, through the centres of the 0.2", fig_deg,
-         " cells. Grey dashes: the ", n_s2, " Stage-2 least-cost paths on the ",
+         "suitability-based surface, through the centers of the 0.2", fig_deg,
+         " cells. Gray dashes: the ", n_s2, " Stage-2 least-cost paths on the ",
          "baseline resistance surface of 1 km (Decisions 14 to 17). Where the ",
-         "two share a route, the grey dashes are on the purple line."),
+         "two share a route, the gray dashes are on the purple line."),
   fig_txt$excluded, fig_txt$modelled, fig_txt$surface, fig_txt$grain,
   fig_txt$effort, fig_txt$label, fig_txt$hatch, fig_txt$outlines,
   fig_txt$sources))

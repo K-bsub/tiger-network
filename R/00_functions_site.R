@@ -47,6 +47,10 @@
 #   site_vars_fig07()       the numbers of the captions of fig_07 and fig_08
 #                           (tbl_19_sdmres_compare, _compare_summary, _pairs,
 #                           _qa)
+# A8 of task 21.2 (2026-12-05):
+#   site_vars_text()        the keys of the sentences of the page texts (the
+#                           growth by landscape complex, the sets and the
+#                           pendant nodes, the cleaning count, the pair rule)
 # Task 21.5 (2026-12-04; rl2 with rg1, uv1 and rf1 of task 21.5):
 #   site_refs_parse()       the entries of docs/references.md: the tag, the
 #                           note (verified or not), the citation, the DOI
@@ -492,7 +496,7 @@ site_vars_fig06 <- function(t00, t18, gistar = GISTAR_PUB_FIG_GISTAR) {
                                             "hot_same_class_share"))))
   }, character(1))
   band_txt <- function(b) {
-    if (identical(b, "queen")) "the queen neighbours" else
+    if (identical(b, "queen")) "the queen neighbors" else
       paste0("a band of ", sub("^band([0-9.]+)_km$", "\\1", b), " km")
   }
   qa_km <- qa[grepl("^band[0-9.]+_km$", qa)]
@@ -563,6 +567,112 @@ site_vars_fig07 <- function(t19c, t19s, t19p, t19q,
                           na.rm = TRUE)),
     "fig07.rho" = site_fmt_values(sm$spearman_rho),
     "fig07.lab_neg" = sv$label)
+}
+
+# ---- The keys of the page texts (A8 of task 21.2, 2026-12-05) --------------------------
+#   t02   : tbl_02_regional_rollup (text): the rows of unit_level
+#           "landscape_complex" and "state"
+#   t03   : tbl_03_reserve_network (text): node_id, set_id, pendant
+#   t15c  : tbl_15_occ_cleaning (text): set, step_order, records_in,
+#           records_out
+#   t19ps : tbl_19_sdmres_phase2_summary (text): group, item, surface, value,
+#           reading
+# Returns a named character vector (a thousands mark):
+#   growth.change_total, growth.n_change   the sum of change_abs over the
+#           landscape complexes, and of n_change_abs (the reserves with an
+#           estimate at both ends of their own series)
+#   growth.<p>_abs, growth.<p>_pct         for each prefix p of `regions`
+#   fig03.n_sets, fig03.n_pendant          the sets of joined nodes, and the
+#           pendant nodes (each node once)
+#   fig04.n_raw, fig04.n_clean             the tiger records in India before
+#           the cleaning rule (the first step, records_in) and after it (the
+#           last step, records_out)
+#   fig07.p2_label, fig07.p2_n_in, fig07.p2_n_pairs   the pair rule of
+#           phase 2 on `surface`: the label, the pairs of Decision 17 among
+#           the pairs of lowest effective resistance, and their number
+# It stops if the landscape rows and the state rows give other sums of
+# change_abs or n_change_abs, or the sum is not above 0 (the texts say
+# "gained" and "grew"); a region of `regions` has no row or a change that is
+# not above 0, or a landscape complex with a value is not in `regions` (the
+# text names each complex with a value); a node has two rows with other values of set_id or pendant;
+# the clean count is above the raw count; the label is not "agrees" or
+# "differs" or does not agree with the value of label_agrees; the number of
+# the lowest pairs is not the number of the pairs of Decision 17.
+site_vars_text <- function(t02, t03, t15c, t19ps, regions = SITE_VARS_REGIONS,
+                           surface = SITE_VARS_P2_SURFACE) {
+  num <- function(x) suppressWarnings(as.numeric(x))
+  fmt <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
+  halt <- function(...) stop("site_vars_text(): ", ..., call. = FALSE)
+  lc <- t02[t02$unit_level == "landscape_complex", , drop = FALSE]
+  st <- t02[t02$unit_level == "state", , drop = FALSE]
+  tot <- c(lc = sum(num(lc$change_abs), na.rm = TRUE),
+           st = sum(num(st$change_abs), na.rm = TRUE))
+  nch <- c(lc = sum(num(lc$n_change_abs), na.rm = TRUE),
+           st = sum(num(st$n_change_abs), na.rm = TRUE))
+  if (nrow(lc) == 0 || tot[["lc"]] != tot[["st"]] || nch[["lc"]] != nch[["st"]] ||
+      tot[["lc"]] <= 0) {
+    halt("the landscape and the state rows of tbl_02 give other sums of ",
+         "change_abs or n_change_abs, or the sum is not above 0.")
+  }
+  has_val <- lc$region[!is.na(num(lc$change_abs))]
+  if (!all(has_val %in% regions)) {
+    halt("a landscape complex with a value is not in SITE_VARS_REGIONS: ",
+         paste(setdiff(has_val, regions), collapse = ", "), ".")
+  }
+  out <- c("growth.change_total" = fmt(tot[["lc"]]),
+           "growth.n_change" = fmt(nch[["lc"]]))
+  for (p in names(regions)) {
+    r <- lc[lc$region == regions[[p]], , drop = FALSE]
+    a <- num(r$change_abs); pc <- num(r$change_pct)
+    if (nrow(r) != 1L || is.na(a) || is.na(pc) || a <= 0 || pc <= 0) {
+      halt("the region ", regions[[p]], " needs one row with a change ",
+           "above 0.")
+    }
+    out[paste0("growth.", p, "_abs")] <- fmt(a)
+    out[paste0("growth.", p, "_pct")] <- site_fmt_values(r$change_pct)
+  }
+  nd <- unique(t03[!is.na(t03$node_id) & nzchar(t03$node_id),
+                   c("node_id", "set_id", "pendant"), drop = FALSE])
+  if (nrow(nd) == 0 || anyDuplicated(nd$node_id)) {
+    halt("each node of tbl_03 needs one set_id and one pendant value.")
+  }
+  out["fig03.n_sets"] <- fmt(length(unique(nd$set_id[!is.na(nd$set_id)])))
+  out["fig03.n_pendant"] <- fmt(sum(toupper(nd$pendant) == "TRUE",
+                                    na.rm = TRUE))
+  tg <- t15c[t15c$set == "tiger", , drop = FALSE]
+  so <- num(tg$step_order)
+  raw <- num(tg$records_in[so == min(so)])
+  cln <- num(tg$records_out[so == max(so)])
+  if (length(raw) != 1L || length(cln) != 1L || is.na(raw) || is.na(cln) ||
+      cln > raw) {
+    halt("tbl_15_occ_cleaning needs one first and one last step of the ",
+         "tiger set, with records_out not above records_in.")
+  }
+  out["fig04.n_raw"] <- fmt(raw)
+  out["fig04.n_clean"] <- fmt(cln)
+  pr <- t19ps[t19ps$group == "pair_rule" & t19ps$surface == surface, ,
+              drop = FALSE]
+  one <- function(item) {
+    v <- pr[pr$item == item, , drop = FALSE]
+    if (nrow(v) != 1L) halt("no single row ", item, " of ", surface, ".")
+    v
+  }
+  lab <- one("label_agrees")
+  n_in <- num(one("decision17_in_lowest")$value)
+  n_low <- num(one("lowest_pairs")$value)
+  n_d17 <- num(t19ps$value[t19ps$group == "pairs" &
+                             t19ps$item == "decision17_pairs"])
+  ok_lab <- lab$reading %in% c("agrees", "differs") &&
+    identical(lab$reading == "agrees", isTRUE(num(lab$value) == 1))
+  if (!ok_lab || length(n_d17) != 1L || is.na(n_in) || is.na(n_low) ||
+      !isTRUE(n_low == n_d17) || n_in > n_low) {
+    halt("the pair rule of tbl_19_sdmres_phase2_summary: the label, or the ",
+         "counts, do not agree.")
+  }
+  out["fig07.p2_label"] <- lab$reading
+  out["fig07.p2_n_in"] <- fmt(n_in)
+  out["fig07.p2_n_pairs"] <- fmt(n_low)
+  out
 }
 
 # The lines of site/_variables.yml: one block for each first part of the
@@ -997,6 +1107,43 @@ site_self_test <- function() {
   links <- site_links_block(data.frame(name = "tbl_99_b", rows = 3080),
                             "https://example.org/r")
   la <- site_links_all(c("b.csv", "a.md"), "https://example.org/r")
+  # (2026-12-05, A8 of task 21.2) The keys of the page texts.
+  t02a <- data.frame(unit_level = c("landscape_complex", "landscape_complex",
+                                    "state", "state"),
+                     region = c("aa", "bb", "S1", "S2"),
+                     change_abs = c("1200", "30", "1000", "230"),
+                     n_change_abs = c("3", "2", "4", "1"),
+                     change_pct = c("59.71", "13.2", "1", "2"),
+                     stringsAsFactors = FALSE)
+  t03a <- data.frame(node_id = c("1", "1", "2", "3"), set_id = c("1", "1", "1", "2"),
+                     pendant = c("FALSE", "FALSE", "TRUE", "TRUE"),
+                     stringsAsFactors = FALSE)
+  t15a <- data.frame(set = c("tiger", "tiger", "tiger", "background"),
+                     step_order = c("0", "1", "2", "0"),
+                     records_in = c("4606", "4000", "500", "9"),
+                     records_out = c("4000", "500", "300", "9"),
+                     stringsAsFactors = FALSE)
+  t19a <- data.frame(group = c("pairs", "pair_rule", "pair_rule", "pair_rule",
+                               "pair_rule"),
+                     item = c("decision17_pairs", "lowest_pairs",
+                              "decision17_in_lowest", "label_agrees",
+                              "label_agrees"),
+                     surface = c("", "main", "main", "main", "other"),
+                     value = c("106", "106", "51", "0", "1"),
+                     reading = c("", "", "", "differs", "agrees"),
+                     stringsAsFactors = FALSE)
+  vt <- site_vars_text(t02a, t03a, t15a, t19a, c(x = "aa", y = "bb"), "main")
+  t02b <- t02a; t02b$change_abs[3] <- "999"
+  vt_bad <- tryCatch({ site_vars_text(t02b, t03a, t15a, t19a,
+                                      c(x = "aa", y = "bb"), "main"); FALSE },
+                     error = function(e) TRUE)
+  t19b <- t19a; t19b$reading[4] <- "agrees"
+  vt_bad2 <- tryCatch({ site_vars_text(t02a, t03a, t15a, t19b,
+                                       c(x = "aa", y = "bb"), "main"); FALSE },
+                      error = function(e) TRUE)
+  vt_bad3 <- tryCatch({ site_vars_text(t02a, t03a, t15a, t19a, c(x = "aa"),
+                                       "main"); FALSE },
+                      error = function(e) TRUE)
   # (2026-12-04, task 21.5; rl2, uv1) The reference list of a made-up file:
   # a legend note, headings, a paper, a dup of it, a forum post, a paper with
   # a mark on its first letter and an address with brackets, an entry that is
@@ -1109,7 +1256,7 @@ site_self_test <- function() {
                             "fig06.qa_shares")]),
                 c("654", "6,275", "20", "0.05",
                   "No cell is cold at 50 km; with a band of 75 km (QA), 1,408 cells are cold.",
-                  "39 % with the queen neighbours and 96 % with a band of 75 km")) &&
+                  "39 % with the queen neighbors and 96 % with a band of 75 km")) &&
       doi_bad,
     "vy1 (task 20.4): the values of fig_07 and fig_08 (the count of nz1 from tbl_19_sdmres_qa; the excluded pairs; the labels); a QA row with no count stops" =
       identical(unname(v7[c("fig07.n_solved", "fig07.n_zero", "fig07.n_s2",
@@ -1123,6 +1270,15 @@ site_self_test <- function() {
     "link lists: the rows with a thousands mark; the files sorted" =
       identical(links[1], "- [`tbl_99_b.csv`](https://example.org/r/outputs/tables/tbl_99_b.csv) \u2014 3,080 rows") &&
       identical(la[3], "- [`a.md`](https://example.org/r/outputs/tables/a.md)"),
+    "A8 (2026-12-05): the sums of tbl_02 with a thousands mark, the regions (one decimal for a percent), the sets and the pendant nodes, the cleaning counts, the pair rule; other sums, a complex with a value that the text does not name and a label that does not agree stop" =
+      identical(unname(vt[c("growth.change_total", "growth.n_change",
+                            "growth.x_abs", "growth.x_pct", "growth.y_abs",
+                            "growth.y_pct", "fig03.n_sets", "fig03.n_pendant",
+                            "fig04.n_raw", "fig04.n_clean", "fig07.p2_label",
+                            "fig07.p2_n_in", "fig07.p2_n_pairs")]),
+                c("1,230", "5", "1,200", "59.7", "30", "13.2", "2", "2",
+                  "4,606", "300", "differs", "51", "106")) &&
+      vt_bad && vt_bad2 && vt_bad3,
     "rl2: 5 entries (no legend, heading or plain paragraph); the tags; 1 not verified; the citation before the note; the DOI in lower case" =
       nrow(rr) == 5L &&
       identical(rr$tag, c("paper", "dup", "forum", "paper", "paper")) &&

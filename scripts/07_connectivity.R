@@ -3520,9 +3520,9 @@ fig_marks_name <- "Nodes and road pinch points"
 fig_tiers  <- table(factor(tbl03b$pinch_tier, levels = 1:3))
 fig_t1_states <- table(tbl03b$state[tbl03b$pinch_tier == 1L])
 fig_absent <- reserves_lcp$unit_name[!as.logical(reserves_lcp$geometry_present)]
-fig_title  <- "Tiger reserve network: modelled links, linchpin nodes and road pinch points"
+fig_title  <- "Tiger reserve network: modeled links, linchpin nodes and road pinch points"
 fig_sub <- sprintf(
-  paste0("%d nodes (%d reserves) and %d modelled links, of which %d are bridge ",
+  paste0("%d nodes (%d reserves) and %d modeled links, of which %d are bridge ",
          "links.\n%d road pinch points (tier 1: %d, tier 2: %d, tier 3: %d). ",
          "Baseline resistance surface."),
   nrow(fig_nodes), nrow(tbl03), nrow(fig_paths), sum(fig_paths$bridge),
@@ -3530,14 +3530,14 @@ fig_sub <- sprintf(
 fig_cap_parts <- c(
   sprintf(paste0("Lines: the %d least-cost paths between the nodes on the ",
                  "baseline resistance surface (Decisions 17 to 19). The paths ",
-                 "are modelled. They are not observed tiger movement. The ",
-                 "surface is India-only: a path cannot go through a neighbour ",
+                 "are modeled. They are not observed tiger movement. The ",
+                 "surface is India-only: a path cannot go through a neighbor ",
                  "country."), nrow(fig_paths)),
   sprintf(paste0("Pinch point (Decision 20): a place where a barrier road ",
-                 "(OpenStreetMap %s) meets a modelled path that is a bridge ",
+                 "(OpenStreetMap %s) meets a modeled path that is a bridge ",
                  "link, or that %d or more links share. It is not the pinch ",
                  "point of circuit-theory mapping. Each pinch point is drawn ",
-                 "at the centre of its %g km grid cell. The %d pinch points ",
+                 "at the center of its %g km grid cell. The %d pinch points ",
                  "are in %d cells; marks in the same cell or in adjacent ",
                  "cells overlap."),
           paste(PINCH_ROAD_CLASS_ORDER, collapse = ", "),
@@ -3549,7 +3549,7 @@ fig_cap_parts <- c(
                   collapse = ", "))
   },
   sprintf(paste0("Linchpin: a node with a betweenness rank from 1 to %d in ",
-                 "its set of joined nodes. The number %d is a judgement ",
+                 "its set of joined nodes. The number %d is a judgment ",
                  "value: in a small set, %d nodes are a large share of the ",
                  "set."), NET_LINCHPIN_TOP_N, NET_LINCHPIN_TOP_N,
           NET_LINCHPIN_TOP_N),
@@ -3603,7 +3603,7 @@ p03 <- ggplot() +
            lineheight = 1.1) +
   scale_linewidth_manual(
     values = FIG_LINK_LWD, drop = FALSE,
-    name = "Modelled least-cost path",
+    name = "Modeled least-cost path",
     guide = guide_legend(order = 1, override.aes = list(
       colour = c(FIG_LINK_COL, INK)))) +
   scale_shape_manual(values = fig_val("shape"), labels = fig_cls$label,

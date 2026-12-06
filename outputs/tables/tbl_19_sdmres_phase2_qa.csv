@@ -55,7 +55,7 @@
 "summary","negexp8: the effective resistance, path and current items of the summary again from the files","16 of 16",TRUE
 "publish","tbl_19_sdmres_phase2.csv: assert_publishable_table() passes; no column is a cell id or a coordinate; no value is a model cell id","19 columns",TRUE
 "publish","tbl_19_sdmres_phase2_summary.csv: assert_publishable_table() passes; no column is a cell id or a coordinate; no value is a model cell id","5 columns",TRUE
-"publish","(c) no file under outputs/ has tiger in its name","0 of 81 files",TRUE
+"publish","(c) no file under outputs/ has tiger in its name","0 of 84 files",TRUE
 "publish","no layer of Decision 27 is under outputs/ (point 10: no layer)","3 layers",TRUE
 "info","the sample of the second engine (equal steps over the other pairs with a path)","100 of 1434 pairs",TRUE
 "info","the largest number of iterations of one conjugate-gradient solve","main 577; negexp8 607",TRUE

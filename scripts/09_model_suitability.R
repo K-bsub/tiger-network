@@ -2853,7 +2853,7 @@ if (fig_do_sdm) {
            "ESA WorldCover 2021; Global Human Modification 2022; terrain ",
            "AWS Terrain Tiles; OpenStreetMap data \u00a9 OpenStreetMap ",
            "contributors (ODbL).")))
-  fig_title45 <- "Modelled relative habitat suitability for tigers in India"
+  fig_title45 <- "Modeled relative habitat suitability for tigers in India"
   fig_sub04 <- paste0("Five classes of equal size by rank of the model ",
                       "output, on ", fig_fmt_int(fig_n_model), " cells of 0.2",
                       fig_deg, ". Hatch: ", fig_noor, " cells outside the ",
@@ -2867,7 +2867,7 @@ if (fig_do_sdm) {
     "each class holds 20 % of the model cells. The legend gives no model ",
     "value."))
   fig_cap05 <- fig_cap45(paste0(
-    "Colour: the ", SDM_PUB_VALUE_LABEL, "."))
+    "Color: the ", SDM_PUB_VALUE_LABEL, "."))
 }
 fig_n6 <- vapply(GISTAR_CLASSES, function(k) sum(fig_c6$class == k),
                  numeric(1))
@@ -2886,7 +2886,7 @@ fig_cold_qa <- vapply(fig_qa_km, function(b) {
   fig_gs(GISTAR_PUB_FIG_GISTAR, b, "class", "cold")
 }, numeric(1))
 fig_band_txt <- function(b) {
-  if (identical(b, "queen")) "the queen neighbours" else
+  if (identical(b, "queen")) "the queen neighbors" else
     paste0("a band of ", sub("^band([0-9.]+)_km$", "\\1", b), " km")
 }
 fig_cold_note <- if (fig_n6[["cold"]] == 0) {
@@ -2907,12 +2907,12 @@ fig_cap06 <- fig_wrap(list(
          "source obscured part of the records to their 0.2", fig_deg,
          " cell. The presence cells of the model are not in the input; the ",
          "figure uses no tiger record."),
-  paste0("Neighbours: the cells within ", GISTAR_BAND_KM, " km (great-circle ",
-         "distance between cell centres; ", fig_nb_in, " neighbours for an ",
+  paste0("Neighbors: the cells within ", GISTAR_BAND_KM, " km (great-circle ",
+         "distance between cell centers; ", fig_nb_in, " neighbors for an ",
          "inner cell), the cell itself included. A cell with fewer than ",
-         GISTAR_MIN_NEIGHBOURS, " neighbours has no class (",
+         GISTAR_MIN_NEIGHBOURS, " neighbors has no class (",
          fig_fmt_int(fig_n6[["few_neighbours"]]), " cells)."),
-  paste0("Test: the exact p-value under random relabelling of the cells, ",
+  paste0("Test: the exact p-value under random relabeling of the cells, ",
          "with a false discovery rate (Benjamini", fig_dash, "Hochberg) of ",
          GISTAR_FDR_Q, ": ", fig_fmt_int(fig_n6[["hot"]]), " hot cells, ",
          fig_fmt_int(fig_n6[["cold"]]), " cold cells, ",
@@ -3071,7 +3071,7 @@ if (fig_do_sdm) {
 }
 fig_lab6 <- c(hot = "Hot", cold = "Cold", not_significant = "Not significant",
               few_neighbours = paste0("Fewer than ", GISTAR_MIN_NEIGHBOURS,
-                                      " neighbours"))
+                                      " neighbors"))
 fig_lab6 <- paste0(fig_lab6[GISTAR_CLASSES], " (",
                    vapply(fig_n6, fig_fmt_int, character(1)), ")")
 fig_p06 <- fig_frame(

@@ -188,7 +188,7 @@
 "publish","tbl_19_sdmres_pairs.csv: assert_publishable_table() passes; no column is a cell id or a coordinate; no value is a model cell id","14 columns",TRUE
 "publish","tbl_19_sdmres_compare.csv: assert_publishable_table() passes; no column is a cell id or a coordinate; no value is a model cell id","24 columns",TRUE
 "publish","tbl_19_sdmres_compare_summary.csv: assert_publishable_table() passes; no column is a cell id or a coordinate; no value is a model cell id","17 columns",TRUE
-"publish","(c) no file under outputs/ has tiger in its name","0 of 79 files",TRUE
+"publish","(c) no file under outputs/ has tiger in its name","0 of 84 files",TRUE
 "publish","no layer of Decision 27 is under outputs/ (point 10: no layer)","5 layers",TRUE
 "info","the largest number of iterations of one conjugate-gradient solve","main 578; negexp8 607",TRUE
 "info","the paths of the second search that are the same as the written paths (a tie can give another path at the same cost)","main 94 of 94; negexp8 94 of 94",TRUE

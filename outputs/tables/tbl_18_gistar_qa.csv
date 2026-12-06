@@ -104,7 +104,7 @@
 "figures","fig_04 and fig_05 read the prediction layer and the grid layer, and the reserve and state layers (geometry only) (Decision 25 point 4)","sdm_grid_cell02_7755.gpkg, sdm_prediction_cell02.csv, boundary_reserves_all_7755.gpkg, boundary_states_7755.gpkg",TRUE
 "figures","fig_04/fig_05: the class and the hatch of each drawn cell = the prediction layer on disk; the hatched cells = tbl_16_sdm_prediction.csv","0 of 6,969 cells differ; 32 hatched cells",TRUE
 "figures","the PNG files of STEP 16.2: the names of g1 under outputs/figures/, the size of z1 (read from each file), no tiger in a name","3 files; 2200 x 2120 pixels",TRUE
-"publish","(c) no file with ""tiger"" in its name under outputs/","0 of 71 files",TRUE
+"publish","(c) no file with ""tiger"" in its name under outputs/","0 of 84 files",TRUE
 "publish","no Gi* layer (hot_*) under outputs/","0 files",TRUE
 "publish","(d) the four Gi* layers are under data/processed/, and .gitignore holds data/processed/**","4 layers",TRUE
 "publish","tbl_18_gistar.csv: (a) no position or cell column; the number column is value only","6 columns",TRUE

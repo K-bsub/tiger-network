@@ -69,6 +69,11 @@
 #              verified entries only, the citation only, each work once,
 #              in the groups of SITE_REFS_GROUPS; site/_variables.yml also
 #              holds refs.n_listed and refs.n_not_verified.)
+#   (2026-12-05, A8 of task 21.2: site/_variables.yml also holds the keys of
+#              the sentences of the page texts (site_vars_text()): the
+#              growth by landscape complex, the sets and the pendant nodes
+#              of the network, the cleaning count of the tiger records and
+#              the pair rule of phase 2.)
 #   STEP 18.2 (task 18.6)  the QA of the rendered site/_site/, by a second
 #              path (the site_qa_* functions; x1: xml2): it runs only if
 #              site/_site/index.html is newer than each file of site/;
@@ -361,7 +366,9 @@ vars <- c(site_vars_growth(vt$t01, vt$t02, vt$t07),
           # (2026-11-29, task 20.4) the captions of fig_07 and fig_08
           site_vars_fig07(vt$t19c, vt$t19s, vt$t19p, vt$t19q),
           # (2026-12-04, task 21.5; uv1) the counts of the reference list
-          site_vars_refs(refs, refs_sel))
+          site_vars_refs(refs, refs_sel),
+          # (2026-12-05, A8 of task 21.2) the sentences of the page texts
+          site_vars_text(vt$t02, vt$t03, vt$t15c, vt$t19ps))
 var_keys_used <- unique(unlist(lapply(have_refs, function(r) r$vars)))
 run_guards(list(
   "each {{< var >}} key of each page is a key of the file" =
