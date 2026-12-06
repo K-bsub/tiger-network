@@ -1709,6 +1709,12 @@ MAP_CELL_OPACITY <- 1
 # frame (a phone) it is hidden until the reader taps the button. A large
 # value hides it at the load on each screen.
 MAP_LEGEND_OPEN_MIN_PX <- 600L
+# fv1 of task 21.7 (the author, 2026-12-05): the outline of a map that has
+# the keyboard focus (WCAG 2.4.7, focus visible; the keyboard check of task
+# 21.7 found no outline): the link color of the pages, inside the edge of
+# the map. map_fit_js() adds the rule to the page of the map file.
+MAP_FOCUS_OUTLINE <- "2px solid #2761e3"
+MAP_FOCUS_OFFSET  <- "-2px"
 MAP_LEGEND_BUTTON      <- "Legend"
 MAP_LEGEND_WIDTH_PX <- 230L     # lg2: the legend of fig_03-fig_08
 MAP_LEGEND_SYMBOL_PX <- c(width = 28L, height = 18L, max_radius = 7)

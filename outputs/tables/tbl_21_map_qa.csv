@@ -37,8 +37,8 @@
 "fig_01_growth_ranking.html","texts","no text of the file holds a decimal degree (as check h)","0 texts",TRUE
 "fig_02_growth_animation.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_02_growth_animation.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_02_growth_animation.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,027,270 bytes",TRUE
-"fig_02_growth_animation.html","file","the MD5 of the file (read by check l of STEP 18.2)","beb44d0d3e76a3a4aeade52361adf94c",TRUE
+"fig_02_growth_animation.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,027,556 bytes",TRUE
+"fig_02_growth_animation.html","file","the MD5 of the file (read by check l of STEP 18.2)","1f89fd225d1b6d42ff28c004ee40c968",TRUE
 "fig_02_growth_animation.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, addPolygons, addLayersControl, addLegend",TRUE
 "fig_02_growth_animation.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
 "fig_02_growth_animation.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","164,389 points; 0 not allowed; 0 objects that are not pairs",TRUE
@@ -116,8 +116,8 @@
 "test case","test case","STEP 20.4: R13: the row of tbl_21 holds the counts, the bands and the maximum only; it passes","pass",TRUE
 "fig_03_reserve_network.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_03_reserve_network.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_03_reserve_network.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,639,752 bytes",TRUE
-"fig_03_reserve_network.html","file","the MD5 of the file (read by check l of STEP 18.2)","91110b2dcbd5e494d4bcd02ab5e01d92",TRUE
+"fig_03_reserve_network.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,640,038 bytes",TRUE
+"fig_03_reserve_network.html","file","the MD5 of the file (read by check l of STEP 18.2)","f68d09eeb259f07787619b1ad704defa",TRUE
 "fig_03_reserve_network.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addPolylines, addCircleMarkers, addLayersControl, addControl",TRUE
 "fig_03_reserve_network.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
 "fig_03_reserve_network.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","175,666 points; 0 not allowed; 0 objects that are not pairs",TRUE
@@ -146,8 +146,8 @@
 "sources","sources","the reserve outlines of boundary_reserves_all_7755.gpkg and of stats_reserve_census_7755.gpkg have the same vertices (ro1)","56 of 56 reserves; 56 in the stats layer",TRUE
 "fig_04_suitability_classes.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_04_suitability_classes.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_04_suitability_classes.html","file","the size is at most MAP_MAX_BYTES (sz1)","7,098,404 bytes",TRUE
-"fig_04_suitability_classes.html","file","the MD5 of the file (read by check l of STEP 18.2)","06c447319476ab3ec7cb07334053510f",TRUE
+"fig_04_suitability_classes.html","file","the size is at most MAP_MAX_BYTES (sz1)","7,098,690 bytes",TRUE
+"fig_04_suitability_classes.html","file","the MD5 of the file (read by check l of STEP 18.2)","9a2edad96e135a9859a409cc9db146eb",TRUE
 "fig_04_suitability_classes.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addPolylines, addControl",TRUE
 "fig_04_suitability_classes.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
 "fig_04_suitability_classes.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","199,778 points; 0 not allowed; 0 objects that are not pairs",TRUE
@@ -168,8 +168,8 @@
 "fig_04_suitability_classes.html","layers","the legend: one control with the title, the label, the line of the obscured presences, the effort caveat, the classes or the colour bar, and the hatch with its count; no address (lg2, tx1, T1, ec1)","12 texts",TRUE
 "fig_05_suitability_value.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_05_suitability_value.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_05_suitability_value.html","file","the size is at most MAP_MAX_BYTES (sz1)","7,101,604 bytes",TRUE
-"fig_05_suitability_value.html","file","the MD5 of the file (read by check l of STEP 18.2)","017535a466964a64f3d6d85b8a43b7be",TRUE
+"fig_05_suitability_value.html","file","the size is at most MAP_MAX_BYTES (sz1)","7,101,890 bytes",TRUE
+"fig_05_suitability_value.html","file","the MD5 of the file (read by check l of STEP 18.2)","f0cf4b32e36528ffc2552a783c99ac96",TRUE
 "fig_05_suitability_value.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addPolylines, addControl",TRUE
 "fig_05_suitability_value.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
 "fig_05_suitability_value.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","199,778 points; 0 not allowed; 0 objects that are not pairs",TRUE
@@ -190,8 +190,8 @@
 "fig_05_suitability_value.html","layers","the legend: one control with the title, the label, the line of the obscured presences, the effort caveat, the classes or the colour bar, and the hatch with its count; no address (lg2, tx1, T1, ec1)","7 texts",TRUE
 "fig_06_effort_gistar.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_06_effort_gistar.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_06_effort_gistar.html","file","the size is at most MAP_MAX_BYTES (sz1)","5,732,695 bytes",TRUE
-"fig_06_effort_gistar.html","file","the MD5 of the file (read by check l of STEP 18.2)","0a8d9003270c64ca8fc974a3201b7c42",TRUE
+"fig_06_effort_gistar.html","file","the size is at most MAP_MAX_BYTES (sz1)","5,732,981 bytes",TRUE
+"fig_06_effort_gistar.html","file","the MD5 of the file (read by check l of STEP 18.2)","812b3e217a2d3701a0a6e4ed7c664b08",TRUE
 "fig_06_effort_gistar.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addControl",TRUE
 "fig_06_effort_gistar.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
 "fig_06_effort_gistar.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","199,234 points; 0 not allowed; 0 objects that are not pairs",TRUE
@@ -211,8 +211,8 @@
 "fig_06_effort_gistar.html","layers","the legend: one control with the title, the line that no tiger record is used, the effort caveat, and each class with its count; no address (lg2, tx1, ec1)","8 texts",TRUE
 "fig_07_sdm_current.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_07_sdm_current.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_07_sdm_current.html","file","the size is at most MAP_MAX_BYTES (sz1)","6,474,006 bytes",TRUE
-"fig_07_sdm_current.html","file","the MD5 of the file (read by check l of STEP 18.2)","83c2df2015b8cba88bc12b510394cc20",TRUE
+"fig_07_sdm_current.html","file","the size is at most MAP_MAX_BYTES (sz1)","6,474,292 bytes",TRUE
+"fig_07_sdm_current.html","file","the MD5 of the file (read by check l of STEP 18.2)","f25740976a4bcdb43cfbc6c14409e95c",TRUE
 "fig_07_sdm_current.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addPolylines, addLayersControl, addControl",TRUE
 "fig_07_sdm_current.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
 "fig_07_sdm_current.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","227,250 points; 0 not allowed; 0 objects that are not pairs",TRUE
@@ -236,8 +236,8 @@
 "fig_07_sdm_current.html","layers","the legend: one control with the title, the label, the line of the suitability model (T1), the effort caveat, the classes, the path symbols and the hatch with its count; no address (lg2, tx1, ec1)","14 texts",TRUE
 "fig_08_sdm_paths.html","file","one widget in the file, with the id of the file","1 widget(s)",TRUE
 "fig_08_sdm_paths.html","file","self-contained: no script, style sheet, image or frame from another place","0 reference(s)",TRUE
-"fig_08_sdm_paths.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,393,789 bytes",TRUE
-"fig_08_sdm_paths.html","file","the MD5 of the file (read by check l of STEP 18.2)","8b3054d8671a94588ad15db34304d888",TRUE
+"fig_08_sdm_paths.html","file","the size is at most MAP_MAX_BYTES (sz1)","4,394,075 bytes",TRUE
+"fig_08_sdm_paths.html","file","the MD5 of the file (read by check l of STEP 18.2)","7d54a9accd8be9c1ebc92b4d5ebc2458",TRUE
 "fig_08_sdm_paths.html","layers","each call of the file is on MAP_QA_METHODS (no other layer)","addProviderTiles, createMapPane, addPolygons, addPolylines, addLayersControl, addControl",TRUE
 "fig_08_sdm_paths.html","layers","one basemap, MAP_BASEMAP (bm1)","Esri.WorldGrayCanvas",TRUE
 "fig_08_sdm_paths.html","coordinates","each point is a point of an allowed kind (Decision 29 point 13, K1 (ii))","179,440 points; 0 not allowed; 0 objects that are not pairs",TRUE

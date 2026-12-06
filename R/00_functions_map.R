@@ -127,7 +127,12 @@ map_check_config <- function() {
                                            "legend", "caption")) &&
       all(MAP_FIG01_TEXT_PT > 0) &&
       setequal(names(MAP_FIG01_WRAP), c("subtitle", "caption")) &&
-      all(MAP_FIG01_WRAP > 0)
+      all(MAP_FIG01_WRAP > 0),
+    "fv1 (task 21.7): MAP_FOCUS_OUTLINE a width in px, solid, and a hex color; MAP_FOCUS_OFFSET a length in px" =
+      is.character(MAP_FOCUS_OUTLINE) && length(MAP_FOCUS_OUTLINE) == 1L &&
+      grepl("^[0-9]+px solid #[0-9a-fA-F]{6}$", MAP_FOCUS_OUTLINE) &&
+      is.character(MAP_FOCUS_OFFSET) && length(MAP_FOCUS_OFFSET) == 1L &&
+      grepl("^-?[0-9]+px$", MAP_FOCUS_OFFSET)
   )
 }
 
@@ -317,6 +322,17 @@ map_fit_js <- function() {
     "function(el, x, data) {",
     "  var map = this, tries = 0, b = data.b, pad = data.pad, legSet = false;",
     "  var box = L.latLngBounds([[b[1], b[0]], [b[3], b[2]]]);",
+    # fv1 (task 21.7, 2026-12-05): a visible outline when the map has the
+    # keyboard focus (MAP_FOCUS_OUTLINE, MAP_FOCUS_OFFSET); one style
+    # element for each page of a map file.
+    "  if (!document.getElementById('tn-focus')) {",
+    "    var st = document.createElement('style');",
+    "    st.id = 'tn-focus';",
+    paste0("    st.textContent = 'div.leaflet-container:focus-visible { outline: ",
+           MAP_FOCUS_OUTLINE, " !important; outline-offset: ", MAP_FOCUS_OFFSET,
+           "; }';"),
+    "    document.head.appendChild(st);",
+    "  }",
     "  function bands() {",
     "    var c = el.getBoundingClientRect(), s = {l: 0, r: 0, t: 0, b: 0, a: 0};",
     "    var ctl = el.querySelectorAll('.leaflet-control');",

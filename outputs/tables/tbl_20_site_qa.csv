@@ -72,10 +72,10 @@
 "j tables list","the Data page names each file of outputs/tables/ once","76 listed; 76 on disk",TRUE
 "k version","publish.yml pins the Quarto version of the QA render (v1)","1.10.18",TRUE
 "l map QA","tbl_21_map_qa.csv passes, and it holds the MD5 of each map file in _site/widgets/ (the QA is of these files)","258 of 258 pass; MD5 8 of 8",TRUE
-"m sizes","the page growth: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","2 frame(s); 4,237,548 bytes; gzip 1,058,111 bytes",TRUE
-"m sizes","the page connectivity: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","1 frame(s); 4,639,752 bytes; gzip 1,089,286 bytes",TRUE
-"m sizes","the page habitat: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","3 frame(s); 19,932,703 bytes; gzip 3,250,015 bytes",TRUE
-"m sizes","the page check: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","2 frame(s); 10,867,795 bytes; gzip 2,291,906 bytes",TRUE
-"m sizes","_site/ holds at most 1,000,000,000 bytes (1 GB, the limit of a published GitHub Pages site; pz1)","42,329,866 bytes",TRUE
+"m sizes","the page growth: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","2 frame(s); 4,237,834 bytes; gzip 1,058,299 bytes",TRUE
+"m sizes","the page connectivity: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","1 frame(s); 4,640,038 bytes; gzip 1,089,414 bytes",TRUE
+"m sizes","the page habitat: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","3 frame(s); 19,933,561 bytes; gzip 3,250,407 bytes",TRUE
+"m sizes","the page check: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","2 frame(s); 10,868,367 bytes; gzip 2,292,124 bytes",TRUE
+"m sizes","_site/ holds at most 1,000,000,000 bytes (1 GB, the limit of a published GitHub Pages site; pz1)","42,336,574 bytes",TRUE
 "n references","the section ""references"" of the Data page lists refs.n_listed works (site/_variables.yml), with no note in an item (rl2, uv1)","205 items; refs.n_listed 205; 0 items with a note",TRUE
 "o notes","the notes ""Placeholder"" and ""Draft (chat)"" on each page (dn1): a count only (SITE_QA_FINAL = FALSE)","index 0+0; growth 0+0; connectivity 0+0; habitat 0+0; check 0+0; methods 0+0; data 0+0 (Placeholder + Draft (chat))",TRUE
