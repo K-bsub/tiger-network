@@ -38,8 +38,11 @@ and the QC; sk1, ft1, hv1, kb2 and fv1 (a skip link, the keyboard text, the
 focus outline of the maps); the run passes (STEP 20.4 201 of 201, STEP 18.2
 80 of 80), pushed (`bd7ba0d`, `f6937f9`, `89652fc`); the author's keyboard
 check: "Everything works as expected". Task 21.7 done. Task 21.8
-(2026-12-05 (5)): the docs close of Week 21 and the Week-22 plan. **Week 21
-complete** (tasks 21.1–21.8; the commit of the docs is task 21.9).**
+(2026-12-05 (5)): the docs close of Week 21 and the Week-22 plan. Week 21
+complete (tasks 21.1–21.8; the commit of the docs of task 21.8: `76299a2`).
+Week 22 (2026-12-05 (6)): task 22.1 — fr1, dl1, fw1, rd1, lc2, le1, ci1;
+task 22.2 — `SITE_QA_FINAL` = `TRUE`; next: the run, the commits and the
+Action.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -6301,6 +6304,62 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 ## Change log
 
 *(Records as-built changes to data, code, or scope during execution.)*
+
+### 2026-12-05 (6) — Week 22, tasks 22.1 and 22.2: the process choices (fr1, dl1, fw1, rd1, lc2, le1, ci1); `SITE_QA_FINAL` = `TRUE`
+
+- **No Decision, no rule of a Decision, no data layer and no table changed;
+  the run is the author's.** Changed: `R/00_config.R` (`SITE_QA_FINAL`),
+  `.gitattributes`. The author adds `.github/workflows/check-site.yml` (the
+  chat cannot write in `.github/workflows/`). The map files of
+  `site/widgets/` are added again to git (the same files, now with their
+  line ends).
+- **Before (2026-12-05):** the commit of task 21.9, `76299a2`, pushed. Week
+  21 complete.
+- **The author's answers to task 22.1 (2026-12-05): "fr1, dl1, fw1, rd1,
+  lc2"**, then "le1, ci1":
+  - fr1: the final report is a doc, `docs/final-report.md`, with a link from
+    the Story page; each number names its table.
+  - dl1: a status table of Decisions 1–29 at the top of the decision log;
+    the change-log entries from before Week 18 move to
+    `methodology-changelog-archive.md`; no pending item.
+  - fw1: the future work is a section of the final report.
+  - rd1: a short README for a new reader; the long weekly status goes (the
+    weekly log of `handoff.md` holds it).
+  - lc2: MIT for the code; CC BY-NC 4.0 for the text, the tables and the
+    figures (the license of the two GBIF downloads). The data keep their own
+    licenses. The chat is not a lawyer; the choice is the author's.
+  - The check from a clean clone: the author asked whether a GitHub Action
+    can do it. The chat's answer: yes for the site part (the R packages of
+    `renv.lock`, STEP 18.1 from the committed tables, the render, STEP
+    18.2); not for scripts/07, 09, 10 and 12, which need `data/`. ci1 (the
+    chat's recommendation): a manual Action (`workflow_dispatch`),
+    `check-site.yml`.
+- **A finding (the chat's read-only check, 2026-12-05): the line ends of the
+  map files.** scripts/12 writes the map files on Windows with CR LF.
+  `.gitattributes` holds `* text=auto`, so git stored them with LF. `tbl_21`
+  holds the MD5 of the local files (CR LF). The chart file
+  `fig_01_growth_ranking.html`: the local file `c8981a40…` (the MD5 of
+  `tbl_21`), 1,136 CR; the file in git `4b052e37…`, 0 CR. So since Week 19
+  the map files on GitHub Pages (rendered from git) were not the same bytes
+  as the files that the QA checked; only the line ends differ, and the maps
+  are not changed by it. On GitHub, check l of STEP 18.2 would fail. The
+  author's answer: **le1** (the chat's recommendation) — `.gitattributes`
+  gets `site/widgets/*.html -text`, and the map files are added to git again
+  with their line ends. Not chosen: le2 (an MD5 without CR in the QA).
+- **`check-site.yml` (ci1; the chat's draft, given to the author):** Ubuntu
+  24.04; Quarto 1.10.18; R of `renv.lock` (`r-lib/actions/setup-r`,
+  `setup-renv`, the binaries of the Posit package server); the system
+  libraries of `sf`, `terra` and the others; STEP 18.1 from the committed
+  tables; a step that fails if a file of `site/` changes; the render; STEP
+  18.2, which must print "STEP 18.2 done: the QA passes.". `actionlint`
+  passes on the file. Not tested by the chat: a run on GitHub.
+- **Task 22.2:** `SITE_QA_FINAL` is `TRUE` (dn1): check o of STEP 18.2 now
+  fails on a "Placeholder" or "Draft (chat)" note.
+- **Next (the author):** the run (scripts/11, `quarto render site`,
+  scripts/11); the commits, with `git add --renormalize site/widgets` for
+  le1, and the workflow file; the run of the Action from the Actions tab.
+  Then tasks 22.3–22.5 (the final report, the decision log, the README and
+  the license files).
 
 ### 2026-12-05 (5) — Week 21, task 21.8: the docs close of Week 21 and the Week-22 plan
 

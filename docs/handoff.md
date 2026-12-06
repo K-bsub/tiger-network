@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21 complete (2026-12-01 to 2026-12-05): tasks 21.1–21.8 done — the author's text, captions and map texts on the pages; the Limitations and the reference list (205 works); the narrow screen; the accessibility check and the keyboard check; STEP 20.4 201 of 201, STEP 18.2 80 of 80; the last commits `bd7ba0d`, `f6937f9`, `89652fc`, pushed. Next: task 21.9 (the commit of the docs of task 21.8), then Week 22, task 22.1** · 2026-12-05
+## Current state  ·  **Week 22 started (2026-12-05): task 22.1 done — fr1, dl1, fw1, rd1, lc2, le1, ci1; task 22.2: `SITE_QA_FINAL` = `TRUE`; next: the run, the commits (with the map files added again for le1, and the workflow `check-site.yml`) and the run of the Action. Week 21 complete (`76299a2`)** · 2026-12-05
 
 ### Where the project is
 
@@ -282,9 +282,19 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     keyboard check after the deploy: "Everything works as expected." Task
     21.7 is done. Task 21.8: the docs close of Week 21 and the Week-22 plan
     (2026-12-05 (5)).
-  - **Next:** task 21.9 (the commit of the docs; no deploy); then Week 22,
-    task 22.1 (the process choices). `SITE_QA_FINAL` = `TRUE` in Week 22
-    (dn1).
+  - Task 21.9: `76299a2`, pushed. Week 21 is complete.
+  - Week 22 (2026-12-05; full record: the change log, "2026-12-05 (6)"):
+    task 22.1, the author's answers "fr1, dl1, fw1, rd1, lc2" and "le1, ci1"
+    — the final report as `docs/final-report.md`; the status table of the
+    Decisions and the archive of the old change log; the future work in the
+    report; a short README; MIT for the code and CC BY-NC 4.0 for the text,
+    the tables and the figures; a manual GitHub Action for the site part of
+    a clean clone; the map files stored with their line ends (a finding of
+    the chat: since Week 19 the map files on GitHub Pages had LF, the QA
+    files CR LF). Task 22.2: `SITE_QA_FINAL` = `TRUE`.
+  - **Next:** the run (scripts/11, the render, scripts/11); the commits with
+    `git add --renormalize site/widgets` and the workflow file; the run of
+    the Action; then tasks 22.3–22.5.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:
@@ -1475,6 +1485,12 @@ of closed one-time work are in git history.)*
   software, news, forum, or dup), and it needs a note "Verified <date>" or
   "Not verified". Else the guards of STEP 18.1 stop the run. A second entry
   of the same document gets `dup`.
+- **The line ends of the map files** (2026-12-05, le1 of task 22.1): R on
+  Windows writes the map files with CR LF, and `* text=auto` would store
+  them with LF, so the files in git and on GitHub Pages would not have the
+  MD5 of `tbl_21`. `.gitattributes` holds `site/widgets/*.html -text`; a new
+  map file is added with its line ends. A file of another type that the QA
+  checks by its MD5 needs the same line.
 
 ---
 
