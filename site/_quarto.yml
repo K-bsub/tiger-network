@@ -49,6 +49,8 @@ format:
     # 2026-12-05 (the author's look on a phone): a map frame on a narrow
     # screen is 560 px high (was 780 px): its legend is hidden at the load
     # (nw1 (iii), the button "Legend"), so the map needs less height.
+    # sk1 (task 21.7, 2026-12-05): the link "Skip to the content" (the class
+    # tn-skip) is off the screen until it has the keyboard focus.
     include-in-header:
       - text: |
           <style>
@@ -57,7 +59,24 @@ format:
           main p, main ul, main ol, main .callout, main h2, main h3, main h4, main .tn-text { max-width: 38rem; }
           main code { white-space: pre-wrap; overflow-wrap: anywhere; }
           main a { overflow-wrap: anywhere; }
+          .tn-skip { position: absolute; left: -10000px; top: 0; }
+          .tn-skip:focus { position: fixed; left: 1rem; top: 1rem; z-index: 2000; padding: 0.5rem 0.75rem; background: #fff; color: #2761e3; border: 2px solid #2761e3; }
           </style>
+    # sk1 (task 21.7, 2026-12-05): a link "Skip to the content" at the start
+    # of each page, to the main content (the element of the id
+    # quarto-document-content). The script moves the link before the header,
+    # so that it is the first stop of the Tab key.
+    include-before-body:
+      - text: |
+          <a class="tn-skip" href="#quarto-document-content">Skip to the content</a>
+          <script>
+          (function () {
+            var a = document.querySelector('a.tn-skip');
+            if (a && document.body.firstElementChild !== a) {
+              document.body.insertBefore(a, document.body.firstChild);
+            }
+          })();
+          </script>
 
 execute:
   freeze: auto

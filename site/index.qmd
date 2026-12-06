@@ -49,8 +49,10 @@ tigers are, and how much shows where people look for them?
 ## How to read the site
 
 - The Growth, Connectivity, Habitat and Check pages each have interactive
-  maps. Put the pointer on a feature, or tap it, for its values. A static
-  version of each map is below it.
+  maps. Put the pointer on a feature, or tap it, for its values. With the
+  keyboard only, you can move and zoom a map and use its buttons, but the
+  values do not show: the tables on each page give the values for each
+  reserve. A static version of each map is below it.
 - The Methods page gives the rules of the analysis (the Decisions) and the
   limitations. The Data & References page gives the data sources, each
   table and the references.

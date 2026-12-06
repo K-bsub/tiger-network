@@ -126,5 +126,11 @@ reasons and the numbers, is in the section "Limitations" of
 - **A hover value is for the whole cell.** The value of a 0.2° cell that
   shows on hover is the model output for the whole cell, not for the point
   under the pointer.
+- **A hover text needs a pointer or a tap.** With the keyboard only, a
+  reader can move and zoom a map, choose its layers and show or hide its
+  legend, but cannot show the hover text of a cell, a path, a mark or a
+  bar. The tables of the pages and of the Data page give the values for
+  each reserve, each path and each pinch point. The class of a 0.2° cell
+  shows only on its map.
 - **Large map files.** Some map files are large, so a page with maps can
   load slowly on a phone.
