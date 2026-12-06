@@ -1,2 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# le1 (task 22.1, 2026-12-05): the map files of the site are stored as they
+# are written (no change of the line ends), so the files in git, the files
+# on GitHub Pages and the files that the QA checked (the MD5 of tbl_21) are
+# the same bytes. scripts/12_build_maps.R writes them on Windows with CR LF.
+site/widgets/*.html -text
