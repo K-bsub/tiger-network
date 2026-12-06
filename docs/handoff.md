@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: tasks 21.1 and 21.5 done (task 21.5: the reference check, rc1, lm1 and rl2; STEP 18.2 79 of 79; `0297ca0`, `4e33b1b`, `69865d7`, pushed); the site part of task 21.6 done; 2026-12-05: dc1, tb1, hl2, `MAP_MIN_ZOOM` 3.5, the draft texts, the full run passes; then the look on a phone: the legend button, the chart text, opaque cells, the draft texts on the pages; pushed (`edd4ff8`); task 21.6 done; then the author's texts on the pages, the notes deleted, the A8 keys; f1, s3, sp3, dr2, dd1; the US spelling on the site; the full run passes (STEP 18.2 80 of 80); tasks 21.2–21.4 done; next: the commits and the author's look; Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-05
+## Current state  ·  **Week 21: tasks 21.1 and 21.5 done (task 21.5: the reference check, rc1, lm1 and rl2; STEP 18.2 79 of 79; `0297ca0`, `4e33b1b`, `69865d7`, pushed); the site part of task 21.6 done; 2026-12-05: dc1, tb1, hl2, `MAP_MIN_ZOOM` 3.5, the draft texts, the full run passes; then the look on a phone: the legend button, the chart text, opaque cells, the draft texts on the pages; pushed (`edd4ff8`); task 21.6 done; then the author's texts on the pages, the notes deleted, the A8 keys; f1, s3, sp3, dr2, dd1; the US spelling on the site; the full run passes (STEP 18.2 80 of 80); tasks 21.2–21.4 done, pushed (`cdee491`, `6749599`, `4495eb6`); task 21.7: the checks, sk1, ft1, hv1, kb2, fv1; next: the run and the author's keyboard check; Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-05
 
 ### Where the project is
 
@@ -267,9 +267,20 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     18.2 80 of 80 (0 notes on each page). Only the expected files changed:
     no table of results, so scripts/07, 09 and 10 give the same results on a
     new run. Tasks 21.2, 21.3 and 21.4 are done.
-  - **Next:** the commits and one push (it deploys the site); the author's
-    look at the deployed pages; then tasks 21.7, 21.8 and 21.9.
-    `SITE_QA_FINAL` = `TRUE` in Week 22 (dn1).
+  - The commits `cdee491`, `6749599` and `4495eb6`, pushed. The author's
+    look at the deployed site: "Looks good. Proceed."
+  - Task 21.7 (2026-12-05; full record: the change log, "2026-12-05 (4)"):
+    the chat's check of the rendered pages (the structure, the frames, the
+    links, the contrast of the text, a US spell check) found no failure. The
+    author's answers "sk1, ft1, hv1, kb2": a link "Skip to the content"; the
+    frame titles stay; a sentence and a Limitations item on what the
+    keyboard can do; the chat's check with the keyboard only. That check
+    found no visible outline on a map with the keyboard focus; the author's
+    answer "fv1": an outline (`MAP_FOCUS_OUTLINE`) from `map_fit_js()`.
+  - **Next:** the run (scripts/11, scripts/12, `quarto render site`,
+    scripts/11); the commits; the author's check of one map page with the
+    keyboard after the deploy; then tasks 21.8 and 21.9. `SITE_QA_FINAL` =
+    `TRUE` in Week 22 (dn1).
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:

@@ -32,8 +32,10 @@ phone). Then the author's edit of the texts (tasks 21.2–21.4): on the
 pages, with the notes deleted and the A8 keys (`site_vars_text()`); f1,
 s3 and sp3 (the US spelling "modeled" on the pages, in the maps and in
 the PNG files), dr2, dd1, and all US spellings on the site; the full run
-passes (STEP 18.2 80 of 80); tasks 21.2–21.4 done. Next: the commits and
-the author's look.**
+passes (STEP 18.2 80 of 80); tasks 21.2–21.4 done, pushed (`cdee491`,
+`6749599`, `4495eb6`). Task 21.7 (2026-12-05 (4)): the accessibility check
+and the QC; sk1, ft1, hv1, kb2 and fv1 (a skip link, the keyboard text, the
+focus outline of the maps); next: the run and the author's keyboard check.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -6295,6 +6297,90 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 ## Change log
 
 *(Records as-built changes to data, code, or scope during execution.)*
+
+### 2026-12-05 (4) — Week 21, task 21.7: the accessibility check and the QC; sk1, ft1, hv1, kb2, fv1
+
+- **No Decision, no rule of a Decision, no data layer and no table changed;
+  the run is the author's.** Changed: `R/00_config.R` (`MAP_FOCUS_OUTLINE`,
+  `MAP_FOCUS_OFFSET`), `R/00_functions_map.R` (`map_fit_js()`,
+  `map_check_config()`), `site/_quarto.yml`, `site/index.qmd`,
+  `site/methods.qmd`. The map files of `fig_02`–`fig_08` change in the run.
+- **Before (2026-12-05):** the commits `cdee491` (`analysis:`), `6749599`
+  (`site:`) and `4495eb6` (`docs:`) of tasks 21.2–21.4, pushed by the
+  author. The author's look at the deployed site: "Looks good. Proceed."
+- **The chat's read-only check of the rendered pages (`site/_site/`, not the
+  map files):**
+  - Each page: `lang="en"`, a title of its own, one h1, no skipped heading
+    level, the landmarks header, nav and main. Each of the 8 frames: a title
+    and a visible description (`aria-describedby`). No empty or vague link
+    text. 228 links of the Data page show the URL as their text (the DOIs
+    and the web links of the references; no change). The tables have header
+    cells and a heading "Table: …" before them; no caption element (no
+    change).
+  - Text contrast (WCAG AA, 4.5:1), from the CSS of the theme: the body text
+    11.5:1, the links 5.4:1, the code 7.9:1, the menu bar 7.1:1 (4.5:1 for a
+    link under the pointer), the secondary text 5.4:1. The legends and the
+    hover texts of the maps: dark text on white.
+  - Color is not the only cue in `fig_01` (the direction of a bar), `fig_03`
+    (the size of a mark) and `fig_08` (solid and dashed lines); the maps of
+    cells have a legend and a hover text.
+  - A spell check of the text of the pages (US): no error; the words that
+    the dictionary does not know are terms (for example "basemap", "maxnet",
+    "cloglog", "betweenness"). No repeated word.
+- **The points and the author's answers (2026-12-05): "sk1, ft1, hv1, kb2"**
+  (each the chat's recommendation):
+  - sk1: a link "Skip to the content" (no page had one; the Tab key stopped
+    13 to 16 times before the content).
+  - ft1: the frame titles stay as the author wrote them (no prefix
+    "Interactive map:").
+  - hv1: one sentence in "How to read the site" (Story page) and one
+    Limitations item ("A hover text needs a pointer or a tap."): with the
+    keyboard only, a reader can move and zoom a map and use its controls,
+    but no hover text shows; the tables give the values for each reserve,
+    each path and each pinch point; the class of a 0.2° cell shows only on
+    its map. Not chosen: hv3, each feature in the Tab order (about 7,000
+    stops on the maps of the cells).
+  - kb2: the chat did the check with the keyboard only.
+- **The check with the keyboard only (kb2; the chat, the built-in browser,
+  the deployed site):**
+  - Each page: the site name, the search, the 7 links of the menu bar and
+    the list "On this page" come before the content. Each heading has a link
+    "Anchor" of Quarto in the Tab order (no change).
+  - Each of the 7 maps is in the Tab order: the map, the zoom buttons, the
+    controls of the layers, the button "Legend" and the credit link of
+    Leaflet. The arrow keys move a map; the zoom buttons work with Enter;
+    the arrow keys change the round of `fig_02`; the check boxes of
+    `fig_03`, `fig_07` and `fig_08` have their names; the button "Legend"
+    works with Enter and Space and sets `aria-expanded`. The keys + and −
+    zoom a map in a test with a keyboard event of the page; the key press of
+    the chat's tool did not reach the map, so the author checks the two
+    keys.
+  - The frame of the chart `fig_01` takes one Tab stop and has no control
+    (its values are in the table below it; no change).
+  - A visible outline of the focus on the zoom buttons, the controls of the
+    layers and the button "Legend". **No outline on a map that has the
+    focus** (all 7 maps; WCAG 2.4.7).
+- **The finding and the author's answer (2026-12-05): "fv1"** (the chat's
+  recommendation): `map_fit_js()` adds one style rule to the page of each
+  map file: a map with the keyboard focus has an outline of
+  `MAP_FOCUS_OUTLINE` ("2px solid #2761e3", the link color of the pages)
+  inside its edge (`MAP_FOCUS_OFFSET`, "-2px"). `map_check_config()` has one
+  check more (16 checks). Not chosen: fv2 (no change and a Limitations
+  item).
+- **The chat's test:** `map_check_config()` 16 of 16; the self-test of STEP
+  18.1 26 of 26; the JavaScript of `map_fit_js()` parses (Node 22);
+  `site/_quarto.yml` reads as YAML; pandoc reads the changed pages. In the
+  built-in browser, on the deployed pages, the chat added the same rule and
+  the same link by a script (not saved): the map then shows the blue outline
+  after a Tab; the first Tab shows "Skip to the content", Enter goes to the
+  content, and the next Tab is in the content. Not tested by the chat: the
+  render, the full STEP 18.2 and the map files.
+- **Next (the author):** the run (scripts/11, scripts/12, `quarto render
+  site`, scripts/11; the map files of `fig_02`–`fig_08` are written again);
+  the commits; after the deploy, the author's check of one map page with the
+  keyboard (the skip link, the outline of the map, the arrow keys, + and −,
+  the check boxes, the button "Legend"). Then task 21.7 is done, and tasks
+  21.8 and 21.9.
 
 ### 2026-12-05 (3) — Week 21, tasks 21.2–21.4: the author's texts on the pages; the notes deleted; the A8 keys; f1, s3, sp3, dr2, dd1; the US spelling
 
