@@ -664,7 +664,7 @@ page.)*
 
 <!-- ref: paper -->
 Wildlife Institute of India. *Management Effectiveness Evaluation of Tiger
-Reserves — reserve pages* (web portal, accessed 2026-10-04). Grey literature,
+Reserves — reserve pages* (web portal, accessed 2026-10-04). Gray literature,
 government portal. *(Verified 2026-12-02: the five pages open; each
 gives the statement of its line. The pages have no title of their own; the
 heading is "About Tiger Reserve".)*

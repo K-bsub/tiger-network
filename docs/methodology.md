@@ -28,7 +28,12 @@ commits, the author's look (also on a phone), the author's texts. Then
 larger chart text (ft1), opaque cells, the narrow frame of 560 px, the
 map texts, and the draft texts on the pages; the full run passes (STEP
 18.2 79 of 79), pushed (`edd4ff8`); task 21.6 done (the author's look on a
-phone). Next: the author's edit of the published texts (tasks 21.2–21.4).**
+phone). Then the author's edit of the texts (tasks 21.2–21.4): on the
+pages, with the notes deleted and the A8 keys (`site_vars_text()`); f1,
+s3 and sp3 (the US spelling "modeled" on the pages, in the maps and in
+the PNG files), dr2, dd1, and all US spellings on the site; the full run
+passes (STEP 18.2 80 of 80); tasks 21.2–21.4 done. Next: the commits and
+the author's look.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -6290,6 +6295,191 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 ## Change log
 
 *(Records as-built changes to data, code, or scope during execution.)*
+
+### 2026-12-05 (3) — Week 21, tasks 21.2–21.4: the author's texts on the pages; the notes deleted; the A8 keys; f1, s3, sp3, dr2, dd1; the US spelling
+
+- **No Decision, no rule of a Decision, no data layer and no table changed;
+  the run is the author's.** Changed: `R/00_config.R`,
+  `R/00_functions_site.R`, `R/00_functions_pinch.R`,
+  `scripts/07_connectivity.R`, `scripts/09_model_suitability.R`,
+  `scripts/10_check_sdm_connectivity.R`, `scripts/11_build_site.R`,
+  `scripts/12_build_maps.R`; the seven pages; one line of
+  `docs/references.md`. The map files, six PNG files and the note file
+  `tbl_03_notes.md` change in the run (s3, sp3 and the US spelling below).
+- **The author's edit (2026-12-05):** the author edited parts A and B of
+  `docs/week21-text-drafts.md`, and the texts of `index.qmd`, `growth.qmd`
+  and `connectivity.qmd` on the pages. The author's request: put the edits
+  on the pages, delete the "Draft (chat)" notes, and keep all the sentences
+  of A8.
+- **The transfer:** the chat replaced each old block on the pages (A4–A6,
+  B1–B8) with the block of the author. A script of the chat checked that
+  each block of the drafts file is now on its page. The frame titles have no
+  prefix "Interactive map:" or "Interactive chart:" now (the author's edit;
+  task 21.7 looks at the frame titles).
+- **The notes:** 23 "Draft (chat)" notes before; the author deleted 3, the
+  chat deleted 18 and made 2 into plain sentences with their links: the
+  Limitations of the Methods page (the section "Limitations" of
+  `methodology.md`) and the data sources of the Data page
+  (`docs/data-sources.md`). Check o of STEP 18.2 (dn1) must now give 0 notes
+  on each page.
+- **A8 (the author: keep all):** a new function `site_vars_text()` writes 17
+  keys into `site/_variables.yml` from 4 committed tables. Two new names in
+  `SITE_VARS_TABLES`: `t15c` (`tbl_15_occ_cleaning`) and `t19ps`
+  (`tbl_19_sdmres_phase2_summary`). Two new settings: `SITE_VARS_REGIONS`
+  (the four landscape complexes of the text) and `SITE_VARS_P2_SURFACE`
+  ("main").
+  - The keys: `growth.change_total`, `growth.n_change`; `growth.ci_abs`,
+    `_pct` and the same for `sg`, `wg` and `ne`; `fig03.n_sets`,
+    `fig03.n_pendant`; `fig04.n_raw`, `fig04.n_clean`; `fig07.p2_label`,
+    `fig07.p2_n_in`, `fig07.p2_n_pairs`.
+  - The values (the chat's test on the committed tables): a gain of 651
+    tigers in 49 reserves; Central India and Eastern Ghats 282 (59.7 %),
+    Shivalik-Gangetic 239 (58.9 %), Western Ghats 108 (19.8 %), North-East
+    Hills 22 (13.2 %); 3 sets of joined nodes, 6 pendant nodes; 300 of 4,606
+    tiger records; the pair rule "differs" (51 of 106).
+  - The guards (the function stops): the landscape rows and the state rows
+    of `tbl_02` give other sums of change_abs or n_change_abs, or the sum is
+    not above 0; a region of `SITE_VARS_REGIONS` has no row, or a change
+    that is not above 0 (the text says "gained" and "grew"); a landscape
+    complex with a value is not in `SITE_VARS_REGIONS` (the text names each
+    complex with a value); a node has two values of set_id or pendant; the
+    clean count is above the raw count; the label is not "agrees" or
+    "differs", or does not agree with label_agrees; the number of the lowest
+    pairs is not the number of the pairs of Decision 17.
+  - The self-test of STEP 18.1 has one check more (26 of 26 in the cloud).
+  - The sentences are the chat's words, for the author's edit: the Story
+    page (the item Growth); the Growth page (a new paragraph: the gain and
+    the four complexes); the Connectivity page (the sets and the pendant
+    nodes); the Habitat page (the cleaning count); the Check page (the pair
+    rule). The names of the complexes are the panel names of `fig_01`
+    (scripts/05). The Growth text says that a percent uses only the reserves
+    with an estimate above 0 in their first round: for Shivalik-Gangetic,
+    n_change_abs is 8 and n_ratio is 7 (Decision 9).
+- **The points for the author, and the author's answers (2026-12-05): "f1,
+  s3, dr2, dd1"**:
+  - f1: the grammar slip of A5 ("not published due to sensitivity reasons
+    record in the sensitive-data policy") is now "not published, for
+    sensitivity reasons (the sensitive-data policy)".
+  - s3: the US spelling "modeled" in the published texts of the pages (30
+    words, the frame titles included) and of the map files:
+    `MAP_LABEL_MODELLED` is "modeled, not observed"; `MAP_FIG03_TITLE`,
+    `MAP_FIG03_GROUPS`, `MAP_FIG45_TITLE`, `MAP_FIG07_TITLE`,
+    `MAP_FIG08_TITLE`, `MAP_FIG07_HEADINGS`, `MAP_FIG08_HEADING`; the name
+    of one check of STEP 20.4. The names in the code, the comments and the
+    docs keep "modelled". The label rule of the Decisions ("modelled, not
+    observed" with each path, current and pinch point) is the same rule;
+    only the spelling of the published label changes. The map files are
+    written again: scripts/12 is in the run.
+  - dr2: "(Decision 4)" deleted from the item "Outlines" of `fig_04`, as in
+    `fig_06` and `fig_07`. The other three references stay (`fig_01`:
+    Decision 6; `fig_03`: Decisions 17 to 20, Decision 20).
+  - dd1: the author deleted `docs/week21-text-drafts.md` (it was not
+    committed). The texts are on the pages and in `R/00_config.R`.
+  - An error of the chat: when it offered s3, it did not name the outputs of
+    the analysis scripts that hold "modelled" and are on the site: the
+    static PNG files of `fig_03` (scripts/07), `fig_04` and `fig_05`
+    (scripts/09), `fig_07` and `fig_08` (scripts/10), and the note file
+    `tbl_03_notes.md` (scripts/07 STEP 12.6; two words on the Connectivity
+    page). The chat then offered sp1 ("modelled" everywhere again), sp2
+    (keep s3 as it is) and sp3 (the US spelling also in the analysis
+    outputs), and recommended sp1.
+  - The author's answer (2026-12-05): **sp3**. The chat changed the
+    published strings: scripts/07 STEP 12.7 (the title, the subtitle, two
+    caption parts and the legend title of `fig_03`), scripts/09 STEP 16.2
+    (the title of `fig_04` and `fig_05`), scripts/10 STEP 17.3 (the legend
+    titles of `fig_07` and `fig_08`, the caption part "modelled" and the
+    title of `fig_07`), and `pinch_table_note()` (two lines of
+    `tbl_03_notes.md`). The names in the code (for example
+    `fig_txt$modelled`), the comments, an error message of
+    `R/00_functions_sensitive.R` and the docs keep "modelled". The other UK
+    spellings of the site (for example "colour", "grey", "licence",
+    "neighbour") stay; the titles of the works in the reference list keep
+    their own spelling.
+  - The run of sp3: scripts/07, 09 and 10 run again with their run switches
+    as they are (scripts/07: `RUN_RESISTANCE`, `RUN_LCP_SMOKE` and
+    `RUN_ROAD_CELLS` FALSE; scripts/09: `RUN_GRID`, `RUN_COVARIATES` and
+    `RUN_FIT` FALSE; scripts/10: `RUN_PHASE2` TRUE). STEPs 12.6 and 12.7 of
+    scripts/07 use the objects of the steps before them, so scripts/07 runs
+    in full (the paths, the network and the pinch points again). The chat
+    does not know the run time of scripts/07 (no record in the docs). The
+    expected change in git: the five PNG files and `tbl_03_notes.md`, and
+    perhaps a QA table that holds the size of a figure; any other changed
+    table is a finding to check before a commit.
+- **The US spelling (the author, 2026-12-05: "Yes, I want all US spellings
+  please"):** the chat searched the published texts for the UK forms (-our,
+  -re, -ise, -ogue, the double l, "grey", "licence", "judgement" and others)
+  and changed them to the US forms:
+  - The pages: 51 words ("color", "gray", "neighbor", "center", "judgment",
+    "license", "normalized", "summarized", "relabeling"); not in code spans,
+    links or shortcodes.
+  - The map texts: the label "Fewer than N neighbors" of `fig_06`
+    (`MAP_FIG06_LABELS`). The reference list: the group label "Papers,
+    reports, books and pages of organizations" (`SITE_REFS_GROUPS`) and
+    "Gray literature" in one entry of `docs/references.md` (the only UK form
+    of the list that is not in the title or the name of a work).
+  - The texts of the figures: `fig_03` (scripts/07: "neighbor", "center",
+    "judgment"), `fig_04`–`fig_06` (scripts/09: "Color", "Neighbors",
+    "centers", "neighbors", "relabeling", the legend label of `fig_06`),
+    `fig_07` and `fig_08` (scripts/10: "neighbors", "neighbor", "Color",
+    "centers", "Gray dashes", "gray dashes"). So the PNG file of `fig_06`
+    changes too (six PNG files).
+  - The variable `fig06.qa_shares` ("the queen neighbors",
+    `R/00_functions_site.R`, with its self-test value) and `tbl_03_notes.md`
+    ("neighbor", "judgment").
+  - Not changed: the titles and the names of the works in the reference
+    list, and the names of organizations; the names in the code (for example
+    `few_neighbours`, `scale_colour_manual`), the keys of the tables (for
+    example the item "neighbours" of `tbl_18_gistar.csv`), the comments, the
+    console text, the error messages and the names of the QA checks; the
+    reading notes of `tbl_18_gistar.csv`; the docs (except the one line of
+    `references.md`).
+  - The chat's test in the cloud: the self-test of STEP 18.1 26 of 26;
+    `map_check_config()` 15 of 15; the scripts parse; the note file is ASCII
+    with no UK form; the reference list: 214 entries, 205 listed, the guards
+    11 of 11, "Gray literature" 1 time; pandoc reads each page; no UK form
+    on the pages.
+- **The chat's test in the cloud (R 4.3.3, pandoc 3.1.3):** the R files
+  parse; the self-test 26 of 26; `site_vars_text()` gives the 17 keys from
+  the committed tables; each `{{< var >}}` key of the pages is a key of the
+  file or a new key; pandoc reads each page; no shortcode in an HTML
+  comment; no CR; 0 "Draft (chat)" and 0 "Placeholder" on the pages; no word
+  of the AI-word list in the added lines. Not tested by the chat: the full
+  STEP 18.1 and STEP 18.2, and the render. After f1, s3 and dr2: the
+  self-test 26 of 26; `map_check_config()` 15 of 15; `scripts/12` parses;
+  pandoc reads each page; no "modelled" on the pages. Not tested by the
+  chat: the map files. After sp3: scripts/07, 09 and 10 and
+  `R/00_functions_pinch.R` parse; `pinch_table_note()` gives 32 ASCII lines
+  with "modeled" 2 times and "modelled" 0 times. Not tested by the chat:
+  the runs of scripts/07, 09 and 10 (they need the files under `data/`).
+- **The run (the author, 2026-12-05):** scripts/07, 09 and 10, each in a new
+  R session; then scripts/11, scripts/12, `quarto render site`, scripts/11.
+  The first run of scripts/11 stopped before STEP 18.2 as it must (16 files
+  of site/ newer than the render).
+  - STEP 18.1: the self-test 26 of 26; the settings 13 of 13; the guards 11
+    of 11; the variables 84 keys (67 and the 17 of A8), each used by a page;
+    the reference list 205 works (the guards 11 of 11); the six PNG files
+    copied; the note file written.
+  - STEP 19.1 `fig_01` and `fig_02` the same (not written); STEP 19.2 57 of
+    57; STEPs 20.1–20.3 the maps of `fig_03`–`fig_08` written again (the
+    check boxes of `fig_03`: "Modeled paths, Nodes, Road pinch points"; the
+    class "few_neighbours" of `fig_06`: 40 cells); STEP 20.4 201 of 201;
+    `tbl_21` 258 of 258 (86 hand-made).
+  - STEP 18.2: 80 of 80 (one row more than before: the A8 row of the
+    self-test). Check e: 79 of 79 links (the new link to
+    `docs/data-sources.md`). Check o: 0 "Placeholder" and 0 "Draft (chat)"
+    on each page. Check l: MD5 8 of 8. `_site/` 42,329,866 bytes.
+  - git (the chat's read-only `git diff`): only the expected files changed.
+    The six PNG files (`fig_03`–`fig_08`); `tbl_03_notes.md` (4 lines); the
+    map files of `fig_03`–`fig_08`; `tbl_20` and `tbl_21`; and five QA
+    tables of scripts/09 and 10 (`tbl_16_sdm_qa`, `tbl_16_sdm_pred_qa`,
+    `tbl_18_gistar_qa`, `tbl_19_sdmres_qa`, `tbl_19_sdmres_phase2_qa`), in
+    each of which only the count of the files under `outputs/` changed ("0
+    of 84 files"; before 71, 79 or 81). No table of results changed:
+    scripts/07, 09 and 10 give the same results on a new run.
+- Tasks 21.2, 21.3 and 21.4 are done (their "Done when" items pass).
+- **Next (the author):** the commits (`analysis:`, `site:`, `docs:`) and one
+  push, which deploys the site; the author's look at the deployed pages.
+  Then tasks 21.7, 21.8 and 21.9.
 
 ### 2026-12-05 (2) — Week 21, tasks 21.2–21.4 and 21.6: the look on a phone; the legend button (nw1 (iii)); the chart text (ft1); the cells; the draft texts on the pages
 
