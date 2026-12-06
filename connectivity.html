@@ -180,54 +180,24 @@ main a { overflow-wrap: anywhere; }
 <!-- Numbers: the var keys of _variables.yml, written by
 scripts/11_build_site.R. Tables and lists: the files in tables/, written by
 the same script. Do not edit them by hand. -->
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Draft (chat)</strong> — the text of this page (task 21.2), for the author’s edit.</p>
-</div>
-</div>
-</div>
-<p>Tigers move between reserves through forest, farmland and the land around towns. This page models where that movement costs least. A resistance surface of 1 km cells gives each kind of land a cost, and a least-cost path joins each pair of nearby reserves (Decisions 14 to 17). The paths make a network: a node is a reserve, or reserves that touch; a link is a path. The network shows which reserves hold their part together (linchpin nodes and bridge links) and where a path meets a major road (road pinch points, Decision 20).</p>
-<p>The paths are modelled. They are not observed tiger movement, and they are not the corridors that the NTCA maps. A pinch point is a position in the network, not a measure of the effect of a road.</p>
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Draft (chat)</strong> — the headings of the figure and table sections (hd1 of task 21.1), and the link texts of the figure files. The author’s edit is in task 21.3.</p>
-</div>
-</div>
-</div>
+<p>Tigers move between reserves through forest, farmland and the land around towns. This page models where that movement costs least. A resistance surface of 1 km cells gives each kind of land a cost, and a least-cost path joins each pair of nearby reserves. The paths make a network: a node is a reserve, or reserves that touch; a link is a path. The network has 3 sets of joined nodes, with no path between two sets, and 6 nodes have one link only. The network shows which reserves hold their part together (linchpin nodes and bridge links) and where a path meets a major road (road pinch points).</p>
+<p>The paths are modeled. They are not observed tiger movement, and they are not the corridors that the NTCA maps. A pinch point is a position in the network, not a measure of the effect of a road.</p>
 <section id="the-network-of-the-reserves-and-the-road-pinch-points" class="level2">
 <h2 class="anchored" data-anchor-id="the-network-of-the-reserves-and-the-road-pinch-points">The network of the reserves and the road pinch points</h2>
-<iframe class="tn-map" src="widgets/fig_03_reserve_network.html" aria-describedby="desc-fig_03_reserve_network" title="Interactive map: the network of the tiger reserves, with the modelled paths, the nodes and the road pinch points" loading="lazy"></iframe>
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Draft (chat)</strong> — the caption and the description of this map. The author’s edit is in Week 21.</p>
-</div>
-</div>
-</div>
-<p><strong>Caption.</strong> The network of the tiger reserves: 47 nodes (56 reserves; reserves that share a 1 km cell are one node) and 73 modelled least-cost paths between them, with the road pinch points. The paths are modelled. They are not observed tiger movement.</p>
+<iframe class="tn-map" src="widgets/fig_03_reserve_network.html" aria-describedby="desc-fig_03_reserve_network" title="Network of the tiger reserves, with the modeled paths, the nodes and the road pinch points" loading="lazy"></iframe>
+<p><strong>Caption.</strong> The network of the tiger reserves: 47 nodes (56 reserves; reserves that share a 1 km cell are one node) and 73 modeled least-cost paths between them, with the road pinch points. The paths are modeled. They are not observed tiger movement.</p>
 <ul>
-<li><strong>Paths.</strong> Least-cost paths on the Stage-2 baseline resistance surface of 1 km cells (Decisions 17 to 20). The surface covers India only, so no path goes through a neighbour country. 13 paths are bridge links: without one of them, its set of joined nodes divides.</li>
-<li><strong>Linchpin nodes.</strong> A node with a betweenness rank from 1 to 3 in its set of joined nodes (8 nodes). 3 is a judgement value; in a small set, 3 nodes are a large part of the set.</li>
-<li><strong>Road pinch points.</strong> A place where a barrier road (OpenStreetMap motorway, trunk, primary or secondary) meets a modelled path that is a bridge link, or that 2 or more links share (Decision 20). It is not the pinch point of circuit-theory mapping. 200 pinch points (tier 1: 3, tier 2: 98, tier 3: 99) in 194 cells of 10 km. 6 cells hold two pinch points; their mark has the colour of the higher tier, and the label lists both. Tier 1 is in: Assam (2), Karnataka (1).</li>
-<li><strong>Positions.</strong> Each pinch point shows as the 10 km grid cell that holds it. The map file holds each 1 km point of the paths, so a reader with a road map can find a modelled road crossing to about 1 km; the maximum zoom is a limit of the display only (Decision 29 P4a).</li>
+<li><strong>Paths.</strong> Least-cost paths on the Stage-2 baseline resistance surface of 1 km cells (Decisions 17 to 20). The surface covers India only. 13 paths are bridge links: without one of them, its set of joined nodes divides.</li>
+<li><strong>Linchpin nodes.</strong> A node with a betweenness rank from 1 to 3 in its set of joined nodes (8 nodes). 3 is a judgment value; in a small set, 3 nodes are a large part of the set.</li>
+<li><strong>Road pinch points.</strong> A place where a barrier road (OpenStreetMap motorway, trunk, primary or secondary) meets a modeled path that is a bridge link, or that 2 or more links share (Decision 20). It is not the pinch point of circuit-theory mapping. 200 pinch points (tier 1: 3, tier 2: 98, tier 3: 99) in 194 cells of 10 km. 6 cells hold two pinch points; their mark has the color of the higher tier, and the label lists both. Tier 1 is in: Assam (2), Karnataka (1).</li>
+<li><strong>Positions.</strong> Each pinch point shows as the 10 km grid cell that holds it. The map file holds each 1 km point of the paths, so a reader with a road map can find a modeled road crossing to about 1 km; the maximum zoom is a limit of the display only.</li>
 <li><strong>Variants of the pinch points.</strong> gHM multiplier (Decision 14) sensitive; road value (Decision 15) robust.</li>
 <li><strong>Not in the network</strong> (no boundary polygon): Dholpur-Karauli, Pilibhit.</li>
-<li><strong>Use the map.</strong> The check boxes hide the paths, the nodes or the pinch points. Put the pointer on a feature, or tap it, for its values.</li>
+<li><strong>How to use the map.</strong> The check boxes hide the paths, the nodes or the pinch points. Put the pointer on a feature, or tap it, for its values.</li>
 <li><strong>Sources.</strong> Roads © OpenStreetMap contributors (ODbL); state lines: Natural Earth (approximate); reserve outlines: NTCA DSS (2022); basemap © Esri.</li>
 </ul>
 <div id="desc-fig_03_reserve_network">
-<p><strong>Description.</strong> An interactive map of India with the network of the tiger reserves on a grey basemap. Pale green areas with a dark outline are the tiger reserves. Thin grey lines are the modelled least-cost paths between the nodes; the bridge links are thick and dark. Circles are the nodes of the network: a filled green circle is a linchpin node, and a ring marks a cut node. Small red circles, each inside the square outline of its 10 km grid cell, are the road pinch points, in three tiers. Check boxes hide the paths, the nodes or the pinch points. A label with the values shows when the pointer is on a reserve, a line, a circle or a cell, or after a tap.</p>
+<p><strong>Description.</strong> An interactive map of India with the network of the tiger reserves on a gray basemap. Pale green areas with a dark outline are the tiger reserves. Thin gray lines are the modeled least-cost paths between the nodes; the bridge links are thick and dark. Circles are the nodes of the network: a filled green circle is a linchpin node, and a ring marks a cut node. Small red circles, each inside the square outline of its 10 km grid cell, are the road pinch points, in three tiers. Check boxes hide the paths, the nodes or the pinch points. A label with the values shows when the pointer is on a reserve, a line, a circle or a cell, or after a tap.</p>
 </div>
 <p><a href="figures/fig_03_reserve_network.png">Static version (PNG): <code>fig_03_reserve_network.png</code></a></p>
 </section>
@@ -1063,7 +1033,7 @@ the same script. Do not edit them by hand. -->
 <section id="what-a-pinch-point-is-in-these-tables" class="level4">
 <h4 class="anchored" data-anchor-id="what-a-pinch-point-is-in-these-tables">What a “pinch point” is in these tables</h4>
 <ul>
-<li>A place where a barrier road meets a modelled least-cost path between two tiger reserves, at a site that a bridge link uses or that 2 or more links share.</li>
+<li>A place where a barrier road meets a modeled least-cost path between two tiger reserves, at a site that a bridge link uses or that 2 or more links share.</li>
 <li>It is NOT the pinch point of circuit-theory mapping (a narrow part of a corridor with high current flow). A least-cost path has no width.</li>
 <li>Barrier road: an OpenStreetMap road of class motorway, trunk, primary, secondary. The road class is a description. It is not a traffic volume and it is not in the rule.</li>
 <li>Site: road crossings at most 5 km apart are one site. One row of tbl_03b is one site.</li>
@@ -1082,11 +1052,11 @@ the same script. Do not edit them by hand. -->
 <section id="limits" class="level4">
 <h4 class="anchored" data-anchor-id="limits">Limits</h4>
 <ul>
-<li>The paths and the road crossings are modelled. They are not observed tiger movement, and they are not records of tigers on roads.</li>
-<li>The resistance surface is India-only: a path cannot go through a neighbour country.</li>
+<li>The paths and the road crossings are modeled. They are not observed tiger movement, and they are not records of tigers on roads.</li>
+<li>The resistance surface is India-only: a path cannot go through a neighbor country.</li>
 <li>Position: each pinch point is given as a 10 km grid cell with its state and district, and not more precisely (docs/sensitive-data-policy.md, section 3). The districts are those of the 2011 census.</li>
 <li>Variant result for the pinch points (Decision 20 point 6): gHM multiplier sensitive; road value robust. In tbl_03b, n_variants_near is the number of variant surfaces (0 to 3) that have a pinch point within 5 km of the site.</li>
-<li>Linchpin (tbl_03): a node with a betweenness rank from 1 to 3 in its set of joined nodes. The number 3 is a judgement value: read the label with set_size.</li>
+<li>Linchpin (tbl_03): a node with a betweenness rank from 1 to 3 in its set of joined nodes. The number 3 is a judgment value: read the label with set_size.</li>
 <li>Node counts (tbl_03): the values are per node, and the reserves of one node share them. A site on a link counts for the two nodes of the link, so the node counts do not add up to the number of pinch points. The count gives no order of nodes.</li>
 </ul>
 </section>

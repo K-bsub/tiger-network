@@ -182,29 +182,9 @@ main a { overflow-wrap: anywhere; }
 <!-- Numbers: the var keys of _variables.yml, written by
 scripts/11_build_site.R. Tables and lists: the files in tables/, written by
 the same script. Do not edit them by hand. -->
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Draft (chat)</strong> — the text of this page (task 21.2), for the author’s edit.</p>
-</div>
-</div>
-</div>
 <p>This page gives the rules of the analysis in short form: one row for each numbered Decision. The full text of each Decision, with its reasons, its sources and the record of each change, is in <a href="https://github.com/K-bsub/tiger-network/blob/main/docs/methodology.md"><code>docs/methodology.md</code></a>. The section “Limitations” lists what a reader must keep in mind.</p>
 <section id="decisions" class="level2">
 <h2 class="anchored" data-anchor-id="decisions">Decisions</h2>
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Draft (chat)</strong> — the short form of each numbered Decision. The full text, with the reasons and the sources: <a href="https://github.com/K-bsub/tiger-network/blob/main/docs/methodology.md"><code>docs/methodology.md</code></a>.</p>
-</div>
-</div>
-</div>
 <div class="tn-text">
 <table class="caption-top table">
 <colgroup>
@@ -276,7 +256,7 @@ the same script. Do not edit them by hand. -->
 </tr>
 <tr class="odd">
 <td>17</td>
-<td>Least-cost paths: pairs by allocation adjacency + gap ≤ 315 km; through-reserve rule P3; 16 neighbours with the crossed-cells knight rule; own engine, validated; edge to edge; contiguous = a shared footprint cell; Amrabad from the state split; Pilibhit and Dholpur-Karauli out (no polygon)</td>
+<td>Least-cost paths: pairs by allocation adjacency + gap ≤ 315 km; through-reserve rule P3; 16 neighbors with the crossed-cells knight rule; own engine, validated; edge to edge; contiguous = a shared footprint cell; Amrabad from the state split; Pilibhit and Dholpur-Karauli out (no polygon)</td>
 </tr>
 <tr class="even">
 <td>18</td>
@@ -284,7 +264,7 @@ the same script. Do not edit them by hand. -->
 </tr>
 <tr class="odd">
 <td>19</td>
-<td>Network: each in-network pair is a link (cost = weight, no threshold); contiguous reserves merge (56 reserves → 47 nodes); betweenness normalised in the node’s own set; <code>linchpin</code> = top 3 in the set with a value &gt; 0; <code>isolated</code> = degree 0, <code>pendant</code> = degree 1; “robust” if the sets are the same, ρ ≥ 0.9 and linchpin retention ≥ 2/3</td>
+<td>Network: each in-network pair is a link (cost = weight, no threshold); contiguous reserves merge (56 reserves → 47 nodes); betweenness normalized in the node’s own set; <code>linchpin</code> = top 3 in the set with a value &gt; 0; <code>isolated</code> = degree 0, <code>pendant</code> = degree 1; “robust” if the sets are the same, ρ ≥ 0.9 and linchpin retention ≥ 2/3</td>
 </tr>
 <tr class="even">
 <td>20</td>
@@ -304,19 +284,19 @@ the same script. Do not edit them by hand. -->
 </tr>
 <tr class="even">
 <td>24</td>
-<td>Model settings: nine candidates summarised over the 1 km cells of a cell; no water cells in the terrain means, elevation floor 0 m; |r| &gt; 0.7 removes the later candidate of a fixed order; AICc over <code>lq</code>/<code>lqh</code>/<code>lqph</code> × regmult 1–4 (fewest coefficients within ΔAICc 2); no bias covariate; presences added to the background; 2° blocks in 5 folds (Boyce, test AUC, OR10, AUCdiff; cloglog); gate: mean test Boyce ≤ 0 → no suitability map; reserve check (Week 15); two sensitivity runs; the model file under <code>data/processed/</code></td>
+<td>Model settings: nine candidates summarized over the 1 km cells of a cell; no water cells in the terrain means, elevation floor 0 m; |r| &gt; 0.7 removes the later candidate of a fixed order; AICc over <code>lq</code>/<code>lqh</code>/<code>lqph</code> × regmult 1–4 (fewest coefficients within ΔAICc 2); no bias covariate; presences added to the background; 2° blocks in 5 folds (Boyce, test AUC, OR10, AUCdiff; cloglog); gate: mean test Boyce ≤ 0 → no suitability map; reserve check (Week 15); two sensitivity runs; the model file under <code>data/processed/</code></td>
 </tr>
 <tr class="odd">
 <td>25</td>
-<td>Prediction and publication: the model file of 2026-10-25, cloglog with clamping; a cell with a covariate outside the training range is flagged, counted and hatched; five equal-count classes by rank (a tie to the lower cell id; class 5 = the top-20 % set of the sensitivity rule), no value in the legend; no published layer before the rule of the pending item “Published layers” (Week 18 in the Decision text; Week 19 since 2026-11-07); tier T1; two static figures, <code>fig_04</code> (classes) and <code>fig_05</code> (value, label “model output (cloglog), relative; not a probability of presence”); nine caption items; a reserve table (58 rows, no presence column); reserve check: a 1 km cell is inside if its centre is, a 1 km cell outside the model cells has no value and is counted; point 9 (task 15.2): r2 only if each count of the 2 × 2 table is 3 or more, and a QA stop on a reserve whose presence state the outputs show</td>
+<td>Prediction and publication: the model file of 2026-10-25, cloglog with clamping; a cell with a covariate outside the training range is flagged, counted and hatched; five equal-count classes by rank (a tie to the lower cell id; class 5 = the top-20 % set of the sensitivity rule), no value in the legend; no published layer before the rule of the pending item “Published layers” (Week 18 in the Decision text; Week 19 since 2026-11-07); tier T1; two static figures, <code>fig_04</code> (classes) and <code>fig_05</code> (value, label “model output (cloglog), relative; not a probability of presence”); nine caption items; a reserve table (58 rows, no presence column); reserve check: a 1 km cell is inside if its center is, a 1 km cell outside the model cells has no value and is counted; point 9 (task 15.2): r2 only if each count of the 2 × 2 table is 3 or more, and a QA stop on a reserve whose presence state the outputs show</td>
 </tr>
 <tr class="even">
 <td>26</td>
-<td>Gi*: four Gi* — <code>effort_inat</code> (the model background, before <code>maxnet</code> adds a presence cell) with <code>tiger_obscured</code>; <code>effort_all</code> (the clean background of all datasets) with <code>tiger_5km</code>; no comparison with Phase 1; the 6,969 model cells, value 0/1; a 50 km band on the sphere (Amendment 1), the cell itself included; a class only with 8 neighbours or more; QA bands queen and 75 km (descriptive); the exact p (hypergeometric, random relabelling); Benjamini–Hochberg, q = 0.05; <code>fig_06</code> = <code>effort_inat</code> (<code>effort_all</code>: table only, a reading); the tiger Gi* never published: counts only (obscured set), and counts by landscape complex by rule L1 (5 km set); all years; own code. The tiger Gi* cannot show a cold spot</td>
+<td>Gi*: four Gi* — <code>effort_inat</code> (the model background, before <code>maxnet</code> adds a presence cell) with <code>tiger_obscured</code>; <code>effort_all</code> (the clean background of all datasets) with <code>tiger_5km</code>; no comparison with Phase 1; the 6,969 model cells, value 0/1; a 50 km band on the sphere (Amendment 1), the cell itself included; a class only with 8 neighbors or more; QA bands queen and 75 km (descriptive); the exact p (hypergeometric, random relabeling); Benjamini–Hochberg, q = 0.05; <code>fig_06</code> = <code>effort_inat</code> (<code>effort_all</code>: table only, a reading); the tiger Gi* never published: counts only (obscured set), and counts by landscape complex by rule L1 (5 km set); all years; own code. The tiger Gi* cannot show a cold spot</td>
 </tr>
 <tr class="odd">
 <td>27</td>
-<td>SDM-based resistance and circuit theory: input = the percentile rank of the cloglog value over the 6,969 model cells (the 32 hatched cells kept and counted); <code>main</code> R = 1 + 99 × (1 − x) and the variant <code>negexp8</code> (c = 8), range 1–100; a graph of the model cells only (8 neighbours; link = distance on the sphere × mean R; reserve cells by the centre rule); circuit theory (each reserve of a pair joined into one node; zero current in the two reserves of a pair) and least-cost paths on the same graph; own R code, checked by hand-made circuits and <code>gdistance</code>; phase 1 = the 106 pairs of D17, compared with the Stage-2 baseline paths by the D18 rule with d = 20 km (“agrees”/“differs”; the variant “robust”/“sensitive”) and descriptive values; phase 2 = all 1,540 pairs on both surfaces, a check of the D17 pair rule (“agrees” if 2/3 or more of the D17 pairs are among the same number of lowest effective resistances); no layer; <code>fig_07</code> (the phase-1 current, P3a) and <code>fig_08</code> (the paths, plain background)</td>
+<td>SDM-based resistance and circuit theory: input = the percentile rank of the cloglog value over the 6,969 model cells (the 32 hatched cells kept and counted); <code>main</code> R = 1 + 99 × (1 − x) and the variant <code>negexp8</code> (c = 8), range 1–100; a graph of the model cells only (8 neighbors; link = distance on the sphere × mean R; reserve cells by the center rule); circuit theory (each reserve of a pair joined into one node; zero current in the two reserves of a pair) and least-cost paths on the same graph; own R code, checked by hand-made circuits and <code>gdistance</code>; phase 1 = the 106 pairs of D17, compared with the Stage-2 baseline paths by the D18 rule with d = 20 km (“agrees”/“differs”; the variant “robust”/“sensitive”) and descriptive values; phase 2 = all 1,540 pairs on both surfaces, a check of the D17 pair rule (“agrees” if 2/3 or more of the D17 pairs are among the same number of lowest effective resistances); no layer; <code>fig_07</code> (the phase-1 current, P3a) and <code>fig_08</code> (the paths, plain background)</td>
 </tr>
 <tr class="even">
 <td>28</td>
@@ -324,7 +304,7 @@ the same script. Do not edit them by hand. -->
 </tr>
 <tr class="odd">
 <td>29</td>
-<td>Published layers: a map holds only the layers of its figure (A1); the reserve outlines and state lines as built (B1); the Stage-2 paths as built (1 km) with a maximum zoom — a reader can find a modelled crossing to about 1 km; the tables and hover texts stay at 10 km; policy §3 amended (P4a); <code>fig_03</code> nodes at the centroid, pinch points at the 10 km cell centre with the cell outline (N1; R13); the 0.2° cells from their corners — the suitability class and value (S3, Sf1), the effort Gi* class (G2), the current class (C2); the SDM-based paths at 0.2° (Q2); the hatch as an outline and lines (H3; R11); labels and attribution in the map file, the caption items as page text (T2); a maximum zoom, a limit of the display only (Z2); no download (D1); a check of each coordinate of a map file, on the object and on the file (K1); the tiger Gi* in no map file (Decision 26 point 7)</td>
+<td>Published layers: a map holds only the layers of its figure (A1); the reserve outlines and state lines as built (B1); the Stage-2 paths as built (1 km) with a maximum zoom — a reader can find a modeled crossing to about 1 km; the tables and hover texts stay at 10 km; policy §3 amended (P4a); <code>fig_03</code> nodes at the centroid, pinch points at the 10 km cell center with the cell outline (N1; R13); the 0.2° cells from their corners — the suitability class and value (S3, Sf1), the effort Gi* class (G2), the current class (C2); the SDM-based paths at 0.2° (Q2); the hatch as an outline and lines (H3; R11); labels and attribution in the map file, the caption items as page text (T2); a maximum zoom, a limit of the display only (Z2); no download (D1); a check of each coordinate of a map file, on the object and on the file (K1); the tiger Gi* in no map file (Decision 26 point 7)</td>
 </tr>
 </tbody>
 </table>
@@ -332,16 +312,7 @@ the same script. Do not edit them by hand. -->
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Draft (chat)</strong> — a short list for a reader of the site (lp1, li1). The full list, with the reasons and the numbers, is the section “Limitations” of <a href="https://github.com/K-bsub/tiger-network/blob/main/docs/methodology.md"><code>docs/methodology.md</code></a>. The author’s edit is in Week 21.</p>
-</div>
-</div>
-</div>
+<p>This is a short list for a reader of the site. The full list, with the reasons and the numbers, is in the section “Limitations” of <a href="https://github.com/K-bsub/tiger-network/blob/main/docs/methodology.md"><code>docs/methodology.md</code></a>.</p>
 <section id="growth" class="level3">
 <h3 class="anchored" data-anchor-id="growth">Growth</h3>
 <ul>
@@ -352,10 +323,10 @@ the same script. Do not edit them by hand. -->
 <section id="connectivity" class="level3">
 <h3 class="anchored" data-anchor-id="connectivity">Connectivity</h3>
 <ul>
-<li><strong>The resistance values are judgement calls.</strong> They come from the literature and from the reasons in <code>methodology.md</code> (Decisions 14–16). No public tiger movement data tests them. The paths are modelled; they are not observed tiger movement.</li>
-<li><strong>The network comes from geometry rules.</strong> A pair of reserves is a link by the rules of Decision 17, and the cost of the path is only the weight of the link. A modelled path can take another route than a corridor that tigers are known to use.</li>
+<li><strong>The resistance values are judgment calls.</strong> They come from the literature and from the reasons in <code>methodology.md</code> (Decisions 14–16). No public tiger movement data tests them. The paths are modeled; they are not observed tiger movement.</li>
+<li><strong>The network comes from geometry rules.</strong> A pair of reserves is a link by the rules of Decision 17, and the cost of the path is only the weight of the link. A modeled path can take another route than a corridor that tigers are known to use.</li>
 <li><strong>The paths stay inside India.</strong> No path can cross Nepal, Bhutan, Bangladesh or Myanmar. A reserve at the border can look more isolated than it is.</li>
-<li><strong>A pinch point is a position in the network.</strong> It is a place where a barrier road meets a modelled path that is important for the network (Decision 20). It is not a measure of the effect of the road: the rule uses no traffic, no road width and no records of animals on roads. The road classes are those of OpenStreetMap only.</li>
+<li><strong>A pinch point is a position in the network.</strong> It is a place where a barrier road meets a modeled path that is important for the network (Decision 20). It is not a measure of the effect of the road: the rule uses no traffic, no road width and no records of animals on roads. The road classes are those of OpenStreetMap only.</li>
 </ul>
 </section>
 <section id="habitat" class="level3">
@@ -376,9 +347,9 @@ the same script. Do not edit them by hand. -->
 <section id="the-site" class="level3">
 <h3 class="anchored" data-anchor-id="the-site">The site</h3>
 <ul>
-<li><strong>A modelled crossing can be found to about 1 km.</strong> The map files hold each 1 km point of the modelled paths, so a reader with a road map can find where a modelled path crosses a road to about 1 km (Decision 29, P4a). The tables and the hover texts stay at the 10 km cell.</li>
+<li><strong>A modeled crossing can be found to about 1 km.</strong> The map files hold each 1 km point of the modeled paths, so a reader with a road map can find where a modeled path crosses a road to about 1 km (Decision 29, P4a). The tables and the hover texts stay at the 10 km cell.</li>
 <li><strong>The maximum zoom limits the display only.</strong> It removes no detail from the map file (Decision 29, Z2).</li>
-<li><strong>The mark of a pinch point is the centre of its 10 km cell.</strong> It is not the place of the crossing (Decision 29, R13).</li>
+<li><strong>The mark of a pinch point is the center of its 10 km cell.</strong> It is not the place of the crossing (Decision 29, R13).</li>
 <li><strong>A hover value is for the whole cell.</strong> The value of a 0.2° cell that shows on hover is the model output for the whole cell, not for the point under the pointer.</li>
 <li><strong>Large map files.</strong> Some map files are large, so a page with maps can load slowly on a phone.</li>
 </ul>

@@ -145,7 +145,7 @@ main a { overflow-wrap: anywhere; }
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#what-the-site-finds" id="toc-what-the-site-finds" class="nav-link active" data-scroll-target="#what-the-site-finds">What the site finds</a></li>
+  <li><a href="#what-the-study-finds" id="toc-what-the-study-finds" class="nav-link active" data-scroll-target="#what-the-study-finds">What the study finds</a></li>
   <li><a href="#how-to-read-the-site" id="toc-how-to-read-the-site" class="nav-link" data-scroll-target="#how-to-read-the-site">How to read the site</a></li>
   </ul>
 </nav>
@@ -173,31 +173,21 @@ main a { overflow-wrap: anywhere; }
 </header>
 
 
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Draft (chat)</strong> — the text of this page (task 21.2), for the author’s edit.</p>
-</div>
-</div>
-</div>
-<p>India counts its tigers once in four years, in a national census of the NTCA and the WII. This site asks three questions about the tiger reserves of India, with open data and R code:</p>
+<p>India counts its tigers once every four years, in a national census of the NTCA and the WII. This study asks three questions about the tiger reserves of India, with open data and R code:</p>
 <ol type="1">
 <li><strong>Growth.</strong> How did the tiger estimate of each reserve change from 2014 to 2022, and which reserves and regions carried the change?</li>
-<li><strong>Connectivity.</strong> Where can tigers most likely move between reserves? Which reserves hold the network together, and where do the modelled routes meet major roads?</li>
+<li><strong>Connectivity.</strong> Where can tigers most likely move between reserves? Which reserves hold the network together, and where do the modeled routes meet major roads?</li>
 <li><strong>Habitat.</strong> Where is the habitat relatively suitable for tigers, and does a model from public records agree with the reserves?</li>
 </ol>
 <p>A fourth question runs through all three: how much of a pattern shows where tigers are, and how much shows where people look for them?</p>
-<section id="what-the-site-finds" class="level2">
-<h2 class="anchored" data-anchor-id="what-the-site-finds">What the site finds</h2>
+<section id="what-the-study-finds" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-study-finds">What the study finds</h2>
 <ul>
 <li><strong>Growth.</strong> The within-reserve estimate went from 1,586 tigers in 45 reserves
 <ol start="2014" type="1">
-<li>to 2,257 tigers in 52 reserves (2022). The set of reserves is not the same in each round, and an estimate partly shows the survey effort and the method.</li>
+<li>to 2,257 tigers in 52 reserves (2022). The 49 reserves with an estimate in their first round and in 2022 gained 651 tigers. The set of reserves is not the same in each round, and an estimate partly shows the survey effort and the method.</li>
 </ol></li>
-<li><strong>Connectivity.</strong> The 56 reserves with an outline make a network of 47 nodes and 73 modelled paths. 13 paths are bridge links: without one of them, its part of the network divides. 200 places where a modelled path meets a major road are road pinch points. The paths are modelled; they are not observed tiger movement.</li>
+<li><strong>Connectivity.</strong> The 56 reserves with an outline make a network of 47 nodes and 73 modeled paths. 13 paths are bridge links: without one of them, its part of the network divides. 200 places where a modeled path meets a major road are road pinch points. The paths are modeled; they are not observed tiger movement.</li>
 <li><strong>Habitat.</strong> A model at a grain of 0.2° (cells of about 20 km) ranks 6,969 cells of India by relative suitability; it is not a probability of presence. The check of the model against the 2022 census density of the reserves reads “agrees” (Spearman rho 0.379).</li>
 <li><strong>Check.</strong> On a second resistance surface, from the habitat model, the paths differ from the paths of the network for 46 of 94 compared pairs (“differs”). Read each set of paths as the result of one model, not as a fact.</li>
 </ul>

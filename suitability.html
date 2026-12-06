@@ -182,42 +182,12 @@ main a { overflow-wrap: anywhere; }
 <!-- Numbers: the var keys of _variables.yml, written by
 scripts/11_build_site.R. Tables and lists: the files in tables/, written by
 the same script. Do not edit them by hand. -->
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Draft (chat)</strong> — the text of this page (task 21.2), for the author’s edit.</p>
-</div>
-</div>
-</div>
-<p>Where is the habitat suitable for tigers? A maxnet model compares the cells with tiger records with the cells with records of other mammals, at a grain of 0.2° (cells of about 20 km; Decisions 21 to 25). The model uses land cover, human modification and elevation. Its output ranks the cells of India against each other: it is relative suitability, not a probability of presence, and not occupancy.</p>
-<p>The tiger records are few, and the source obscures their positions to their 0.2° cell. The records also show where people go with a camera. The maps show the result at the grain of the records; the table gives a value for each reserve.</p>
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Draft (chat)</strong> — the headings of the figure and table sections (hd1 of task 21.1), and the link texts of the figure files. The author’s edit is in task 21.3.</p>
-</div>
-</div>
-</div>
+<p>Where is the habitat suitable for tigers? A maxnet model compares the cells with tiger records with the cells with records of other mammals, at a grain of 0.2° (cells of about 20 km). The model uses land cover, human modification and elevation. Its output ranks the cells of India against each other: it is relative suitability, not a probability of presence, and not occupancy.</p>
+<p>The tiger records are few: 300 of the 4,606 tiger records of the download pass the cleaning rules. The source obscures their positions to their 0.2° cell. The records also show where people go with a camera. The maps show the result at the grain of the records; the table gives a value for each reserve.</p>
 <section id="relative-habitat-suitability-in-five-classes" class="level2">
 <h2 class="anchored" data-anchor-id="relative-habitat-suitability-in-five-classes">Relative habitat suitability in five classes</h2>
-<iframe class="tn-map" src="widgets/fig_04_suitability_classes.html" aria-describedby="desc-fig_04_suitability_classes" title="Interactive map: relative habitat suitability for tigers in five classes, in cells of 0.2 degrees" loading="lazy"></iframe>
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Draft (chat)</strong> — the caption and the description of this map. The author’s edit is in Week 21.</p>
-</div>
-</div>
-</div>
-<p><strong>Caption.</strong> Relative habitat suitability for tigers in five classes, from a maxnet model at the 0.2° grain (cells of about 20 km; 404–489 km²), on 6,969 model cells. It is relative suitability, not a probability of presence, and not occupancy (Decision 1).</p>
+<iframe class="tn-map" src="widgets/fig_04_suitability_classes.html" aria-describedby="desc-fig_04_suitability_classes" title="Relative habitat suitability for tigers in five classes, in cells of 0.2 degrees" loading="lazy"></iframe>
+<p><strong>Caption.</strong> Relative habitat suitability for tigers in five classes, from a maxnet model at the 0.2° grain (cells of about 20 km; 404–489 km²), on 6,969 model cells. It is relative suitability, not a probability of presence, and not occupancy.</p>
 <ul>
 <li><strong>Classes.</strong> Five classes of equal size by the rank of the model output; each class holds 20 % of the model cells. The legend gives no value; the label of a cell gives its class and its value to 2 decimals.</li>
 <li><strong>Records.</strong> Presences: the iNaturalist tiger records, obscured by the source to their 0.2° cell, in 104 cells. Background: the iNaturalist records of mammals, in 1,486 cells. The records show where people photograph and upload animals; the background corrects this effort bias in part, not fully (proposal §7).</li>
@@ -225,34 +195,24 @@ the same script. Do not edit them by hand. -->
 <li><strong>Evaluation.</strong> A mean test Boyce index of 0.668 over 5 folds of 2° spatial blocks (repeated P/E values kept; not the ecospat.boyce() default), and a mean test AUC of 0.749.</li>
 <li><strong>Hatch and blank cells.</strong> The 32 hatched cells are outside the training range of one or more covariates; their values are clamped. A blank cell is not a model cell: less than 50 % of its area has a value of each covariate.</li>
 <li><strong>Reserve check.</strong> “agrees” by the rule of the project: Spearman rho 0.379 between the reserve value and the 2022 census density (n = 51 reserves; p = 0.00614).</li>
-<li><strong>Outlines.</strong> Reserves: the core protected-area polygons of the NTCA (Decision 4), not the notified total area. States: Natural Earth (approximate).</li>
+<li><strong>Outlines.</strong> Reserves: the core protected-area polygons of the NTCA, not the notified total area. States: Natural Earth (approximate).</li>
 <li><strong>Sources.</strong> GBIF occurrence downloads 10.15468/dl.npxmxx (tiger) and 10.15468/dl.2d523e (mammals), iNaturalist research-grade observations; ESA WorldCover 2021; Global Human Modification 2022; terrain AWS Terrain Tiles; OpenStreetMap data © OpenStreetMap contributors (ODbL); basemap © Esri.</li>
 </ul>
 <div id="desc-fig_04_suitability_classes">
-<p><strong>Description.</strong> An interactive map of India in cells of 0.2 degrees (about 20 km) on a grey basemap. Each model cell has one of five colours, from the lowest 20 percent (dark purple) to the highest 20 percent (yellow) of the modelled relative habitat suitability by rank. The suitability is relative; it is not a probability of presence. Dark lines are the reserve outlines and pale lines are the state lines. A cell with a heavy outline and hatch lines is outside the training range of the model. A label with the class and the value shows when the pointer is on a cell, or after a tap; the label of a reserve shows on its outline.</p>
+<p><strong>Description.</strong> An interactive map of India in cells of 0.2 degrees (about 20 km) on a gray basemap. Each model cell has one of five colors, from the lowest 20 percent (dark purple) to the highest 20 percent (yellow) of the modeled relative habitat suitability by rank. The suitability is relative; it is not a probability of presence. Dark lines are the reserve outlines and pale lines are the state lines. A cell with a heavy outline and hatch lines is outside the training range of the model. A label with the class and the value shows when the pointer is on a cell, or after a tap; the label of a reserve shows on its outline.</p>
 </div>
 <p><a href="figures/fig_04_suitability_classes.png">Static version (PNG): <code>fig_04_suitability_classes.png</code></a></p>
 </section>
 <section id="relative-habitat-suitability-the-model-output" class="level2">
 <h2 class="anchored" data-anchor-id="relative-habitat-suitability-the-model-output">Relative habitat suitability: the model output</h2>
-<iframe class="tn-map" src="widgets/fig_05_suitability_value.html" aria-describedby="desc-fig_05_suitability_value" title="Interactive map: relative habitat suitability for tigers as the model output, in cells of 0.2 degrees" loading="lazy"></iframe>
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Draft (chat)</strong> — the caption and the description of this map. The author’s edit is in Week 21.</p>
-</div>
-</div>
-</div>
-<p><strong>Caption.</strong> The same model as the map above, as the model output on a continuous scale: relative suitability, not a probability of presence, and not occupancy (Decision 1). Cells of 0.2° (about 20 km; 404–489 km²), on 6,969 model cells.</p>
+<iframe class="tn-map" src="widgets/fig_05_suitability_value.html" aria-describedby="desc-fig_05_suitability_value" title="Relative habitat suitability for tigers as the model output, in cells of 0.2 degrees" loading="lazy"></iframe>
+<p><strong>Caption.</strong> The same model as the map above, as the model output on a continuous scale: relative suitability, not a probability of presence, and not occupancy. Cells of 0.2° (about 20 km; 404–489 km²), on 6,969 model cells.</p>
 <ul>
-<li><strong>Colour.</strong> The model output (cloglog), relative; not a probability of presence. The label of a cell gives its value to 2 decimals and its class.</li>
+<li><strong>Color.</strong> The model output (cloglog), relative; not a probability of presence. The label of a cell gives its value to 2 decimals and its class.</li>
 <li><strong>The other items.</strong> The records, the sensitivity runs, the evaluation, the hatch (32 cells), the outlines, the reserve check and the sources: as for the map above.</li>
 </ul>
 <div id="desc-fig_05_suitability_value">
-<p><strong>Description.</strong> An interactive map of India in cells of 0.2 degrees (about 20 km) on a grey basemap. The colour of each model cell is the model output (cloglog) on a continuous scale from 0 (dark purple) to 1 (yellow). The value is relative; it is not a probability of presence. Dark lines are the reserve outlines and pale lines are the state lines. A cell with a heavy outline and hatch lines is outside the training range of the model. A label with the value and the class shows when the pointer is on a cell, or after a tap; the label of a reserve shows on its outline.</p>
+<p><strong>Description.</strong> An interactive map of India in cells of 0.2 degrees (about 20 km) on a gray basemap. The color of each model cell is the model output (cloglog) on a continuous scale from 0 (dark purple) to 1 (yellow). The value is relative; it is not a probability of presence. Dark lines are the reserve outlines and pale lines are the state lines. A cell with a heavy outline and hatch lines is outside the training range of the model. A label with the value and the class shows when the pointer is on a cell, or after a tap; the label of a reserve shows on its outline.</p>
 </div>
 <p><a href="figures/fig_05_suitability_value.png">Static version (PNG): <code>fig_05_suitability_value.png</code></a></p>
 </section>
@@ -870,42 +830,22 @@ the same script. Do not edit them by hand. -->
 </section>
 <section id="effort" class="level2">
 <h2 class="anchored" data-anchor-id="effort">Effort</h2>
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Draft (chat)</strong> — the text of this page (task 21.2), for the author’s edit.</p>
-</div>
-</div>
-</div>
-<p>The records on this page come from people, not from a survey design. This map shows where the records of mammals other than the tiger cluster (the Getis-Ord Gi* statistic, Decision 26). A hot cell is a cluster of records: it shows where people record mammals as much as where mammals are. The same statistic for the tiger records is not published (the sensitive-data policy). The table below gives the tiger records as a count for each reserve.</p>
+<p>The records on this page come from people, not from a survey design. This map shows where the records of mammals other than the tiger cluster (the Getis-Ord Gi* statistic). A hot cell is a cluster of records: it shows where people record mammals as much as where mammals are. The same statistic for the tiger records is not published, for sensitivity reasons (the sensitive-data policy). The table below gives the tiger records as a count for each reserve.</p>
 <section id="clusters-of-the-records-of-other-mammals" class="level3">
 <h3 class="anchored" data-anchor-id="clusters-of-the-records-of-other-mammals">Clusters of the records of other mammals</h3>
-<iframe class="tn-map" src="widgets/fig_06_effort_gistar.html" aria-describedby="desc-fig_06_effort_gistar" title="Interactive map: clusters of the iNaturalist records of mammals other than the tiger, in cells of 0.2 degrees" loading="lazy"></iframe>
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>Draft (chat)</strong> — the caption and the description of this map. The author’s edit is in Week 21.</p>
-</div>
-</div>
-</div>
+<iframe class="tn-map" src="widgets/fig_06_effort_gistar.html" aria-describedby="desc-fig_06_effort_gistar" title="Clusters of the iNaturalist records of mammals other than the tiger, in cells of 0.2 degrees" loading="lazy"></iframe>
 <p><strong>Caption.</strong> Where the iNaturalist records of mammals other than the tiger cluster: the Getis–Ord Gi* at the 0.2° grain (cells of 404–489 km²), 2006–2022. A hot cell is a cluster of cells with records. It does not show search effort or animals.</p>
 <ul>
 <li><strong>Input.</strong> The 1,486 model cells with one or more records, of 6,969 model cells. The source obscured part of the records to their 0.2° cell. The presence cells of the model are not in the input; the map uses no tiger record.</li>
-<li><strong>Neighbours.</strong> The cells within 50 km (great-circle distance between the cell centres; 20 neighbours for an inner cell), the cell itself included. A cell with fewer than 8 neighbours has no class (40 cells).</li>
-<li><strong>Test.</strong> The exact p-value under random relabelling of the cells, with a false discovery rate (Benjamini–Hochberg) of 0.05: 654 hot cells, 0 cold cells and 6,275 cells not significant. No cell is cold at 50 km; with a band of 75 km (QA), 1,408 cells are cold.</li>
-<li><strong>QA bands.</strong> The share of the hot cells that stay hot: 39 % with the queen neighbours and 96 % with a band of 75 km.</li>
+<li><strong>Neighbors.</strong> The cells within 50 km (great-circle distance between the cell centers; 20 neighbors for an inner cell), the cell itself included. A cell with fewer than 8 neighbors has no class (40 cells).</li>
+<li><strong>Test.</strong> The exact p-value under random relabeling of the cells, with a false discovery rate (Benjamini–Hochberg) of 0.05: 654 hot cells, 0 cold cells and 6,275 cells not significant. No cell is cold at 50 km; with a band of 75 km (QA), 1,408 cells are cold.</li>
+<li><strong>QA bands.</strong> The share of the hot cells that stay hot: 39 % with the queen neighbors and 96 % with a band of 75 km.</li>
 <li><strong>Read with care.</strong> The records show where people record mammals. A place with no record can still have been visited, and a cluster mixes effort with where mammals are (proposal §7). A blank cell is not a model cell.</li>
-<li><strong>Outlines.</strong> Reserves: the core protected-area polygons of the NTCA (Decision 4), not the notified total area. States: Natural Earth (approximate).</li>
+<li><strong>Outlines.</strong> Reserves: the core protected-area polygons of the NTCA, not the notified total area. States: Natural Earth (approximate).</li>
 <li><strong>Source.</strong> GBIF occurrence download 10.15468/dl.2d523e (mammals), iNaturalist research-grade observations; basemap © Esri.</li>
 </ul>
 <div id="desc-fig_06_effort_gistar">
-<p><strong>Description.</strong> An interactive map of India in cells of 0.2 degrees (about 20 km) on a grey basemap. The colour of each model cell is its class in the Getis-Ord Gi* statistic of the iNaturalist records of mammals other than the tiger, with a band of 50 km: red for hot, blue for cold, light grey for not significant, and dark grey for fewer than 8 neighbours. The legend gives the count of each class. The map holds no tiger record. Dark lines are the reserve outlines and pale lines are the state lines. A label with the class shows when the pointer is on a cell, or after a tap; the label of a reserve shows on its outline.</p>
+<p><strong>Description.</strong> An interactive map of India in cells of 0.2 degrees (about 20 km) on a gray basemap. The color of each model cell is its class in the Getis-Ord Gi* statistic of the iNaturalist records of mammals other than the tiger, with a band of 50 km: red for hot, blue for cold, light gray for not significant, and dark gray for fewer than 8 neighbors. The legend gives the count of each class. The map holds no tiger record. Dark lines are the reserve outlines and pale lines are the state lines. A label with the class shows when the pointer is on a cell, or after a tap; the label of a reserve shows on its outline.</p>
 </div>
 <p><a href="figures/fig_06_effort_gistar.png">Static version (PNG): <code>fig_06_effort_gistar.png</code></a></p>
 </section>
