@@ -79,6 +79,8 @@ ul.task-list li input[type="checkbox"] {
 main p, main ul, main ol, main .callout, main h2, main h3, main h4, main .tn-text { max-width: 38rem; }
 main code { white-space: pre-wrap; overflow-wrap: anywhere; }
 main a { overflow-wrap: anywhere; }
+.tn-skip { position: absolute; left: -10000px; top: 0; }
+.tn-skip:focus { position: fixed; left: 1rem; top: 1rem; z-index: 2000; padding: 0.5rem 0.75rem; background: #fff; color: #2761e3; border: 2px solid #2761e3; }
 </style>
 
 
@@ -152,6 +154,15 @@ main a { overflow-wrap: anywhere; }
     </div>
 <!-- main -->
 <main class="content column-page-left" id="quarto-document-content">
+<a class="tn-skip" href="#quarto-document-content">Skip to the content</a>
+<script>
+(function () {
+  var a = document.querySelector('a.tn-skip');
+  if (a && document.body.firstElementChild !== a) {
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+})();
+</script>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -195,7 +206,7 @@ main a { overflow-wrap: anywhere; }
 <section id="how-to-read-the-site" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-read-the-site">How to read the site</h2>
 <ul>
-<li>The Growth, Connectivity, Habitat and Check pages each have interactive maps. Put the pointer on a feature, or tap it, for its values. A static version of each map is below it.</li>
+<li>The Growth, Connectivity, Habitat and Check pages each have interactive maps. Put the pointer on a feature, or tap it, for its values. With the keyboard only, you can move and zoom a map and use its buttons, but the values do not show: the tables on each page give the values for each reserve. A static version of each map is below it.</li>
 <li>The Methods page gives the rules of the analysis (the Decisions) and the limitations. The Data &amp; References page gives the data sources, each table and the references.</li>
 <li>The site shows no tiger record at its point. The tiger records are a count for each reserve, and a count of 1 or 2 shows as “&lt;3”. A road pinch point shows as the 10 km cell that holds it.</li>
 </ul>

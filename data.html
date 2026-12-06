@@ -79,6 +79,8 @@ ul.task-list li input[type="checkbox"] {
 main p, main ul, main ol, main .callout, main h2, main h3, main h4, main .tn-text { max-width: 38rem; }
 main code { white-space: pre-wrap; overflow-wrap: anywhere; }
 main a { overflow-wrap: anywhere; }
+.tn-skip { position: absolute; left: -10000px; top: 0; }
+.tn-skip:focus { position: fixed; left: 1rem; top: 1rem; z-index: 2000; padding: 0.5rem 0.75rem; background: #fff; color: #2761e3; border: 2px solid #2761e3; }
 </style>
 
 
@@ -160,6 +162,15 @@ main a { overflow-wrap: anywhere; }
     </div>
 <!-- main -->
 <main class="content column-page-left" id="quarto-document-content">
+<a class="tn-skip" href="#quarto-document-content">Skip to the content</a>
+<script>
+(function () {
+  var a = document.querySelector('a.tn-skip');
+  if (a && document.body.firstElementChild !== a) {
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+})();
+</script>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">

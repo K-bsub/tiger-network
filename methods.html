@@ -79,6 +79,8 @@ ul.task-list li input[type="checkbox"] {
 main p, main ul, main ol, main .callout, main h2, main h3, main h4, main .tn-text { max-width: 38rem; }
 main code { white-space: pre-wrap; overflow-wrap: anywhere; }
 main a { overflow-wrap: anywhere; }
+.tn-skip { position: absolute; left: -10000px; top: 0; }
+.tn-skip:focus { position: fixed; left: 1rem; top: 1rem; z-index: 2000; padding: 0.5rem 0.75rem; background: #fff; color: #2761e3; border: 2px solid #2761e3; }
 </style>
 
 
@@ -159,6 +161,15 @@ main a { overflow-wrap: anywhere; }
     </div>
 <!-- main -->
 <main class="content column-page-left" id="quarto-document-content">
+<a class="tn-skip" href="#quarto-document-content">Skip to the content</a>
+<script>
+(function () {
+  var a = document.querySelector('a.tn-skip');
+  if (a && document.body.firstElementChild !== a) {
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+})();
+</script>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -351,6 +362,7 @@ the same script. Do not edit them by hand. -->
 <li><strong>The maximum zoom limits the display only.</strong> It removes no detail from the map file (Decision 29, Z2).</li>
 <li><strong>The mark of a pinch point is the center of its 10 km cell.</strong> It is not the place of the crossing (Decision 29, R13).</li>
 <li><strong>A hover value is for the whole cell.</strong> The value of a 0.2° cell that shows on hover is the model output for the whole cell, not for the point under the pointer.</li>
+<li><strong>A hover text needs a pointer or a tap.</strong> With the keyboard only, a reader can move and zoom a map, choose its layers and show or hide its legend, but cannot show the hover text of a cell, a path, a mark or a bar. The tables of the pages and of the Data page give the values for each reserve, each path and each pinch point. The class of a 0.2° cell shows only on its map.</li>
 <li><strong>Large map files.</strong> Some map files are large, so a page with maps can load slowly on a phone.</li>
 </ul>
 
