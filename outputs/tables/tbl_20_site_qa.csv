@@ -78,4 +78,4 @@
 "m sizes","the page check: the bytes of the files of its frames, raw and as gzip (an estimate of the download; report only; pz1)","2 frame(s); 10,868,367 bytes; gzip 2,292,124 bytes",TRUE
 "m sizes","_site/ holds at most 1,000,000,000 bytes (1 GB, the limit of a published GitHub Pages site; pz1)","42,336,574 bytes",TRUE
 "n references","the section ""references"" of the Data page lists refs.n_listed works (site/_variables.yml), with no note in an item (rl2, uv1)","205 items; refs.n_listed 205; 0 items with a note",TRUE
-"o notes","the notes ""Placeholder"" and ""Draft (chat)"" on each page (dn1): a count only (SITE_QA_FINAL = FALSE)","index 0+0; growth 0+0; connectivity 0+0; habitat 0+0; check 0+0; methods 0+0; data 0+0 (Placeholder + Draft (chat))",TRUE
+"o notes","the notes ""Placeholder"" and ""Draft (chat)"" on each page (dn1): none (SITE_QA_FINAL = TRUE)","index 0+0; growth 0+0; connectivity 0+0; habitat 0+0; check 0+0; methods 0+0; data 0+0 (Placeholder + Draft (chat))",TRUE

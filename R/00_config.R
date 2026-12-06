@@ -2059,8 +2059,10 @@ SITE_REFS_FOLD <- c(
 # SITE_QA_FINAL = FALSE the check gives the counts and passes; with TRUE a
 # count above 0 fails. The author sets TRUE in Week 22, before the last
 # deploy.
+# (2026-12-05, task 22.2: TRUE — no note is left on the pages (STEP 18.2,
+# check o, 0 and 0 on each page since task 21.3).)
 SITE_QA_NOTE_LABELS <- c("Placeholder", "Draft (chat)")
-SITE_QA_FINAL       <- FALSE
+SITE_QA_FINAL       <- TRUE
 
 # ---- Convenience -----------------------------------------------------------
 `%||%` <- function(a, b) if (is.null(a) || length(a) == 0) b else a
