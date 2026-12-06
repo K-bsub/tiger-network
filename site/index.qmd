@@ -3,19 +3,14 @@ title: "India's Tiger Network"
 subtitle: "Growth, connectivity and habitat suitability across India's tiger reserves"
 ---
 
-::: {.callout-note appearance="simple"}
-**Draft (chat)** — the text of this page (task 21.2), for the author's
-edit.
-:::
-
-India counts its tigers once in four years, in a national census of the
-NTCA and the WII. This site asks three questions about the tiger reserves
+India counts its tigers once every four years, in a national census of the
+NTCA and the WII. This study asks three questions about the tiger reserves
 of India, with open data and R code:
 
 1. **Growth.** How did the tiger estimate of each reserve change from 2014
    to 2022, and which reserves and regions carried the change?
 2. **Connectivity.** Where can tigers most likely move between reserves?
-   Which reserves hold the network together, and where do the modelled
+   Which reserves hold the network together, and where do the modeled
    routes meet major roads?
 3. **Habitat.** Where is the habitat relatively suitable for tigers, and
    does a model from public records agree with the reserves?
@@ -23,21 +18,23 @@ of India, with open data and R code:
 A fourth question runs through all three: how much of a pattern shows where
 tigers are, and how much shows where people look for them?
 
-## What the site finds
+## What the study finds
 
 - **Growth.** The within-reserve estimate went from
   {{< var fig02.total_2014 >}} tigers in {{< var fig02.n_2014 >}} reserves
   (2014) to {{< var fig02.total_2022 >}} tigers in
-  {{< var fig02.n_2022 >}} reserves (2022). The set of reserves is not the
-  same in each round, and an estimate partly shows the survey effort and
+  {{< var fig02.n_2022 >}} reserves (2022). The
+  {{< var growth.n_change >}} reserves with an estimate in their first
+  round and in 2022 gained {{< var growth.change_total >}} tigers. The set
+  of reserves is not the same in each round, and an estimate partly shows the survey effort and
   the method.
 - **Connectivity.** The {{< var fig03.n_reserves >}} reserves with an
   outline make a network of {{< var fig03.n_nodes >}} nodes and
-  {{< var fig03.n_links >}} modelled paths.
+  {{< var fig03.n_links >}} modeled paths.
   {{< var fig03.n_bridges >}} paths are bridge links: without one of them,
   its part of the network divides. {{< var fig03.n_pinch >}} places where a
-  modelled path meets a major road are road pinch points. The paths are
-  modelled; they are not observed tiger movement.
+  modeled path meets a major road are road pinch points. The paths are
+  modeled; they are not observed tiger movement.
 - **Habitat.** A model at a grain of 0.2° (cells of about 20 km) ranks
   {{< var fig04.n_model_cells >}} cells of India by relative suitability;
   it is not a probability of presence. The check of the model against the

@@ -6,36 +6,32 @@ title: "Growth"
 scripts/11_build_site.R. Tables and lists: the files in tables/, written by
 the same script. Do not edit them by hand. -->
 
-::: {.callout-note appearance="simple"}
-**Draft (chat)** — the text of this page (task 21.2), for the author's
-edit.
-:::
-
 The NTCA and the WII estimate the tigers of each reserve in a national
-census, once in four years. This page uses the within-reserve estimates of
-2014, 2018 and 2022 (Methods, Decision 6). The chart ranks the reserves by
+census, once every four years. This page uses the within-reserve estimates of
+2014, 2018 and 2022. The chart ranks the reserves by
 the change from the first round of each reserve to 2022. The map shows the
 estimate of each reserve in each round. The tables give the values, and the
 totals by landscape complex and by state.
 
+The {{< var growth.n_change >}} reserves with an estimate in their first
+round and in 2022 gained {{< var growth.change_total >}} tigers. By
+landscape complex: Central India and Eastern Ghats grew by
+{{< var growth.ci_abs >}} tigers ({{< var growth.ci_pct >}} %),
+Shivalik-Gangetic (Terai Arc) by {{< var growth.sg_abs >}}
+({{< var growth.sg_pct >}} %), Western Ghats by {{< var growth.wg_abs >}}
+({{< var growth.wg_pct >}} %) and North-East Hills and Brahmaputra by
+{{< var growth.ne_abs >}} ({{< var growth.ne_pct >}} %). The Sundarbans has
+no value. A percent uses only the reserves with an estimate above 0 in
+their first round.
+
 Read a change with care: an estimate is not a count, and the method and the
 survey effort changed between the rounds.
-
-::: {.callout-note appearance="simple"}
-**Draft (chat)** — the headings of the figure and table sections (hd1 of
-task 21.1), and the link texts of the figure files. The author's edit is in
-task 21.3.
-:::
 
 ## The change in the tiger estimate of each reserve
 
 ```{=html}
-<iframe src="widgets/fig_01_growth_ranking.html" aria-describedby="desc-fig_01_growth_ranking" title="Interactive chart: the change in the tiger estimate of each reserve, ranked by landscape complex" loading="lazy" style="border:0;width:100%;max-width:640px;aspect-ratio:0.49;"></iframe>
+<iframe src="widgets/fig_01_growth_ranking.html" aria-describedby="desc-fig_01_growth_ranking" title="Change in the tiger estimate of each reserve, ranked by landscape complex" loading="lazy" style="border:0;width:100%;max-width:640px;aspect-ratio:0.49;"></iframe>
 ```
-
-::: {.callout-note appearance="simple"}
-**Draft (chat)** — the caption and the description of the two figures of this page. The author's edit is in Week 21.
-:::
 
 **Caption.** The change in the within-reserve tiger estimate (NTCA and WII;
 SECR), in percent, from the first census round of each reserve to 2022,
@@ -43,11 +39,11 @@ ranked in panels by landscape complex. {{< var fig01.n_ranked >}} of
 {{< var fig01.n_reserves >}} reserves have a bar.
 
 - **No bar.** {{< var fig01.n_not_ranked >}} reserves have no value: one
-  census round only, no estimate in 2022, or a baseline of 0 (Decision 9).
+  census round only, no estimate in 2022, or a baseline of 0.
   The title of each panel gives their number. A landscape complex with no
   ranked reserve has no panel; its reserves with no value:
   {{< var fig01.no_panel >}}.
-- **Use the chart.** Put the pointer on a bar, or tap it, for the values of
+- **How to use the chart.** Put the pointer on a bar, or tap it, for the values of
   the table "the growth of each reserve" below.
 - **Read with care.** The census figures are estimates. A change partly
   shows the survey effort and the method, not the distribution alone; read
@@ -56,7 +52,7 @@ ranked in panels by landscape complex. {{< var fig01.n_ranked >}} of
   All India Tiger Estimation 2014, 2018 and 2022.
 
 ::: {#desc-fig_01_growth_ranking}
-**Description.** An interactive bar chart of the tiger reserves of India, in panels by landscape complex. The length of each bar is the change in the within-reserve tiger estimate, in percent, from the first census round of the reserve to 2022; the colour shows growth, no change or decline. A label with the values of the reserve shows when the pointer is on a bar or after a tap.
+**Description.** An interactive bar chart of the tiger reserves of India, in panels by landscape complex. The length of each bar is the change in the within-reserve tiger estimate, in percent, from the first census round of the reserve to 2022; the color shows growth, no change or decline. A label with the values of the reserve shows when the pointer is on a bar or after a tap.
 :::
 
 [Static version (PNG): `fig_01_growth_ranking.png`](figures/fig_01_growth_ranking.png)
@@ -64,30 +60,28 @@ ranked in panels by landscape complex. {{< var fig01.n_ranked >}} of
 ## The tiger estimate of each reserve in each census round
 
 ```{=html}
-<iframe class="tn-map" src="widgets/fig_02_growth_animation.html" aria-describedby="desc-fig_02_growth_animation" title="Interactive map: the tiger estimate of each reserve in 2014, 2018 and 2022" loading="lazy"></iframe>
+<iframe class="tn-map" src="widgets/fig_02_growth_animation.html" aria-describedby="desc-fig_02_growth_animation" title="Tiger estimate of each reserve in 2014, 2018 and 2022" loading="lazy"></iframe>
 ```
 
 **Caption.** The within-reserve tiger estimate of each tiger reserve in
 each census round. The buttons of the map select the round; 2022 shows
-first.
+by default.
 
-- **Colours.** The classes are the same in each round. Grey: no estimate in
-  that round (Decision 7). The lightest class is a real estimate of 0
-  (Decision 9).
+- **Colors.** The classes are the same in each round. Gray: no estimate in
+  that round. The lightest class is a real estimate of 0.
 - **Totals.** {{< var fig02.total_2014 >}} tigers in
   {{< var fig02.n_2014 >}} reserves (2014), {{< var fig02.total_2018 >}}
   in {{< var fig02.n_2018 >}} reserves (2018) and
   {{< var fig02.total_2022 >}} in {{< var fig02.n_2022 >}} reserves
   (2022). The set of reserves is not the same in each round.
-- **Outlines.** The core protected-area polygons of the NTCA DSS
-  (Decision 4), not the notified reserve area. Reserves with no polygon,
+- **Outlines.** The core protected-area polygons of the NTCA DSS, not the notified reserve area. Reserves with no polygon,
   not drawn ({{< var fig02.n_not_drawn >}}): {{< var fig02.not_drawn >}}.
 - **Read with care.** As for the chart above.
 - **Sources.** NTCA and WII, All India Tiger Estimation 2014, 2018 and
   2022; NTCA DSS (2022); Natural Earth; basemap © Esri.
 
 ::: {#desc-fig_02_growth_animation}
-**Description.** An interactive map of India with the outlines of the tiger reserves on a grey basemap. Buttons select the census round: 2014, 2018 or 2022. The colour of each reserve is its within-reserve tiger estimate in that round, in six fixed classes; grey is no estimate. The legend gives the title of the map and the classes. A label with the name, the state, the round, the estimate and the class shows when the pointer is on a reserve or after a tap.
+**Description.** An interactive map of India with the outlines of the tiger reserves on a gray basemap. Buttons select the census round: 2014, 2018 or 2022. The color of each reserve is its within-reserve tiger estimate in that round, in six fixed classes; gray is no estimate. The legend gives the title of the map and the classes. A label with the name, the state, the round, the estimate and the class shows when the pointer is on a reserve or after a tap.
 :::
 
 [Animated version (GIF): `fig_02_growth_animation.gif`](figures/fig_02_growth_animation.gif)

@@ -1,4 +1,4 @@
-### Papers, reports, books and pages of organisations
+### Papers, reports, books and pages of organizations
 
 - Anselin, L. (2023). *An Introduction to Spatial Data Science with GeoDa* (online book, volume 1), §16.5 "Significance and interpretation". <https://lanselin.github.io/introbook_vol1/sigandinterpretation.html>
 - Anselin, L., & Li, X. (2019). Operational local join count statistics for cluster detection. *Journal of Geographical Systems*, 21(2), 189–210. <https://doi.org/10.1007/s10109-019-00299-x> · <https://pmc.ncbi.nlm.nih.gov/articles/PMC6546301>
@@ -102,7 +102,7 @@
 - Washington Wildlife Habitat Connectivity Working Group (WHCWG). (2010). *Washington Connected Landscapes Project: Statewide Analysis*, Appendix D. Washington Departments of Fish and Wildlife and Transportation, Olympia, WA. <https://waconnected.org/>
 - Washington Wildlife Habitat Connectivity Working Group (WHCWG). (2013). *Columbia Plateau Ecoregion Connectivity Analysis Addendum: Habitat Connectivity Centrality, Pinch-Points, and Barriers/Restoration Analyses*. Chapter 1, Addendum overview (prepared by Schuett-Hames, J., Robb, L., & McRae, B.H.). Washington Departments of Fish and Wildlife and Transportation, Olympia, WA. <https://waconnected.org/wp-content/uploads/2013/04/PHASE-II_CHAPTER-1_April_18_Final-for-Posting.pdf>
 - Wikramanayake, E., Dinerstein, E., Seidensticker, J., et al. (2011). A landscape-based conservation strategy to double the wild tiger population. *Conservation Letters*, 4(3), 219–227. <https://doi.org/10.1111/j.1755-263X.2010.00162.x>
-- Wildlife Institute of India. *Management Effectiveness Evaluation of Tiger Reserves — reserve pages* (web portal, accessed 2026-10-04). Grey literature, government portal.
+- Wildlife Institute of India. *Management Effectiveness Evaluation of Tiger Reserves — reserve pages* (web portal, accessed 2026-10-04). Gray literature, government portal.
 - Wright, P.G.R., Bellamy, C., Hamilton, P.B., Schofield, H., Finch, D., & Mathews, F. (2021). Characterising the relationship between suitable habitat and gene flow for *Myotis bechsteinii* and *Eptesicus serotinus* in Britain. *Landscape Ecology*, 36(12), 3419–3428. <https://doi.org/10.1007/s10980-021-01317-4>
 - WWF-India. (2014). *Monitoring of tiger and associated species — Kosi river corridor, Uttarakhand, India*. Through India Environment Portal: <https://indiaenvironmentportal.org.in/reports-and-documents/monitoring-of-tiger-and-associated-species-kosi-river-corridor-uttarakhand-india>
 - Yadav, H., Jhala, Y.V., Qureshi, Q., Vattakaven, J., & Borah, J. (2014). *Tigers of the Transboundary Terai Arc Landscape: Status, distribution and movement in the Terai of India and Nepal*. National Tiger Conservation Authority, Government of India, and Department of National Parks and Wildlife Conservation, Government of Nepal. Global Tiger Forum. <https://digitalrepository.wii.gov.in/handle/123456789/1048>

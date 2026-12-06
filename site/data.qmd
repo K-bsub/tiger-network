@@ -6,20 +6,14 @@ title: "Data & References"
 scripts/11_build_site.R. Tables and lists: the files in tables/, written by
 the same script. Do not edit them by hand. -->
 
-::: {.callout-note appearance="simple"}
-**Draft (chat)** — the text of this page (task 21.2), for the author's
-edit.
-:::
-
 Each number on this site comes from a table in the repository. This page
-lists the data sources and their licences, each committed table, and the
+lists the data sources and their licenses, each committed table, and the
 references that the analysis used.
 
 ## Data sources
 
-::: {.callout-note appearance="simple"}
-**Draft (chat)** — from `docs/data-sources.md`. The author's edit is in Week 21.
-:::
+This list is a short form of
+[`docs/data-sources.md`](https://github.com/K-bsub/tiger-network/blob/main/docs/data-sources.md).
 
 - **Tiger population.** National Tiger Conservation Authority and Wildlife
   Institute of India, All India Tiger Estimation reports, 2006–2022
@@ -32,11 +26,11 @@ references that the analysis used.
   reserve.
 - **Reserve area.** The NTCA-notified core and buffer total of each reserve.
 - **Tiger records.** GBIF.org (2026-09-07), GBIF Occurrence Download,
-  <https://doi.org/10.15468/dl.npxmxx>. CC BY-NC 4.0, the licence of the
+  <https://doi.org/10.15468/dl.npxmxx>. CC BY-NC 4.0, the license of the
   download.
 - **Mammal records (the background).** GBIF.org (2026-09-07), GBIF
   Occurrence Download, <https://doi.org/10.15468/dl.2d523e>. CC BY-NC 4.0,
-  the licence of the download.
+  the license of the download.
 - **Land cover.** ESA WorldCover 2021 v200,
   <https://doi.org/10.5281/zenodo.7254221>. CC BY 4.0.
 - **Human pressure.** Global Human Modification 2022, v3 (Theobald et al.
@@ -64,11 +58,6 @@ references that the analysis used.
 {{< include tables/_links_tables.md >}}
 
 ## References
-
-::: {.callout-note appearance="simple"}
-**Draft (chat)** — this text and the labels of the groups (rl2, rg1, rf1 of
-task 21.5). The author's edit is in Week 21.
-:::
 
 The list holds the {{< var refs.n_listed >}} works of
 [`docs/references.md`](https://github.com/K-bsub/tiger-network/blob/main/docs/references.md)
