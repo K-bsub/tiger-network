@@ -35,7 +35,11 @@ the PNG files), dr2, dd1, and all US spellings on the site; the full run
 passes (STEP 18.2 80 of 80); tasks 21.2–21.4 done, pushed (`cdee491`,
 `6749599`, `4495eb6`). Task 21.7 (2026-12-05 (4)): the accessibility check
 and the QC; sk1, ft1, hv1, kb2 and fv1 (a skip link, the keyboard text, the
-focus outline of the maps); next: the run and the author's keyboard check.**
+focus outline of the maps); the run passes (STEP 20.4 201 of 201, STEP 18.2
+80 of 80), pushed (`bd7ba0d`, `f6937f9`, `89652fc`); the author's keyboard
+check: "Everything works as expected". Task 21.7 done. Task 21.8
+(2026-12-05 (5)): the docs close of Week 21 and the Week-22 plan. **Week 21
+complete** (tasks 21.1–21.8; the commit of the docs is task 21.9).**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -6298,6 +6302,24 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 
 *(Records as-built changes to data, code, or scope during execution.)*
 
+### 2026-12-05 (5) — Week 21, task 21.8: the docs close of Week 21 and the Week-22 plan
+
+- **No Decision, no code, no data layer and no table changed.** Changed:
+  `docs/methodology.md`, `docs/handoff.md` (the current state, the Week-22
+  entry point, the weekly log of Week 21, a note under "Open items
+  (carried)"), `docs/project-plan.md` (tasks 21.7 and 21.8 ticked; the
+  Week-22 plan; the progress table), `README.md` (the status and the row of
+  the story site).
+- **The Week-22 plan** is a draft of the chat: it makes no Decision. The
+  process choices come first (task 22.1): the form and the place of the
+  final report, the close of the decision log, the list of the future work,
+  the README, a license for the repository (the repository has no license
+  file now), and a check from a clean clone. Then `SITE_QA_FINAL` = `TRUE`
+  (dn1) with the full run, the final report, the close of the decision log,
+  the README, the last deploy, the docs close and the commit.
+- **Next:** task 21.9, the commit of these docs by the author (no file of
+  `site/` changes, so no deploy); then Week 22, task 22.1.
+
 ### 2026-12-05 (4) — Week 21, task 21.7: the accessibility check and the QC; sk1, ft1, hv1, kb2, fv1
 
 - **No Decision, no rule of a Decision, no data layer and no table changed;
@@ -6375,12 +6397,20 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   after a Tab; the first Tab shows "Skip to the content", Enter goes to the
   content, and the next Tab is in the content. Not tested by the chat: the
   render, the full STEP 18.2 and the map files.
-- **Next (the author):** the run (scripts/11, scripts/12, `quarto render
-  site`, scripts/11; the map files of `fig_02`–`fig_08` are written again);
-  the commits; after the deploy, the author's check of one map page with the
-  keyboard (the skip link, the outline of the map, the arrow keys, + and −,
-  the check boxes, the button "Legend"). Then task 21.7 is done, and tasks
-  21.8 and 21.9.
+- **The run (the author, 2026-12-05):** scripts/11 (STEP 18.2 not run: 3
+  files newer than the render, as expected), scripts/12, `quarto render
+  site`, scripts/11. STEP 19.1: the MAP_* settings 16 of 16; `fig_01` the
+  same; `fig_02` written again (4,027,556 bytes). STEPs 20.1–20.3: the map
+  files of `fig_03`–`fig_08` written again (286 bytes more each: the style
+  rule). STEP 19.2 57 of 57; STEP 20.4 201 of 201; `tbl_21` 258 of 258. STEP
+  18.2 80 of 80 (check l: MD5 8 of 8; check o: 0 and 0 on each page);
+  `_site/` 42,336,574 bytes.
+- **The commits (the author, 2026-12-05):** `bd7ba0d` (`analysis:`),
+  `f6937f9` (`site:`), `89652fc` (`docs:`), pushed. The chat's read of the
+  deployed Connectivity page: the link "Skip to the content" is the first
+  element of the page, and the map page holds the style rule of fv1.
+- **The author's keyboard check after the deploy (2026-12-05): "Everything
+  works as expected."** Task 21.7 is done.
 
 ### 2026-12-05 (3) — Week 21, tasks 21.2–21.4: the author's texts on the pages; the notes deleted; the A8 keys; f1, s3, sp3, dr2, dd1; the US spelling
 

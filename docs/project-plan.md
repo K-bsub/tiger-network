@@ -2027,8 +2027,8 @@ decides in task 21.1 which items stay in Week 21 and which move to Week 22
 | 21.4 ✅ | The author's edit of the texts in the map files (titles, legend lines, labels, hover labels; `R/00_config.R`); the maps written again (STEPs 19.1–20.3) and checked (STEP 20.4, check l of STEP 18.2) | The maps render; STEP 20.4 and STEP 18.2 pass *(2026-12-05: hl2 — readable hover labels from `MAP_HOVER_LABELS` (drafts); `MAP_MIN_ZOOM` 3.5 (nw1 (ii)); the draft texts in `docs/week21-text-drafts.md`; the full run of 2026-12-05 passes with the labels and the zoom (STEP 20.4 201 of 201, `tbl_21` 258 of 258, STEP 18.2 79 of 79); 2026-12-05 (2): the map texts of part C in `R/00_config.R`; the draft texts on the pages (tasks 21.2, 21.3) for the author's edit after publishing; the run passes and is pushed (`edd4ff8`); the author's edit of the texts is next; 2026-12-05 (3): s3, the US spelling "modeled" in the map texts (`MAP_LABEL_MODELLED` and seven settings); sp3: also the PNG files of scripts/07, 09 and 10 and `tbl_03_notes.md`; then the US spelling in all published texts (six PNG files); done 2026-12-05: the runs of scripts/07, 09 and 10 and the full map run pass, STEP 20.4 201 of 201, `tbl_21` 258 of 258)* | 30–60 min |
 | 21.5 ✅ | The Limitations (hs1, R13, P4a, the zoom, the labels of the values); the table of the Decisions (Methods); the data sources and the reference list (Data & References; only entries verified in `references.md`; the list "References still to verify" of `handoff.md`) | Each cited entry is verified; the render passes *(2026-12-01: in progress — pd1, uv1, rf1, rg1, li1; the policy sentence deleted (pd1); the reference check, batches 1–11 (all 29 sections of `references.md`, complete 2026-12-03): 213 entries verified, 24 of them corrected, 1 not verified (after rc1); rc1 (2026-12-02): a Crossref check of the DOIs at the end, a script that the author runs; cr1 (2026-12-03): `scripts/check_dois.R`; rc1 done 2026-12-03: 87 of 89 DOIs resolve, two figure corrections, no retraction; lm1 and rl2 (2026-12-04): the Limitations section (16 items), rows 28 and 29 of the Methods table, the data-source lines and the reference list built by STEP 18.1 from the tags of `references.md` are written; done 2026-12-04: the author's run, STEP 18.1 205 works, STEP 18.2 79 of 79; `0297ca0`, `4e33b1b`, `69865d7`, pushed)* | 60–90 min |
 | 21.6 ✅ | The narrow screen (the items chosen in task 21.1): for example a legend that folds on a narrow map, the frame of `fig_02` at 320 px, the long names in code font | The chosen items done; the author's look on a phone; QA passes *(2026-12-04: the site part written with task 21.5 (or2) — tc2 and nw1 (i) in `_quarto.yml`, the headings of hd1, dn1 (check o of STEP 18.2) and the mark of the Story line; the run passed (STEP 18.2 79 of 79) and is pushed (`69865d7`); open: nw1 (ii) in the full run of task 21.4 and the author's look on a phone; 2026-12-05: dc1 and tb1, the layout of the text column after the author's look at the deployed pages; 2026-12-05 (2), after the look on a phone: nw1 (iii) — a legend button, the legend hidden at the load in a frame narrower than 600 px; a narrow frame of 560 px; the `fig_02` legend 300 px; ft1, the chart text; opaque cells; done 2026-12-05: the full run passes (STEP 18.2 79 of 79), pushed (`edd4ff8`), and the author's look on a phone and a wide screen: "Yes, looks good now")* | 30–90 min |
-| 21.7 | The accessibility pass and the QC: the frame titles and descriptions, the headings, the link texts, the colour contrast of the text; a look with the keyboard only; a browser check of each page at a wide and a narrow width | The pass recorded; QA passes *(2026-12-05: the chat's checks of the rendered pages and with the keyboard only (kb2) are recorded; sk1 (a skip link), ft1, hv1 (the keyboard text), fv1 (the focus outline of the maps) written; next: the run and the author's keyboard check after the deploy)* | 30–45 min |
-| 21.8 | Docs; the Week-22 plan | Docs match as-built | 30 min |
+| 21.7 ✅ | The accessibility pass and the QC: the frame titles and descriptions, the headings, the link texts, the colour contrast of the text; a look with the keyboard only; a browser check of each page at a wide and a narrow width | The pass recorded; QA passes *(2026-12-05: the chat's checks of the rendered pages and with the keyboard only (kb2) are recorded; sk1 (a skip link), ft1, hv1 (the keyboard text), fv1 (the focus outline of the maps) written; done 2026-12-05: the run passes (STEP 20.4 201 of 201, STEP 18.2 80 of 80), pushed (`bd7ba0d`, `f6937f9`, `89652fc`); the author's keyboard check: "Everything works as expected")* | 30–45 min |
+| 21.8 ✅ | Docs; the Week-22 plan | Docs match as-built *(done 2026-12-05: the docs close of Week 21, the README and the Week-22 plan below; the commit is task 21.9)* | 30 min |
 | 21.9 | Commit (`analysis:`, `site:` and `docs:` separate). A push that changes `site/**` deploys the site | Committed and pushed; `git status --short` shows nothing under `data/` staged | 10 min |
 
 *(2026-12-01, task 21.1: or2 — the order of the work is task 21.5 and
@@ -2079,6 +2079,79 @@ descriptions and the map texts edited (no "Placeholder" and no "Draft
 Limitations; the reference list of verified entries; the narrow-screen
 items done or moved; the QA passed; docs updated; the Week-22 plan
 written; Week 21 ticked.
+
+*(2026-12-05: Week 21 complete — tasks 21.1–21.8 done; the commit of the
+docs of task 21.8 is task 21.9.)*
+
+### Week 22 — task breakdown
+
+*(Written 2026-12-05 at the Week-21 docs close (task 21.8). This is a draft
+plan. It makes no Decision. The process choices come first (task 22.1).)*
+
+Entry state (as of the Week-21 docs close, 2026-12-05; the commit of the
+docs of task 21.8 is task 21.9):
+
+- **Live:** the seven pages with the author's text, captions, descriptions
+  and map texts; no "Placeholder" or "Draft (chat)" note; the eight
+  interactive figures, each with a link to its PNG file; US spelling on the
+  site; a link "Skip to the content"; an outline on a map with the keyboard
+  focus; a legend button and a frame of 560 px on a narrow screen.
+- **Committed and pushed:** tasks 21.1–21.7 (the last commits `bd7ba0d`,
+  `f6937f9`, `89652fc`). `site/_variables.yml` holds 84 keys.
+- **QA:** STEP 20.4 201 of 201 (`tbl_21` 258 of 258); STEP 18.2 80 of 80
+  (`tbl_20`); the MAP_* settings 16 of 16; the self-test of STEP 18.1 26 of
+  26. `SITE_QA_FINAL` is `FALSE`: check o counts the notes but does not fail
+  (dn1).
+- **Sizes:** the map files of a page: Growth 4.24 MB, Connectivity 4.64 MB,
+  Habitat 19.93 MB, Check 10.87 MB; `_site/` 42.3 MB.
+- **Open:** the final report; the close of the decision log; the README is a
+  long record of each week, not a page for a new reader; the repository has
+  no license file; one entry of `references.md` is "not verified" (it is not
+  on the site); the open items of `handoff.md` (for example the 2 of the 13
+  cells with no current whose cause was not checked).
+
+**Size.** The tasks below add up to about 4–6 hours (estimates, not
+measured), more than the 3–4 hours of the Stage-4 table. The author decides
+in task 22.1 what stays in Week 22.
+
+| # | Task | Done when | Est. |
+|---|---|---|---|
+| 22.1 | Process choices (not numbered): the form and the place of the final report (a doc in `docs/`, a page of the site, or both) and its reader; what "the decision log closed" means (for example a status for each of Decisions 1–29, the long change log moved to the archive, no pending item); the place of the list of the future work (Phase 2); the form of the README (a short page for a new reader, with the long record moved to the docs); a license for the code and the text (none now; the data keep their own licenses); a check from a clean clone (yes or no, and what it runs: the data under `data/` are not in the repository) | The author's answers recorded | 20–30 min |
+| 22.2 | `SITE_QA_FINAL` = `TRUE` (dn1) and the full run (scripts/11, scripts/12, the render, scripts/11) | STEP 18.2 passes with check o as a failing check | 15 min |
+| 22.3 | The final report, in the form of task 22.1: the question, the data, the three tracks and the check of Week 17, the results with their numbers, the limitations, what the project does not show, the future work. The narrative is the author's; the chat drafts only what the author asks for | The author's text done; each number from a committed table | 60–90 min |
+| 22.4 | The close of the decision log (the rule of task 22.1) and the list of the future work | No pending item; each Decision has its status | 20–30 min |
+| 22.5 | The README (the form of task 22.1): the status, the link to the site, the order of the scripts, the structure of the repository, the licenses; the license file (if chosen) | The README matches as-built | 20–30 min |
+| 22.6 | The check from a clean clone (if chosen in task 22.1) | The result recorded | 30–60 min |
+| 22.7 | The last deploy; the author's look at each page, on a phone and on a wide screen; the milestone "Site published" ticked | The site live with the final QA | 15–30 min |
+| 22.8 | The docs close: `methodology.md`, `handoff.md`, `project-plan.md`; the project closed | Docs match as-built | 30 min |
+| 22.9 | Commit (`analysis:`, `site:` and `docs:` separate). A push that changes `site/**` deploys the site | Committed and pushed; `git status --short` shows nothing under `data/` staged | 10 min |
+
+**Week 22 pitfalls:**
+- **`SITE_QA_FINAL` = `TRUE` makes check o fail** on any "Placeholder" or
+  "Draft (chat)" note. A new draft of the chat on a page must not carry that
+  label after the switch.
+- **The labels stay with the text** (`docs/sensitive-data-policy.md`;
+  Decisions 20, 25–29), also in the final report: the paths, the pinch
+  points and the current are modeled, not observed; relative suitability,
+  not a probability of presence; the presences are obscured records; the
+  effort caveat. The tiger Gi\* is never published in any form; a pinch
+  point is given as its 10 km cell.
+- **Numbers from tables:** a number of the final report comes from a
+  committed table (on a page of the site: a `{{< var >}}` key; in a doc: the
+  table and its column named).
+- **A push deploys** (Decision 28 d1): STEP 20.4 and STEP 18.2 pass before
+  each commit that changes `site/**`.
+- **Phase-1 docs are not an input.** The final report is of this project
+  only.
+- **Numbers.** Decision 30 is the next Decision number; `tbl_22` and
+  `fig_09` are the next free numbers.
+
+**Decisions due this week:** none planned. A change of what the site
+publishes needs its own Decision first.
+
+**Exit state:** the final QA passed (`SITE_QA_FINAL` = `TRUE`); the site
+live; the final report; the decision log closed; the README for a new
+reader; docs closed; Week 22 ticked; the milestone "Site published" ✅.
 
 ---
 
@@ -2132,4 +2205,4 @@ deliverable exists.
 | 13–16 | Suitability track | ✅ Complete (2026-11-07) — Week 13 complete (Decisions 21–22; outcome `no_1km_model`; committed 2026-10-18). **Week 14 complete (2026-10-25)** — Decision 23, a model at the 0.2° grain on the obscured set; `scripts/09`; the count: `planned_model` (104 presence cells, 1,486 background cells); Decision 24 (the model settings); the fit: `lq`, multiplier 1, mean test Boyce 0.668 over 5 spatial folds; QA 133 of 133; the commit by the author (task 14.8). **Week 15:** tasks 15.1–15.2 done (2026-10-31) — Decision 25 (the prediction and its published form; point 9 added in task 15.2) and the process choices; task 15.3 done (2026-11-01) — the prediction; the gate open; task 15.4 done (2026-11-01) — the reserve check: r1 "agrees"; task 15.5 done (2026-11-01) — QA 84 of 84. **Week 15 complete (2026-11-01)**; the commit (task 15.7) by the author. **Week 15 committed** (`7ae300a`). **Week 16:** task 16.1 done (2026-11-07) — Decision 26 (the Gi* settings). Task 16.2 done (2026-11-07) — the process choices and Amendment 1 of Decision 26. Task 16.3 done (2026-11-07) — STEP 16.1, the four Gi\*. Task 16.4 done (2026-11-07) — STEP 16.2, the figures `fig_04`, `fig_05` and `fig_06`. Task 16.5 done (2026-11-07) — STEP 16.3, QA 113 of 113. Task 16.6 done (2026-11-07) — the docs of the Stage-3 close. **Week 16 complete** |
 | 17 | SDM-based resistance + circuit-theory check (Decision 27; added 2026-11-07) | ✅ Complete (2026-11-15) — Decision 27, the process choices, STEPs 17.1–17.5 (point 7: "differs"; the variant "sensitive"; point 8: "differs"; QA 196 of 196 and 62 of 62), the docs close and the Week-18 plan (task 17.7); the author committed each task; the commit of task 17.7 is task 17.8 *(done 2026-11-15: `0ee2243`, pushed)* |
 | 18 | Open items + site skeleton (Decision 28) | ✅ Complete (2026-11-21) — the four open items closed (a1, b1, c3, d1); Decision 28; `scripts/11_build_site.R`; the seven pages; QA 45 of 45; deployed (`c908447`); the docs commit is task 18.8 *(done 2026-11-21: `3bac6f1`)* |
-| 19–22 | Interactive figures, narrative, publish *(W19a, 2026-11-21; was Weeks 19–21)* | In progress — tasks 19.1–19.5 done (2026-11-26 to 2026-11-27): Decision 29 (the published layers); the process choices of the maps and the chart; the interactive `fig_01` and `fig_02` (STEP 19.1); their QA (STEP 19.2, 52 of 52; STEP 18.2, 57 of 57); the docs and the Week-20 plan. Task 19.6 done (2026-11-27; `cf1bf3d`, `2717e71`; the deploy). Week 20: task 20.1 done (2026-11-28) — the process choices of the maps of `fig_03`–`fig_08`; task 20.2 done (2026-11-28) — the interactive `fig_03` and its QA (STEP 20.4, 48 of 48; STEP 18.2, 58 of 58); task 20.3 done (2026-11-29) — the interactive `fig_04`–`fig_06` and their QA (STEP 20.4, 132 of 132; STEP 18.2, 59 of 59); task 20.4 done (2026-11-29) — the interactive `fig_07` and `fig_08` and their QA (STEP 20.4, 196 of 196; STEP 18.2, 60 of 60); task 20.5 done (2026-11-29) — the checks across the map files (R13, the sizes, the frames; STEP 20.4, 201 of 201; STEP 18.2, 72 of 72); task 20.6 done (2026-11-29) — the layout in a wide window and the placeholder notes (STEP 18.2, 72 of 72); task 20.7 done (2026-11-29) — the docs and the Week-21 plan; task 20.8 done — the commit of the docs (`ebd5f24`). Week 21: task 21.1 done (2026-12-01) — the process choices before the text (or2, lp1, hd1, tc2, nw1, dn1, wk1); task 21.5 done (2026-12-04) — the reference check (batches 1–11, all 29 sections; rc1), lm1 and rl2 (the Limitations, rows 28–29, the data sources, the reference list of 205 works), with the site part of task 21.6 (STEP 18.2, 79 of 79; `0297ca0`, `4e33b1b`, `69865d7`, pushed) |
+| 19–22 | Interactive figures, narrative, publish *(W19a, 2026-11-21; was Weeks 19–21)* | In progress — tasks 19.1–19.5 done (2026-11-26 to 2026-11-27): Decision 29 (the published layers); the process choices of the maps and the chart; the interactive `fig_01` and `fig_02` (STEP 19.1); their QA (STEP 19.2, 52 of 52; STEP 18.2, 57 of 57); the docs and the Week-20 plan. Task 19.6 done (2026-11-27; `cf1bf3d`, `2717e71`; the deploy). Week 20: task 20.1 done (2026-11-28) — the process choices of the maps of `fig_03`–`fig_08`; task 20.2 done (2026-11-28) — the interactive `fig_03` and its QA (STEP 20.4, 48 of 48; STEP 18.2, 58 of 58); task 20.3 done (2026-11-29) — the interactive `fig_04`–`fig_06` and their QA (STEP 20.4, 132 of 132; STEP 18.2, 59 of 59); task 20.4 done (2026-11-29) — the interactive `fig_07` and `fig_08` and their QA (STEP 20.4, 196 of 196; STEP 18.2, 60 of 60); task 20.5 done (2026-11-29) — the checks across the map files (R13, the sizes, the frames; STEP 20.4, 201 of 201; STEP 18.2, 72 of 72); task 20.6 done (2026-11-29) — the layout in a wide window and the placeholder notes (STEP 18.2, 72 of 72); task 20.7 done (2026-11-29) — the docs and the Week-21 plan; task 20.8 done — the commit of the docs (`ebd5f24`). Week 21: task 21.1 done (2026-12-01) — the process choices before the text (or2, lp1, hd1, tc2, nw1, dn1, wk1); task 21.5 done (2026-12-04) — the reference check (batches 1–11, all 29 sections; rc1), lm1 and rl2 (the Limitations, rows 28–29, the data sources, the reference list of 205 works), with the site part of task 21.6 (STEP 18.2, 79 of 79; `0297ca0`, `4e33b1b`, `69865d7`, pushed); tasks 21.2–21.4 done (2026-12-05; the author's texts, A8, the US spelling; STEP 18.2 80 of 80; `cdee491`, `6749599`, `4495eb6`); task 21.6 done (2026-12-05; `edd4ff8`); task 21.7 done (2026-12-05; the accessibility check, the keyboard check; `bd7ba0d`, `f6937f9`, `89652fc`); task 21.8 done (2026-12-05; the docs close and the Week-22 plan). **Week 21 complete**; the commit of the docs is task 21.9 |

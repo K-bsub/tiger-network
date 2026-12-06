@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 21: tasks 21.1 and 21.5 done (task 21.5: the reference check, rc1, lm1 and rl2; STEP 18.2 79 of 79; `0297ca0`, `4e33b1b`, `69865d7`, pushed); the site part of task 21.6 done; 2026-12-05: dc1, tb1, hl2, `MAP_MIN_ZOOM` 3.5, the draft texts, the full run passes; then the look on a phone: the legend button, the chart text, opaque cells, the draft texts on the pages; pushed (`edd4ff8`); task 21.6 done; then the author's texts on the pages, the notes deleted, the A8 keys; f1, s3, sp3, dr2, dd1; the US spelling on the site; the full run passes (STEP 18.2 80 of 80); tasks 21.2–21.4 done, pushed (`cdee491`, `6749599`, `4495eb6`); task 21.7: the checks, sk1, ft1, hv1, kb2, fv1; next: the run and the author's keyboard check; Week 20 complete (task 20.8: `ebd5f24`)** · 2026-12-05
+## Current state  ·  **Week 21 complete (2026-12-01 to 2026-12-05): tasks 21.1–21.8 done — the author's text, captions and map texts on the pages; the Limitations and the reference list (205 works); the narrow screen; the accessibility check and the keyboard check; STEP 20.4 201 of 201, STEP 18.2 80 of 80; the last commits `bd7ba0d`, `f6937f9`, `89652fc`, pushed. Next: task 21.9 (the commit of the docs of task 21.8), then Week 22, task 22.1** · 2026-12-05
 
 ### Where the project is
 
@@ -277,10 +277,14 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     keyboard can do; the chat's check with the keyboard only. That check
     found no visible outline on a map with the keyboard focus; the author's
     answer "fv1": an outline (`MAP_FOCUS_OUTLINE`) from `map_fit_js()`.
-  - **Next:** the run (scripts/11, scripts/12, `quarto render site`,
-    scripts/11); the commits; the author's check of one map page with the
-    keyboard after the deploy; then tasks 21.8 and 21.9. `SITE_QA_FINAL` =
-    `TRUE` in Week 22 (dn1).
+  - The run of task 21.7 passes (STEP 20.4 201 of 201, STEP 18.2 80 of 80);
+    the commits `bd7ba0d`, `f6937f9`, `89652fc`, pushed. The author's
+    keyboard check after the deploy: "Everything works as expected." Task
+    21.7 is done. Task 21.8: the docs close of Week 21 and the Week-22 plan
+    (2026-12-05 (5)).
+  - **Next:** task 21.9 (the commit of the docs; no deploy); then Week 22,
+    task 22.1 (the process choices). `SITE_QA_FINAL` = `TRUE` in Week 22
+    (dn1).
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:
@@ -679,45 +683,33 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
   `scripts/00a` list follows the code; `sfdep`, `spatstat.*` and
   `predicts` are out of it.)*
 
-### Week-21 entry point
+### Week-22 entry point
 
-*(Written 2026-11-29 at the Week-20 docs close (task 20.7). Read the
-Week-21 plan in `project-plan.md` first. The Week-20 entry point is in git
+*(Written 2026-12-05 at the Week-21 docs close (task 21.8). Read the Week-22
+plan in `project-plan.md` first. The Week-21 entry point is in git
 history.)*
 
-- **Done: Week 20, tasks 20.1–20.7** (2026-11-28 to 2026-11-29). Task
-  20.8: the commit of the docs of task 20.7 and the push, by the author (no
-  file of `site/` changes, so no deploy). Nothing under `data/` may be
-  staged. *(2026-12-01: task 20.8 done — `ebd5f24`.)*
-- **Task 21.1 — the process choices before the text:** the order of the
-  work; the place of the Limitations; the headings of the figure sections;
-  the column of the Story page; the items of the narrow screen and their
-  week; a check that no "Placeholder" or "Draft (chat)" note is left. Then
-  21.2 (the text of the pages), 21.3 (the captions and the descriptions),
-  21.4 (the texts in the map files), 21.5 (the Limitations, Methods, Data &
-  References), 21.6 (the narrow screen), 21.7 (accessibility and QC), 21.8
-  (docs; the Week-22 plan), 21.9 (commit).
-  *(2026-12-01: task 21.1 done — or2, lp1, hd1, tc2, nw1, dn1, wk1. The
-  order of or2: task 21.5 and the site part of task 21.6, in one render;
-  tasks 21.2–21.4, with one full run of the maps; tasks 21.7–21.9. Next:
-  task 21.5.)*
-- **Read before Week 21:** the Week-21 plan and pitfalls in
-  `project-plan.md`; the change log of tasks 20.1–20.6; Decision 28
-  (points 3, 5 and 8) and Decision 29 (point 10 and its Limitations); the
-  "Published form" points of Decisions 20, 25, 26 and 27;
-  `docs/sensitive-data-policy.md` §3; "Results by stage" below (each number
-  in a page text is a key of `site/_variables.yml`); "References still to
-  verify" below.
-- **Files for the Week-21 chat:** the docs; `site/_quarto.yml`, the seven
-  pages and `site/_variables.yml`; `R/00_config.R` (the blocks `SITE_*`
-  and `MAP_*`: the texts of the map files), `R/00_functions_site.R` (the
-  functions `site_vars_*`), `scripts/11_build_site.R`,
-  `scripts/12_build_maps.R`; `docs/references.md`. No data file (rule d1).
-- **Run order:** for a page text only — source `scripts/11`, `quarto
-  render site` in the Terminal, source `scripts/11` again. For a text of a
-  map file — source `scripts/11`, source `scripts/12`, the render, source
-  `scripts/11` again. The QA needs an R session that uses UTF-8.
-
+- **Done: Week 21, tasks 21.1–21.8** (2026-12-01 to 2026-12-05). Task 21.9:
+  the commit of the docs of task 21.8 and the push, by the author (no file
+  of `site/` changes, so no deploy). Nothing under `data/` may be staged.
+- **Task 22.1 — the process choices:** the form and the place of the final
+  report; the close of the decision log; the list of the future work; the
+  form of the README; a license for the repository; a check from a clean
+  clone. Then 22.2 (`SITE_QA_FINAL` = `TRUE` and the full run), 22.3 (the
+  final report), 22.4 (the decision log), 22.5 (the README), 22.6 (the clean
+  clone, if chosen), 22.7 (the last deploy and the author's look), 22.8 (the
+  docs close), 22.9 (commit).
+- **Read before Week 22:** the Week-22 plan and pitfalls in
+  `project-plan.md`; "Results by stage" below (the numbers of the write-up);
+  the Decisions 1–29 and "Decisions pending" in `methodology.md`;
+  `docs/sensitive-data-policy.md` §3; "Open items (carried)" below.
+- **Files for the Week-22 chat:** the docs and `README.md`; `R/00_config.R`
+  (`SITE_QA_FINAL`); the committed tables of `outputs/tables/` for the
+  numbers of the report; the seven pages. No data file (rule d1).
+- **Run order:** a page text only — source `scripts/11`, `quarto render
+  site` in the Terminal, source `scripts/11` again. A text of a map file —
+  source `scripts/11`, source `scripts/12`, the render, source `scripts/11`
+  again. The QA needs an R session that uses UTF-8.
 ### Results by stage (a record for the write-up of Weeks 17–21)
 
 - **Stage 1 — Growth (Weeks 3–7).** Within-reserve totals 1,586 (2014),
@@ -868,6 +860,11 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
   author's edit is in Week 21. The CSS rule of the frames is now in
   `_quarto.yml` (fh1). The chat cannot see the basemap: the author checks
   the map of `fig_03` on the project machine.)*
+  *(2026-12-05, Week 21: done — the author's text, captions,
+  descriptions and map texts are on the pages; no "Placeholder" or "Draft
+  (chat)" note is left (check o of STEP 18.2); the narrow screen (task
+  21.6); the accessibility check (task 21.7). Open for Week 22:
+  `SITE_QA_FINAL` = `TRUE` (dn1).)*
   *(2026-11-29, task 20.3: the Habitat page holds the interactive
   `fig_04`, `fig_05` and `fig_06` with draft captions, descriptions,
   titles, legend lines (the two effort caveats, the line of the obscured
@@ -1486,6 +1483,40 @@ of closed one-time work are in git history.)*
 *(Weeks 0–13: git history, and the change log of `methodology.md` with its
 archive.)*
 
+### Week 21 — the author's text, the Limitations, the reference list, the narrow screen and the accessibility check · 2026-12-01 to 2026-12-05
+- Entry state: Week 20 complete and pushed (`ebd5f24`).
+- Did: task 21.1 the process choices; task 21.5 the reference check (batches
+  1–11, all 29 sections; rc1), the Limitations (lm1), the reference list
+  (rl2); task 21.6 the narrow screen (tc2, nw1 (i)–(iii), dc1, tb1, the
+  legend button, ft1, opaque cells); tasks 21.2–21.4 the author's texts on
+  the pages, the A8 keys (`site_vars_text()`), the US spelling on the site
+  (also in the PNG files: scripts/07, 09 and 10 run again, the same
+  results); task 21.7 the accessibility check, the keyboard check, the skip
+  link and the focus outline of the maps; task 21.8 the docs and the Week-22
+  plan.
+- Decisions made: none. Choices: task 21.1 or2, lp1, hd1, tc2, nw1, dn1,
+  wk1; task 21.5 pd1, uv1, rf1, rg1, li1, rc1, lm1, rl2; task 21.6 dc1, tb1,
+  hl2, the legend button and ft1; tasks 21.2–21.4 the author's texts, A8
+  (keep all), f1, s3, sp3, dr2, dd1, all US spellings; task 21.7 sk1, ft1,
+  hv1, kb2, fv1.
+- Outputs: `site_vars_text()` and `site_vars_refs()` and the reference list
+  in `R/00_functions_site.R`, the checks n and o of STEP 18.2; the hover
+  labels, the legend button, the focus outline and the chart text in
+  `R/00_functions_map.R`; the `SITE_*` and `MAP_*` settings of Week 21 in
+  `R/00_config.R`; the published texts of scripts/07, 09 and 10; the seven
+  pages; `site/_quarto.yml` (the text width, the narrow frame, the skip
+  link); `site/_variables.yml` (84 keys); `tbl_20_site_qa.csv` (80 rows);
+  `tbl_21_map_qa.csv` (258 rows); the six PNG files of `fig_03`–`fig_08`;
+  `tbl_03_notes.md`. Commits by the author: `0297ca0`, `4e33b1b`, `69865d7`;
+  `b19d232` and the commits of 2026-12-05 to `2b419a0`; `cdee491`,
+  `6749599`, `4495eb6`; `bd7ba0d`, `f6937f9`, `89652fc`. The commit of the
+  docs of task 21.8 is task 21.9.
+- Errors of the chat: the literal minimum zoom in two made-up maps of STEP
+  19.2; the tc2 rule for paragraphs and list items only (dc1, tb1); the
+  count of the notes (22, then 23); s3 offered without the PNG files and the
+  note file (sp3).
+- Carried forward / next session: task 21.9 (the commit of the docs); then
+  Week 22, task 22.1.
 ### Week 20 — the interactive maps of `fig_03`–`fig_08`, their QA and the layout · 2026-11-28 to 2026-11-29
 - Entry state: Week 19 complete and pushed (`cf1bf3d`, `2717e71`).
 - Did: task 20.1 the process choices of the maps; task 20.2 `fig_03`
