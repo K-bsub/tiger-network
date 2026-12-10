@@ -197,7 +197,7 @@ The full list is the section "Limitations" of the Methods page and of
 
 | Criterion (`docs/proposal.md`, section 7) | Status |
 |---|---|
-| Analysis fully reproducible from a clean clone | In part. The site part runs from a clean clone on GitHub (`check-site.yml`, 2026-12-07). scripts/07, 09 and 10 gave the same tables in a second run (2026-12-05). A full run from a clean clone, with the downloads of `scripts/01`, was not done |
+| Analysis fully reproducible from a clean clone | In part. The site part runs from a clean clone on GitHub (`check-site.yml`, 2026-12-09). scripts/07, 09 and 10 gave the same tables in a second run (2026-12-05). A full run from a clean clone, with the downloads of `scripts/01`, was not done |
 | All three tracks completed at a level the data supports | Yes; the habitat model at 0.2°, not at 1 km (Decision 21) |
 | Growth covers all reserves with reserve-level data | Yes: the 53 reserves with an estimate (`tbl_01_reserve_growth`) |
 | Every published map states its effort caveat | Yes for the maps from records: the legends of `fig_04`–`fig_08` hold the effort caveat, and `fig_02` the census caveat (checked by STEP 20.4, `tbl_21_map_qa`). `fig_03` uses no records |

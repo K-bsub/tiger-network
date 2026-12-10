@@ -42,11 +42,14 @@ check: "Everything works as expected". Task 21.7 done. Task 21.8
 complete (tasks 21.1–21.8; the commit of the docs of task 21.8: `76299a2`).
 Week 22 (2026-12-05 (6)): task 22.1 — fr1, dl1, fw1, rd1, lc2, le1, ci1;
 task 22.2 — `SITE_QA_FINAL` = `TRUE`; pushed (`b9aea77`, `0e253e8`,
-`43f3583`). 2026-12-07: the Action passes (task 22.6); task 22.3, the draft
-of `docs/final-report.md`. 2026-12-08: task 22.3 done (the author's edit);
-the link from the Story page; task 22.4 done (dl1; the author checks the
-status table); task 22.5, the drafts of the README and the license files;
-next: the author's check, the run and the commits, then tasks 22.7–22.9.**
+`43f3583`). 2026-12-07: task 22.3, the draft of `docs/final-report.md`.
+2026-12-08: task 22.3 done (the author's edit); the link from the Story
+page; task 22.4 done (dl1; the author checks the status table); task 22.5,
+the drafts of the README and the license files. 2026-12-09: the run passes
+(STEP 18.2 80 of 80); `35a4431`, `caad767`, `1a7c586`, pushed and deployed;
+pt1 (the drawn texts of the PNG files stay); a correction: the Action
+`check-site.yml` had not run on GitHub; cs1: `83759f0` adds it, and its run
+passes (task 22.6 done); next: tasks 22.7–22.9.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -6348,6 +6351,88 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 
 *(Records as-built changes to data, code, or scope during execution.)*
 
+### 2026-12-09 (2) — Week 22, task 22.6: cs1; the Action `check-site.yml` passes
+
+- **No Decision, no rule, no data layer and no table changed; no run on the
+  project machine.** New: `.github/workflows/check-site.yml` (`83759f0`,
+  the author). Changed: the docs, and one date in `docs/final-report.md`.
+- **cs1 (the author, 2026-12-09: "I chose cs1 and the check ran! It is
+  green.").** The commit `83759f0` (`site:`) adds the draft of 2026-12-05
+  as `.github/workflows/check-site.yml`, unchanged (the MD5 of the draft,
+  `02c8b13d…`), pushed. No deploy: `publish.yml` runs only for `site/**`
+  and for itself.
+- **The run (the chat's read of the public API, 2026-12-09, by the gotcha
+  of 2026-12-09):** run 48472154044 of "Check the site build from a clean
+  clone", `workflow_dispatch` on `main` at `83759f0`, `ubuntu-24.04`,
+  2026-12-10 04:28:02 to 04:30:38 UTC; the conclusion `success`. Each of
+  the 11 steps passes: Quarto 1.10.18; R of `renv.lock`; the system
+  libraries; the restore of the packages of `renv.lock` (50 s); STEP 18.1
+  from the committed tables; no file of `site/` changes; the render; STEP
+  18.2 (with the grep for "STEP 18.2 done: the QA passes."). Task 22.6 is
+  done: the site part of a clean clone builds on GitHub, and its QA
+  passes. Not checked: a full run of the analysis from a clean clone (the
+  downloads of `scripts/01` and scripts/02–10, which need `data/`).
+- **The records:** in row "Analysis fully reproducible from a clean
+  clone" of section 6 of `docs/final-report.md`, the date 2026-12-07 is
+  now 2026-12-09 (cs1; no other word changed). The README lines on
+  `check-site.yml` (`1a7c586`) are true now. Rows 22.5 and 22.6 of the
+  plan are ticked.
+- **Next:** task 22.7 (the author's look at each page, on a phone and on a
+  wide screen; the milestone "Site published"); the author's check of the
+  status table of the Decisions (task 22.4); task 22.8 (the docs close);
+  task 22.9.
+
+### 2026-12-09 — Week 22: the commits of tasks 22.3–22.5; pt1; a correction: the Action `check-site.yml` did not run
+
+- **No Decision, no rule, no data layer and no table changed; no new run.**
+  Changed: the docs only.
+- **The run and the commits (the author, 2026-12-09):** the run of
+  `scripts/11`, the render and `scripts/11` passes (STEP 18.2 80 of 80;
+  check e: 80 of 80 links to the repository name a file of the
+  repository). The commits `35a4431` (`site:`), `caad767` (`analysis:`,
+  `tbl_20_site_qa.csv`) and `1a7c586` (`docs:`, with `README.md`, `LICENSE`
+  and `LICENSE-CONTENT.md` as drafted), pushed. The Action `publish.yml`
+  passes for `1a7c586`. The live Story page has the link to the report (the
+  chat's read of the page, 2026-12-09). The working tree is clean.
+- **pt1 (the author, 2026-12-09: "pt1"):** the drawn titles, subtitles and
+  captions of the PNG files of `fig_03`–`fig_08`, and the wording of
+  `tbl_03_notes.md`, stay as they are (the chat's drafts, accepted by the
+  author). No run. The open items of `handoff.md` on them are closed. Not
+  chosen: pt2 (the author's edit and a new run of scripts/07, 09 and 10).
+- **A correction (the chat's read-only checks, 2026-12-09): the Action
+  `check-site.yml` did not run on GitHub.** The facts:
+  - After the author's `git fetch` (2026-12-09), no commit of any branch
+    holds `.github/workflows/check-site.yml` (`git log --all`), and the
+    folder of the local clone holds only `publish.yml`. The commit
+    `0e253e8` changed only `.gitattributes` and the eight map files,
+    although its message names the clean-clone check.
+  - The public run list of the repository (GitHub API, `actions/runs`; 31
+    runs) has no run between 2026-12-06 05:48 UTC and 2026-12-10 04:20
+    UTC. The workflow list (`actions/workflows`) holds only `publish.yml`
+    and the Pages build.
+  - So these records are wrong: the entry of 2026-12-07 ("The site part of
+    a clean clone passes on GitHub"; task 22.6 done), the finding of
+    2026-12-08 ("probably in a commit on GitHub"), row 22.6 of the plan,
+    and row "Analysis fully reproducible from a clean clone" of section 6
+    of `docs/final-report.md` ("runs from a clean clone on GitHub
+    (`check-site.yml`, 2026-12-07)"). The README (`1a7c586`) names
+    `check-site.yml` in `.github/workflows/`, which is not true yet.
+  - The cause: the chat recorded "passes" from the author's "It worked."
+    and did not read the run list. An error of the chat. A new gotcha in
+    `handoff.md`: a result of an Action goes in the docs only after the
+    chat reads the run (the workflow, the commit, the conclusion).
+  - Task 22.6 is open again. The draft of 2026-12-05 is unchanged.
+- **Open (a fork for the author, cs):** cs1 (the chat's recommendation):
+  the author adds the draft as `.github/workflows/check-site.yml`, commits
+  and pushes it (no deploy: `publish.yml` runs only for `site/**` and for
+  itself), starts it from the Actions tab, and gives the result; then the
+  report row and the docs get the result. cs2: no check; task 22.6 is
+  recorded as not done; the README, the report row and the docs lose the
+  claims on `check-site.yml`.
+- **Next:** the answer to cs; task 22.7 (the author's look at each page, on
+  a phone and on a wide screen); task 22.8; task 22.9.
+  *(2026-12-09 (2): cs1; the run passes. See the entry above.)*
+
 ### 2026-12-08 — Week 22, tasks 22.3, 22.4 and 22.5: the report edited; the link from the Story page; the decision log closed (dl1); the README and the license files (rd1, lc2)
 
 - **No Decision, no rule, no data layer and no table changed; no run.**
@@ -6413,6 +6498,8 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   on 2026-12-07, so the file is probably in a commit on GitHub that the
   local clone does not have (the chat does not run `git fetch`). Before the
   next push: `git fetch`, then `git pull --ff-only` (the author).
+  *(2026-12-09: wrong — no commit on GitHub holds the file; the Action did
+  not run. See the change log, 2026-12-09.)*
 - **Open (a fork for the author, pt):** the drawn titles, subtitles and
   captions of the PNG files of `fig_03`–`fig_08`, and the wording of
   `tbl_03_notes.md`, are still the chat's drafts ("Open items" of
@@ -6435,6 +6522,8 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   file of `site/`, and STEP 18.2 passes after the render. Task 22.6 is done
   in this form. Not checked: a full run of the analysis from a clean clone
   (the downloads of `scripts/01` and scripts/02–10).
+  *(2026-12-09: wrong — the Action did not run on GitHub; task 22.6 is
+  open. See the change log, 2026-12-09.)*
 - **Task 22.3 (started; the author: "Start 22.3"):** the chat wrote a draft
   of `docs/final-report.md` (fr1, fw1) for the author's edit: a summary; the
   question; the data; the methods in short; the results of the growth, the

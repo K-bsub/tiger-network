@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 22 (2026-12-05 to 2026-12-08): tasks 22.1, 22.2, 22.3 and 22.6 done; task 22.4 done (dl1; the author checks the status table); task 22.5: the chat's drafts of the README and the license files; a finding: `check-site.yml` is not in the local clone; next: the author's check, the fork pt, the run and the commits** · 2026-12-08
+## Current state  ·  **Week 22 (2026-12-05 to 2026-12-09): tasks 22.1–22.6 done (the author checks the status table of the Decisions); pushed and deployed (`35a4431`, `caad767`, `1a7c586`); pt1; cs1: `83759f0` adds `check-site.yml`, and its run passes on GitHub; next: tasks 22.7–22.9** · 2026-12-09
 
 ### Where the project is
 
@@ -294,7 +294,8 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     files CR LF). Task 22.2: `SITE_QA_FINAL` = `TRUE`.
   - The commits `b9aea77`, `0e253e8`, `43f3583`, pushed (2026-12-05). The
     Action `check-site.yml` passes on GitHub (the author, 2026-12-07: "It
-    worked."); task 22.6 is done in this form. Task 22.3: the chat's draft
+    worked."); task 22.6 is done in this form *(2026-12-09: wrong — the
+    Action did not run; see below)*. Task 22.3: the chat's draft
     of `docs/final-report.md` (2026-12-07; full record: the change log).
   - 2026-12-08 (full record: the change log, "2026-12-08"): task 22.3 is
     done (the author's edit: the draft note removed); the link from the
@@ -304,10 +305,26 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     `README.md`, `LICENSE` (MIT) and `LICENSE-CONTENT.md` (CC BY-NC 4.0).
     A finding: `check-site.yml` is not in the local clone (probably a
     commit on GitHub only): `git fetch` and `git pull --ff-only` before the
-    next push.
-  - **Next:** the author's check of the status table and of the drafts;
-    the fork pt (the drawn texts of the PNG files); the run (`scripts/11`,
-    the render, `scripts/11`); the commits; then tasks 22.7–22.9.
+    next push. *(2026-12-09: wrong — see below.)*
+  - 2026-12-09 (full record: the change log, "2026-12-09"): the run passes
+    (STEP 18.2 80 of 80); the commits `35a4431` (`site:`), `caad767`
+    (`analysis:`) and `1a7c586` (`docs:`), pushed; the deploy passes and the
+    live Story page has the link to the report. pt1: the drawn texts of the
+    PNG files stay. **A correction:** the Action `check-site.yml` did not
+    run on GitHub — no commit holds the file, the run list has no run of
+    it, and the workflow list has only `publish.yml` and the Pages build.
+    The chat recorded "passes" from "It worked." without a check (an error
+    of the chat). Task 22.6 is open. Wrong now: row 22.6 of the plan (fixed
+    in the docs), the report row "Analysis fully reproducible from a clean
+    clone" and the README lines on `check-site.yml` (the author's choice,
+    cs).
+  - cs1 (2026-12-09 (2)): `83759f0` adds `check-site.yml` (the draft,
+    unchanged), pushed; run 48472154044 passes on `main` at `83759f0`, with
+    all 11 steps (the chat's read of the run list). Task 22.6 is done. The
+    date of the report row is now 2026-12-09.
+  - **Next:** task 22.7 (the author's look at each page, on a phone and on
+    a wide screen; the milestone "Site published"); the author's check of
+    the status table (task 22.4); tasks 22.8 and 22.9.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:
@@ -962,6 +979,10 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
   wording of `tbl_03_notes.md` are still the chat's drafts; the fork pt
   (pt1: accept them and record it; pt2: the author's edit, then a new run
   of scripts/07, 09 and 10) is open.)*
+  *(2026-12-09: closed — pt1: the drawn texts of `fig_03`–`fig_08` and the
+  wording of `tbl_03_notes.md` stay as they are, accepted by the author;
+  no run. This closes the drawn-text parts of the items of `fig_03` and
+  `fig_04`–`fig_06` above too.)*
 - `sensitive-data-policy.md`: the sentence "Bobcat-style finer
   publication…" was not reviewed against the rule for modelled paths and
   crossings.
@@ -1508,10 +1529,12 @@ of closed one-time work are in git history.)*
   MD5 of `tbl_21`. `.gitattributes` holds `site/widgets/*.html -text`; a new
   map file is added with its line ends. A file of another type that the QA
   checks by its MD5 needs the same line.
-- **A commit that is only on GitHub** (2026-12-08): `check-site.yml` ran
-  on GitHub, but no commit of the local clone holds it. The chat runs no
-  `git fetch`, so it cannot see such a commit. Before a push: `git fetch`
-  and `git status -sb`; if the branch is behind, `git pull --ff-only`.
+- **The result of a GitHub Action** (2026-12-09): the docs record the
+  result of an Action only after the chat reads the run in the public run
+  list (`https://api.github.com/repos/K-bsub/tiger-network/actions/runs`):
+  the workflow, the commit and the conclusion. On 2026-12-07 the chat
+  recorded "passes" for `check-site.yml` from "It worked.", but the file
+  was not in the repository and the Action had not run.
 
 ---
 
