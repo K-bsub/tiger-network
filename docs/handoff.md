@@ -103,7 +103,7 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
 
 ---
 
-## Current state  ·  **Week 22 started (2026-12-05): task 22.1 done — fr1, dl1, fw1, rd1, lc2, le1, ci1; task 22.2: `SITE_QA_FINAL` = `TRUE`; next: the run, the commits (with the map files added again for le1, and the workflow `check-site.yml`) and the run of the Action. Week 21 complete (`76299a2`)** · 2026-12-05
+## Current state  ·  **Week 22 (2026-12-05 to 2026-12-08): tasks 22.1, 22.2, 22.3 and 22.6 done; task 22.4 done (dl1; the author checks the status table); task 22.5: the chat's drafts of the README and the license files; a finding: `check-site.yml` is not in the local clone; next: the author's check, the fork pt, the run and the commits** · 2026-12-08
 
 ### Where the project is
 
@@ -292,9 +292,22 @@ git, in `docs/methodology.md` and in `docs/methodology-changelog-archive.md`.)*
     a clean clone; the map files stored with their line ends (a finding of
     the chat: since Week 19 the map files on GitHub Pages had LF, the QA
     files CR LF). Task 22.2: `SITE_QA_FINAL` = `TRUE`.
-  - **Next:** the run (scripts/11, the render, scripts/11); the commits with
-    `git add --renormalize site/widgets` and the workflow file; the run of
-    the Action; then tasks 22.3–22.5.
+  - The commits `b9aea77`, `0e253e8`, `43f3583`, pushed (2026-12-05). The
+    Action `check-site.yml` passes on GitHub (the author, 2026-12-07: "It
+    worked."); task 22.6 is done in this form. Task 22.3: the chat's draft
+    of `docs/final-report.md` (2026-12-07; full record: the change log).
+  - 2026-12-08 (full record: the change log, "2026-12-08"): task 22.3 is
+    done (the author's edit: the draft note removed); the link from the
+    Story page to the report; task 22.4 (dl1): the status table of
+    Decisions 1–29 (the chat's read; the author checks it) and the change
+    log of Weeks 14–17 in the archive; task 22.5: the chat's drafts of
+    `README.md`, `LICENSE` (MIT) and `LICENSE-CONTENT.md` (CC BY-NC 4.0).
+    A finding: `check-site.yml` is not in the local clone (probably a
+    commit on GitHub only): `git fetch` and `git pull --ff-only` before the
+    next push.
+  - **Next:** the author's check of the status table and of the drafts;
+    the fork pt (the drawn texts of the PNG files); the run (`scripts/11`,
+    the render, `scripts/11`); the commits; then tasks 22.7–22.9.
 - **Week 20 (2026-11-28 to 2026-11-29; tasks 20.1–20.7; full
   record: the change log in `methodology.md`):**
   - Task 19.6 is done (the author, 2026-11-27) in two commits, not three:
@@ -945,6 +958,10 @@ Field details: `docs/data-dictionary.md`. All under `data/` are gitignored.
   The text is drawn in the PNG files: an edit needs a change of
   `scripts/10` (STEP 17.3; text fix of task 17.6b) and a new run (or the caption as page text on the site,
   a fork for Week 18). The narrative week is Week 20.
+  *(2026-12-08, Week 22: the drawn texts of `fig_03`–`fig_08` and the
+  wording of `tbl_03_notes.md` are still the chat's drafts; the fork pt
+  (pt1: accept them and record it; pt2: the author's edit, then a new run
+  of scripts/07, 09 and 10) is open.)*
 - `sensitive-data-policy.md`: the sentence "Bobcat-style finer
   publication…" was not reviewed against the rule for modelled paths and
   crossings.
@@ -1491,6 +1508,10 @@ of closed one-time work are in git history.)*
   MD5 of `tbl_21`. `.gitattributes` holds `site/widgets/*.html -text`; a new
   map file is added with its line ends. A file of another type that the QA
   checks by its MD5 needs the same line.
+- **A commit that is only on GitHub** (2026-12-08): `check-site.yml` ran
+  on GitHub, but no commit of the local clone holds it. The chat runs no
+  `git fetch`, so it cannot see such a commit. Before a push: `git fetch`
+  and `git status -sb`; if the branch is behind, `git pull --ff-only`.
 
 ---
 

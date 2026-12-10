@@ -41,8 +41,12 @@ check: "Everything works as expected". Task 21.7 done. Task 21.8
 (2026-12-05 (5)): the docs close of Week 21 and the Week-22 plan. Week 21
 complete (tasks 21.1–21.8; the commit of the docs of task 21.8: `76299a2`).
 Week 22 (2026-12-05 (6)): task 22.1 — fr1, dl1, fw1, rd1, lc2, le1, ci1;
-task 22.2 — `SITE_QA_FINAL` = `TRUE`; next: the run, the commits and the
-Action.**
+task 22.2 — `SITE_QA_FINAL` = `TRUE`; pushed (`b9aea77`, `0e253e8`,
+`43f3583`). 2026-12-07: the Action passes (task 22.6); task 22.3, the draft
+of `docs/final-report.md`. 2026-12-08: task 22.3 done (the author's edit);
+the link from the Story page; task 22.4 done (dl1; the author checks the
+status table); task 22.5, the drafts of the README and the license files;
+next: the author's check, the run and the commits, then tasks 22.7–22.9.**
 **Week 19 complete
 (2026-11-26 to 2026-11-27): tasks 19.1–19.6 done —
 Decision 29 (the published layers; the pending item "Published layers" is
@@ -196,6 +200,8 @@ surface is never published).
 *(2026-10-25: the change-log entries of Weeks 3–13 are now in
 `docs/methodology-changelog-archive.md`, word for word; the results of
 the closed stages stay in the change log here.)*
+*(2026-12-08, task 22.4 (dl1): the entries of Weeks 14–17 are now in the
+archive too; an index of them stays in the change log here.)*
 
 This document is the processing log and the decision record. Every significant
 choice becomes a **numbered Decision** with a date and a justification, recorded
@@ -385,6 +391,43 @@ effort proxy.
 ---
 
 ## Decision log
+
+*(2026-12-08, task 22.4 (dl1): the decision log is closed. The table gives
+the status of each Decision, as the chat reads the text of each one; the
+author checks it. No pending item is open ("Decisions pending" below). A
+change of a rule after this date needs a new Decision: Decision 30.)*
+
+| # | Decision | Date | Status |
+|---|---|---|---|
+| 1 | "Occupancy" reframed as habitat suitability (SDM) | 2026-09-06 | In force |
+| 2 | Analysis unit is the reserve, rolled up to region/state | 2026-09-06 | In force |
+| 3 | Analysis CRS EPSG:7755 (national), not UTM 43N | 2026-09-06 | In force |
+| 4 | Reserve boundary source and area basis | 2026-09-07 | In force |
+| 5 | Target-group background is Mammalia only, not all vertebrates | 2026-09-07 | In force |
+| 6 | Census figure type and growth-series baseline | 2026-09-12 | In force |
+| 7 | Missing-year census handling (leave `NA`, no imputation) | 2026-09-12 | In force |
+| 8 | Reserve area source (core+buffer notified total; A1-revised) | 2026-09-13 | In force (A1-revised, in its own text) |
+| 9 | Real within-reserve zeros in growth metrics | 2026-09-19 | In force |
+| 10 | Covariate-stack cross-band NA policy (common mask; gHM gap-fill deferred) | 2026-09-20 | Closed 2026-09-26: the common mask stands; the gap of gHM by Decisions 11–13 |
+| 11 | gHM gap-fill relevance rule (resolves Decision 10) | 2026-09-26 | In force; its stop rule led to Decisions 12 and 13 |
+| 12 | Post-fill trigger: gHM gap closed; land-cover edge offset fixed at source | 2026-09-26 | In force; its result led to Decision 13 |
+| 13 | Terrain edge shift fixed at source; interior no-class cells accepted | 2026-09-26 | In force |
+| 14 | Land-cover resistance values, human-pressure multiplier, Sundarban water, and a sensitivity variant | 2026-09-26 | In force |
+| 15 | Road barrier: classes, value, combine rule, and road-value variants | 2026-09-26 | In force |
+| 16 | Water exempt from the gHM multiplier | 2026-09-26 | In force |
+| 17 | Least-cost-path set-up: pairs, path method, start and end, geometry-absent reserves, network groups, NTCA comparison | 2026-10-01 | In force |
+| 18 | Variant comparison metric for the least-cost paths | 2026-10-01 | In force (amended the same day: the contiguous pair) |
+| 19 | Reserve network: links, nodes, edge weight, metrics, linchpin and isolated rules, variant comparison | 2026-10-03 | In force |
+| 20 | Road pinch points: roads, paths, crossing, site, pinch-point rule, variant comparison, publication | 2026-10-10 | In force |
+| 21 | Occurrence cleaning: record source, rule steps, uncertainty sets, obscured set, presence cells, background, minimum sample | 2026-10-11 | In force, with Amendments 1 and 2 (2026-10-11) |
+| 22 | Effort surfaces: surfaces and uses, records, unit, settlement classes, kernel and radius, time windows, edge rule, Gi*, publication | 2026-10-17 | In force |
+| 23 | Model at a coarser grain: model, grain and input set, model cells, minimum, background, target group, background minimum, Facebook check, Gi* | 2026-10-25 | In force |
+| 24 | Model settings: covariates, water and elevation, collinearity, features and regularisation, bias input, background, evaluation, gate, reserve check, sensitivity runs, model file | 2026-10-25 | In force |
+| 25 | Prediction and publication: model file and output, cells outside the training range, classes, published form, caption, figures, reserve table, cells of the reserve check | 2026-10-31 | In force |
+| 26 | Gi\*: aim, input sets, cells and value, neighbours and band, QA bands, test and correction, publication, time window, code | 2026-11-07 | In force, with Amendment 1 (2026-11-07) |
+| 27 | SDM-based resistance and the circuit-theory check: input, transform, grain, method and tool, pairs and phases, comparison and reading, published form | 2026-11-14 | In force |
+| 28 | The form of the story site: pages, tables, maps and charts, captions, the path of the files, the deploy trigger, the publish check, the alt text | 2026-11-21 | In force |
+| 29 | Published layers: what a map may hold, the form of each layer, the hatch, the labels, the zoom, the download, the check of the coordinates | 2026-11-26 | In force; it closed the pending item "Published layers" |
 
 ### Decision 1 — "Occupancy" reframed as habitat suitability (SDM)
 **Date:** 2026-09-06
@@ -6305,6 +6348,109 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
 
 *(Records as-built changes to data, code, or scope during execution.)*
 
+### 2026-12-08 — Week 22, tasks 22.3, 22.4 and 22.5: the report edited; the link from the Story page; the decision log closed (dl1); the README and the license files (rd1, lc2)
+
+- **No Decision, no rule, no data layer and no table changed; no run.**
+  Changed: `site/index.qmd` (one sentence with a link), `README.md`, the
+  docs. New: `LICENSE`, `LICENSE-CONTENT.md`. The run (`scripts/11`, the
+  render, `scripts/11`) and the commits are the author's.
+- **Task 22.3 (the author, 2026-12-08: "Looks good. I updated the doc."):**
+  the chat compared `docs/final-report.md` with its draft. The author
+  removed the top paragraph (the draft note, with the link to the site); no
+  other line changed. Task 22.3 is done.
+- **The link from the Story page (fr1):** the last paragraph of
+  `site/index.qmd` ends with a new sentence, "The final report gives the
+  results of the project in one document.", with a link to
+  `docs/final-report.md` on GitHub (`SITE_REPO_URL`). The words are the
+  chat's; the author can change them. Check e of STEP 18.2 accepts a link
+  to the repository only if the file is in the local clone. The file must
+  also be pushed, or the link of the live site has no target.
+- **Task 22.4 (dl1):**
+  - Under "## Decision log": a dated note and a status table of Decisions
+    1–29. Each status is the chat's read of the text of the Decision; the
+    author checks the table. Decision 10 is "Closed" (2026-09-26); each
+    other Decision is "In force", with a short note for 8, 11, 12, 18, 21,
+    26 and 29. No pending item is open. A change of a rule after
+    2026-12-08 needs a new Decision (Decision 30).
+  - The 28 change-log entries of Weeks 14–17 (2026-10-25 to 2026-11-15;
+    1,665 lines) moved word for word to
+    `docs/methodology-changelog-archive.md`, above the entries of Weeks
+    3–13. The title of the archive is now "Weeks 3–17", with a dated note.
+    The chat's check: the block of the last commit is in the archive word
+    for word. An index of the 28 entries stays in this file ("Weeks 14–17
+    … archived entries"). `methodology.md`: 11,742 lines before, 10,185
+    lines before this entry; the archive: 2,089 lines before, 3,764 after.
+  - The future work (fw1) is section 8 of `docs/final-report.md`; there is
+    no other list.
+- **Task 22.5 (rd1, lc2; the chat's drafts for the author's edit):**
+  - `README.md`, written again for a new reader: the links to the site and
+    the report; the three tracks, the check and the effort thread; two
+    cautions; the sensitive data; the folders; how to run (the order of
+    the scripts, the render, the two Actions); the documents; the
+    background; the licenses; how to cite. The long weekly status is gone
+    (the weekly log of `handoff.md` holds it). The README holds no result
+    number, so no number in it can go out of date.
+  - `LICENSE`: the MIT License, "Copyright (c) 2026 Kiran Balasubramanian".
+  - `LICENSE-CONTENT.md`: the notice of CC BY-NC 4.0 for the text, the
+    tables and the figures; the files under each license; the third-party
+    data; the form of the attribution. It links to the legal code and does
+    not hold a copy of it.
+  - US spelling, as on the site and in the report.
+  - Facts for the author (the chat is not a lawyer): (1) the MIT text names
+    "associated documentation files"; the README and `LICENSE-CONTENT.md`
+    put the documents under CC BY-NC 4.0. (2) `renv/activate.R` is a file
+    of the `renv` package and keeps the license of that package. (3) Three
+    committed tables have a column from OpenStreetMap (`road_class_top`:
+    `tbl_03b_pinch_points`, `tbl_14_pinch_points`,
+    `tbl_14_road_crossings`). The ODbL 1.0 has a share-alike rule for a
+    database made from OpenStreetMap data. The notice says that the terms
+    of each source stay; the chat did not decide whether the share-alike
+    rule applies to these tables.
+- **A finding (the chat's read-only check, 2026-12-08): `check-site.yml`
+  is not in the local clone.** `git ls-files .github` gives only
+  `publish.yml`, and no local commit holds `check-site.yml` (`git log
+  --all`), but the message of `0e253e8` names it. The Action ran on GitHub
+  on 2026-12-07, so the file is probably in a commit on GitHub that the
+  local clone does not have (the chat does not run `git fetch`). Before the
+  next push: `git fetch`, then `git pull --ff-only` (the author).
+- **Open (a fork for the author, pt):** the drawn titles, subtitles and
+  captions of the PNG files of `fig_03`–`fig_08`, and the wording of
+  `tbl_03_notes.md`, are still the chat's drafts ("Open items" of
+  `handoff.md`). The site shows the author's captions as page text; the
+  PNG files are the record of the repository (Decision 28 P1).
+- **Next (the author):** the check of the status table and of the drafts;
+  the answer to pt; the run; the commits; then tasks 22.7–22.9.
+
+### 2026-12-07 — Week 22, tasks 22.1, 22.6 and 22.3: the Action passes; the draft of the final report
+
+- **No Decision, no code, no data layer and no table changed.** New:
+  `docs/final-report.md` (a draft of the chat).
+- **Before (2026-12-05):** the commits `b9aea77` (`analysis:`,
+  `SITE_QA_FINAL` = `TRUE`), `0e253e8` (`site:`, le1 and `check-site.yml`)
+  and `43f3583` (`docs:`), pushed by the author; the site deployed with the
+  map files stored with their line ends.
+- **The Action `check-site.yml` (ci1): the author, 2026-12-07: "It
+  worked."** The site part of a clean clone passes on GitHub: the R packages
+  of `renv.lock` install, STEP 18.1 from the committed tables changes no
+  file of `site/`, and STEP 18.2 passes after the render. Task 22.6 is done
+  in this form. Not checked: a full run of the analysis from a clean clone
+  (the downloads of `scripts/01` and scripts/02–10).
+- **Task 22.3 (started; the author: "Start 22.3"):** the chat wrote a draft
+  of `docs/final-report.md` (fr1, fw1) for the author's edit: a summary; the
+  question; the data; the methods in short; the results of the growth, the
+  connectivity, the habitat suitability, the effort thread and the check of
+  Week 17; what the project does not show; the success criteria of the
+  proposal; the reproducibility; the future work. Each number names its
+  committed table. The chat read the numbers from the committed tables
+  (counts and statistics only, rule d1); new in the report, against the
+  site: 32 of the 49 reserves gained and 17 lost (`tbl_01_reserve_growth`);
+  the largest gains and loss; the pinch points by state
+  (`tbl_03b_pinch_points`); the overlap of the tiger and the effort `hot`
+  cells (`tbl_18_gistar`).
+- **Next (the author):** the edit of the draft; then the link from the Story
+  page (fr1; a site change, after the edit), task 22.4 (the decision log)
+  and task 22.5 (the README and the license files).
+
 ### 2026-12-05 (6) — Week 22, tasks 22.1 and 22.2: the process choices (fr1, dl1, fw1, rd1, lc2, le1, ci1); `SITE_QA_FINAL` = `TRUE`
 
 - **No Decision, no rule of a Decision, no data layer and no table changed;
@@ -9494,1671 +9640,44 @@ closed by Decision 29 (task 19.1); its text stays below as a record.)*
   then the docs of the four items (the Limitations, the open items of
   `handoff.md`) and the split point.
 
-### 2026-11-15 — Week 17 complete: task 17.7 (docs close; the Week-18 plan)
+### Weeks 14–17 (2026-10-25 to 2026-11-15): archived entries
 
-- **Docs only.** No rule, value, data layer, table or script changed; no
-  run.
-- **The author's answer (2026-11-15): "W1 + W2".** The chat had given
-  three options for Week 18, with W1 recommended: W1, the site skeleton
-  in Week 18 with a Decision 28 on the site form first (Stage 4 as
-  planned); W2, the open analysis items first in Week 18 and the site in
-  Weeks 19–22; W3, the skeleton and the "Published layers" Decision
-  together in Week 18.
-  - **The chat's reading** (stated in its reply of 2026-11-15): Week 18
-    holds both, in this order: the open items of W2 (a fork for each,
-    then the work), a split point, then Decision 28 and the skeleton of
-    W1. Stage 4 stays in Weeks 18–21, and Week 18 is larger (an estimate
-    of 5–7 h). If Week 18 runs long, the skeleton continues in Week 19
-    and Stage 4 moves by one week (the schedule of W2). Not chosen: W3.
-  - **The open items of W2:** the near-ties of Decision 18 in the Week-10
-    comparisons; the `I()` fix of `scripts/03`; the "Sources" line of
-    `fig_07` and `fig_08`; the six overlaps of the reserve polygons. The
-    other open items of `handoff.md` keep their place.
-- **The facts given with fork W (the chat; read-only checks of the repo,
-  2026-11-15):** `.github/workflows/publish.yml` renders `site/` with
-  Quarto, with no R, and deploys it to the branch `gh-pages` on each push
-  to `main` that changes `site/**`; `_quarto.yml` has `freeze: auto`, so a
-  page with R code needs a committed `site/_freeze/` (none exists; the six
-  pages are placeholders); `renv.lock` has no `knitr`, `rmarkdown`,
-  `quarto`, `leaflet` or `htmlwidgets`; the figures and tables are in
-  `outputs/`, outside the Quarto project `site/`.
-- **§5.3:** a block "A check from the suitability" (Decision 27). **§5.4:**
-  a dated note (the rank of the prediction is the input of Decision 27).
-  **"Limitations":** ten Week-17 items at the end.
-- **Week 17 against proposal questions 2 and 3 (a record, not text for the
-  site):**
-  - **Q2:** "Where are the likely movement corridors between reserves?
-    Which reserves are connectivity linchpins, and which are isolated?
-    Where do corridors cross major roads?"
-    - A second model of the routes, from the suitability at 0.2°: point 7
-      "differs" — 46 of the 94 compared pairs are material (route 29,
-      cost rank 25); ρ of the path costs 0.758. The variant transform:
-      "sensitive" (29 of 94; ρ 0.887).
-    - The pair rule of Decision 17 (geometry) against the effective
-      resistance on the suitability surface: point 8 "differs" (51 of
-      106; share 0.481). For 54 of the 56 reserves, the partner of lowest
-      effective resistance is a pair of Decision 17.
-    - Decision 27 gives no linchpin, isolation or road result, and the
-      Stage-2 answers (Decisions 17–20) do not change.
-    - Two models; no movement data checks either one.
-  - **Q3:** Week 17 uses the suitability as an input; it adds no answer to
-    Q3.
-  - The effort caveat (proposal §7) applies to each of these statements.
-- **`proposal.md` §8:** a dated note on the entry "SDM-based resistance and
-  a circuit-theory check" (as built; not a new deviation).
-- **`README.md`:** the status, written again: Week 17 first; Weeks 14–16
-  in one short line each (the full text: this file). The stack: `Matrix`
-  and the circuit code of Decision 27.
-- **`references.md`:** no change (no new source after task 17.4).
-  **`data-dictionary.md`, `naming-conventions.md`:** no change in this task
-  (task 17.6b).
-- **`project-plan.md`:** Week 17 ticked (task 17.7, the milestone, the
-  progress row); a new **Week 18** task breakdown with its pitfalls (a
-  plan, not a Decision); the Stage-4 row of Week 18.
-- **`handoff.md`:** written for Week 18 (the current state, the Week-18
-  entry point, the Week-17 block of "Results by stage", the open items of
-  W2 marked for Week 18, the weekly log of Week 17, two gotchas).
-- **Next:** the commit of task 17.7 (task 17.8, by the author); then Week
-  18, task 18.1 — the forks of the open items.
+The 28 change-log entries of Weeks 14–17 are in
+`docs/methodology-changelog-archive.md`, word for word (moved on 2026-12-08,
+task 22.4, dl1). A reference to "the change log" of those weeks points
+there. The results of those weeks are in `docs/final-report.md` (section 4)
+and in "Results by stage" of `docs/handoff.md`.
 
-### 2026-11-15 — Week 17, task 17.6b complete: STEP 17.5 (phase 2 and its QA)
-
-- **The author's answer (2026-11-14):** "R5, R6 confirmed; F2a, T2a,
-  Q2a, new QA slug".
-  - **R5** (a reading of the chat, confirmed): a phase-2 pair goes from
-    the lower `unit_id` to the higher one; `decision17` and
-    `pair_id_decision17` link it to its pair of Decision 17 (Decision 27
-    point 6, the dated note).
-  - **R6** (a reading of the chat, confirmed): the rank of point 8 uses
-    NT1, then the tie rule of point 8 (point 8, the dated note).
-  - **F2a:** a new function `circ_run_pairs()` runs the circuit and the
-    path of each phase-2 pair, with the checks of STEP 17.2; STEP 17.2
-    does not change. (Not the F2 of Decision 27 point 10.)
-  - **T2a:** two tables: `tbl_19_sdmres_phase2.csv` (a row for each
-    surface and pair) and `tbl_19_sdmres_phase2_summary.csv` (the long
-    form of `tbl_19_sdmres_surface.csv`).
-  - **Q2a with a new slug:** the QA of phase 2 in its own table,
-    `tbl_19_sdmres_phase2_qa.csv`: the pairs of Decision 17 against phase
-    1; the second engine of STEP 17.4 on a sample of the other pairs on
-    each surface; point 8 again; the publish checks.
-  - The other options of F2, T2 and Q2 are in the chat's reply of
-    2026-11-14; this entry does not repeat them.
-- **RS2 (the author's choice, 2026-11-15, the chat's recommendation):**
-  `RUN_PHASE2 = TRUE` stays in the committed script. A new run makes all
-  committed tables of Week 17 again; a failure of the QA of phase 1 still
-  stops the script before phase 2. Rejected: RS1 (`FALSE` in the
-  commit).
-- **`R/00_config.R`:** the slugs `phase2_summary` and `phase2_qa`
-  (`phase2` since n1 of task 17.2); `SDMRES_QA2_SAMPLE_N` (100; a limit of
-  the QA, not a value of the analysis).
-- **Code:** `R/00_functions_circuit.R` gets `circ_phase2_pairs()`,
-  `circ_run_pairs()`, `circ_pair_rule()`, `circ_phase2_summary()`, the
-  hand-made case `circ_self_test_175()` (9 checks) and
-  `circ_qa_pair_rule()` (the ranks of point 8 by pairwise counts, for the
-  QA). `scripts/10` gets STEP 17.5; the stop for `RUN_PHASE2 = TRUE` is
-  removed.
-- **Three changes after the author's answer, stated in the chat's reply
-  before the run (no change of a result):** a progress line after each
-  250 solved pairs (the count and the minutes; no id, no name; an
-  argument of `circ_run_pairs()`, so STEP 17.2 does not change); the
-  console prints the summary without the column `reading` (the file has
-  it); three QA rows of point 8 show more values (for example the share
-  again and the share of the summary).
-- **The chat's test** (made-up records; R 4.3.3; `ggplot2` 3.4.4 and
-  4.0.3): 62 of 62; a second made-up project with one pair of Decision
-  17 from the higher `unit_id` to the lower one: 62 of 62; with
-  `RUN_PHASE2 = FALSE` the console of STEPs 17.1–17.4 was that of task
-  17.6. Six errors put in on purpose, one at a time; each was found (the
-  check that found it in brackets):
-  - the pairs of Decision 17 matched in one direction only (the
-    hand-made case of STEP 17.5);
-  - `lowest_of_from` from the wrong column (the lowest partner);
-  - the current of all pairs in the sum of the pairs of Decision 17 (the
-    phase-1 current file);
-  - the share in the summary × 0.99 (the share and the count);
-  - `in_lowest` with 107 pairs (the ranks);
-  - the effective resistance of the other pairs × (1 + 1e-5) (the sample
-    and the summary).
-- **Not covered by the made-up project:** a sample of 100 from more than
-  100 pairs (it had 2; the rule of the steps was tested apart) and a tie
-  of the effective resistance (the hand-made case only).
-- **The chat's estimate of the run time** was "less than 10 min"; STEP
-  17.5 took 2.6 min.
-- **The run:** Decision 27, "Result of STEP 17.5". Point 8 on `main`:
-  "differs" (share 0.4811).
-- **Text fix:** an open item of `handoff.md` said that an edit of the
-  text of `fig_07` and `fig_08` needs a change of `scripts/09`; the
-  figures are drawn in `scripts/10` (STEP 17.3).
-- **Docs:** Decision 27 (the notes R5 and F2a in point 6, R6 in point 8,
-  T2a in point 10; "Result of STEP 17.5"; the consequences);
-  `data-dictionary.md` (the phase-2 layers and current files; the three
-  tables); `naming-conventions.md`; `project-plan.md` (task 17.6b);
-  `handoff.md`.
-- **Next:** task 17.7 — the docs of the Week-17 close (§5.3–5.4, the
-  Limitations, `proposal.md` §8, `README.md`, `references.md`, the
-  handoff) and the Week-18 plan (Stage 4); then task 17.8.
-
-### 2026-11-14 — Week 17, task 17.6 complete: STEP 17.4 (the QA of phase 1)
-
-- **The author's choices (2026-11-14), each as the chat recommended:**
-  "QS1, QE1, QP1, QO1, QT1, QF as listed".
-  - **QS1:** a second path for each result of phase 1. It reads the
-    files of STEPs 17.1–17.3 and calls no `circ_*` function of those
-    STEPs. Rejected: QS2 (the surfaces, the comparison and the publish
-    checks only).
-  - **QE1:** an own conjugate-gradient solve (a Jacobi preconditioner;
-    `Matrix` for the sparse product; no CHOLMOD) for each pair on each
-    surface, and three identities (the reserves swapped; the energy; no net
-    current at a node). Rejected: QE2 (the identities only), QE3 (a
-    sample).
-  - **QP1:** an own least-cost search in base R (no `igraph`). Rejected:
-    QP2 (the Bellman–Ford algorithm of `igraph`).
-  - **QO1:** the overlaps and the top-current shares by points every 250 m
-    (a limit of 0.02). Rejected: QO2 (`lcp_route_share()` again).
-  - **QT1:** the QA table of STEP 16.3 (`group`, `check`, `value`,
-    `pass`): written, then a stop if a check fails.
-  - **QF:** the publish checks as listed.
-- **The chat's readings (stated in its reply, before the run):** the links
-  and the cells of the reserves are in no file, so the QA compares them
-  with the objects of STEP 17.1 in memory; two more checks than QF listed
-  — no layer of Decision 27 under `outputs/` (point 10) and check (b) of
-  STEP 16.3 on the QA table.
-- **`R/00_config.R`:** `SDMRES_QA_TOL_REL` (= `SDMRES_CHECK_TOL_REL`,
-  1e-6), `SDMRES_QA_PCG_TOL` (1e-12), `SDMRES_QA_PCG_MAXIT` (50,000),
-  `SDMRES_QA_POINT_STEP_M` (250) and `SDMRES_QA_SHARE_TOL` (0.02): limits
-  of the QA, not values of the analysis. `SDMRES_RANK_SIGNIF` (12; NT1).
-- **Code:** `R/00_functions_circuit.R` gets the `circ_qa_*` functions and
-  their hand-made case (`circ_qa_self_test()`, 21 checks); `scripts/10`
-  gets STEP 17.4 and sources `R/00_functions_occ.R` (for
-  `occ_assert_counts_only()`).
-- **The chat's test** (made-up records; R 4.3.3; `ggplot2` 3.4.4 and
-  4.0.3): 191 of 191, then 196 of 196 with NT1. Five errors put in on
-  purpose between STEP 17.3 and STEP 17.4, one at a time: a changed
-  resistance (the groups surface, circuit and current failed), a removed
-  link (graph), a current changed by 1 % (current), a path cost changed
-  by 0.1 % (paths, comparison), a changed material flag (comparison). On a
-  made-up grid of 6,960 cells one pair took 0.25–0.28 s.
-- **The first run (2026-11-14):** 4 of 191 checks failed (the comparison:
-  the ranks and the summary on each surface). The chat raised a cause and
-  a diagnostic; the author ran the diagnostic (counts only): on `main`, 2
-  ties of the SDM costs in memory and 3 in the CSV (smallest relative gap
-  1.34e-16); on `negexp8`, the same for its reference cost; the ranks of
-  2 pairs on each surface differed by 0.00538; no material flag; the
-  GeoPackage costs = the costs in memory, bit for bit.
-- **NT1 (the author's choice, 2026-11-14, the chat's recommendation):**
-  the ranks and the Spearman ρ of point 7 use the values rounded to 12
-  significant digits (`SDMRES_RANK_SIGNIF`), in `circ_compare_paths()`,
-  `circ_compare_summary()` and the QA; a new hand-made check in each of
-  STEPs 17.3 and 17.4; a QA check that each tie of the rounding joins
-  values that differ by less than 1e-13; an information row with the
-  ties. Rejected: NT2 (keep the analysis; the QA reads the GeoPackage
-  values). STEP 17.3 ran again (Decision 27, the dated note under "Result
-  of STEP 17.3").
-- **Error of the chat:** `circ_compare_paths()` followed
-  `lcp_compare_variant()` (CC1) and ranked two costs that are equal in
-  exact arithmetic as two values; the rule says ties at the average rank.
-  The made-up project had no such pair. The chat's forecast of the ties
-  made by the rounding was "main 0, 1, 0; negexp8 1, 0, 0"; the run gave
-  "1, 1, 0" for `negexp8` (its cost has a gap of 3.17e-16 that the CSV kept
-  as two values). The chat's first estimate of the change of ρ ("the
-  fourth decimal") was too large.
-- **Open item (not done):** `lcp_compare_variant()` of Decision 18 ranks
-  in the same way, so the Stage-2 comparisons of Week 10 can have the same
-  effect. No new run of Week 10 is proposed now (the handoff).
-- **The run** (2026-11-14): Decision 27, "Result of STEP 17.4".
-- **Docs:** Decision 27 (the NT1 note in point 7, the note under "Result
-  of STEP 17.3", "Result of STEP 17.4", the consequences);
-  `data-dictionary.md` (`tbl_19_sdmres_qa.csv`; the rank and ρ columns);
-  `naming-conventions.md`; `project-plan.md` (task 17.6); `handoff.md`.
-- **Next:** task 17.6b — STEP 17.5, phase 2 (Decision 27 points 6 and 8;
-  `RUN_PHASE2`). Its process choices come first; the ranks of point 8 use
-  NT1 too.
-
-### 2026-11-14 — Week 17, task 17.5 complete: STEP 17.3 (the comparison of point 7 and the figures)
-
-- **The author's choices (2026-11-14), each as the chat recommended:**
-  "Tb1, CC1, FC1, PL1, L7a, L8a, FR1, SZ1, R3, R4" ("Tb1" read as TB1).
-  - **TB1:** two tables — `tbl_19_sdmres_compare.csv` (a row for each
-    surface and Stage-2 path) and a sixth slug, `sdmres_compare_summary`
-    (a row for each surface), as `tbl_12_lcp_variant_comparison.csv` and
-    `tbl_12_lcp_variant_summary.csv` (Decision 18). It changes n1 of task
-    17.2. Rejected: TB2 (the per-pair file only; the labels in the console
-    and the docs only).
-  - **CC1:** new functions `circ_compare_paths()` and
-    `circ_compare_summary()` in `R/00_functions_circuit.R`. They call
-    `lcp_route_share()`; a hand-made test checks that they give the values
-    of `lcp_compare_variant()` (one yardstick). Rejected: CC2 (an adapter
-    that sets `contiguous` = TRUE for the 3 pairs contiguous at 0.2°).
-  - **FC1:** the classes of `fig_07` by `sdm_rank_class()` over all 6,969
-    model cells. The top class is the set of the top 1,394 cells of point
-    7; the cells with no current are in the lowest class. Rejected: FC2 (a
-    separate class "no current").
-  - **PL1:** `fig_07` in inferno (begin 0.10, end 0.92). The chat's
-    colour-vision simulation (Machado et al. 2009, severity 1; CIE76) of
-    the five colours and the state fill: smallest difference 15.9
-    (tritanopia); viridis as `fig_04`, 14.6; the colours of `fig_06`, 15.2
-    (task 16.4). Rejected: cividis (12.9), magma (9.7), viridis (the
-    colours of `fig_04`).
-  - **L7a:** the Stage-2 paths on `fig_07` in cyan (#00B4D8, width 0.45) on
-    an ink casing (0.9); CIE76 37.0 or more to each class. Rejected: cyan
-    alone (luminance contrast 1.09 to the orange class), white (the state
-    lines are white), ink (9.6 to the dark class in tritanopia).
-  - **L8a:** `fig_08`: the `main` paths solid purple (#762A83, 0.7, drawn
-    first); the Stage-2 paths dashed in the link grey of `fig_03`
-    (#7F7E7B, 0.4, drawn last); smallest CIE76 difference 35.8. Rejected:
-    the blue of `fig_06` (its "cold" class), ink (the reserve outlines and
-    the hatch).
-  - **FR1:** the frame in `R/00_functions_fig.R` (`fig_frame_paths()`,
-    `fig_save_png()`, `fig_mix()`), with the drawing rules of `fig_frame()`
-    of `scripts/09`; `scripts/09` is not changed. Rejected: FR2 (move
-    `fig_frame()`; `scripts/09` would need a new run), FR3 (a copy in
-    `scripts/10`).
-  - **SZ1:** the size, the resolution and the key of `fig_04`–`fig_06`.
-  - **R3** (D2, the text of point 10) and **R4** (point 7): the dated
-    notes in Decision 27. **D1** (the text of point 9): a text fix; no
-    change to the code.
-- **`R/00_config.R`:** the sixth slug; `SDMRES_FIG07_PALETTE`,
-  `SDMRES_FIG07_PATH_COL`, `SDMRES_FIG07_PATH_LWD`, `SDMRES_FIG08_COLOURS`,
-  `SDMRES_FIG08_LWD`, `SDMRES_FIG08_LTY` and `SDMRES_FIG08_STAGE2_MIX`
-  (start values). `circ_check_config_173()` checks them.
-- **Code:** `R/00_functions_circuit.R` (`circ_check_config_173()`,
-  `circ_line_share_in()`, `circ_compare_paths()`,
-  `circ_partial_spearman()`, `circ_compare_summary()`,
-  `circ_self_test_173()`); `R/00_functions_fig.R` (the frame and
-  `fig_self_test_paths()`); `scripts/10` gets STEP 17.3 and sources
-  `R/00_functions_fig.R`. The Stage-2 layer is read with the fields of the
-  comparison only (`FIELDS_S2`); its 1 km exit and entry cells are not
-  kept.
-- **The chat's test** (made-up records; R 4.3.3; `ggplot2` 3.4.4, then
-  4.0.3): a made-up project of 6 reserves and 9 pairs (8 Stage-2 paths: 6
-  compared, 1 contiguous at 0.2°, 1 with no path); all checks pass; a
-  negative cost in the Stage-2 layer stops the script; the console text
-  of STEPs 17.1–17.2 is the same as with the committed script.
-- **Error of the chat (found by the author's first run):** the frame test
-  compared a layer position with `identical(which(...), 8L)`. From
-  `ggplot2` 4.0 the layers of a plot have names, so `which()` gives a
-  named number, and the test failed (5 of 6). The figure code was correct.
-  Fixed with `unname()`. The chat then installed `ggplot2` 4.0.3 (with
-  `gtable` 0.3.6, `S7` 0.2.0 and `scales` 1.4.0) from the GitHub sources
-  into a test library, saw the same failure, and saw the fix pass. The
-  first run stopped before the comparison and wrote no file.
-- **The run** (2026-11-14): Decision 27, "Result of STEP 17.3".
-- **LS1 (the author's choice, 2026-11-14, after the run; the chat's
-  recommendation):** a dated line in the Limitations of Decision 27 — the
-  share of a Stage-2 path in the top cells by the current is partly a
-  result of the method. Rejected: LS2 (no line). It came after the docs
-  commit of task 17.5 (`d7cc9b2`), so it has its own commit.
-- **Docs:** Decision 27 (the text fixes D1 and D2, the note R4, TB1, the
-  result, the consequences); `data-dictionary.md` (the two tables and the
-  two figures); `naming-conventions.md` (`tbl_19`, `fig_07`, `fig_08`);
-  `project-plan.md` (task 17.5); `handoff.md`.
-- **Next:** task 17.6 — STEP 17.4, the QA of phase 1 (a hand-made case
-  first; a second path for the surfaces and the comparison; the publish
-  checks; `tbl_19_sdmres_qa.csv`). The QA settings are process choices;
-  the chat raises them before the code.
-
-### 2026-11-14 — Week 17, task 17.4 complete: STEP 17.2 (phase 1: the circuit and the least-cost paths)
-
-- **Code:** `R/00_functions_circuit.R` gets the functions of Decision 27
-  points 4 and 5: `circ_solve_pair()` (the effective resistance and the node
-  currents of one pair; the two reserves joined into one node each; Z1),
-  `circ_lcp_pair()` (Dijkstra, edge to edge), `circ_path_cost()` (check
-  (iii)), `circ_path_line()`, `circ_grid_links()`, `circ_check_gdistance()`
-  (check (ii)) and `circ_self_test_172()` (check (i) and the hand-made
-  paths). `scripts/10` gets STEP 17.2 and sources `R/00_functions_lcp.R`
-  (for `lcp_write_layer()`).
-- **`scripts/00a`:** `Matrix` in the list (p1 of task 17.2; rule S1).
-  **`R/00_config.R`:** a comment only — the example layer name is now
-  `main_phase1` (the phase names are `phase1` and `phase2`; the fork text
-  gave `main_p1`).
-- **Check (ii), how it compares:** the source of `gdistance` multiplies the
-  effective resistance by `sum(transitionMatrix(tr))`; the check multiplies
-  the own value by the same sum, so no factor of 2 is assumed. The last
-  cell of the grid cannot be a point node: `commuteDistance()` grounds it
-  (an index error in `gdistance` 1.6.4).
-- **The checks of each pair in the real run:** 1 A out of the first
-  reserve; (iii) the path cost again from the cells (relative difference ≤
-  `SDMRES_CHECK_TOL_REL`); the path cost not below the effective
-  resistance (Rayleigh: one path is a subgraph); the path from one reserve
-  to the other. A failure stops the script with the pair_id.
-- **The chat's test** (made-up records; R 4.3.3, igraph 1.6.0, Matrix
-  1.6.5): 22 of 22; check (ii) 3 of 3 (1.7e-15); a made-up project with a
-  pair with a path, a pair contiguous at 0.2° and a pair with no path. On a
-  made-up graph of 6,969 cells: about 0.1 s for a circuit solve and 0.02 s
-  for a path. CRAN is not open from the chat's workspace (a policy
-  refusal), so the chat used `gdistance` 1.6.4 from its GitHub source; the
-  project uses 1.6.5 from CRAN (`renv.lock`).
-- **Errors of the chat (found before delivery):** (i) check (ii) first used
-  the last cell of the grid as a point node; (ii) a placeholder in the
-  console summary of STEP 17.2 (replaced by the count of the hatched cells
-  on the paths).
-- **The run** (2026-11-14): Decision 27, "Result of STEP 17.2".
-- **Docs:** Decision 27 (the result); `data-dictionary.md` (the path layer,
-  the current files, `tbl_19_sdmres_pairs.csv`); `naming-conventions.md`;
-  `references.md` (the `gdistance` entry); `project-plan.md` (task 17.4);
-  `handoff.md`.
-- **Next:** task 17.5 — STEP 17.3, the comparison of point 7 with the
-  Stage-2 baseline paths and the figures `fig_07` and `fig_08`. The figure
-  settings (colours, size, the line styles of `fig_08`) are process
-  choices; the chat raises them before the code.
-
-### 2026-11-14 — Week 17, task 17.3 complete: STEP 17.1 (the surfaces, the graph and the cells of the reserves)
-
-- **Code (new):** `scripts/10_check_sdm_connectivity.R` (the header, the run
-  switch `RUN_PHASE2`, the guards and STEP 17.1) and
-  `R/00_functions_circuit.R` (the functions of points 1 to 3 and the
-  hand-made case `circ_self_test_171()`). It reuses `sdm_reserve_cells()`,
-  `sdm_run_guards()`, `sdm_read_fields()`, `sdm_pred_layer_checks()` and
-  `sdm_cell_id()` of `R/00_functions_sdm.R`, and `gistar_centres()` and
-  `gistar_dist_km()` of `R/00_functions_gistar.R`.
-- **The scope of the task (the chat, 2026-11-14):** STEP 17.1 holds points
-  1 to 3. The checks of Decision 27 point 5 (the circuits, `gdistance`,
-  the path cost) come in task 17.4 with the circuit code, before any real
-  circuit run. The handoff text of the split point ("the function file
-  with the hand-made cases of Decision 27 point 5") is corrected.
-- **Guards:** the `SDMRES_*` block (`circ_check_config()`); the grid; the
-  prediction against `tbl_16_sdm_prediction.csv`; the reserves and the
-  cell-id raster; the pairs of `tbl_12_reserve_pairs.csv`. In STEP 17.1, a
-  guard compares the 1 km cells of each reserve with
-  `tbl_17_reserve_suitability.csv`. `RUN_PHASE2 = TRUE` stops the script
-  (phase 2 is not written yet).
-- **The chat's test** (made-up records; R 4.3.3, igraph 1.6.0, sf 1.0.15,
-  terra 1.7.65): a made-up block of 0.2° cells with a gap column, four
-  made-up reserves and four pairs; 20 of 20; a wrong `tbl_17` count and
-  `RUN_PHASE2 = TRUE` each stop the script.
-- **Errors of the chat (found by its own test, before delivery):** (i) the
-  "bad layer" of the hand-made case did not break the rule that it was to
-  test (R still fell with x); (ii) the count of the reserves in two or
-  more connected sets in `circ_surface_summary()` used a wrong look-up.
-  Both were fixed before the files went to the repository.
-- **The run** (2026-11-14): Decision 27, "Result of STEP 17.1".
-- **Docs:** Decision 27 (the result); `data-dictionary.md` (the two
-  surface layers; `tbl_19_sdmres_surface.csv`); `naming-conventions.md`
-  (`tbl_19`); `project-plan.md` (task 17.3); `handoff.md`.
-- **Next:** task 17.4 — the circuit solver and the least-cost paths, the
-  checks of point 5, and STEP 17.2 (phase 1). `Matrix` goes into the
-  `scripts/00a` list with that code (p1 of task 17.2).
-
-### 2026-11-14 — Week 17, task 17.2: process choices (no code, no run)
-
-- **The author's choices (2026-11-14), each as the chat recommended:**
-  - **s1 of task 17.2:** a new script, `scripts/10_check_sdm_connectivity.R`,
-    with STEPs 17.1–17.5 (STEP 17.5: phase 2). Rejected: s2 (STEPs in
-    `scripts/09`, now 3,644 lines) and s3 (STEPs in `scripts/07`).
-  - **f1 of task 17.2:** a new function file, `R/00_functions_circuit.R`.
-    It reuses the overlap code of Decision 18 (`lcp_route_share()` in
-    `R/00_functions_lcp.R`) and the reserve-cell code of
-    `R/00_functions_sdm.R`.
-  - **n1 of task 17.2 (the names):**
-    - Layers under `data/processed/` (gitignored):
-      `resist_sdm_<surface>_cell02.csv`; `lcp_sdm_network_7755.gpkg` (one
-      layer for each surface and phase);
-      `circ_current_<surface>_<phase>_cell02.csv`. *The chat's reading:*
-      with P1b each surface has a current in each phase, so the name holds
-      the surface too (the fork text gave `circ_current_<phase>_cell02.csv`).
-      `circ_` is a new theme prefix.
-    - Tables: `tbl_19_sdmres_surface.csv`, `tbl_19_sdmres_pairs.csv`,
-      `tbl_19_sdmres_compare.csv`, `tbl_19_sdmres_phase2.csv` and
-      `tbl_19_sdmres_qa.csv`. The slugs are the chat's, from "the surface
-      statistics, the pairs, the comparison, phase 2 and the QA" of n1.
-    - Figures: `fig_07_sdm_current.png` and `fig_08_sdm_paths.png`. No
-      output name holds "tiger".
-  - **w1 of task 17.2:** one run switch, `RUN_PHASE2`, in the script header
-    (as `RUN_FIT`); `FALSE` until the QA of phase 1 passes. Each run builds
-    the surfaces and phase 1 again (6,969 cells).
-  - **p1 of task 17.2:** no new package. `Matrix` (1.7-4) and `igraph` are
-    in `renv.lock`; `gdistance` and `raster` stay for check (ii) of
-    Decision 27 point 5. `Matrix` goes into the `scripts/00a` list with the
-    first code that calls it (rule S1).
-  - **h1 of task 17.2:** the hand-made cases of Decision 27 point 5 run
-    first; a failure stops the script.
-- `R/00_config.R`: the names and the slugs are in the `SDMRES_*` block.
-- `naming-conventions.md`: §2 (the prefix `circ_`) and §6 (`tbl_19`,
-  `fig_07`, `fig_08`).
-- **Split point** (the plan): the commit of the docs and the config of
-  tasks 17.1–17.2; task 17.3 in the next session.
-
-### 2026-11-14 — Week 17, task 17.1: Decision 27 recorded (no code, no surface)
-
-- **The author's choices (2026-11-14), as written:** "a2, k1, b3, c1, d3,
-  t1 with some validation, e1 and e3 in two phases, f1, g3, h1 confirmed";
-  after the readings and the sub-forks: "R1, and R2 confirmed. P1b, P2c,
-  Z1, F2" (with the choices of task 17.2); in a later reply: "I forgot
-  P3: my choice is P3a".
-- **The chat's readings:**
-  - **R1 (confirmed):** "t1 with some validation" = own R code with the
-    checks of Decision 27 point 5 (hand-made circuits; `gdistance`; each
-    path cost again); no Circuitscape and no Julia.
-  - **R2 (confirmed):** "e1 and e3 in two phases" = phase 1, the 106 pairs
-    of Decision 17, with point 7 and the figures; phase 2, all 1,540 pairs,
-    after the QA of phase 1, with its own STEP and QA. The rules of phase 2
-    are in Decision 27 now, before any surface.
-  - **P1b (the chat's reading; not yet confirmed):** phase 2 runs on both
-    surfaces; on each, the effective resistance, a total current and a
-    least-cost path for each pair.
-- **P3a** (the current of `fig_07`; Decision 27 point 9): given in a
-  later reply on 2026-11-14, before any surface. The first reply did not
-  answer P3; the chat recorded it as open until then.
-- **Not the chat's recommendation:** e1 and e3 (the chat: e1), g3 (g2),
-  P1b (P1a) and F2 (F1).
-- **The facts given with the forks (the chat, 2026-11-14):** the national
-  method (Qureshi et al. 2014, "Materials and Methods"; Jhala et al. 2021;
-  Yumnam et al. 2014) and how the input here differs from Ψ; 5 of the 97
-  pairs that are not contiguous have a gap below 20 km; 18 of the 56
-  reserves use fewer than 450 valued 1 km cells; the arithmetic of the two
-  transforms; what `gdistance`, Circuitscape.jl and `circuitscaper` do.
-- **Docs:** Decision 27; the pending item "[Week 17] SDM-based resistance
-  + circuit-theory check" closed; `references.md` (a new section; the
-  entry of Jhala et al. 2021 completed); `project-plan.md` (tasks 17.1 and
-  17.2); `handoff.md` (the state at the split point).
-- `R/00_config.R`: the block `SDMRES_*`.
-
-### 2026-11-14 — Text fix before Week 17 (two script headers; three stale statements)
-
-Found when the Week-17 chat read the files. No rule, value, data layer or
-script logic changed; no run.
-
-- **`scripts/diag_reserve_overlap.R` and `scripts/split_rerun_check.R`.**
-  Their headers said "do NOT commit" and "Not committed", but each is in
-  git (`split_rerun_check.R` since `a04af55`, Week 10;
-  `diag_reserve_overlap.R` since `4241674`, Week 13). The author's choice
-  (2026-11-14): keep both in git as records of one-time checks. The
-  headers now say so. Neither is a pipeline stage.
-- **The week of the rule "Published layers".** The pending item moved from
-  Week 18 to Week 19 on 2026-11-07 (task 16.6). Three texts still gave
-  Week 18:
-  - "Limitations", the Week-15 item "Static figures only, so far": now
-    names the pending item and Week 19, with a dated correction note.
-  - `handoff.md`, the table "Files that later weeks read" (the row of the
-    Stage-2 surfaces and paths): "pending [Week 19]".
-  - `handoff.md`, the row of Decision 25 in the table of fixed Decisions:
-    the short form now names the pending item, Week 18 in the Decision
-    text and Week 19 since 2026-11-07.
-  - The text of Decision 25 (point 4, "Reason", "Consequences") and the
-    dated notes of `proposal.md` §8 are records and are not changed.
-- **The chat's error (2026-11-14):** a `git fetch --dry-run` of the chat
-  left an empty `.git/objects/maintenance.lock` (the project folder does
-  not allow a delete from the chat's shell). The chat moved it to
-  `.git/stale-maintenance-lock-claude-20261115` (0 bytes; the author can
-  delete it). No commit, branch or file of the repository changed.
-
-### 2026-11-07 — Week 16 complete: task 16.6 (docs close; the Week-17 plan)
-
-- **Docs, and one list in a script.** No rule, value, data layer or table
-  changed; no run.
-- **The author's choices (task 16.6, 2026-11-07):**
-  - **R4** (the author's own option; the chat had given R1–R3): Week 17
-    works on the pending item "SDM-based resistance + circuit-theory
-    check"; Stage 4 moves by one week (Weeks 18–21); the project can go
-    past Week 20. **The chat's reading** (stated in its reply of
-    2026-11-07): the item keeps its scope as written (a resistance surface
-    from 1 − suitability, circuit theory between the reserves, a comparison
-    with the Stage-2 least-cost paths). Decision 27, in task 17.1, fixes
-    the transform, the grain, the tool and the comparison before any
-    surface. Rejected: R1 (close the item; future work), R2 (keep it open
-    after Week 20), R3 (a smaller check in Stage 4, with no circuit
-    theory).
-  - **S1:** the package list of `scripts/00a_setup_environment.R` follows
-    the code: `viridisLite`, `maxnet` and `codetools` by name; out:
-    `spatstat.explore`, `spatstat.geom`, `sfdep` and `predicts` (not used;
-    not in `renv.lock`); `leaflet` and `htmlwidgets` stay (the site).
-    `renv.lock` does not change. Rejected: S2 (no change).
-- **The facts given with fork R (the chat, 2026-11-07):** the suitability
-  is at 0.2° (cells of 404–489 km²; 6,969 model cells); the Stage-2
-  resistance surfaces are at 1 km; a surface of 1 − suitability gives one
-  value to all 1 km cells of a 0.2° cell; the cells that are not model
-  cells have no value; 55 of the 56 reserve values are above the median of
-  the model cells, and the presence records are mostly in reserves (the
-  effort caveat); circuit theory needs a tool outside the R pipeline
-  (Circuitscape or Omniscape). *(The fork text did not name an R method;
-  the Week-17 plan names `gdistance` as an option to check.)*
-- **§5.4 and §5.5:** the figures as built, the Gi\* results, the cell
-  range of the model cells. **"Limitations":** seven Week-16 items at the
-  end. **Pending items:** "[Week 17] SDM-based resistance + circuit-theory
-  check" (the label, and a dated note with R4); "Published layers" is now
-  Week 19.
-- **Stage 3 against proposal questions 3 and 4 (a record, not text for the
-  site):**
-  - **Q3:** "Where is habitat suitable for tigers across India, and does
-    modelled suitability agree with where reserves are?"
-    - A relative suitability surface exists at the 0.2° grain over 6,969
-      model cells (`fig_04`, `fig_05`); it is not occupancy and not a
-      probability of presence; 32 cells are outside the training range
-      (hatched). The gate is open (mean test Boyce 0.668; mean test AUC
-      0.749).
-    - Of the 56 reserves with a value, 55 are above the median of the
-      model cells; r1 "agrees" with the 2022 census density (ρ 0.379,
-      n 51, p 0.006); r2 has no published answer (Decision 25 point 9).
-  - **Q4:** "How much of the apparent spatial pattern shows true
-    distribution, and how much shows observer effort?"
-    - The model uses a target-group background from the same platform as
-      its main bias correction; a settlement bias covariate changes little
-      (sensitivity run, ρ 0.988).
-    - The effort Gi\* of iNaturalist has 654 `hot` cells at 50 km
-      (`fig_06`). 85 of the 200 `hot` cells of the obscured tiger set
-      (0.425) are also `hot` in it; 20 of the 52 `hot` cells of the tiger
-      5 km set (0.385) are also `hot` in the effort Gi\* of all datasets.
-      So 115 and 32 tiger `hot` cells are not effort `hot` cells at 50 km.
-      This is a description: such a cell can still have much effort, and
-      the Gi\* uses 0/1 values (Decision 26).
-    - The project gives no share of the pattern that is effort. The
-      records are not search effort (Decision 22), and r1 is partly linked
-      to the presences (Decision 24 point 9).
-  - The effort caveat (proposal §7) applies to each of these statements.
-- **`proposal.md` §8:** a dated note on "Habitat suitability at a coarser
-  grain" (the figures; no comparison with Phase 1 by Decision 26 x1; the
-  cell range), and a new entry "SDM-based resistance and a circuit-theory
-  check".
-- **`README.md`:** the status. **`project-plan.md`:** Week 16 ticked; the
-  milestone; a new **Week 17** (the row, a draft task breakdown and the
-  pitfalls; a plan, not a Decision); Stage 4 in Weeks 18–21.
-  **`handoff.md`:** written for Week 17. **`scripts/00a`:** the list (S1).
-- **Next:** the commit of task 16.6 (task 16.7, by the author); then Week
-  17, task 17.1 — Decision 27.
-
-### 2026-11-07 — Week 16, task 16.5 complete: STEP 16.3 (the QA of Decision 26 and of the figures)
-
-- **Code.** `R/00_functions_gistar.R`: 12 `gistar_qa_*` functions (f1 of
-  task 16.2; a second path that calls no `gistar_*` function of STEP 16.1)
-  — the neighbours by all pairs, the Benjamini–Hochberg step, K, G\* and
-  the exact p by sums of `dhyper()`, the sample cells and the permutation
-  check of q1, the cell(s) of a point, the rows of `tbl_18_gistar.csv` by
-  the rule, rule L1 again, the field-word check, the check of the objects
-  that a code text uses (`codetools`), the PNG size — and their hand-made
-  case (`gistar_qa_self_test()`, 19 checks). `R/00_config.R`:
-  `GISTAR_QA_EDGE_CELLS` (1e-6 cell; a tolerance of the QA, not a value of
-  the analysis). `scripts/09`: STEP 16.3 after STEP 16.2; the header (STEP
-  16.3, its inputs and its output).
-- **Tests in the chat (not the record):** the hand-made case 19 of 19.
-  STEPs 16.1–16.3 on the made-up project of tasks 16.3 and 16.4 (with a
-  made-up obscured layer, iNaturalist layer and cell-id raster): 113 of
-  113. Three changes made on purpose: an off-by-one p in STEP 16.1 (with
-  the stop of its hand-made case taken out) — 20 rows of the QA failed (2
-  hand-made checks of STEP 16.1, 8 gistar, 4 permutation, 4 table, 2
-  figures); three records of `effort_all` moved one cell east in STEP 16.1
-  — the point check failed (3 records); an object of an earlier STEP in
-  the code of STEP 16.2 — the code check gave its name. The second path
-  took about 15 s on 6,969 made-up cells. No data file was used.
-- **The run (project machine, 2026-11-07):** 113 of 113; the result is in
-  Decision 26, "Result of STEP 16.3".
-- **Readings of the chat (stated in its reply of 2026-11-07, before the
-  run):**
-  1. The neighbours of the second path: all pairs, with the same
-     great-circle formula as STEP 16.1 (Amendment 1: "Both QA paths use
-     the same distance formula").
-  2. r2: the cell of each record of the 5 km sets from STEP 16.1 is
-     checked against the point of the record in the clean layer
-     (EPSG:7755 to EPSG:4326); a point at a cell edge has two cells.
-  3. q1: at each sample cell, the one-sided exact p that gives `p_two`;
-     the Clopper–Pearson interval (`binom.test()`); the seed
-     `GISTAR_QA_SEED` plus the number of the Gi\* (1 to 4).
-  4. k1: the code of STEP 16.2 may use only the objects that it makes, the
-     settings (names in capital letters) and the six paths of the script
-     header.
-  5. A tiger row of the QA table holds only a count of the cells or the
-     records that differ, or a difference: no input count.
-
-  The author sent the console text with no comment on the readings; they
-  stand until the author changes them.
-- **As the chat expected:** check (c) of `tbl_16_sdm_qa.csv` and
-  `tbl_16_sdm_pred_qa.csv` went from 68 to 71 files (the three figures);
-  `tbl_18_gistar.csv` and the PNG files did not change. The next run
-  counts 72 files (`tbl_18_gistar_qa.csv`) in the three QA tables.
-- **References:** Clopper & Pearson 1934 (the interval of `binom.test()`),
-  in the section "Gi\* settings (Decision 26)" of `references.md`.
-- **Docs:** this file (the status; Decision 26, "Result of STEP 16.3" and
-  a dated note); `project-plan.md` (task 16.5 done); `data-dictionary.md`
-  (`tbl_18_gistar_qa.csv`); `naming-conventions.md` (`gistar_qa` built);
-  `references.md`; `handoff.md` (the state, the files, a gotcha, the
-  references to verify).
-- **Next:** task 16.6 (docs: the Stage-3 close; the Week-17 plan).
-
-### 2026-11-07 — Week 16, task 16.4 complete: STEP 16.2 (the figures `fig_04`, `fig_05` and `fig_06`)
-
-- **Code.** `R/00_functions_fig.R` (new; f1 of task 16.2): 11 `fig_*`
-  functions — the read guard `fig_reader()` (k1; the plan said
-  `fig_read()`), the field-word check, the hatch lines and the key box
-  (h1), the legend labels of the classes, the number format and the
-  caption wrap, the cell area on the WGS 84 ellipsoid, the PNG size from
-  the file header, the theme of `fig_03` (z1), and the hand-made case
-  (`fig_self_test()`, 15 checks). `R/00_config.R`: `FIG_GISTAR_COLOURS`
-  (the four classes of `fig_06`) and `FIG_FRAME_COLOURS` (the ink, the
-  paper, the state fill and the state line). `scripts/09`: STEP 16.2 after
-  STEP 16.1; the header (STEP 16.2, its inputs and its outputs); one more
-  `source()` line; three paths (the state layer and the two DOI files).
-- **Colours (c1).** `fig_04` and `fig_05`: viridis (`viridisLite`), five
-  steps and a continuous scale. `fig_06`: `hot` #B2182B, `cold` #2166AC,
-  `not_significant` #BBBBBB, `few_neighbours` #5E5E5E. The chat simulated
-  protanopia, deuteranopia and tritanopia (Machado et al. 2009, severity
-  1) on the four colours and the state fill: the smallest CIE76
-  difference is 15.2 (`not_significant` against the state fill, in
-  tritanopia); the next is 20.5 (`hot` against `few_neighbours`, in
-  protanopia). The state lines are white (`fig_03`: #d4cfc4), so that they
-  show on the dark cells; a start value.
-- **Start values of h1:** 3 hatch lines for each cell; the key box at 0.60
-  and 0.36 of the frame of the state layer.
-- **Tests in the chat (not the record):** R 4.3.3 with `ggplot2` 3.4.4
-  (the project machine has `ggplot2` 4.0.3; the chat could not install
-  it, because the package site is blocked from the chat's workspace). The
-  hand-made case 15 of 15. STEP 16.1 and STEP 16.2 on the made-up project
-  of task 16.3 (1,200 model cells; a made-up prediction layer, made-up
-  tables, a made-up state layer and made-up DOI files): the 12 checks
-  passed, and three PNG files of 2,200 × 2,120 pixels were written; the
-  chat looked at them. A negative test (the count of hatched cells in the
-  table one too high) stopped the step before a file was written. The
-  sentence of k-a was tested with a made-up `cold` count of 0. No data
-  file was used.
-- **The run (project machine, 2026-11-07):** the result is in Decision 26,
-  "Result of STEP 16.2".
-- **Readings of the chat (stated in its reply of 2026-11-07, before the
-  run):**
-  1. k1: the lists of `fig_04`/`fig_05` and of `fig_06` also hold the
-     reserve layer and the state layer (Decision 25 point 4 names the
-     prediction layer and the grid layer). Only their geometry is drawn,
-     and a check confirms it. The caption tables and the two DOI files are
-     on a list "caption"; `tbl_16_sdm_counts.csv` gives the presence count
-     of caption item 3.
-  2. `fig_04` and `fig_05` are drawn only with a model outcome.
-  3. The read guard is `fig_reader()`, not `fig_read()`.
-  4. The k-a sentence gives the 75 km QA band only, not the queen band.
-- **The author's answer "Looks good" (2026-11-07). The chat's reading:**
-  the result is accepted; the four readings are confirmed; the start
-  values (white state lines, 3 hatch lines, the key box) stay; the titles,
-  the subtitles and the captions stay drafts for the author's edit. The
-  author can change this reading.
-- **Errors of the chat:**
-  1. The cell area of 396–488 km² in Decision 25 point 5 item 1 and in
-     Decision 26 point 7 item 1 was the chat's arithmetic for India, not a
-     value of the model cells. The run gives 404–489 km². The two Decision
-     texts keep the old range, with a dated note.
-  2. The run instructions said that `tbl_16_sdm_qa.csv` and
-     `tbl_16_sdm_pred_qa.csv` do not change in this run. They changed:
-     check (c) went from "0 of 67 files" to "0 of 68 files". STEPs 14.3
-     and 15.3 count the files under `outputs/` before STEP 16.1 and STEP
-     16.2 write their files, so a file that a run writes for the first
-     time is counted in the next run. This run counted
-     `tbl_18_gistar.csv`, first written in the run of task 16.3. The next
-     run counts the three figures ("0 of 71 files"). By the same
-     mechanism, the change from 66 to 67 in the run of task 16.3 did not
-     come from `tbl_18_gistar.csv`, as the entry of task 16.3 says. It came
-     from a file that an earlier run wrote after the count (probably
-     `tbl_16_sdm_pred_qa.csv`); the record does not show which. No other
-     value of the two tables changed.
-- **References:** `references.md`, a new section "Figures (task 16.4)":
-  Machado et al. 2009; `viridisLite`.
-- **Docs:** this file (the status; Decision 25, two dated notes; Decision
-  26, "Result of STEP 16.2" and a dated note); `project-plan.md` (task
-  16.4 done); `naming-conventions.md` (the three figures built; `fig_07`
-  is the next free number); `data-dictionary.md` (the three figures);
-  `references.md`; `handoff.md` (the state, the files, an open item, two
-  gotchas).
-- **Next:** task 16.5 (STEP 16.3, the QA).
-
-### 2026-11-07 — Week 16, task 16.3 complete: STEP 16.1 (the four Gi\*)
-
-- **Code.** `R/00_functions_gistar.R` (new; f1 of task 16.2): 13
-  `gistar_*` functions — the haversine distance, the index window, the
-  neighbours, K_i, G\*_i and the exact p, the Benjamini–Hochberg step and
-  the classes, the cell of a record from its GBIF coordinates (r2), rule
-  L1, the share of the QA bands, the checks of a layer, and the hand-made
-  case (`gistar_self_test()`, 26 checks). `scripts/09`: STEP 16.1 after
-  STEP 15.3 (s1); the header (the choices of task 16.2, the inputs and the
-  outputs of STEP 16.1, a dated note on w2 of task 14.2); one more
-  `source()` line; three paths.
-- **Tests in the chat (not the record):** R 4.3.3 with `sf` 1.0.15 and
-  `terra` 1.7.65 (the project machine has R 4.5.2, `sf` 1.1-1 and `terra`
-  1.9-27). The hand-made case 26 of 26. Four changes made to the code on
-  purpose (an off-by-one p, the cell out of its window, a wrong distance
-  rule, the correction over all cells); each made the right checks fail.
-  STEP 16.1 on a made-up project (a 1 km stack in EPSG:7755, 1,200 model
-  cells, made-up records and GBIF zip files with coordinates on cell
-  edges): all guards passed. Two negative tests (a record with no GBIF
-  coordinates; an iNaturalist record with another cell) stopped the script
-  at the right guard. No data file was used.
-- **The run (project machine, 2026-11-07):** the result is in Decision 26,
-  "Result of STEP 16.1". In short, at 50 km: `effort_inat` 654 `hot`,
-  `effort_all` 559 `hot`, no `cold` cell; `tiger_obscured` 200 `hot` (85
-  also `hot` in `effort_inat`); `tiger_5km` 52 `hot` (20 also `hot` in
-  `effort_all`; by landscape complex 12, 8, 4, 0, 0 and 28 outside the
-  reserve polygons).
-- **Readings of the chat (stated in its reply of 2026-11-07; confirmed by
-  the author on 2026-11-07):**
-  1. Point 5 asks for the QA-band counts "for each Gi\*", and point 7
-     allows only the s1 counts for a tiger Gi\*. The tiger rows at the QA
-     bands hold `hot`, `cold`, `few_neighbours` and the same-class shares;
-     no input count and no `not_significant` count.
-  2. The tiger-against-effort comparison and the L1 counts are at 50 km
-     only.
-  3. The neighbour statistics are given once (`gistar` = `all`): they
-     depend on the grid only.
-- **An error of the chat:** the run instructions said that the Week-15
-  tables "must not show as changed". QA check (c) of STEPs 14.3 and 15.3
-  counts all files under `outputs/`, so the new `tbl_18_gistar.csv` changed
-  its value text ("0 of 66 files" to "0 of 67 files") in
-  `tbl_16_sdm_qa.csv` and `tbl_16_sdm_pred_qa.csv`. No other value
-  changed. The two tables are committed with the new file.
-- **Docs:** this file (Decision 26, "Result of STEP 16.1"; the status);
-  `data-dictionary.md` (the four Gi\* layers; `tbl_18_gistar.csv`);
-  `project-plan.md` (task 16.3 done); `naming-conventions.md` §6
-  (`tbl_18` built); `handoff.md` (the state, the files, two gotchas, the
-  open readings).
-- **Next:** task 16.4 (STEP 16.2: `fig_04`, `fig_05` and `fig_06`). First
-  the author answers the three readings and one caption question of
-  `fig_06` (raised in the chat's reply after the run).
-
-### 2026-11-07 — Week 16, task 16.2: process choices; Decision 26 Amendment 1 (no code, no run)
-
-- **Docs and config only.** No script, data layer or table changed; no
-  run; no Gi\*.
-- **Process choices of task 16.2 (author, 2026-11-07; each as the chat
-  recommended).** Write a choice with the task, for example "r2 of task
-  16.2".
-  - **s1 — STEPs.** In `scripts/09`, after STEP 15.3: STEP 16.1 the four
-    Gi\* (task 16.3), STEP 16.2 `fig_04`, `fig_05` and `fig_06` (task 16.4),
-    STEP 16.3 the QA (task 16.5). No new run switch: each run writes the
-    Gi\* layers, `tbl_18_gistar.csv` and the three PNG files again (the same
-    values).
-  - **f1 — function files.** `R/00_functions_gistar.R` (`gistar_*`: the
-    neighbours, K_i, G\*_i, the exact p, the classes, the L1 counts, the
-    hand-made case; `gistar_qa_*`, the QA second path) and
-    `R/00_functions_fig.R` (`fig_*`: the frame, the hatch, the key box, the
-    read guard of k1, the hand-made case).
-  - **p1 — the cell centre:** ((ix + 0.5) × 0.2°, (iy + 0.5) × 0.2°) in
-    longitude and latitude. *(The fork text said "converted to EPSG:7755";
-    with Amendment 1 of Decision 26 the centre is used in longitude and
-    latitude.)*
-  - **r2 — the 0.2° cell of a record of `effort_all` and `tiger_5km`:** the
-    GBIF coordinates read again from the two download zip files by
-    `gbifID`, then `occ_cell02()` — the input of background part (b)
-    (`scripts/08` STEP 13.3). Process choice w2 of task 14.2 said that
-    `scripts/09` reads no GBIF file; from task 16.3 it reads the two zip
-    files (in STEP 16.1 only; the header of `scripts/09` changes with the
-    code). The QA checks that an iNaturalist record of `effort_all` has the
-    cell of `effort_background_inat_cell02_7755.gpkg`.
-  - **n1 — the layers:** `data/processed/hot_effort_inat_cell02.csv`,
-    `hot_tiger_obscured_cell02.csv`, `hot_effort_all_cell02.csv` and
-    `hot_tiger_5km_cell02.csv` (gitignored): one row per model cell; `id`,
-    `value`, `n_nb`, `n_win`, `k`, `gistar`, `p_hot`, `p_cold`, `p_two`,
-    `p_adj`, `class`; no geometry (joined to the grid by `id`). The QA
-    bands are not written as layers.
-  - **t1 — the tables:** `outputs/tables/tbl_18_gistar.csv` (publishable;
-    `gistar`, `band`, `group`, `item`, `value`, `reading`) and
-    `tbl_18_gistar_qa.csv` (STEP 16.3; `group`, `check`, `value`, `pass`).
-    A landscape-complex name is allowed only in the `tiger_5km` rows of
-    `tbl_18_gistar.csv` (the reserve-name scan of the `tbl_16` tables would
-    count "sundarbans" as the reserve name "Sundarbans"); STEP 16.3 scans
-    for it. `tbl_19` is the next free number.
-  - **g1 — the figure slugs:** `fig_04_suitability_classes.png`,
-    `fig_05_suitability_value.png`, `fig_06_effort_gistar.png`.
-  - **z1 — size and frame:** as `fig_03` (11 × 10.6 in, 200 dpi; the
-    extent of the state layer; the theme of `fig_03`). The order: the
-    state fill, the model cells, the state lines, the reserve outlines
-    (core polygons, no fill; a white line under an ink line), the hatch,
-    the key box. The legend on the right; the title, the subtitle and the
-    caption in the image.
-  - **c1 — colours:** `fig_04` viridis in 5 steps (class 1 dark, class 5
-    light); `fig_05` viridis on a continuous scale, marks at 0, 0.25, 0.5,
-    0.75 and 1; `fig_06` hot dark red, cold dark blue, `not_significant`
-    light grey, `few_neighbours` mid grey; a blank cell (the land colour)
-    is not a model cell. Task 16.4 sets the hex values of `fig_06` and
-    checks them with a colour-vision simulation.
-  - **h1 — the hatch:** diagonal lines cut to the 32 cell polygons with
-    `sf` (own code), about 2–3 lines in each cell (tuned in task 16.4),
-    each a white line under an ink line; a key box in the map with a
-    hatched square and the text "outside the training range of one or more
-    covariates" (its position in the config).
-  - **k1 — the check of the figure inputs:** the figure code reads its
-    files through `fig_read()`, which refuses a file that is not on the
-    list of the figure and records each file that it reads. The lists:
-    `fig_04` and `fig_05` — the prediction layer, the grid layer, the
-    reserve layer, the state layer; `fig_06` — `hot_effort_inat_cell02.csv`,
-    the grid layer, the reserve layer, the state layer. The figure code
-    uses only objects that it makes (prefix `fig_`). STEP 16.3 checks the
-    record, and that no data frame that is drawn has a field with a
-    presence, background, record, tiger or occurrence word.
-  - **d1 — the caption drafts:** as `fig_03`: made in STEP 16.2 from the
-    values of the run, drawn in the PNG and printed in the console under
-    "DRAFT"; an open item in the handoff until the author edits them.
-  - **q1 — the permutation check:** for each Gi\* at 50 km, about 20 sample
-    cells (the cell with the largest K_i and cells chosen by a fixed rule
-    on the cell id); 9,999 total relabellings with a fixed seed; a pass if
-    the exact p is inside the 99.9 % binomial interval of the Monte Carlo
-    estimate.
-- **Decision 26 Amendment 1 (A1), before any Gi\*.** The chat found an
-  error of its own (below) and raised four options; the author chose A1:
-  the distance between two cells is on the sphere (haversine, radius
-  6,371.0088 km), between the centres in longitude and latitude. 50 km
-  then gives 20 neighbours for an inner cell at each row of India.
-  Decision 26, "Amendment 1", has the record.
-- **Errors of the chat (found in task 16.2):**
-  - Decision 26 point 4 put the distance in EPSG:7755, but the count of 20
-    neighbours and the reason for d1 came from arithmetic on the sphere.
-    The scale factor of EPSG:7755 is 1.018 at 8° N; the chat had estimated
-    about 1.003.
-  - The fork text of p said that no neighbour count changes at 50 km, with
-    margins of 49.4 and 53.1 km. For EPSG:7755 that was wrong (12–18
-    neighbours for the rows at 9.5° N or south; a pair of cells 30 m from
-    the band at about 8.6° N).
-  - The check that found it: PROJ (through `pyproj` in the chat's
-    workspace) on cell centres made from the grid rule. No data file.
-- **Not forks (fixed by practice):** a hand-made case first in each STEP;
-  counts and statistics only in the console (for the tiger Gi\*, only the
-  counts of Decision 26 point 7); L1 by the 1 km cells of each reserve by
-  the centre rule (e1 of task 15.2); each number of a caption from a table
-  or a layer of the run; no new package (`viridisLite` and `RColorBrewer`
-  are in `renv.lock` as dependencies of `ggplot2`).
-- **Config:** `GISTAR_DIST` and `GISTAR_EARTH_RADIUS_KM` (Amendment 1); a
-  block "Process choices of task 16.2" after the Decision-26 block (the
-  centre, the layer files, the table number and slugs, the figure slugs,
-  the size and the resolution, the palette name, the hatch lines and the
-  position of the key box (start values for task 16.4), the permutation
-  settings). Two comments of the Decision-26 block changed for Amendment
-  1. No other value changed.
-- **Other docs:** this file (Decision 26: Amendment 1, a note on point 4
-  and on "Consequences"; the status); `project-plan.md` (task 16.2 done;
-  notes on tasks 16.3–16.5); `naming-conventions.md` §6 (`tbl_18`, the
-  figure slugs and the layer names; `tbl_19` and `fig_07` next free);
-  `handoff.md` (the state, the entry point, row 26, a gotcha).
-- **Next:** the split point — the author can commit tasks 16.1–16.2
-  (`analysis:` for `R/00_config.R`; `docs:` for the docs and
-  `data/README.md`). Then task 16.3 (STEP 16.1, the Gi\*).
-
-### 2026-11-07 — Week 16, task 16.1: Decision 26 recorded (no code, no Gi\*)
-
-- **Docs and config only.** No script, data layer or table changed; no
-  run; no Gi\*.
-- **Entry state:** Week 15 is committed and pushed (`7ae300a`,
-  2026-11-01). It is one commit with no scope prefix, not the planned
-  `analysis:` and `docs:` commits of task 15.7. Nothing under `data/` is in
-  it. The working tree was clean.
-- **The author's directions (2026-11-07):**
-  - This project is not Phase 1. The Phase-1 documents are not an input
-    (Decision 26 x1). The chat had raised two discrepancies inside the
-    Phase-1 documents; they are closed with no action.
-  - From Week 16, the chat edits the docs and the scripts in the
-    repository folder. The author runs the scripts, makes the Decisions
-    and commits.
-  - `renv.lock` and the references are changed when a task needs them.
-- **Decision 26** (the Gi\* settings): x1, a3, b1 with C1-2, c1, d1 (k1,
-  q2), e1, m1, f1, s2 with L1 and S-a, w1, g1; the author's statements h1
-  and h2. a3, s2 and C1-2 are not the chat's recommendation. Before the
-  text, the chat raised two conflicts (C1: a3 against the reason of b1; the
-  cell rule and the Sundarbans complex for s2) and four readings; the
-  author chose C1-2, L1 and S-a and confirmed the readings.
-- **A reading of a short answer** (the gotcha of task 15.1): with C1-2,
-  `effort_all` is published in the statistics table only, with no figure.
-  The chat stated this reading in its reply; the author can change it
-  before task 16.4.
-- **A change after the readings:** caption item 2 of `fig_06` says that
-  the source obscured part of the records (the T1 rule, sensitive-data
-  policy §2).
-- **Config:** a new block "Stage 3: Gi\* (Decision 26)" (`GISTAR_*`); a
-  dated note in the Decision-23 block. No earlier value changed.
-- **`data/README.md`** written again (the author's request): the folder
-  layout as it is on disk; the background is Mammalia (Decision 5); the
-  boundary source is the NTCA KML (Decision 4); ISFR is an area
-  cross-check only (Decision 8).
-- **Other docs:** this file (Decision 26; dated notes on Decision 23 point
-  8, §5.5 and "Published layers"; the pending item closed; the status);
-  `project-plan.md` (task 16.1 done; notes on tasks 16.2–16.5; the time
-  estimate); `naming-conventions.md` §6 (`fig_06`); `references.md` (a
-  new section); `handoff.md`; `README.md` (the line "Stack").
-- **Next:** task 16.2 (the process choices). The commit is by the author:
-  `analysis:` for `R/00_config.R`; `docs:` for the docs and
-  `data/README.md`.
-
-### 2026-11-01 — Week 15 complete: task 15.6 (docs close, the Week-16 plan)
-
-- **Docs only.** No rule, value, script, data layer or table changed; no
-  run.
-- **The author's choice m1 (task 15.6):** the reserve table and the caption
-  items do not state that the value of Mukundara Hills uses 19 of its 316
-  1 km cells outside the training range. The docs record it (Decision 25,
-  "Result of STEP 15.3"; "Limitations"); the figures show the hatch.
-- **§5.4** written again (the prediction, the reserve check and the
-  published form); **"Limitations"**: eight Week-15 items at the end of the
-  section.
-- **Week 15 against proposal question 3 (a record, not text for the
-  site):** "Where is habitat suitable for tigers across India, and does
-  modelled suitability agree with where reserves are?"
-  - A relative suitability surface exists at the 0.2° grain over 6,969
-    model cells; the gate of Decision 24 point 8 is open (mean test Boyce
-    0.668). It is not occupancy and not a probability of presence.
-  - Of the 56 reserves with a value, 55 are above the median of the model
-    cells. The reserve values agree with the 2022 census density by the
-    rule of Decision 24 point 9 (r1: ρ = 0.379, n = 51, p = 0.006). r2 has
-    no published answer (Decision 25 point 9).
-  - The effort caveat (proposal §7) applies to each of these statements.
-    The figures come in Week 16.
-- **`proposal.md` §8:** a dated note on the entry "Habitat suitability at a
-  coarser grain" (the national prediction is at 0.2°; the validation
-  against reserves is the reserve check). No new deviation.
-- **`README.md`:** the status.
-- **`project-plan.md`:** Week 15 complete (the commit, task 15.7, by the
-  author); the Week-16 row and the **Week-16 task breakdown** (a draft; a
-  plan, not a Decision): Decision 26 (the Gi* settings) first, then the
-  process choices, the Gi*, the two suitability figures with the caption
-  drafts, the QA, the docs (the Stage-3 close) and the commit.
-- **`handoff.md`:** written for Week 16 (the state, the entry point, the
-  gotchas of Week 15, the references to verify).
-- **Next:** the commit of Week 15 (task 15.7, by the author; `analysis:`
-  for `R/`, `scripts/` and `outputs/tables/`, `docs:` for the docs), then
-  Week 16, task 16.1 — Decision 26.
-
-### 2026-11-01 — Week 15, task 15.5 complete: STEP 15.3 (the QA of Decision 25)
-
-- **Author's choice (task 15.5, 2026-11-01):** the QA also counts the
-  valued 1 km cells of the reserves that are outside the training range
-  (the open question of task 15.4: the reserve table shows no hatch). An
-  information row (pass `TRUE`), not a check.
-- **New code (task 15.5, chat, 2026-11-01):**
-  - `scripts/09`: STEP 15.3 (its header lists the steps); the header lines
-    "Ran 2026-11-01" for STEP 15.2. STEPs 14.1–15.2 did not change.
-  - `R/00_functions_sdm.R`: seven QA functions — `sdm_qa_cloglog()` (the
-    model output by hand: clamping of the covariates and of the features,
-    link + `alpha`, cloglog; a feature that is not linear or quadratic
-    stops), `sdm_qa_oor()`, `sdm_qa_rank_class()` (the class by
-    ceiling(k (n − rank + 1) / n)), `sdm_qa_reserve_cells()`
-    (`terra::extract()` on the polygons), `sdm_qa_reserve_values()`,
-    `sdm_qa_spearman()` (the Pearson r of the ranks; the t approximation),
-    `sdm_qa_r2_counts()` — and `sdm_self_test_153()`. They call no
-    function of STEPs 15.1–15.2. No earlier line changed.
-  - No config change; no new package.
-- **The checks** (as built; the groups of the table): the hand-made cases
-  of STEPs 15.1–15.3; the prediction (the fields of the layer; the model
-  cells; the record file; the values by hand; the flag; no presence or
-  background cell outside the range; the counts outside, min, median and
-  max, and the gate of `tbl_16_sdm_prediction.csv`); the classes; the
-  reserves (the fields and rows of `tbl_17`; the cells used and with no
-  value; the values; the ranks; the density; the counts of
-  `tbl_16_sdm_reserve_check.csv`); r1; r2 (the rule of point 9; the
-  counts again only if published); z1 (the kinds again; the total must be
-  0); the information count; the publish scans of the three Week-15
-  tables and of the QA table.
-- **Tests in the chat** (made-up projects; no project data): the pass case
-  84 of 84. Seven errors put into the outputs between STEP 15.2 and STEP
-  15.3 (a changed reserve value; a presence column in `tbl_17`; a changed
-  value of the layer; a reserve name in the check table; a wrong count of
-  cells outside the range; r2 counts with r2 not published; a cell id as a
-  value) each fail the intended check. A set with a z1 reserve fails the
-  z1 check only and prints the block "not for the docs"; a set with r2
-  published passes the extra r2 check. Four wrong rules in the QA
-  functions each make the hand-made case fail (no `alpha`; Pearson of the
-  values; a value at a limit counted as outside; two r2 counts swapped —
-  this case first had a symmetric example, and the chat changed it).
-- **Run on the project machine** (console text sent 2026-11-01): 84 of 84;
-  as in Decision 25, "Result of STEP 15.3". The terra path found no
-  difference from the centre rule.
-- **Output (new):** `outputs/tables/tbl_16_sdm_pred_qa.csv` (84 rows).
-- **Not committed** (task 15.7).
-- **Open (for task 15.6, the author):** whether the reserve table or a
-  caption states the cells outside the range of Mukundara Hills (1
-  reserve, 19 of 316 cells). *(2026-11-01, task 15.6: m1 — no change.)*
-- **Next:** task 15.6 — the docs of Week 15 ("Limitations", §5.4,
-  `proposal.md` §8 if needed, `README.md`) and the Week-16 breakdown.
-
-### 2026-11-01 — Week 15, task 15.4 complete: STEP 15.2 (the reserve check and the reserve table)
-
-- **New code (task 15.4, chat, 2026-11-01):**
-  - `scripts/09`: STEP 15.2 (the steps 1–8 of its header); the paths of the
-    census layer and of the prediction layer; the header line "Ran
-    2026-11-01" for STEP 15.1. STEPs 14.1–15.1 did not change.
-  - `R/00_functions_sdm.R`: `SDM_RESERVE_TBL_FIELDS` and nine functions —
-    `sdm_reserve_cells()`, `sdm_reserve_values()`, `sdm_reserve_r1()`,
-    `sdm_reserve_r2()`, `sdm_reserve_z1()`, `sdm_reserve_table()`,
-    `sdm_reserve_table_checks()`, `sdm_reserve_check_summary()`,
-    `sdm_self_test_152()`. No earlier line changed.
-  - No config change; no new package.
-- **Implementation points (no rule changed):** the 1 km cells of a polygon
-  are the non-NA cells of the cell-id raster in the bounding box of the
-  polygon whose centre `sf::st_intersects()` the polygon; a reserve with
-  an empty geometry has no cell; `geometry_present` must agree with the
-  geometry; `unit_id` is read as a number (stored as real) and compared as
-  an integer. The console prints the reserve table without `state` and
-  `landscape_complex` (they are in the file). Guards stop the run if the
-  check table holds a reserve name or column, or an r2 count when r2 is
-  not published.
-- **Tests in the chat** (made-up projects; no project data):
-  - the hand-made case 17 of 17. Four wrong rules put into the code (an
-    edge that does not count; a value equal to the median counted as
-    above; publish only above 3; a cell with no value counted as 0) each
-    make it fail;
-  - a made-up project of 45 reserves (an overlap, two with no polygon, one
-    of each kind of z1): a second path by `terra::extract()` on the
-    polygons gave the same reserve values (largest difference 4e−16) and
-    the same counts of cells used; r1 again gave the same ρ and p; r2 not
-    published (a 0 in the 2 × 2 count); the z1 block printed the two
-    names;
-  - a second made-up set with 4 reserves in each cell of the 2 × 2 count:
-    r2 published (4 rows).
-- **Run on the project machine** (console text sent 2026-11-01): as in
-  Decision 25, "Result of STEP 15.2". STEP 15.1 gave the same values as in
-  task 15.3.
-- **Outputs (new):** `outputs/tables/tbl_16_sdm_reserve_check.csv` (14
-  rows), `outputs/tables/tbl_17_reserve_suitability.csv` (58 rows).
-- **Not committed** (task 15.7, at the end of the week).
-- **Docs:** Decision 25 "Result of STEP 15.2"; a dated note in the result
-  of Decision 24; `data-dictionary.md` (two entries); `naming-conventions.md`
-  §6 (`tbl_17` as built); `project-plan.md` (task 15.4 done); `handoff.md`.
-- **Next:** task 15.5 — STEP 15.3, the QA of Decision 25.
-
-### 2026-11-01 — Week 15, task 15.3 complete: STEP 15.1 (the prediction, the classes, the flag, the gate)
-
-- **New code (task 15.3, chat, 2026-10-31):**
-  - `scripts/09`: the switch `RUN_FIT` (w1 of task 15.2; `FALSE`); guards:
-    `RUN_FIT` is TRUE or FALSE, `RUN_COVARIATES` = `TRUE` needs `RUN_FIT` =
-    `TRUE`, the model file of the record must exist, and a run with
-    `RUN_FIT` = `TRUE` must not write over it (same date). The paths of the
-    covariate table and of the model file are set before STEP 14.2. STEP
-    14.2 runs only with `RUN_FIT` = `TRUE`. STEP 14.3: check m1 reads the
-    model file of the record; with `RUN_FIT` = `TRUE`, one more check of
-    the coefficients of the fit of the run; the publish scan reads its six
-    tables only (c1). STEP 15.1 (new): the steps 1–8 of its header.
-  - `R/00_functions_sdm.R`: `SDM_PRED_FIELDS` and eight functions —
-    `sdm_pred_values()`, `sdm_out_of_range()`, `sdm_rank_class()`,
-    `sdm_class_ties()`, `sdm_gate_open()`, `sdm_pred_layer_checks()`,
-    `sdm_pred_summary()`, `sdm_self_test_151()`. No earlier line changed.
-  - No config change (since task 15.2); no new package.
-- **Tests in the chat** (a made-up project; no project data; R 4.3.3,
-  `maxnet` 0.1.4 built from the GitHub tag v0.1.4, `glmnet` 4.1.8, `terra`
-  1.7.65, `sf` 1.0.15):
-  - the Week-14 script on the made-up project: QA 133 of 133;
-  - the new script, `RUN_FIT` = `FALSE`: QA 133 of 133, and STEP 15.1
-    complete; class 5 = the top set of the sensitivity rule;
-  - `RUN_FIT` = `TRUE`: QA 134 of 134 (the coefficient check passes);
-  - a closed gate (the fold values of the Boyce index made negative): the
-    three gate rows, then a stop; no layer;
-  - the guards for a missing model file of the record and for
-    `RUN_COVARIATES` = `TRUE` with `RUN_FIT` = `FALSE` stop the run;
-  - four wrong rules put into the functions (a tie to the higher id; an
-    off-by-one class; a value at a limit counted as outside; a gate of ≥)
-    each make the hand-made case fail.
-- **`maxnet` source at the tag v0.1.4** (commit `c2b9270`, read in task
-  15.3): `maxnet()` sets `varmin` and `varmax` over all data rows (the
-  presence rows, the background rows and the presence rows added to the
-  background); `predict.maxnet()` clamps the covariates, then the
-  features; link = features × coefficients + `alpha`; cloglog = 1 −
-  exp(−exp(`entropy` + link)). This agrees with the master branch read on
-  2026-10-25 and with Decision 25 point 2.
-- **Run on the project machine** (console text sent 2026-11-01): guards 35
-  of 35; the STEP-14.1 counts as before (outcome `planned_model`); STEP
-  14.2 skipped; QA 133 of 133; STEP 15.1 as expected (18 of 18; the gate;
-  6,969 cells; classes of 1,394 and 1,393 cells; 36 table rows). The
-  values: Decision 25, "Result of STEP 15.1".
-- **Outputs:** `data/processed/sdm_prediction_cell02.csv` (gitignored);
-  `outputs/tables/tbl_16_sdm_prediction.csv` (new). Written again:
-  `tbl_16_sdm_qa.csv` (the texts of three checks changed: m1, the six
-  tables, (d)) and `tbl_16_sdm_counts.csv` (the same values).
-- **Not committed.** The author commits the work of Week 15 at the end of
-  the week (task 15.7); the split commit of tasks 15.1–15.2 was not made.
-- **Docs:** Decision 25 "Result of STEP 15.1"; `data-dictionary.md` (two
-  entries, two dated notes); `references.md` (a note on the `maxnet`
-  source at the tag); `project-plan.md` (task 15.3 done); `handoff.md`.
-  The header of `scripts/09` gets the line "Ran 2026-11-01" with the code
-  of task 15.4.
-- **Next:** task 15.4 — STEP 15.2 (the reserve check, the reserve table,
-  the r2 rule and the z1 counts of Decision 25 point 9).
-
-### 2026-10-31 — Week 15, task 15.2: process choices; Decision 25 point 9 (no code, no run)
-
-- **Docs and config only.** No script, data layer or table changed; no run;
-  no prediction.
-- **Decision 25 point 9 (y1, z1), added before any result.** In task 15.2
-  the chat found two ways in which the outputs of Decision 25 can link a
-  reserve name to a presence or no-presence state (Decision 24 point 9 does
-  not allow it): r2 with the reserve table and the median, and a reserve
-  whose 1 km cells are all hatched or have no value. The author chose y1
-  (r2 only if each count of the 2 × 2 table is 3 or more) and z1 (a QA
-  check that stops the script if a reserve of these kinds exists), and to
-  record them as point 9 of Decision 25.
-- **Process choices of task 15.2 (author, 2026-10-31; each as the chat
-  recommended).** Write a choice with the task, for example "w1 of task
-  15.2".
-  - **w1 — the run switch `RUN_FIT`** in `scripts/09`, now `FALSE`.
-    - `FALSE`: STEP 14.2 is skipped: no fit, no STEP-14.2 table and no
-      model file are written. STEP 14.3 and the Week-15 STEPs read
-      `SDM_PRED_MODEL_FILE`. STEP 14.3 check m1 becomes "the model file of
-      the record is on disk" (other dated model files are counted only).
-    - `TRUE`: STEP 14.2 runs as before, and STEP 14.3 also checks that the
-      coefficients of the new fit are those of the record file (within
-      `SDM_QA_REL_TOL`); otherwise the script stops.
-    - The objects that STEP 14.3 takes from STEP 14.2 (the paths of the
-      covariate table and of the model file) are set before STEP 14.2.
-  - **l1 — the prediction layer** is `data/processed/sdm_prediction_cell02.csv`
-    (gitignored): one row per model cell with `id`, `value` (cloglog),
-    `rank`, `class` and `out_of_range`. No geometry; no presence or
-    background field. Written, then read back and checked. The figures
-    join it to `sdm_grid_cell02_7755.gpkg`.
-  - **n1 — the reserve table** is
-    `outputs/tables/tbl_17_reserve_suitability.csv` (publishable; a new
-    number, as `tbl_03`). Check s1 of STEP 14.3 does not change: no
-    `tbl_16` table holds a reserve name.
-  - **c1 — the scans.** STEP 14.3 scans only its six tables (the list
-    `need16`), not each `tbl_16` file. STEP 15.3 scans the Week-15 tables
-    in the same run, after STEPs 15.1 and 15.2 write them, so no check
-    enters one run late.
-  - **t1 — the Week-15 tables** (with the author's yes to the class value
-    ranges):
-    - `tbl_16_sdm_prediction.csv` (STEP 15.1; columns `group`, `item`,
-      `value`, `reading`): the gate; the minimum, median and maximum of the
-      value; for each class its size and its lowest and highest value; the
-      number of cells outside the training range, in total and for each
-      covariate (below and above). The class value ranges are statistics
-      in a table; the legend of `fig_04` still gives no value.
-    - `tbl_16_sdm_reserve_check.csv` (STEP 15.2): r1 (ρ, n, p, the
-      reading); r2 under point 9; the reserve counts (all, with a polygon,
-      with a value, with a value and a density).
-    - `tbl_16_sdm_pred_qa.csv` (STEP 15.3; `group`, `check`, `value`,
-      `pass`).
-  - **k1 — the columns of the reserve table:** `unit_id`, `unit_name`,
-    `state`, `landscape_complex` (the roll-up of Decision 2, as in
-    `tbl_15_occ_by_reserve.csv`), `cloglog_mean` (the reserve value),
-    `cloglog_rank`, `density_2022`, `n_1km_cells_used`,
-    `n_1km_cells_no_value`. Rows by `unit_id`; values at full precision
-    (rounding only in figures and text); a tie in the rank gets the lowest
-    rank number (`SDM_PUB_RANK_TIES` = `"min"`). *(The column names were
-    set by the chat with k1; the author can change them before task
-    15.4.)*
-  - **e1 — the centre rule in code.** Main path: for each polygon, the
-    centres of the complete-case 1 km cells in its bounding box, then
-    `sf::st_intersects()` (an edge counts; the method of
-    `occ_reserve_index()`, task 13.8). QA path: `terra::extract()` on the
-    cell-id raster; the differences are counted, and the check passes at 0.
-  - **p1 — the p-value of r1:** `stats::cor.test(method = "spearman", exact
-    = FALSE)` in each case (`SDM_RESERVE_P_EXACT` = `FALSE`). With the R
-    default, the method changes with the data (exact with no ties,
-    approximate with ties), and `density_2022` can have ties.
-  - **q1 — the QA (STEP 15.3)** has its own table. A hand-made case first.
-    A second path that calls no function of STEPs 15.1–15.2: the
-    prediction again by hand from the model file (the features, the
-    clamping of the covariates and of the features, link = features ×
-    coefficients + alpha, cloglog = 1 − exp(−exp(entropy + link))); the
-    classes again by other code; the reserve values again by the QA path
-    of e1; r1 again. Also: no presence or background cell is flagged (true
-    by construction); the z1 count is 0; the publish checks of the
-    Week-15 tables. The table is written first; then a FALSE stops the
-    script.
-- **Not forks (fixed by the plan, or implementation):** STEPs 15.1, 15.2
-  and 15.3 come after STEP 14.3, in the same model-outcome block; STEP 14.3
-  runs in each run. The gate reads the row `mean` of `tbl_16_sdm_cv.csv`;
-  at 0 or below, the script stops before the layer is written. STEP 15.2
-  finds the presence cells again from the obscured layer (STEP 14.2 can be
-  skipped). The out-of-range comparisons are exact (the fit used the same
-  CSV). r1 uses the reserves with a value and a `density_2022` that is not
-  `NA`; a real zero counts. No new package; the console gives counts and
-  statistics only.
-- **Config:** `SDM_PUB_R2_MIN_N` (point 9), `SDM_PUB_RANK_TIES` (k1),
-  `SDM_RESERVE_P_EXACT` (p1). No other value changed.
-- **Other docs:** this file (Decision 25 point 9 and its links; the
-  status); `project-plan.md` (task 15.2 done; dated notes on tasks
-  15.3–15.5); `naming-conventions.md` §6 (the Week-15 slugs, `tbl_17`);
-  `handoff.md`. `scripts/09` is not changed: its header gets the choices
-  with the code of task 15.3.
-- **Next:** the split point — the commit of tasks 15.1–15.2 (`analysis:`
-  for `R/00_config.R`, `docs:` for the docs). Then task 15.3 (STEP 15.1).
-  *(2026-11-01: the commit was not made; the author commits at the end of
-  the week.)*
-
-### 2026-10-31 — Week 15, task 15.1: Decision 25 recorded (no prediction)
-
-- **Entry state:** Week 14 committed (`30a512d`, "Week 14 complete").
-- **Docs and config only.** No script, data layer or table changed; no run.
-  No prediction was written to a file or computed.
-- **Decision 25** (the prediction and its published form): forks a1, b2,
-  c1 with n5, d1, e1, f3 (two figures; the legend label; the hatch on
-  both), t1, h1. f3 and its two-figure form are not the chat's
-  recommendation (f1; one PNG with two panels). The author answered fork
-  g: no prediction, covariate table or grid was looked at in a map viewer,
-  and no console value outside the documents is remembered.
-- **A gap in Decision 24 point 9,** found by the chat at the start of the
-  task: point 9 did not say which 1 km cells are "inside" a polygon, or
-  what value a 1 km cell gets when its 0.2° cell is not a model cell. Fork
-  h raised it before any reserve value; h1 is recorded as a reading of
-  point 9 (Decision 25 point 8). The text of Decision 24 does not change.
-- **A conflict raised before the record:** f3 adds a figure of the cloglog
-  value, and the reasons for c1 and e1 are against a reading of that value
-  as a probability. The author chose the legend label and the caption item
-  of Decision 25 point 6, and the hatch on both figures.
-- **The number of classes:** at the author's request, the chat looked for
-  a source for the number. None fixes it for a suitability map; the
-  cartography texts give a range of 3 to 7 (Decision 25, "Reason and
-  sources"). The author chose n5.
-- **The author's answer "n5, 22."** was read as n5 and the label of point
-  2 of the chat's question (not a value). The chat said so in its reply.
-- **A correction of the fork text:** d1 said that the figure reads a table
-  of cell id → class + flag. With f3, the figure also needs the cloglog
-  value, so Decision 25 point 4 puts the value in the prediction layer
-  (still no presence or background field).
-- **Pending items:** "[Week 15] Prediction and publication of the
-  suitability surface" closed; "[Week 18] Published path layer" is now
-  "[Week 18] Published layers" (it includes the suitability surface).
-- **Config:** a new block "Stage 3: prediction and publication (Decision
-  25)" in `R/00_config.R` (`SDM_PRED_*`, `SDM_PUB_*`,
-  `SDM_RESERVE_CELL_RULE`, `SDM_RESERVE_NONMODEL`). No other value
-  changed.
-- **Other docs:** the status and §5.4 (a dated note) of this file;
-  `references.md` (a new section, "Prediction and publication (Decision
-  25)"); `naming-conventions.md` §6 (`fig_04` and `fig_05` reserved);
-  `project-plan.md` (task 15.1 done; dated notes on tasks 15.2–15.5, on
-  the Week-16 row and on the pitfalls); `handoff.md`. "Limitations" is
-  updated in task 15.6, after the run.
-- **Next:** task 15.2 — the process choices (the use of the named model
-  file and STEP 14.3 check m1; the number of the reserve table and the
-  scan of STEP 14.3; the STEP numbers, the slugs and the layer name).
-
-### 2026-10-25 — Week 14 complete: task 14.7 (docs close, the Week-15 plan, a cleanup of two docs)
-
-- **Docs only.** No rule, value, script, data layer or table changed; no
-  run.
-- **Cleanup (author request, 2026-10-25: this file and the handoff were
-  too long).**
-  - **This file:** the 39 change-log entries of Weeks 3–13 (2026-09-11 to
-    2026-10-18, about 135 KB) moved word for word to a new file,
-    `docs/methodology-changelog-archive.md`. Here stay an index of them and
-    the results of the closed stages, copied with no change (the last
-    entry below the Week-14 entries). The status, §5.4 and §5.5 are written
-    again with their dated notes in the text. The Decision log, the pending
-    items and the Limitations are not shortened.
-  - **`handoff.md`:** written again for the weeks that follow. Removed:
-    the weekly log of Weeks 0–13, the "kept for reference" state of Weeks
-    10–13, the output lists by week, and the gotchas of closed one-time
-    work (git history keeps them; the change log here and its archive hold
-    the record of each week). Kept: the fixed context,
-    the ways of working, the Week-14 state, the files that later weeks
-    read, the results of each stage, the open items, the references to
-    verify, the pending Decisions and the gotchas that apply to later work.
-- **"Limitations":** seven Week-14 items at the end of the section.
-- **Week 14 against proposal question 3 (a record, not text for the
-  site):** "Where is habitat suitable for tigers across India, and does
-  modelled suitability agree with where reserves are?" — a model is fitted
-  at the 0.2° grain (Decisions 23 and 24), and the value for the gate is
-  above 0 (mean test Boyce index 0.668). No prediction surface exists yet;
-  the second part of the question is the reserve check of Week 15
-  (Decision 24 point 9).
-- **`project-plan.md`:** Week 14 complete (task 14.8, the commit, by the
-  author before the Week-15 chat); the rows of Weeks 15 and 16 written
-  again; the **Week-15 task breakdown** (a draft; a plan, not a Decision):
-  Decision 25 (the prediction and its published form) first, then the
-  process choices, the prediction and the gate, the reserve check, the QA,
-  the docs and the commit; the Gi* Decision moves to Week 16 in the draft.
-- **Pending items:** dated notes on "[Week 15–16] Gi* settings" (Week 16
-  in the draft) and "[Week 15] Prediction and publication" (Decision 25,
-  task 15.1).
-- **Other docs:** `proposal.md` §8 (a dated note), `README.md` (the status
-  and the Stack row), `handoff.md` (written again).
-- **Next:** the commit of Week 14 (task 14.8, by the author), then Week 15,
-  task 15.1 — Decision 25, before any prediction surface is written or
-  seen.
-
-### 2026-10-25 — Week 14, task 14.6 complete: STEP 14.3 (QA of Decisions 23 and 24)
-
-- **Process choices of task 14.6 (all as the chat recommended):**
-  - c1 — a second path for the main numbers: the `sdm_qa_*` functions do
-    not call the `sdm_*` functions of STEPs 14.1 and 14.2 (as c1 of task
-    13.7);
-  - m1 — the model file of this run (the path that `save_model()` gives);
-    other dated model files are counted, and do not fail a check;
-  - h1 — the hand-made cases of STEPs 14.1 to 14.3 are rows of the table,
-    with a new hand-made case of the QA functions (`sdm_self_test_143()`,
-    15 checks);
-  - p1 — the publish checks: (a) no position or cell column, and each
-    number column has a known name; (b) no value is a cell id of the grid;
-    (c) no file with "tiger" in its name under `outputs/`; (d) the model
-    file and the covariate table are under `data/processed/`, and
-    `.gitignore` holds `data/processed/**`;
-  - s1 — the small-count rule of Decision 22 point 9 is for counts by
-    reserve. The QA checks that no `tbl_16` table holds a reserve column or
-    a reserve name; a presence count of 1 or 2 by fold or by run is
-    allowed, and the smallest presence count is in the value of the check.
-  - Rejected: c2 (checks of the tables only), m2 (a failure on a second
-    model file), m3 (a model file name with no date), h2 (no new hand-made
-    case), p2 (checks (a) and (c) only), s2 (a failure on any presence
-    count of 1 or 2).
-- **Fixed by the Decisions and the plan (not forks):** the checks of
-  Decision 23 "Consequences" (the iNaturalist key and the uncertainty of
-  each presence record, the iNaturalist key of each background record, the
-  check of point 7, no 0.2° cell or position in a `tbl_16` table, no tiger
-  file under `outputs/`) and of Decision 24 "Consequences" (the hand-made
-  cases, the check of point 11, no position column). As STEP 13.5 of
-  `scripts/08`: the step reads files only, runs in each run after STEP
-  14.2, writes `tbl_16_sdm_qa.csv` (group, check, value, pass) first, and
-  then a `FALSE` stops the script.
-- **The checks (133):**
-
-  | Group | Checks | Content |
-  |---|---|---|
-  | test case | 57 | The hand-made cases of STEP 14.1 (19), STEP 14.2 (23) and STEP 14.3 (15) |
-  | presence | 6 | The iNaturalist key; an uncertainty of 25,000 m or more; 0 records of the Facebook dataset (e1); each point in the 0.2° cell of its stored corner (after a projection to EPSG:4326); the records and the cells counted again |
-  | background | 6 | The iNaturalist key; 0 Facebook records; the corner check; the two parts; the cells counted again; the counted cells give the locked outcome |
-  | grid | 5 | The cell-id raster on the grid of the stack; the cell counts; the complete-case cells; the model flag; the covariate table against the grid |
-  | covariates | 19 | Each column of the covariate table again by `terra::zonal()` on the cell-id raster (6,969 cells); the statistics and the z1 counts of `tbl_16_sdm_covariates.csv`; the kept set by the rule again; r of the 36 pairs by `cor()` |
-  | model | 11 | The file of this run; the names of its parts; the check of point 11 with a second walker; the settings against the tables; `maxnet` 0.1.4; K and AICc of the selected model again from the file; the AICc table and the selection rule again; the training AUC again (Wilcoxon) |
-  | cv | 7 | The rows; the test cells against the counted cells; training + test; the 2° blocks counted again; the mean and SD rows; AUCdiff; the ranges |
-  | sensitivity | 4 | The rows; the bias run against the main model; the window run counted again, with the limits of Decision 23; the labels from ρ and the share |
-  | publish | 18 | Checks (a) and (b) for each of the six tables of STEPs 14.1–14.2; (c); (d) two checks; s1; check (b) on the QA table before it is written |
-
-- **Code:** `R/00_functions_sdm.R` — 12 new functions:
-  `sdm_qa_corner_fail()`, `sdm_qa_key()`, `sdm_qa_zonal()`,
-  `sdm_qa_diff()`, `sdm_qa_kept()`, `sdm_qa_aicc()`, `sdm_qa_select()`,
-  `sdm_qa_auc()`, `sdm_qa_largest_part()`, `sdm_qa_id_hits()`,
-  `sdm_qa_reserve_hits()`, `sdm_self_test_143()`. `R/00_config.R` — a block
-  "Stage 3: QA of the model (task 14.6)" with two check tolerances,
-  `SDM_QA_REL_TOL` (1e-9, relative) and `SDM_QA_DEG_TOL` (1e-7°); they are
-  tolerances of checks, not values of the analysis (as
-  `LCP_VALIDATE_TOL_REL`). `scripts/09` — STEP 14.3 and two input paths
-  (`reserves_in`, `gitignore_in`). No new package.
-- **Tests in the chat (made-up records only, rule d1):** the hand-made
-  case passed (15 of 15). On the made-up project of task 14.5, 133 of 133
-  checks passed. Eight faults were made on purpose, and the QA found each:
-  a covariate value changed by 1e-6; a `cell_id` column with a real id; a
-  reserve name in a table; a part of the model object with the length of
-  the data rows; a Facebook record; a wrong stored corner; a `.gitignore`
-  without `data/processed/**`; a tiger file under `outputs/`. With the
-  faults removed, all checks passed again.
-- **The run (project machine, 2026-10-25, `RUN_GRID` and `RUN_COVARIATES`
-  `FALSE`):** STEP 14.2 gave the same console values as the run of task
-  14.5 (`lq`, multiplier 1; mean test Boyce 0.668, test AUC 0.749, OR10
-  0.165; both sensitivity runs "robust") and wrote the model file of
-  2026-10-25 again (by w1). STEP 14.3: the hand-made cases 19, 23 and 15
-  of 15; **QA 133 of 133 checks pass**; 0.2 minutes. The value of each
-  check (a count, or the largest relative difference of the second path)
-  is in `tbl_16_sdm_qa.csv`; this record does not repeat them.
-- **Decision 23 point 7 (e1):** 0 records of the Facebook dataset in the
-  presences and in the background.
-- **`git status --short` after the run:** the list after task 14.5, plus
-  `outputs/tables/tbl_16_sdm_qa.csv`; nothing under `data/`.
-- **Estimates of the chat against the run:** 90–110 checks estimated, 133
-  made (the hand-made rows alone are 57); 1–2 minutes estimated for STEP
-  14.3, 0.2 minutes on the project machine. The delivery text said "10 new
-  `sdm_qa_*` functions"; there are 11 (and `sdm_self_test_143()`).
-- **Other docs:** the status; Decision 23 point 7 and Decision 24 "Result
-  of the run" (dated notes); `project-plan.md`; `data-dictionary.md`
-  (`tbl_16_sdm_qa.csv`); `naming-conventions.md` §6 (`sdm_qa`); the
-  handoff.
-
-### 2026-10-25 — Week 14, task 14.5 complete: STEP 14.2 (covariates, AICc, the main model, cross-validation, sensitivity runs)
-
-- **Process choices of task 14.5 (all as the chat recommended):**
-  - q1 — the covariate table of the model cells,
-    `data/processed/sdm_covariates_cell02.csv` (gitignored; no presence or
-    background flag), with the switch `RUN_COVARIATES`;
-  - t1 — five `tbl_16` tables: `sdm_covariates`, `sdm_covariate_cor`,
-    `sdm_aicc`, `sdm_cv`, `sdm_sensitivity` (`sdm_qa` stays reserved for
-    task 14.6);
-  - y1 — own code for the Boyce index and the AUC (no new package for
-    them);
-  - h1 — a hand-made case first (`sdm_self_test_142()`, 23 checks; a
-    failure stops the script);
-  - w1 — one switch, `RUN_COVARIATES`; the 19 fits run in each run.
-  - Rejected: q2 (compute in each run, write nothing), t2 (one long
-    table), y2 (`ecospat` and an AUC package), h2 (the hand-made cases in
-    task 14.6 only), w2 (a second switch for the fits).
-- **Implementation points of Decision 24** (the chat's eight points; the
-  author: "Eight points look good"):
-  1. The denominator of a share is all complete-case 1 km cells of the
-     model cell, water included.
-  2. Each fold model uses the selected feature classes and multiplier.
-     `addsamplestobackground = TRUE` works on the training cells only. The
-     test background is the background cells of the test blocks; the test
-     presence cells are not added to it.
-  3. The Boyce index: the window is 1/10 of the range of the predictions
-     over the 6,969 model cells, at 100 points; P/E = the share of the test
-     presence cells in the window ÷ the share of the model cells in the
-     window; a window with no model cell is dropped, and no other value is
-     removed; the index is the Spearman correlation of P/E and the window
-     centre. (`ecospat` also removes repeated P/E values by default;
-     Hirzel et al. 2006 does not.)
-  4. OR10: the 10th percentile is the R default quantile (type 7).
-  5. Training AUC: the 104 presence cells against the 1,486 background
-     cells.
-  6. Top 20 %: ceiling(0.2 × 6,969) = 1,394 cells, ordered by prediction
-     from the highest; a tie goes to the lower cell id.
-  7. The 2018–2022 run: its presence and background cells are counted on
-     the model cells and the limits of Decision 23 are tested; with 25–79
-     presence cells it uses `lq` with the selected multiplier; if it fails
-     a limit, the table gives the counts and "not run".
-  8. The settlement run: `settl_mean` is in the model formula as the other
-     covariates are; the collinearity rule does not apply to it; at
-     prediction it is set to its median over the model cells.
-  - **In the code, not in the eight points:** "within 2" of point 4 is
-    ΔAICc < 2; if two models have the same K and the same AICc, the first
-    in the grid order is selected; the predictions are clamped (the
-    `predict.maxnet()` default). In the run, no other model has a ΔAICc
-    below 9.42, so the first two readings do not change the result.
-- **The tie rule of the Boyce index (point 3), given to the author before
-  the run.** On made-up values, the chat computed the index with the rule
-  and with the successive repeated P/E values removed (the
-  `ecospat.boyce()` default, `rm.duplicate = TRUE`):
-
-  | Made-up case | Point 3 (repeats kept) | Successive repeats removed |
-  |---|---|---|
-  | Presences in the top 15 % of the range only | 0.654 | 0.981 |
-  | Presences spread over the top 50 % | 0.861 | 0.406 |
-  | Presence density rises with the value | 1.000 | 1.000 |
-
-  So the rule changes the value in both directions, and a Boyce value of
-  this project cannot be compared directly with a value from
-  `ecospat.boyce()` at its default. The chat gave the option to change
-  point 3 before the run (d2); the author ran with point 3 as accepted.
-- **As built against the text of t1:** t1 said that the correlation table
-  shows whether a candidate is kept. As built, `kept` is in
-  `tbl_16_sdm_covariates.csv`, and `tbl_16_sdm_covariate_cor.csv` has
-  `above_limit` for each pair. `tbl_16_sdm_cv.csv` also has the blocks,
-  the test background cells, the training presence cells, the status and
-  the training AUC of each fold, and a row `main`.
-- **Code:** `R/00_functions_sdm.R` — 16 new functions (`sdm_covariates()`,
-  `sdm_select_covariates()`, `sdm_aicc_value()`, `sdm_fit()`,
-  `sdm_predict()`, `sdm_aicc_grid()`, `sdm_select_aicc()`, `sdm_auc()`,
-  `sdm_boyce()`, `sdm_or10()`, `sdm_block_id()`, `sdm_fold_blocks()`,
-  `sdm_cv()`, `sdm_compare()`, `sdm_object_ok()`, `sdm_self_test_142()`);
-  `scripts/09` STEP 14.2 and the switch `RUN_COVARIATES`.
-- **Tests in the chat (made-up records only, rule d1):** R 4.3.3, `maxnet`
-  0.1.4 (installed from its source) and `glmnet` 4.1.8. The hand-made
-  case passed (23 of 23). A made-up project of 1,037 model cells, 90
-  presence cells and 1,000 background cells: a first run with `RUN_GRID`
-  and `RUN_COVARIATES` `TRUE` and a second with both `FALSE` gave the same
-  AICc table; two stop paths were tested (no covariate table with
-  `RUN_COVARIATES = FALSE`; a covariate table with one model cell
-  missing). Two faults were found and fixed before delivery: two expected
-  values of the Boyce test cases were wrong for the tie rule of point 3
-  (the test cases were changed, not the function), and a console heading
-  had missing spaces.
-- **The run (project machine, 2026-10-25, `RUN_GRID = FALSE`,
-  `RUN_COVARIATES = TRUE`):** Decision 24, "Result of the run". STEP 14.2
-  took 0.2 minutes (the text of w1 guessed 1–3 minutes).
-- **`renv::snapshot()` after the run:** seven packages added to
-  `renv.lock` — `maxnet` 0.1.4, `glmnet` 5.0, `foreach` 1.5.2,
-  `iterators` 1.0.14, `RcppEigen` 0.3.4.0.2, `shape` 1.4.6.1, `survival`
-  3.8-3. The chat's tests used `glmnet` 4.1.8; the project-machine run is
-  the record.
-- **Script after the run:** `RUN_COVARIATES <- FALSE` in `scripts/09`,
-  with a dated note; a run note of STEP 14.2 in the header; the closing
-  console line no longer asks for `renv::snapshot()`.
-- **Outputs:** `data/processed/sdm_covariates_cell02.csv` (6,969 rows) and
-  `data/processed/tiger_sdm_maxnet_cell02_20261025.rds` (both
-  gitignored); `outputs/tables/tbl_16_sdm_covariates.csv` (10 rows),
-  `tbl_16_sdm_covariate_cor.csv` (36), `tbl_16_sdm_aicc.csv` (12),
-  `tbl_16_sdm_cv.csv` (8), `tbl_16_sdm_sensitivity.csv` (2) — statistics
-  only.
-- **`git status --short` after the run:** nothing under `data/`. Nothing of
-  Week 14 is committed yet (the split point of the plan was not used), so
-  the list holds the files of tasks 14.1 to 14.5. The chat's list of
-  expected changes assumed that tasks 14.1–14.4 were committed; that was
-  wrong.
-- **Facts for task 14.7 (Limitations; not a reading):**
-  - the terrain is in the model as `elev_mean` only;
-  - the selected multiplier is the lowest value of the grid; no value
-    below 1 was tested;
-  - the mean OR10 is 0.165; by its definition, OR10 is about 0.10 when the
-    test presence cells have the distribution of the training presence
-    cells;
-  - fold 3 has the lowest Boyce index (0.362) and test AUC (0.655), and
-    the highest AUCdiff (0.177);
-  - the Boyce values use the tie rule of point 3 (the table above).
-- **Other docs:** §5.4 and the status (dated notes); Decision 24 ("Result
-  of the run"); the pending item "[Week 15] Prediction and publication"
-  (dated note); `project-plan.md`; `data-dictionary.md`;
-  `naming-conventions.md` §6; `references.md` (the `ecospat.boyce` help
-  page; the locked `maxnet` version); the handoff.
-
-### 2026-10-25 — Week 14, task 14.3: Decision 24 recorded (no covariate summary, no model)
-
-- **Decision 24** (the settings of the planned model) recorded after the
-  count of task 14.4 (process choice o2) and before any covariate summary,
-  correlation, model or prediction. The chat raised eleven forks with one
-  recommended option each; the author chose c1, z1, k1, f3, b1 (b2 as a
-  sensitivity run), a1, v1, g2, r3, s3, m1 — each as recommended.
-- **Found during the research (facts for the Decision):**
-  - The `maxnet` code (`maxnet.R`): with `addsamplestobackground = T`, a
-    presence row that is not in the background is added to it; the
-    background rows get a weight of 100; the object holds the
-    coefficients and summary statistics (`samplemeans`, the minimum and
-    maximum of each covariate and feature), not the data rows.
-  - ENMeval computes AICc with the raw output scaled to a sum of 1 over the
-    study area, K = the non-zero coefficients, and no value when K exceeds
-    n.
-  - The fork text said "eight covariates"; there are nine candidates
-    (slope and TRI were counted as one). Decision 24 point 1 says so.
-- **`R/00_config.R`:** a new block "Stage 3: model settings (Decision 24)"
-  with the `SDM_*` settings of the Decision. No other value changes.
-- **Pending items:** "[Week 14] Model Decisions that Decision 21 names"
-  and "[Week 14] Terrain variables in the SDM" closed. New: "[Week 15–16]
-  Gi* settings" (point (6) of the closed item) and "[Week 15] Prediction
-  and publication of the suitability surface".
-- **§5.4** and the status: dated notes.
-- **Other docs:** `project-plan.md` (task 14.3 done; dated notes on tasks
-  14.5–14.7 and the rows of Weeks 15–16); `references.md` (a new section
-  "Model settings (Decision 24)"); `naming-conventions.md` §6 (the model
-  file under `data/processed/`); the handoff.
-- **Not done in this task:** no covariate summary, no correlation, no
-  model, no code.
-
-### 2026-10-25 — Week 14, task 14.4 complete: STEP 14.1 (the 0.2° cells and the count) — outcome `planned_model`
-
-- **Process choices of task 14.4 (as the chat recommended):** k1 — the grid
-  `sdm_grid_cell02_7755.gpkg` and the 1 km cell-id raster
-  `sdm_cellid_1km_7755.tif` under `data/processed/` (gitignored), with no
-  presence or background flag, and the switch `RUN_GRID`; h1 — a hand-made
-  case first. By o2, task 14.4 ran before task 14.3 (Decision 24).
-- **Code:** `R/00_functions_sdm.R` — `sdm_cell_id()`, `sdm_centre_cells()`,
-  `sdm_cell_polygons()`, `sdm_build_grid()`, `sdm_cellid_rast()`,
-  `sdm_outcome()`, `sdm_count_cells()`, `sdm_self_test()`;
-  `scripts/09` STEP 14.1. The chat tested the code on made-up records only
-  (rule d1); one fault was found there and fixed before delivery (a
-  polygon ring did not close in floating point).
-- **The run (project machine, 2026-10-25, `RUN_GRID = TRUE`):** the
-  hand-made case 19 of 19; the guards 35 of 35; 7,450 cells with
-  complete-case centres, 6,969 model cells; 104 presence cells (none
-  removed by the 50 % rule); 1,486 background cells (part (a) 800, part (b)
-  1,200 on model cells); **outcome `planned_model`** (Decision 23,
-  "Outcome of points 4 and 6"). `tbl_16_sdm_counts.csv` written (21 rows).
-- **Config and script after the run:** `SDM_GRAIN_OUTCOME <-
-  "planned_model"`; `RUN_GRID <- FALSE` in `scripts/09`.
-- **Facts for Decision 24 (seen):** the counts above; 18 of the 104
-  presence cells hold no background record (`maxnet` adds a presence to
-  the background by default); the default feature classes at 104
-  presences are `lqph`.
-- **Other docs:** §5.4 and the status (dated notes); the pending model item
-  (dated note); `proposal.md` §8 (the outcome); `project-plan.md`;
-  `data-dictionary.md` (the grid, the cell-id raster, `tbl_16_sdm_counts`);
-  `naming-conventions.md` §6 (`tbl_16`); the handoff.
-
-### 2026-10-25 — Week 14, task 14.2 complete: process choices, the iNaturalist background, `scripts/09` header and guards
-
-- **Process choices (not numbered; all as the chat recommended):** s1 — one
-  script for Weeks 14–16, `scripts/09_model_suitability.R`, one STEP block
-  per task; f1 — the functions in a new file, `R/00_functions_sdm.R`; w2 —
-  `scripts/08` STEP 13.3 writes the background of Decision 23 r2; g1 — the
-  model cells from the complete-case 1 km centres, converted to longitude
-  and latitude and given their 0.2° cell by the record rule, with the
-  polygon area in EPSG:7755; t1 — `tbl_16_sdm_counts.csv` (task 14.4) and
-  `tbl_16_sdm_qa.csv` (task 14.6); l1 — the outcome lock
-  `SDM_GRAIN_OUTCOME` (`NA` until task 14.4); r1 — no run switch in task
-  14.2. **The order (o2):** the count of task 14.4 comes before Decision 24
-  (task 14.3); the covariate summaries and the fit come after it.
-- **`scripts/08` (w2):** STEP 13.3 also writes
-  `data/processed/effort_background_inat_cell02_7755.gpkg` (gitignored), with
-  the 0.2° cell of the GBIF coordinates of each record; guard 2c checks the
-  four `SDM_*` values that it uses. `RUN_CLEANING` was `TRUE` for one run,
-  then `FALSE` again.
-- **The run (project machine, 2026-10-25), `RUN_CLEANING = TRUE`,
-  `RUN_SURFACES = FALSE`:**
-  - STEPs 13.1–13.3, 13.5 and 13.6 ran. Each Week-13 count is the same
-    again: the entry state (tiger 4,606; background 39,057), the attrition,
-    the sets (tiger 45 / 17, 300 / 44, 884 / 104; background 20,905 /
-    4,554, 23,901 / 5,512, 6,082 / 417, 7,029 / 825), the dataset check
-    (6 hits, all cleared) and the counts per reserve.
-  - **The new layer:** 16,806 records — part `obscured` 7,029 (the
-    obscured background), part `uncert` 9,777. 9,777 is 7,238 + 2,539, the
-    two counts of the iNaturalist row of the background dataset check.
-  - QA: **172 of 172** checks pass (Week 13: 171). The new check is the
-    publish check of `tbl_15_occ_by_reserve.csv`, added in task 13.8. It
-    could run only in a run after the table was written, so this run is
-    the first with it.
-  - `git status --short`: of the tables, only `tbl_15_occ_qa.csv` changed —
-    the new row, and the file count of the check "no file with 'tiger' in
-    its name under outputs/" (55 → 56; `tbl_15_occ_by_reserve.csv` is the
-    56th file). **Each other `tbl_15` table is the same as the committed
-    version:** Week 13 gives the same result twice.
-- **`scripts/09_model_suitability.R` (new):** the header (the process
-  choices and the planned STEPs) and 35 guards: the `SDM_*` block, EPSG:7755,
-  the inputs, the fields and CRS of the three layers, the counts of
-  `tbl_15_occ_sets.csv`, the `uncert` part against the clean background, and
-  the complete-case count of the stack against `tbl_10`. **35 of 35 pass**
-  on the project machine; no result is printed.
-- **`R/00_functions_sdm.R` (new):** `sdm_check_config()`,
-  `sdm_cell_index()`, `sdm_n_cells()`, `sdm_read_fields()`,
-  `sdm_run_guards()`. The chat tested them on made-up records only (rule
-  d1).
-- **`R/00_config.R`:** `SDM_GRAIN_OUTCOME <- NA_character_` (l1).
-- **`maxnet`:** `renv::install("maxnet")` gave version 0.1.4.
-  `renv::snapshot()` said that the lock file is up to date: renv records a
-  package only when a script loads it, and the `scripts/00a` list is a text
-  vector. `maxnet` goes into `renv.lock` with the fit STEP (task 14.5).
-- **New facts (counts of records, from the console):** the iNaturalist
-  entry state of the background has 21,083 records; 2,299 have no
-  uncertainty value, and 1,535 have an uncertainty above 5 km and below
-  25 km (in no part of the background; Decision 23, "Limitations").
-- **Not done in this task:** no count of 0.2° cells; no model.
-
-### 2026-10-25 — Week 14, task 14.1: Decision 23 recorded (no count, no model)
-
-- **Decision 23** (model at a coarser grain) recorded before any count of
-  presence or background cells at a coarser grain. The chat raised nine
-  forks on 2026-10-18, with one recommended option each; the author chose
-  a2, b3, v1, c1, r2, s1, m1, e1, f2 on 2026-10-25. f2 is not the chat's
-  recommendation (f1). For e, the chat said that there is nothing to
-  choose with b3; e1 is recorded as a check (Decision 23 point 7).
-- **Found during the research (facts for the Decision):**
-  - The iNaturalist source code puts the public point of an obscured
-    record in the same fixed 0.2° cell as the true point. This confirms
-    the cell rule of Decision 21 point 4, which was an inference.
-  - The pending item "Target-group scope" said that rodents are not
-    observed by the methods that record tigers. 5,377 of the 6,361 rodent
-    records of the 5 km background are squirrels, which visitors
-    photograph.
-  - The Phase-1 Gi* used the tiger records (1,411 points, band 50 km;
-    Phase-1 final report §3.3).
-  - `maxnet` on CRAN is version 0.1.4; by default it adds each presence to
-    the background (`addsamplestobackground = T`).
-- **`R/00_config.R`:** a new block "Stage 3: model at a coarser grain
-  (Decision 23)" with 18 `SDM_*` settings, after the `KDE_*` block; a dated
-  comment on the Gi* line of the `KDE_*` block. No other value changes. The
-  chat parsed and sourced the file in R 4.3.3 (with `here::here()` replaced
-  by `file.path()` in a test copy); the first `source()` on the project
-  machine is the check.
-- **§5.4** written again; **§5.5** and the status get dated notes.
-- **Pending items:** "[Week 13–14 → Week 14] Target-group scope" closed
-  (s1). Dated notes on "[Week 14] Model Decisions that Decision 21 names"
-  (points (1), (3), (7) closed; (2), (4), (5) to Decision 24; the Gi*
-  settings to a numbered Decision in Week 15 or 16), on "Terrain variables
-  in the SDM" (to Decision 24) and on "SDM-based resistance" (the grain is
-  0.2°).
-- **Other docs:** `proposal.md` §8 (an entry); `project-plan.md` (task 14.1
-  done, "Changes from Decision 23", dated notes); `references.md` (a new
-  section "Model at a coarser grain (Decision 23)"); the handoff.
-- **Not done in this task:** no count at a coarser grain, no code in
-  `scripts/09`, no model.
+| Date | Entry |
+|---|---|
+| 2026-11-15 | Week 17 complete: task 17.7 (docs close; the Week-18 plan) |
+| 2026-11-15 | Week 17, task 17.6b complete: STEP 17.5 (phase 2 and its QA) |
+| 2026-11-14 | Week 17, task 17.6 complete: STEP 17.4 (the QA of phase 1) |
+| 2026-11-14 | Week 17, task 17.5 complete: STEP 17.3 (the comparison of point 7 and the figures) |
+| 2026-11-14 | Week 17, task 17.4 complete: STEP 17.2 (phase 1: the circuit and the least-cost paths) |
+| 2026-11-14 | Week 17, task 17.3 complete: STEP 17.1 (the surfaces, the graph and the cells of the reserves) |
+| 2026-11-14 | Week 17, task 17.2: process choices (no code, no run) |
+| 2026-11-14 | Week 17, task 17.1: Decision 27 recorded (no code, no surface) |
+| 2026-11-14 | Text fix before Week 17 (two script headers; three stale statements) |
+| 2026-11-07 | Week 16 complete: task 16.6 (docs close; the Week-17 plan) |
+| 2026-11-07 | Week 16, task 16.5 complete: STEP 16.3 (the QA of Decision 26 and of the figures) |
+| 2026-11-07 | Week 16, task 16.4 complete: STEP 16.2 (the figures `fig_04`, `fig_05` and `fig_06`) |
+| 2026-11-07 | Week 16, task 16.3 complete: STEP 16.1 (the four Gi\*) |
+| 2026-11-07 | Week 16, task 16.2: process choices; Decision 26 Amendment 1 (no code, no run) |
+| 2026-11-07 | Week 16, task 16.1: Decision 26 recorded (no code, no Gi\*) |
+| 2026-11-01 | Week 15 complete: task 15.6 (docs close, the Week-16 plan) |
+| 2026-11-01 | Week 15, task 15.5 complete: STEP 15.3 (the QA of Decision 25) |
+| 2026-11-01 | Week 15, task 15.4 complete: STEP 15.2 (the reserve check and the reserve table) |
+| 2026-11-01 | Week 15, task 15.3 complete: STEP 15.1 (the prediction, the classes, the flag, the gate) |
+| 2026-10-31 | Week 15, task 15.2: process choices; Decision 25 point 9 (no code, no run) |
+| 2026-10-31 | Week 15, task 15.1: Decision 25 recorded (no prediction) |
+| 2026-10-25 | Week 14 complete: task 14.7 (docs close, the Week-15 plan, a cleanup of two docs) |
+| 2026-10-25 | Week 14, task 14.6 complete: STEP 14.3 (QA of Decisions 23 and 24) |
+| 2026-10-25 | Week 14, task 14.5 complete: STEP 14.2 (covariates, AICc, the main model, cross-validation, sensitivity runs) |
+| 2026-10-25 | Week 14, task 14.3: Decision 24 recorded (no covariate summary, no model) |
+| 2026-10-25 | Week 14, task 14.4 complete: STEP 14.1 (the 0.2° cells and the count) — outcome `planned_model` |
+| 2026-10-25 | Week 14, task 14.2 complete: process choices, the iNaturalist background, `scripts/09` header and guards |
+| 2026-10-25 | Week 14, task 14.1: Decision 23 recorded (no count, no model) |
 
 ### Weeks 3–13 (2026-09-11 to 2026-10-18): archived entries and the results of the closed stages
 
