@@ -64,4 +64,6 @@ This project grew from two earlier efforts: a growth analysis of seven
 reserves in ArcGIS, and a connectivity study that was planned but not run.
 Here both run in R, for all the tiger reserves of India. The code, the
 tables and the record of each decision are in the
-[repository](https://github.com/K-bsub/tiger-network).
+[repository](https://github.com/K-bsub/tiger-network). The
+[final report](https://github.com/K-bsub/tiger-network/blob/main/docs/final-report.md)
+gives the results of the project in one document.
